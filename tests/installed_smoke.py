@@ -1,0 +1,22 @@
+"""Run against the installed wheel without adding the checkout to sys.path."""
+from pathlib import Path
+import importlib.metadata
+import re
+import sys
+
+before = list(sys.path)
+from adaptive_ocr import Corrector, __version__
+
+assert sys.path == before
+assert __version__ == importlib.metadata.version("adaptive-ocr-corrector")
+with Corrector("test") as model:
+    assert model.correct("HOM", context="火腿").text == "HAM"
+    assert model.correct("FUN", context="乐趣").text == "FUN"
+
+root = Path(__file__).resolve().parents[1]
+for name in ["README.md", "README.zh-CN.md"]:
+    snippets = re.findall(r"`{3}python\n(.*?)`{3}", (root / name).read_text("utf8"), re.S)
+    assert snippets, name
+    for snippet in snippets:
+        exec(compile(snippet, name, "exec"), {})
+print("Installed package and README examples passed.")

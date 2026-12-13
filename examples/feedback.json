@@ -1,0 +1,10 @@
+{
+  "feedback": [
+    {"id": "plant-01", "raw": "M!NT", "actual": "MINT", "source": "user", "cues": ["薄荷"]},
+    {"id": "plant-02", "raw": "P!NE", "actual": "PINE", "source": "image", "cues": ["松树"]}
+  ],
+  "fields": [
+    {"id": "plant-04", "raw": "L!ME", "context": "青柠"},
+    {"id": "plant-05", "raw": "L!ME", "context": "道具"}
+  ]
+}

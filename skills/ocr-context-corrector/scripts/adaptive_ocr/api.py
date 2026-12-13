@@ -1,0 +1,109 @@
+"""Application API. A Corrector owns one SQLite connection and one project."""
+from dataclasses import dataclass
+from pathlib import Path
+import sqlite3
+from typing import Iterable, Optional, Union
+from uuid import uuid4
+
+from .context import process, slug
+
+
+@dataclass(frozen=True)
+class Result:
+    """One raw observation and its proposed reading. Always check status."""
+
+    raw: str
+    text: str
+    status: str
+    candidates: tuple
+    basis: Optional[str] = None
+    occurrence_id: Optional[str] = None
+
+
+def _strings(values, label):
+    if isinstance(values, (str, bytes)):
+        raise ValueError(f"{label} must be an iterable of strings, not a single string")
+    return list(values)
+
+
+class Corrector:
+    """Use as a context manager. Omit db_path for a private in-memory database."""
+
+    def __init__(self, project: str, db_path: Optional[Union[str, Path]] = None):
+        self._project = slug(project)
+        path = ":memory:"
+        if db_path is not None and str(db_path) != ":memory:":
+            location = Path(db_path).expanduser()
+            location.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            path = str(location)
+        self._db = sqlite3.connect(path)
+
+    @property
+    def project(self) -> str:
+        return self._project
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def close(self) -> None:
+        self._db.close()
+
+    def _request(self, data, *, save=False, inspect=False, allow_new=False):
+        with self._db:
+            return process(self._db, data, self._project, save, inspect, allow_new=allow_new)
+
+    def add_term(self, word: str, *, context: Iterable[str], variants: Iterable[str] = (),
+                 exclude: Iterable[str] = ()) -> None:
+        """Replace the project definition of a single word."""
+        entry = {"cues": _strings(context, "context"), "variants": _strings(variants, "variants"),
+                 "exclude": _strings(exclude, "exclude")}
+        self._request({"terms": {word: entry}}, save=True)
+
+    def correct(self, raw: str, *, context: str = "", protected: bool = False,
+                titles: Optional[Iterable[str]] = None,
+                occurrence_id: Optional[str] = None) -> Result:
+        """Review without saving. Supply occurrence_id to record a pending observation."""
+        field = {"raw": raw, "context": context, "protected": protected}
+        if occurrence_id is not None:
+            field["id"] = occurrence_id
+        return self.correct_many([field], titles=titles, record=occurrence_id is not None)[0]
+
+    def correct_many(self, fields: Iterable[dict], *, titles: Optional[Iterable[str]] = None,
+                     record: bool = False) -> list[Result]:
+        """Review a batch in order. Recording requires distinct, stable field IDs."""
+        if type(record) is not bool:
+            raise ValueError("record must be boolean")
+        batch = []
+        for i, field in enumerate(fields):
+            if not isinstance(field, dict):
+                raise ValueError("Each field must be a dictionary")
+            if record and "id" not in field:
+                raise ValueError("Recording requires an explicit id for each field")
+            batch.append({"id": f"row-{i}", **field})
+        data = {"fields": batch}
+        if titles is not None:
+            data["titles"] = _strings(titles, "titles")
+        rows = self._request(data, save=record)["fields"]
+        return [Result(row["raw"], row["value"], row["status"], tuple(row["candidates"]),
+                       row.get("basis"), row["id"] if record and row["status"] != "protected" else None)
+                for row in rows]
+
+    def learn(self, raw: str, correct: str, *, cues: Iterable[str], source: str,
+              occurrence_id: Optional[str] = None) -> str:
+        """Record verified feedback. Reuse the returned ID to revise this observation."""
+        key = uuid4().hex if occurrence_id is None else slug(occurrence_id)
+        label = {"id": key, "raw": raw, "actual": correct, "source": source,
+                 "cues": _strings(cues, "cues")}
+        self._request({"feedback": [label]}, save=True, allow_new=occurrence_id is None)
+        return key
+
+    def retract(self, occurrence_id: str) -> None:
+        """Withdraw one label. The original observation remains pending."""
+        self._request({"retract": [occurrence_id]}, save=True)
+
+    def inspect(self) -> dict:
+        """Return this project's vocabulary and feedback. May include private text."""
+        return self._request({}, inspect=True)
