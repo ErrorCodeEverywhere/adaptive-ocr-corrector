@@ -4,15 +4,20 @@
 
 A Python library and an Agent Skill for reviewing text after OCR. Both use the same local code. Supply text from any OCR engine, add vocabulary for your project, and decide what to do with each suggestion. The original reading stays available.
 
-| OCR | Local evidence | Decision |
-| --- | --- | --- |
-| `HOM` | 火腿 means ham | Suggest `HAM` |
-| `FUN` | 粉丝 refers to a singer’s fans | Suggest `FAN` |
-| `FUN` | 乐趣 means enjoyment | Keep `FUN` |
-| `FUN` | Both meanings appear nearby | Flag for review |
-| `HOM` | This is a protected identifier | Leave unchanged |
+## Try a real OCR error
 
-These are built-in examples. The Python library compares literal cues and spellings. It does not run an OCR model or read images. An agent with vision can inspect the source and decide which cues actually describe a field.
+A low-resolution crop of a [plant science paper](https://doi.org/10.1371/journal.pone.0256342) produced `cen size`. After checking the source, we added `cen` as a possible misread of `cell`. Without a matching cue the program leaves it alone.
+
+![Two lines of a CC0 paper about water and cell size](examples/papers/water-144.png)
+
+| OCR token | Nearby words | With the example vocabulary |
+| --- | --- | --- |
+| `cen` | size | Suggest `cell` |
+| `incresed` | cell elasticity | Suggest `increased` |
+| `valuaNe` | tree species | Suggest `valuable` |
+| `cen` | no context | Keep the original for review |
+
+[Explore the three CC0 papers and replay the readings](examples/papers/README.md). The table uses manually verified variants. The library works on OCR text. An agent with vision can also inspect the original.
 
 ## Python quickstart
 
@@ -27,15 +32,15 @@ python -m pip install .
 ```python
 from adaptive_ocr import Corrector
 
-with Corrector("labels") as ocr:
-    ocr.add_term("MISO", context=["soybean", "味噌"], variants=["MISQ"])
-    result = ocr.correct("MISQ", context="fermented soybean paste")
+with Corrector("papers") as ocr:
+    ocr.add_term("cell", context=["size", "elasticity"], variants=["cen"])
+    result = ocr.correct("cen", context="size")
     print(result.raw, result.text, result.status)
-    assert (result.raw, result.text, result.status) == ("MISQ", "MISO", "suggestion")
-    assert ocr.correct("MISQ").status == "review"
+    assert (result.raw, result.text, result.status) == ("cen", "cell", "suggestion")
+    assert ocr.correct("cen").status == "review"
 ```
 
-This prints `MISQ MISO suggestion`. The context-free call asks for review. A result includes `raw`, proposed `text`, `status`, `candidates`, and optional `basis` and `occurrence_id`. Keep the original until the suggestion has been checked.
+This prints `cen cell suggestion`. The context-free call asks for review. A result includes `raw`, proposed `text`, `status`, `candidates`, and optional `basis` and `occurrence_id`. Keep the original until the suggestion has been checked.
 
 ### Learn from a confirmed example
 
@@ -114,4 +119,4 @@ The first command tests the shared code and standalone scripts. The second check
 
 Measure accuracy on labeled images from your own use case. Freeze the OCR readings and catalog, group related frames, and score each group before adding feedback. Report newly corrected errors, introduced errors and unresolved fields separately. Hold out entire product families to test transfer. A rerun on memorized examples cannot establish accuracy on new images.
 
-Licensed under the [MIT License](LICENSE).
+Code is licensed under [MIT](LICENSE). The [paper excerpts](examples/papers/README.md) retain their CC0 dedication.

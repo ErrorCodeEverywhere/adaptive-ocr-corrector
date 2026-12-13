@@ -4,15 +4,20 @@
 
 这是一个校对 OCR 文本的 Python 库，也可以作为 Agent Skill 使用。两种入口共用同一套本地代码。你可以输入任何 OCR 引擎读出的文字，加入项目词汇，再逐项检查纠错建议。原始读数始终保留。
 
-| OCR 读数 | 当前语境 | 处理结果 |
-| --- | --- | --- |
-| `HOM` | 三明治里加火腿 | 建议 `HAM` |
-| `FUN` | 我是这位歌手的粉丝 | 建议 `FAN` |
-| `FUN` | 这里充满乐趣 | 保留 `FUN` |
-| `FUN` | 粉丝们玩得开心 | 两种意思都说得通，留待核对 |
-| `HOM` | 必须逐字保留的编号 | 原样保留 |
+## 从论文截图看一个真实误读
 
-上表使用内置示例。Python 库按词形和明确的上下文线索匹配，不包含图像识别引擎。有视觉能力的助手可以查看原图，判断哪些线索和当前词有关。
+[这篇植物科学论文](https://doi.org/10.1371/journal.pone.0256342)的低清截图中，OCR 把 `cell size` 读成了 `cen size`。对照原图后，我们把 `cen` 加入 `cell` 的误读列表。如果附近没有相关线索，程序仍然保留原词。
+
+![一篇 CC0 论文中有关植物水分和细胞大小的两行正文](examples/papers/water-144.png)
+
+| OCR 读数 | 相邻词汇 | 使用示例词库后的建议 |
+| --- | --- | --- |
+| `cen` | size | `cell` |
+| `incresed` | cell elasticity | `increased` |
+| `valuaNe` | tree species | `valuable` |
+| `cen` | 无上下文 | 保留原文，标为待复核 |
+
+[查看三篇 CC0 论文截图并重放 OCR 结果](examples/papers/README.md#中文说明)。表中使用了人工核对过的误读规则。Python 库处理 OCR 文本，有视觉能力的助手还可以查看原图。
 
 ## Python 快速上手
 
@@ -27,15 +32,15 @@ python -m pip install .
 ```python
 from adaptive_ocr import Corrector
 
-with Corrector("labels") as ocr:
-    ocr.add_term("MISO", context=["soybean", "味噌"], variants=["MISQ"])
-    result = ocr.correct("MISQ", context="fermented soybean paste")
+with Corrector("papers") as ocr:
+    ocr.add_term("cell", context=["size", "elasticity"], variants=["cen"])
+    result = ocr.correct("cen", context="size")
     print(result.raw, result.text, result.status)
-    assert (result.raw, result.text, result.status) == ("MISQ", "MISO", "suggestion")
-    assert ocr.correct("MISQ").status == "review"
+    assert (result.raw, result.text, result.status) == ("cen", "cell", "suggestion")
+    assert ocr.correct("cen").status == "review"
 ```
 
-输出为 `MISQ MISO suggestion`。如果缺少线索，结果就会标为 `review`。返回值包含原文 `raw`、建议文字 `text`、状态 `status`、候选 `candidates`，以及可选的判断依据 `basis` 和记录编号 `occurrence_id`。采纳建议前请核对原文。
+输出为 `cen cell suggestion`。如果缺少线索，结果就会标为 `review`。返回值包含原文 `raw`、建议文字 `text`、状态 `status`、候选 `candidates`，以及可选的判断依据 `basis` 和记录编号 `occurrence_id`。采纳建议前请核对原文。
 
 ### 让不同词条共享纠错经验
 
@@ -114,4 +119,4 @@ python -I tests/installed_smoke.py
 
 评估准确率时，请固定 OCR 读数和候选目录，将同一画面的不同帧分到同组。每组先预测，再提供正确答案。分别统计改对、改错和仍未解决的项目。要检验跨词汇学习，可以把同一系列的全部样本留作测试。重复考查已经记住的原题无法反映新图的准确率。
 
-本项目采用 [MIT 许可证](LICENSE)。
+本项目代码采用 [MIT 许可证](LICENSE)，[论文节选](examples/papers/README.md)保留原文的 CC0 声明。
