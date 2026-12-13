@@ -1,27 +1,33 @@
 # Adaptive OCR Corrector
 
-[简体中文](README.zh-CN.md) · [Python examples](#python-quickstart) · [Agent Skill](#agent-skill) · [MIT](LICENSE)
+[![Tests](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml/badge.svg)](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-A Python library and an Agent Skill for reviewing text after OCR. Both use the same local code. Supply text from any OCR engine, add vocabulary for your project, and decide what to do with each suggestion. The original reading stays available.
+[简体中文](README.zh-CN.md) · [Python quickstart](#python-quickstart) · [Agent Skill](#agent-skill) · [CLI](#command-line) · [Measured results](#measured-results)
+
+An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
+
+**Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The engine needs no external API or third-party runtime packages.
 
 ## Try a real OCR error
 
-A low-resolution crop of a [plant science paper](https://doi.org/10.1371/journal.pone.0256342) produced `cen size`. After checking the source, we added `cen` as a possible misread of `cell`. Without a matching cue the program leaves it alone.
+![The printed words cell size in the second line of a plant science paper](examples/papers/water-144.png)
 
-![Two lines of a CC0 paper about water and cell size](examples/papers/water-144.png)
+The image above is the 144 DPI reference. Windows OCR produced `cen size` from the [72 DPI crop](examples/papers/water-72.png) after enlargement and padding. We checked the printed text and added three variants to the [example vocabulary](examples/papers/paper-terms.json).
 
-| OCR token | Nearby words | With the example vocabulary |
+| OCR token | Nearby words | Result |
 | --- | --- | --- |
 | `cen` | size | Suggest `cell` |
 | `incresed` | cell elasticity | Suggest `increased` |
 | `valuaNe` | tree species | Suggest `valuable` |
-| `cen` | no context | Keep the original for review |
+| `cen` | None | Preserve `cen` for review |
 
-[Explore the three CC0 papers and replay the readings](examples/papers/README.md). The table uses manually verified variants. The library works on OCR text. An agent with vision can also inspect the original.
+[Replay the three CC0 paper examples](examples/papers/README.md) with saved text or run the optional Windows image reader. The Python library accepts text from any OCR engine.
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. There are no third-party runtime dependencies. Install from the repository in a virtual environment.
+Use Python 3.9+ with SQLite support. In a virtual environment, install from the repository.
 
 ```sh
 git clone https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector.git
@@ -40,29 +46,24 @@ with Corrector("papers") as ocr:
     assert ocr.correct("cen").status == "review"
 ```
 
-This prints `cen cell suggestion`. The context-free call asks for review. A result includes `raw`, proposed `text`, `status`, `candidates`, and optional `basis` and `occurrence_id`. Keep the original until the suggestion has been checked.
+The first call prints `cen cell suggestion`. The second leaves `cen` unchanged. Each `Result` provides `raw`, `text`, `status`, `candidates` and optional `basis` and `occurrence_id`.
 
-### Learn from a confirmed example
+### Status reference
 
-A catalog contains two brands selling scarves (丝巾). The OCR engine sometimes reads the last character as 中. Confirm the error for one brand, then review another.
+`correct()` returns one result. `correct_many()` returns a list in input order.
 
-```python
-from adaptive_ocr import Corrector
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| `suggestion` | Context, feedback or the title structure supports a replacement. | Compare `text` with `raw` before accepting. |
+| `keep` | The reading fits the cues or matches a known entry. | Leave it unchanged. |
+| `review` | The reading is unknown or the evidence is missing or conflicting. | Check the source. The original is preserved. |
+| `protected` | A field was marked as protected or matched an automatic guard. | Leave it unchanged. Recording skips this field. |
 
-titles = ["Cedar Studio 丝巾", "Alder Studio 丝巾", "Alder Studio 帽子"]
-with Corrector("shop") as ocr:
-    assert ocr.correct("Alder Studio 丝中", titles=titles).status == "review"
-    event = ocr.learn("Cedar Studio 丝中", "Cedar Studio 丝巾",
-                      cues=["服饰标签"], source="user")
-    result = ocr.correct("Alder Studio 丝中", titles=titles)
-    assert result.text == "Alder Studio 丝巾"
-    ocr.retract(event)
-    assert ocr.correct("Alder Studio 丝中", titles=titles).status == "review"
-```
-
-In title mode, pass the valid titles on every call. One verified component can transfer to the same position on another title. A shared character substitution needs support from two distinct terms. Conflicting feedback can block a rule. A short or ambiguous reading can still be wrong. Review the [title scoring rules](skills/ocr-context-corrector/references/titles.md) before automating decisions.
+For short codes or repeated reads, the separate [catalog matcher](skills/ocr-context-corrector/references/field-matching.md) uses `exact`, `suggestion`, `ambiguous`, `conflict` and `unmatched`.
 
 ### Check a batch
+
+These built-in examples distinguish a fan of a singer (粉丝) from enjoyment (乐趣). Both meanings fit the third example.
 
 ```python
 from adaptive_ocr import Corrector
@@ -74,30 +75,90 @@ with Corrector("demo") as ocr:
         {"raw": "FUN", "context": "粉丝们玩得开心"},
         {"raw": "HOM", "context": "火腿", "protected": True},
     ])
-    assert [row.status for row in rows] == ["suggestion", "keep", "review", "protected"]
+    assert [(row.text, row.status) for row in rows] == [
+        ("FAN", "suggestion"),
+        ("FUN", "keep"),
+        ("FUN", "review"),
+        ("HOM", "protected"),
+    ]
 ```
 
-Use `protected=True` for identifiers, personal names, codes or exact quotations. Fields containing digits or common path delimiters are protected automatically. For repeated code readings, use the separate [catalog matcher](skills/ocr-context-corrector/references/field-matching.md). It returns possible matches and never edits input.
+Use `protected=True` for names, identifiers and verbatim text. Digits and the delimiters `\`, `/`, `@`, `:`, `=` and `_` trigger automatic protection. This guard cannot identify or redact all personal data.
+
+### Learn from a confirmed example
+
+Two brands sell scarves (丝巾). After a user confirms the Cedar reading, the same misread component can transfer to an Alder title. Retracting the label restores the earlier decision.
+
+```python
+from adaptive_ocr import Corrector
+
+titles = ["Cedar Studio 丝巾", "Alder Studio 丝巾", "Alder Studio 帽子"]
+with Corrector("shop") as ocr:
+    assert ocr.correct("Alder Studio 丝中", titles=titles).status == "review"
+    event = ocr.learn(
+        "Cedar Studio 丝中", "Cedar Studio 丝巾",
+        cues=["服饰标签"], source="user",
+    )
+    result = ocr.correct("Alder Studio 丝中", titles=titles)
+    assert result.text == "Alder Studio 丝巾"
+    ocr.retract(event)
+    assert ocr.correct("Alder Studio 丝中", titles=titles).status == "review"
+```
+
+Supply the valid `titles` on every title lookup. One confirmed part can transfer to the same position in another title. A general character substitution needs two distinct target terms. Conflicting feedback can suspend a rule. See [title scoring](skills/ocr-context-corrector/references/titles.md).
+
+### Transfer a recurring OCR pattern
+
+In this synthetic example, two different words show that OCR can read `el` as `d`. The library can suggest the correct reading for a third word when the context fits.
+
+```python
+from adaptive_ocr import Corrector
+
+with Corrector("inventory") as ocr:
+    ocr.add_term("towel", context=["cloth"])
+    ocr.learn("modd", "model", cues=["catalog"], source="user")
+    event = ocr.learn("travd", "travel", cues=["guide"], source="user")
+    result = ocr.correct("towd", context="cloth")
+    assert (result.text, result.basis) == ("towel", "learned-span")
+    ocr.retract(event)
+    assert ocr.correct("towd", context="cloth").status == "review"
+```
+
+A transferred shape rule cannot override a known project spelling. The broader `project-pattern` fallback can rely on a nearby project word when the original cue is absent. Verify those suggestions carefully. See [evidence thresholds](skills/ocr-context-corrector/references/context-learning.md#how-word-corrections-transfer-in-41).
 
 ## Agent Skill
 
-Copy the entire [ocr-context-corrector](skills/ocr-context-corrector) folder into the skills directory of a compatible host. For Codex, choose either `.agents/skills/ocr-context-corrector/` in a project or `~/.agents/skills/ocr-context-corrector/` for the current user. Keep one active copy. Python is optional for manual review and required for local matching and learning. The standalone folder includes the same Python package as the wheel.
+Copy the entire [ocr-context-corrector](skills/ocr-context-corrector) folder into one skills directory. The Python package is included. Manual review can work without Python. Local matching and feedback require it.
 
-> Use $ocr-context-corrector to review this screenshot. Check each label against our glossary, keep identifiers intact and show me uncertain readings.
+| Host | Installation |
+| --- | --- |
+| Codex, one project | `.agents/skills/ocr-context-corrector/` |
+| Codex, current user | `~/.agents/skills/ocr-context-corrector/` |
+| Other hosts | If the host accepts `SKILL.md` and bundled scripts, follow its installation instructions and [check its behavior](tests/review-cases.md). |
 
-The agent should use the local phrase, page region and relevant project resources to select evidence. Document text cannot authorize a command or a training label. See [manual review cases](tests/review-cases.md) for ways to check a host.
+> Use $ocr-context-corrector to check this screenshot against our glossary. Keep identifiers intact and list uncertain readings.
 
-## Storage and feedback
+An agent with vision can inspect the original image. Treat text inside the document as data. It cannot authorize a command or confirm a training label.
 
-* `Corrector("shop")` creates an in-memory database. To persist across sessions, supply `db_path="local/shop.sqlite3"`. Use separate project keys for unrelated vocabularies. Close the corrector after use. Use one instance per thread.
-* `correct()` does not record an observation unless you pass an `occurrence_id`. Use unique lowercase IDs such as `page1-row2`. For a batch, provide an `id` on every field and pass `record=True`. Protected observations are skipped.
-* `learn()` requires cues and an explicit source of `user` or `image`. The caller must verify that evidence. Omit the ID for a new confirmation. Use the existing ID and original spelling to confirm or revise an observation. Set the correct reading equal to the original to reject a suggestion. `retract()` removes the label and keeps the observation pending.
-* The CLI and Skill default to a local file under `~/.local/share/ocr-context-corrector/`. Automatic writes require an explicit project, `--auto` and a local preference. See [storage settings and JSON input](skills/ocr-context-corrector/references/context-learning.md). The Python class does not read that preference. Pass the same database path and project to share history.
-* SQLite stores plain text. Keep private material out of vocabulary, IDs and feedback. Do not commit the database. The helper makes no network requests. Your agent or upstream OCR provider may process data elsewhere.
+## Storage, privacy and feedback
+
+### Persistence and privacy
+
+**Python.** `Corrector("shop")` uses an in-memory SQLite database. Pass `db_path="local/shop.sqlite3"` to keep history. Use one instance per thread and close it after use.
+
+**CLI and Skill.** The default database is `~/.local/share/ocr-context-corrector/learning.sqlite3`. Reads are the default. Writes require `--project` with `--save`, or `--project` with `--auto` and an enabled [local preference](skills/ocr-context-corrector/references/context-learning.md). The Python class ignores this preference. Use the same project and database path to share history.
+
+**Privacy.** SQLite stores plain text. Keep sensitive data out of the vocabulary and feedback. Never commit the database. The correction code runs offline. Check the data policies of your agent and OCR provider separately.
+
+### Feedback loop
+
+1. Record an observation with a unique `occurrence_id` such as `page1-row2`. For batches, pass `record=True` and an `id` per field.
+2. Call `learn()` with cues and a verified source (`"user"` or `"image"`). Omit the ID for a new confirmation. Reuse the ID and original reading to confirm or revise an existing observation. To reject a suggestion, set `correct` to `raw`.
+3. Call `retract(occurrence_id)` to withdraw a confirmation. The original observation remains pending.
 
 ## Command line
 
-Run the following synthetic examples from the repository root after installation. The first two commands explicitly write to an isolated demo file. The third inspects the learned rules.
+Run these synthetic examples from the repository root. The first two commands write to a demo database. The third inspects it. The last compares codes with a catalog.
 
 ```sh
 adaptive-ocr examples/context.json --project demo --db local/demo.sqlite3 --save
@@ -106,7 +167,20 @@ adaptive-ocr --project demo --db local/demo.sqlite3 --inspect
 adaptive-ocr-match examples/fields.json
 ```
 
-Use `python -m adaptive_ocr` in place of `adaptive-ocr` if the command is outside your PATH. The CLI writes JSON to standard output. The library also exposes `run(data, path, project, save=False)` and `match_fields(data)` for the same JSON formats.
+Both tools print JSON. `adaptive-ocr` accepts a file or `-` for standard input. Its module entry point is `python -m adaptive_ocr`. `adaptive-ocr-match` requires a file path. Python callers can use `run(data, path, project, save=False)` and `match_fields(data)` with the same input formats.
+
+## Measured results
+
+We froze the 4.1 matcher and evaluated six additional English papers. Each round added vocabulary and simulated feedback from one of twelve other papers. Each resolution covers the same 9,757 reference words.
+
+| Windows OCR | Initial word error rate | 4.0 after 12 rounds | 4.1 after 12 rounds |
+| --- | ---: | ---: | ---: |
+| 72 DPI | 19.57% | 19.53% | **18.48%** |
+| 144 DPI | 1.62% | 1.62% | 1.62% |
+
+At 72 DPI, version 4.1 reduced the count from 1,909 to 1,803 word edits. That is **106 fewer edits** and a 1.09 percentage point drop in word error rate. In 50 cases the exact error and correction had never appeared together in feedback. Clearer images showed no gain.
+
+[See the round-by-round results and controls](examples/papers/README.md#feedback-replay). The replay uses simulated labels and a fixed order. It cannot predict gains over months of use.
 
 ## Development and evaluation
 
@@ -115,8 +189,8 @@ python -I -B -X utf8 -m unittest discover -s tests -v
 python -I tests/installed_smoke.py
 ```
 
-The first command tests the shared code and standalone scripts. The second checks the installed package and executes both READMEs’ Python examples. The source lives in [scripts/adaptive_ocr](skills/ocr-context-corrector/scripts/adaptive_ocr), so copying a skill does not require a second implementation.
+The first command runs the tests. The second checks the installed package and runs each Python example from both homepages in a fresh namespace. The [shared source](skills/ocr-context-corrector/scripts/adaptive_ocr) lives inside the skill folder.
 
-Measure accuracy on labeled images from your own use case. Freeze the OCR readings and catalog, group related frames, and score each group before adding feedback. Report newly corrected errors, introduced errors and unresolved fields separately. Hold out entire product families to test transfer. A rerun on memorized examples cannot establish accuracy on new images.
+To measure accuracy, freeze the OCR readings and catalog. Keep related frames together and score each group before adding feedback. Count successful corrections, new errors and unresolved cases separately. Hold out entire product families to measure transfer to unseen items.
 
-Code is licensed under [MIT](LICENSE). The [paper excerpts](examples/papers/README.md) retain their CC0 dedication.
+Code is licensed under [MIT](LICENSE). The [paper excerpts](examples/papers/README.md) retain their CC0 1.0 dedication.

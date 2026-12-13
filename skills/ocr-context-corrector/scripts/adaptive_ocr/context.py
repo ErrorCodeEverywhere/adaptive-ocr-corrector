@@ -8,6 +8,7 @@ import re
 import sqlite3
 import sys
 
+from .transfer import Transfer, cue_hits
 from .titles import TitleIndex, contains, confirmed_rules, distance, substitutions
 from .match_fields import DEFAULT_PAIRS, check_keys, require_list, require_text
 
@@ -125,7 +126,7 @@ def is_protected(value):
     return any(c.isdigit() or c in r"\/@:=_" for c in value)
 
 
-def decide(field, index, votes, terms):
+def decide(field, index, votes, terms, transfer=None):
     check_keys(field, {"id", "raw", "context", "protected"})
     key = slug(field.get("id"))
     raw = require_text(field.get("raw"), "raw")
@@ -138,19 +139,49 @@ def decide(field, index, votes, terms):
         result["status"] = "protected"
         return result
     form = raw.casefold()
-    for word, hints in index.get(form, {}).items():
-        matches = {hint for hint in hints if contains(text, hint)}
+    choices = dict(index.get(form, {}))
+    extra = transfer.extra(form, text) if transfer else {}
+    for word in sorted(extra):
+        choices.setdefault(word, set(terms[word]["cues"]))
+    for word, hints in choices.items():
+        matches = cue_hits(text, hints)
         blocked = [cue for cue in terms.get(word, {}).get("exclude", []) if contains(text, cue)]
         if blocked:
             matches.clear()
         count = sum(1 for actual, tags in votes.get(form, []) if actual == word and tags & matches)
-        result["candidates"].append({"word": word, "matched": sorted(matches),
-                                     "confirmations": count, "excluded_by": blocked})
+        if word.casefold() == form:
+            basis = "exact"
+        elif count:
+            basis = "confirmed"
+        elif transfer and (word, form) in transfer.explicit:
+            basis = "variant"
+        elif word in index.get(form, {}):
+            basis = "visual"
+        else:
+            basis = extra[word]
+        # A general shape rule cannot displace an existing project spelling.
+        if transfer and form in transfer.known and basis not in ("exact", "variant", "confirmed"):
+            continue
+        if transfer and basis == "learned-span" and form in votes and not count:
+            # A competing confirmation for this exact spelling beats a transfer.
+            if transfer.targets[form] != {word}:
+                continue
+        if transfer and not matches and not blocked:
+            matches = transfer.corroborate(form, word, text)
+            if matches:
+                basis = "project-pattern"
+        evidence = {"word": word, "matched": sorted(matches), "confirmations": count,
+                    "excluded_by": blocked, "basis": basis}
+        if transfer and basis in ("learned-span", "project-pattern"):
+            evidence["distinct_terms"] = transfer.by_shape.get(form, {}).get(word, 0)
+            evidence["cue_sets"] = len(transfer.repeats.get((form, word), ()))
+        result["candidates"].append(evidence)
     ranked = result["candidates"]
     ranked.sort(key=lambda r: (-len(r["matched"]), -r["confirmations"], r["word"]))
     supported = [row["word"] for row in ranked if row["matched"]]
     if len(supported) == 1:
         word = supported[0]
+        result["basis"] = ranked[0]["basis"]
         if word.casefold() == form:
             result["status"] = "keep"
         else:
@@ -242,6 +273,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     active = {**SEEDS, **terms}
     learned = learn_pairs(history)
     index, votes = ({}, {}) if "titles" in data else build_index(active, history, learned)
+    transfer = None if "titles" in data else Transfer(active, history)
     title_index = None
     if "titles" in data:
         titles = [require_text(x, "title") for x in require_list(data["titles"], "titles")]
@@ -257,11 +289,13 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
         }
     if inspect:
         report["anchors"] = anchors
+        report["learned_spans"] = [{"observed": a, "intended": b, "distinct_words": n}
+                                   for (a, b), n in sorted(transfer.rules.items())]
         report["learned_pairs"] = [{"observed": a, "intended": b, "distinct_words": n}
                                    for (a, b), n in sorted(learned.items())]
         report["terms"] = {word: {"cues": entry["cues"],
                                   "exclude": entry.get("exclude", []),
-                                  "variants": sorted(forms_for(word, entry, learned))}
+                                  "variants": sorted(forms_for(word, entry, learned) | transfer.variants[word])}
                            for word, entry in active.items()}
         report["feedback"] = []
         if exists:
@@ -278,7 +312,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     seen = set()
     report["fields"] = []
     for field in require_list(data.get("fields", []), "fields", empty=True):
-        row = decide(field, index, votes, active)
+        row = decide(field, index, votes, active, transfer)
         if title_index is not None:
             title_index.review(row, context_text(field.get("context", "")))
         if row["status"] == "suggestion" and is_protected(row["value"]):

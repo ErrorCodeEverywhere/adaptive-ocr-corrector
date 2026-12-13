@@ -3,7 +3,7 @@ name: ocr-context-corrector
 description: Correct OCR in scans, screenshots and game interfaces using local context, project vocabulary, composite titles and confirmed feedback (OCR 纠错、词库学习、截图校对). Use for mixed scripts, visual confusions, catalog checks or feedback on a prior OCR reading. Skip ordinary copyediting.
 license: MIT
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
 ---
 
 # OCR Context Corrector
@@ -45,6 +45,8 @@ See [visual checks](references/visual-checks.md) for mixed scripts, split glyphs
 ## Learn from corrections
 
 When learning is enabled, record each eligible suspect occurrence once, including unresolved cases. Only a user correction or a clear independent image check can confirm it. Record a rejected suggestion with the actual reading, even if unchanged. Reuse the same occurrence ID to revise feedback. Never learn from repeated guesses or inferred corrections. Verify a write before claiming the skill will remember it. If a prior confirmation is withdrawn, use the project and occurrence ID to [retract the label](references/context-learning.md). Do not replace it with another guess.
+
+Inspect the basis for a proposed correction. A `learned-span` uses a short pattern supported by distinct words and a term cue. A `project-pattern` uses a less specific project neighbor. Verify the latter against the source before accepting it. A plausible existing word takes priority over a transferred shape rule. Preserve an unexpected but valid reading and record any explicit rejection in its project.
 
 ## Deliver and check
 

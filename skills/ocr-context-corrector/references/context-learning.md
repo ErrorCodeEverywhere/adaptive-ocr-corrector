@@ -61,4 +61,14 @@ Feedback must match the project, ID and raw reading already recorded. Use the sa
 
 In ordinary word mode, candidates come from exact readings, declared variants, one visual edit or verified history. The helper compares cues without case distinctions and uses boundaries for ASCII phrases. It ranks by distinct matching cues, then relevant confirmations. A single supported alternative returns `suggestion`. A supported original or an exact hit without contextual evidence returns `keep`. Conflicting meanings and unknown words return `review`. Protected fields return `protected`. Only a suggestion changes the proposed `value`. The original `raw` is always retained.
 
+## How word corrections transfer in 4.1
+
+The ordinary word matcher rebuilds its evidence from the current project's vocabulary and confirmed records. Revisions and retractions take effect on the next request. An automatically learned shape cannot displace a known spelling. A deliberately configured variant or a directly confirmed correction can still distinguish real words, such as `FUN` and `FAN`, using local evidence.
+
+* A `learned-span` can explain a merge, split, replacement of two letters or a missing internal letter. For an omission the two flanking letters must match. At least two distinct target terms must support the pattern. Only one region changes at a time. Inspect `learned_spans` alongside `learned_pairs` using `--inspect`.
+* A `project-pattern` can apply when the exact cue is absent. The raw spelling must be an unfamiliar alphabetic ASCII word of at least four letters and include an unfamiliar three-character sequence, counting word boundaries. The target must have at least five characters. A different known project word of at least four characters must appear nearby.
+* That broader match also requires the same correction under two distinct cue sets, or a unique span candidate supported by three distinct terms for an input of at least five letters. Conflicting feedback for the input blocks this fallback. Explicit exclusion cues still apply. The candidate records the nearby term, distinct target count and cue set count.
+
+A project neighbor may be coincidental. Check these suggestions especially carefully. For short labels and identifiers keep using the separate catalog matcher. Title matching uses its own segmentation rules.
+
 Counts are evidence for review, never probabilities. A popular reading cannot override a conflicting sense. Evaluate changes on unseen labeled examples, including legitimate spellings that should remain untouched.

@@ -1,70 +1,242 @@
-# OCR on three open papers
+# OCR examples and feedback evaluation
 
-[中文说明](#中文说明) · [Project README](../../README.md)
+[中文说明](#中文说明) · [Feedback replay](#feedback-replay) · [多轮回放](#多轮回放) · [Project README](../../README.md) · [中文主页](../../README.zh-CN.md)
 
-These are cropped regions of real PDFs. All three papers carry a CC0 dedication on page 1. Only body text appears in the images. The crops omit the authors, affiliations, publisher branding, tables and illustrations.
+What happens when OCR reads `cell size` as `cen size`? Try the saved tokens to see how a nearby word changes the suggestion. To test image recognition separately, run the Windows reader on the six PNGs below.
 
-## Try the saved readings
+## Replay the saved tokens
 
-From the repository root, use the installed package or the standalone skill. Choose one command.
+From the repository root, run **one** of these commands. The first uses the installed CLI. The second runs the standalone skill script. Neither requires an OCR engine or writes feedback. Use a fresh database path to keep previous feedback out of the results.
 
 ```sh
 adaptive-ocr examples/papers/paper-terms.json --project papers --db local/paper-demo.sqlite3
 python skills/ocr-context-corrector/scripts/context.py examples/papers/paper-terms.json --project papers --db local/paper-demo.sqlite3
 ```
 
-Use a fresh database path to avoid existing project feedback. The example does not enable writes. The [input file](paper-terms.json) contains selected OCR tokens with short local cues and three manually verified variants. The last row deliberately omits context.
+The [input file](paper-terms.json) includes four observations and one control. The control repeats `cen` without a cue.
 
-| Observed token | Nearby words | Proposed text | Decision |
+| Observed token | Nearby words | Proposed text | Status |
 | --- | --- | --- | --- |
-| forest | Hawaiian, birds | forest | No replacement |
-| valuaNe | tree species | valuable | Suggest |
-| incresed | cell elasticity | increased | Suggest |
-| cen | size | cell | Suggest |
-| cen | none | cen | Review |
+| `forest` | `Hawaiian birds` | `forest` | `review` |
+| `valuaNe` | `tree species` | `valuable` | `suggestion` |
+| `incresed` | `cell elasticity.` | `increased` | `suggestion` |
+| `cen` | `size.` | `cell` | `suggestion` |
+| `cen` | *(none)* | `cen` | `review` |
 
-## Read the images
+Both `review` rows preserve the original text for different reasons. The example vocabulary has no entry for `forest`. It lists `cen` as a variant of `cell`, but the last row lacks a cue such as `size`.
 
-The optional [Windows adapter](read-windows.ps1) uses Windows PowerShell 5.1 and the English (US) OCR language pack. It reads six local PNGs and prints JSON. No network access or Python package is needed for this step.
+## Read the images on Windows
+
+The [optional adapter](read-windows.ps1) requires Windows PowerShell 5.1 and the English (US) OCR language pack. Run it from the repository root.
 
 ```powershell
 .\examples\papers\read-windows.ps1
 ```
 
-The adapter enlarges each crop twofold using bicubic interpolation and adds a white margin of 32 pixels. The saved readings came from this setup. Results can vary with the OCR engine and its version. The correction library itself accepts text.
+It enlarges each image by a factor of two using bicubic interpolation, adds a 32-pixel white margin on every side and passes the result to Windows OCR. It prints raw readings as JSON. This step uses no network connection or Python package. Your readings may vary by OCR version.
+
+## Images and sources
+
+Each crop shows two lines of body text on page 2 of a PLOS ONE article. Page 1 of each PDF identifies the work as CC0. The images omit author details, affiliations, branding, tables and illustrations.
 
 ### Forest birds
 
 ![Text on forest birds and climate change](birds-144.png)
 
-[Low resolution](birds-72.png) · [Fortini et al., 2015, PLOS ONE, e0140389](https://doi.org/10.1371/journal.pone.0140389) · Page 2, box (196, 301, 580, 329).
+[72 DPI crop](birds-72.png) · [Fortini et al., 2015, PLOS ONE, e0140389](https://doi.org/10.1371/journal.pone.0140389) · Page 2, box `(196, 301, 580, 329)`.
 
 ### Forest management
 
 ![Text on the effects of climate change on forests](forest-144.png)
 
-[Low resolution](forest-72.png) · [Hashida et al., 2020, PLOS ONE, e0230525](https://doi.org/10.1371/journal.pone.0230525) · Page 2, box (196, 106, 580, 133).
+[72 DPI crop](forest-72.png) · [Hashida et al., 2020, PLOS ONE, e0230525](https://doi.org/10.1371/journal.pone.0230525) · Page 2, box `(196, 106, 580, 133)`.
 
 ### Water and plant growth
 
 ![Text on water availability and changes in cell size](water-144.png)
 
-[Low resolution](water-72.png) · [Delfin et al., 2021, PLOS ONE, e0256342](https://doi.org/10.1371/journal.pone.0256342) · Page 2, box (196, 282, 580, 309).
+[72 DPI crop](water-72.png) · [Delfin et al., 2021, PLOS ONE, e0256342](https://doi.org/10.1371/journal.pone.0256342) · Page 2, box `(196, 282, 580, 309)`.
 
-The boxes use PDF points measured from the top left in the order left, top, right, bottom. PDFium rendered each region at 144 and 72 DPI. The text was not retyped or artificially corrupted. The article excerpts retain their [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). The project's [MIT license](../../LICENSE) covers the code.
+PDFium rendered each region at 144 and 72 DPI. The coordinates are PDF points from the top left, in the order `(left, top, right, bottom)`. The printed text is unchanged. The excerpts retain their [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). The code uses the [MIT license](../../LICENSE).
 
-## Interpreting this example
+## Three-paper example results
 
-Across the three 72 DPI crops, Windows OCR produced 13 word edits against 72 reference words. The default vocabulary made no changes. The three configured variants reduced the count to 10. At 144 DPI all 72 words matched before correction. The counts ignore case and outer punctuation, split on whitespace and count insertions, deletions and substitutions. Context was limited to two words on either side of a token.
+The five rows above illustrate individual decisions. The measurements below cover **all 72 reference words** in the three excerpts. Each resolution shows the same passages.
 
-The variants were chosen **after** inspecting these same images. This is a worked example of vocabulary configuration. It cannot estimate the benefit on new papers. Missing words remain missing.
+| Input | Raw OCR edits | Default vocabulary | Three configured variants |
+| --- | ---: | ---: | ---: |
+| 72 DPI | 13 | 13 | 10 |
+| 144 DPI | 0 | 0 | 0 |
+
+We split text on whitespace, ignored case and outer punctuation, and counted word insertions, deletions and substitutions. Each token had up to two neighboring words on either side as context.
+
+We configured the variants after checking these images. The results show what those rules fixed on these examples. They cannot predict accuracy on new papers. The helper did not restore words omitted by OCR.
+
+## Feedback replay
+
+The three examples above illustrate hand-written vocabulary rules. We tested transfer separately by freezing the 4.1 matcher before scoring six additional papers. No vocabulary or labels from these six papers entered the learning database.
+
+### Results on six additional papers
+
+The same 350 two-line crops contained 9,757 reference words at each resolution. We held the OCR readings fixed, added one development paper per round in the order listed below, and accepted every suggestion for scoring. The last two columns count **word edits remaining at 72 DPI**. Lower is better.
+
+| Rounds | Project terms | Simulated labels | 4.0 | 4.1 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 1,909 | 1,909 |
+| 1 | 365 | 73 | 1,909 | 1,900 |
+| 3 | 865 | 198 | 1,908 | 1,867 |
+| 6 | 1,459 | 357 | 1,907 | 1,836 |
+| 9 | 2,000 | 516 | 1,907 | 1,813 |
+| 12 | 2,524 | 784 | 1,906 | 1,803 |
+
+In round 12, version 4.1 reduced word error rate from 19.57% to 18.48%, a decrease of 1.09 percentage points. Version 4.0 reached 19.53%. Of the 106 edits saved by 4.1, 56 repeated a known correction and 50 involved a new pairing of OCR spelling and target. In 34 of those 50 cases the target itself had never been a feedback label. All 106 targets were present in the project vocabulary.
+
+### Vocabulary and feedback
+
+| Input | Raw edits | Vocabulary only | Feedback only | Both, 4.1 |
+| --- | ---: | ---: | ---: | ---: |
+| 72 DPI | 1,909 | 1,909 | 1,888 | 1,803 |
+| 144 DPI | 158 | 158 | 158 | 158 |
+
+The combination helped more than either input alone. At 144 DPI neither version reduced the error count. Across the six papers at round 12, no proposed change increased the edit count. The test is too small to guarantee safe automatic acceptance.
+
+### How the test worked
+
+1. Starting on page 3, we selected up to 60 nonoverlapping two-line passages per paper using text layout and length filters. This excluded the three examples on page 2. We rendered each crop at 72 and 144 DPI, enlarged it twofold and added the white border described above. Windows English (US) OCR read each image once.
+2. In the twelve development papers we kept training passages only when normalized 144 DPI OCR matched the PDF text. We collected project terms and neighboring cues, then aligned the 72 DPI output to the reference. English substitutions of one or two character edits with a usable cue served as simulated feedback. The test generated these labels from the reference without individual human confirmation.
+3. Context covered up to two words on either side of a token. We excluded common function words from training cues. We compared each passage to the PDF text layer after Unicode NFKC normalization, case folding, whitespace splitting and trimming common punctuation. Word error rate is the total number of insertions, deletions and substitutions divided by the number of reference words.
+
+This offline test measures accumulated feedback in one order, with one OCR engine and similar layouts from a single journal. It cannot predict the effect of using the software for months. PDF text extraction can introduce spacing errors. Check any proposed change before accepting it.
+
+### Development comparison
+
+On the original twelve papers we also rotated four groups of three. Each group was scored after learning from the other nine papers. Each checkpoint covers 706 crops and 20,607 reference words. These papers informed development, so the six-paper results above are the better test of transfer.
+
+| Input | Raw edits | 4.0 after 9 rounds | 4.1 after 9 rounds |
+| --- | ---: | ---: | ---: |
+| 72 DPI | 4,818 | 4,803 | 4,633 |
+| 144 DPI | 336 | 337 | 336 |
+
+At 72 DPI, 185 suggestions reduced the edit count and two changes left it unchanged. The eighth round saved 186 edits and the ninth saved 185. More feedback does not always improve the result. At 144 DPI, the earlier `then` → `them` error no longer occurred.
+
+### Paper groups
+
+Development papers in training order, grouped for the four comparisons above. Each link leads to a CC0 paper through its DOI.
+
+1. [0140389](https://doi.org/10.1371/journal.pone.0140389) · [0147317](https://doi.org/10.1371/journal.pone.0147317) · [0198382](https://doi.org/10.1371/journal.pone.0198382)
+2. [0202869](https://doi.org/10.1371/journal.pone.0202869) · [0213155](https://doi.org/10.1371/journal.pone.0213155) · [0230525](https://doi.org/10.1371/journal.pone.0230525)
+3. [0256342](https://doi.org/10.1371/journal.pone.0256342) · [0272360](https://doi.org/10.1371/journal.pone.0272360) · [0281927](https://doi.org/10.1371/journal.pone.0281927)
+4. [0306267](https://doi.org/10.1371/journal.pone.0306267) · [0315531](https://doi.org/10.1371/journal.pone.0315531) · [0326562](https://doi.org/10.1371/journal.pone.0326562)
+
+Six additional test papers, kept separate from development.
+
+[0168880](https://doi.org/10.1371/journal.pone.0168880) · [0249715](https://doi.org/10.1371/journal.pone.0249715) · [0280322](https://doi.org/10.1371/journal.pone.0280322) · [0294829](https://doi.org/10.1371/journal.pone.0294829) · [0317146](https://doi.org/10.1371/journal.pone.0317146) · [0320380](https://doi.org/10.1371/journal.pone.0320380)
+
+---
 
 ## 中文说明
 
-这里选了三篇 PLOS ONE 论文的英文正文，主题是森林鸟类、森林管理和植物水分。每篇首页都标有 CC0 声明。只截取了第二页的两行正文，没有作者信息、机构、照片、图表或期刊标志。上方列出了原文链接、截图和裁剪坐标。
+当 OCR 把 `cell size` 读成 `cen size` 时，相邻的 `size` 会怎样影响纠错建议？可以先用已保存的读数测试纠错逻辑，也可以在 Windows 上重新识别六张截图。
 
-在项目根目录运行第一节的任一命令，可以直接重放保存的 OCR 读数，无需安装图像识别软件。Windows 用户还可以用上方的 PowerShell 示例重新识别图片。程序将图片放大两倍并加白边，随后使用本机英文 OCR。
+### 重放已保存的读数
 
-例如，识别结果为 `cen`，旁边有 `size`，词库就会建议 `cell`。去掉上下文后，程序保留原词，提示复核。
+在仓库根目录**任选一条**命令运行。第一条使用已安装的命令行工具，第二条运行技能自带的脚本。两者都不需要 OCR 引擎，也不会写入反馈。建议指定新的数据库路径，避免历史记录影响结果。
 
-三张低清截图共 72 个词。按词统计，原始结果需要 13 次编辑，配置词库后还需 10 次。三张高清截图在纠错前就全部读对了。这三条词库规则来自同一批图片，只演示如何修正常见误读，不能据此推算其他论文的准确率。
+```sh
+adaptive-ocr examples/papers/paper-terms.json --project papers --db local/paper-demo.sqlite3
+python skills/ocr-context-corrector/scripts/context.py examples/papers/paper-terms.json --project papers --db local/paper-demo.sqlite3
+```
+
+[输入文件](paper-terms.json)包含四条实际读数和一条对照。对照项去掉了 `cen` 的上下文。
+
+| 原始读数 | 相邻词汇 | 建议文字 | 返回状态 |
+| --- | --- | --- | --- |
+| `forest` | `Hawaiian birds` | `forest` | `review` |
+| `valuaNe` | `tree species` | `valuable` | `suggestion` |
+| `incresed` | `cell elasticity.` | `increased` | `suggestion` |
+| `cen` | `size.` | `cell` | `suggestion` |
+| `cen` | *(无上下文)* | `cen` | `review` |
+
+两条 `review` 都保留了原文，但原因不同。示例词库没有收录 `forest`。虽然词库记录了 `cell` 可能被读成 `cen`，最后一行却缺少 `size` 这样的线索。
+
+### 在 Windows 上重新识别图片
+
+可选的[图片识别脚本](read-windows.ps1)需要 Windows PowerShell 5.1 和英语（美国）OCR 语言包。请在仓库根目录运行以下命令。
+
+```powershell
+.\examples\papers\read-windows.ps1
+```
+
+脚本用双三次插值将每张图放大两倍，在四周各加 32 像素白边，再调用 Windows OCR，输出 JSON 格式的原始读数。这一步无须联网或安装 Python 包。不同版本的 OCR 可能产生不同读数。
+
+### 论文来源与截图参数
+
+每篇论文取第 2 页的两行正文，避开作者、机构、期刊标志、表格和插图。PDFium 将同一区域分别渲染为 144 和 72 DPI，保留原文。下表的坐标从页面左上角量起，单位为 PDF 点，顺序为左、上、右、下。
+
+| 论文 | 截图 | 第 2 页裁剪坐标 |
+| --- | --- | --- |
+| [森林鸟类，Fortini 等，2015](https://doi.org/10.1371/journal.pone.0140389) | [144 DPI](birds-144.png) · [72 DPI](birds-72.png) | `(196, 301, 580, 329)` |
+| [森林管理，Hashida 等，2020](https://doi.org/10.1371/journal.pone.0230525) | [144 DPI](forest-144.png) · [72 DPI](forest-72.png) | `(196, 106, 580, 133)` |
+| [植物水分，Delfin 等，2021](https://doi.org/10.1371/journal.pone.0256342) | [144 DPI](water-144.png) · [72 DPI](water-72.png) | `(196, 282, 580, 309)` |
+
+三篇论文的首页均有 [CC0 1.0 声明](https://creativecommons.org/publicdomain/zero/1.0/)，节选沿用该声明。仓库代码采用 [MIT 许可证](../../LICENSE)。
+
+### 三篇论文的示例结果
+
+前面的五行表格只展示单个词的判断。下表统计三段正文的**全部 72 个参考词**。两个分辨率对应同一批文字。
+
+| 输入 | 原始 OCR 编辑次数 | 默认词库 | 配置三条误读规则后 |
+| --- | ---: | ---: | ---: |
+| 72 DPI | 13 | 13 | 10 |
+| 144 DPI | 0 | 0 | 0 |
+
+按空白分词，忽略大小写和词首尾的常规标点，统计词的插入、删除和替换次数。每个词的上下文取左右各最多两个词。
+
+三条规则是在核对这批图片后配置的。结果只说明它们在这些样例上修正了哪些误读，无法据此预测新论文的准确率。OCR 漏掉的词仍然缺失。
+
+### 多轮回放
+
+前三篇的演示使用了针对图片手工配置的规则。为了检验这些方法能否用于新论文，我们先固定 4.1 版的算法，再用另外六篇论文做独立测试。这六篇论文的词汇和答案都没有进入学习库。
+
+#### 六篇新论文的结果
+
+每个分辨率都使用相同的 350 段双行正文，共 9,757 个参考词。固定测试读数后，每轮按上方顺序加入一篇开发论文。评分时采纳所有建议。最后两列表示 **72 DPI 下仍需修改的词级编辑次数**，越少越好。
+
+| 完成轮数 | 项目词条 | 模拟反馈条数 | 4.0 版 | 4.1 版 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 1,909 | 1,909 |
+| 1 | 365 | 73 | 1,909 | 1,900 |
+| 3 | 865 | 198 | 1,908 | 1,867 |
+| 6 | 1,459 | 357 | 1,907 | 1,836 |
+| 9 | 2,000 | 516 | 1,907 | 1,813 |
+| 12 | 2,524 | 784 | 1,906 | 1,803 |
+
+第 12 轮结束时，4.1 版把词错误率从 19.57% 降至 18.48%，降低 1.09 个百分点。4.0 版降至 19.53%。新版少掉的 106 次编辑里，有 56 次复用了已知的纠错组合，50 次是此前没有出现过的错词和目标词组合。这 50 次中有 34 次的目标词从未作为反馈答案出现。全部 106 次的目标词都已收录在项目词库中。
+
+#### 分开看词库与反馈
+
+| 输入 | 原始编辑次数 | 只用词库 | 只用反馈 | 两者都用，4.1 版 |
+| --- | ---: | ---: | ---: | ---: |
+| 72 DPI | 1,909 | 1,909 | 1,888 | 1,803 |
+| 144 DPI | 158 | 158 | 158 | 158 |
+
+低清图中，两者配合优于单独使用。高清图中，两版的错误数都没有下降。第 12 轮时，六篇新论文里没有观察到增加编辑次数的建议。样本仍有限，不能保证自动采纳不会改错。
+
+#### 测试方法
+
+1. 从每篇论文第 3 页起，按排版及长度条件选取最多 60 段互不重叠的双行正文，排除前面第 2 页的演示用图。每段以 72 和 144 DPI 各渲染一次，放大两倍并加上白边，再由 Windows 英语（美国）OCR 识别。
+2. 学习阶段只使用 12 篇开发论文中高清读数与 PDF 参考文本经规范化后完全相符的段落。提取词汇和相邻线索，再将低清读数与参考文本对齐。有可用线索且相差一至两个字符编辑的英文替换对作为模拟反馈，未经逐条人工确认。
+3. 每个词的上下文取左右各最多两个词，提取学习线索时过滤常见虚词。使用 Unicode NFKC 规范化、大小写折叠、空白分词，并去掉词首尾常规标点。逐段对照 PDF 文本层。词错误率等于词的插入、删除和替换次数之和除以参考词数。
+
+这是固定顺序的离线回放，使用同一种 OCR 引擎和相近的期刊版式。PDF 文本层也可能有分词误差。轮数不能换算成实际使用月数，采纳建议前仍要检查原文。
+
+#### 原有十二篇论文的对照
+
+[论文分组和来源](#paper-groups)列出了全部 18 篇论文。原来的十二篇分成四组，每次固定三篇测试，另九篇逐轮学习。各组汇总后共有 706 段、20,607 个参考词。这批样本参与过开发，评估新论文表现时应优先看前面的六篇独立测试。
+
+| 输入 | 原始编辑次数 | 4.0 版九轮后 | 4.1 版九轮后 |
+| --- | ---: | ---: | ---: |
+| 72 DPI | 4,818 | 4,803 | 4,633 |
+| 144 DPI | 336 | 337 | 336 |
+
+低清图中，185 条建议减少了编辑次数，另有两条修改没有减少错误。第八轮净减少 186 次，第九轮净减少 185 次，说明增加反馈后效果也可能小幅回落。高清图中，旧版将 `then` 改成 `them` 的错误没有再出现。
