@@ -50,6 +50,26 @@ The first call prints `cen cell suggestion`. The second leaves `cen` unchanged. 
 
 **For repeated calls**, reuse one `Corrector` per thread. It keeps the most recent lookup index and checks each new reading against its own context. A vocabulary or feedback change, a different title list or another connection’s commit triggers a refresh on the next lookup. Closing the instance releases the index. Separate CLI invocations start fresh.
 
+### Review a passage
+
+Pass known phrases to restore missing spaces. A term and its nearby cues can also help rejoin a word split across lines.
+
+```python
+from adaptive_ocr import Corrector
+
+with Corrector("papers") as ocr:
+    ocr.add_term("climate", context=["change"])
+    raw = "A survey ofbirds. Cli-\nmate change."
+    result = ocr.correct_text(raw, phrases=["of birds"])
+    assert result.text == "A survey of birds. Climate change."
+    for edit in result.edits:
+        assert raw[edit["start"]:edit["end"]] == edit["raw"]
+```
+
+By default `correct_text()` applies medium and high evidence suggestions to a copy. Low evidence proposals stay in `edits` with `applied=False`. The tiers express rule support, not probabilities. Keep each column or table cell separate. The passage is never saved to the learning database.
+
+[See the input format, cue aliases and protected offsets](skills/ocr-context-corrector/references/passages.md) or run the [sample](examples/passage.json) with `adaptive-ocr examples/passage.json`.
+
 ### Status reference
 
 `correct()` returns one result. `correct_many()` returns a list in input order.
@@ -172,6 +192,14 @@ adaptive-ocr-match examples/fields.json
 Both tools print JSON. `adaptive-ocr` accepts a file or `-` for standard input. Its module entry point is `python -m adaptive_ocr`. `adaptive-ocr-match` requires a file path. Python callers can use `run(data, path, project, save=False)` and `match_fields(data)` with the same input formats.
 
 ## Measured results
+
+### Version 4.2 on three new papers
+
+On 5,159 reference words at 72 DPI, raw OCR required 1,237 word edits. With the same vocabulary and feedback, field mode reduced that count to **1,148 in 4.1.1 and 1,145 in 4.2**. At 144 DPI both stayed at 75 edits.
+
+In the new passage mode, the default threshold left 1,168 edits. Including low evidence suggestions left 1,145. Inspect deferred suggestions before accepting them. [Checkpoints and limitations](examples/papers/README.md#passage-evaluation) explain why the modes differ.
+
+### Earlier 4.1 study
 
 We froze the 4.1 matcher and evaluated six additional English papers. Each round added vocabulary and simulated feedback from one of twelve other papers. Each resolution covers the same 9,757 reference words.
 

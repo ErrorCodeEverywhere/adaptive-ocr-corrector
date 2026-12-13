@@ -1,0 +1,44 @@
+{
+  "text": "A survey ofbirds. Cli-\nmate change affects habltats near woodland. Compare cen size.",
+  "terms": {
+    "climate": {
+      "cues": [
+        "change"
+      ]
+    },
+    "cell": {
+      "cues": [
+        "size"
+      ],
+      "variants": [
+        "cen"
+      ]
+    },
+    "forest": {
+      "cues": [
+        "trees"
+      ],
+      "aliases": [
+        "woodland"
+      ]
+    },
+    "habitats": {
+      "cues": [
+        "forest"
+      ],
+      "variants": [
+        "habltats"
+      ]
+    }
+  },
+  "phrases": [
+    "of birds"
+  ],
+  "protected_spans": [
+    [
+      0,
+      1
+    ]
+  ],
+  "min_confidence": "medium"
+}

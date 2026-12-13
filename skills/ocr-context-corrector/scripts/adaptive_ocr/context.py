@@ -8,6 +8,7 @@ import re
 import sqlite3
 import sys
 
+from .passage import confidence, review_text
 from .transfer import Transfer, cue_hits
 from .titles import TitleIndex, contains, confirmed_rules, distance, substitutions
 from .match_fields import DEFAULT_PAIRS, check_keys, require_list, require_text
@@ -63,8 +64,9 @@ def vocabulary(terms, locales):
     entries = {}
     for word, spec in terms.items():
         require_text(word, "word")
-        check_keys(spec, {"cues", "variants", "exclude"})
+        check_keys(spec, {"cues", "variants", "exclude", "aliases"})
         entries[word] = {"cues": sorted(cues(spec.get("cues"), True)),
+                         "aliases": sorted(cues(spec.get("aliases", []))),
                          "exclude": sorted(cues(spec.get("exclude", []))),
                          "variants": strings(spec.get("variants", []), "variants")}
     if locales is not None:
@@ -146,6 +148,8 @@ def decide(field, index, votes, terms, transfer=None):
     for word, hints in choices.items():
         matches = cue_hits(text, hints)
         blocked = [cue for cue in terms.get(word, {}).get("exclude", []) if contains(text, cue)]
+        if transfer:
+            blocked.extend(sorted(transfer.equivalent(terms.get(word, {}).get("exclude", ()), text)))
         if blocked:
             matches.clear()
         count = sum(1 for actual, tags in votes.get(form, []) if actual == word and tags & matches)
@@ -166,12 +170,23 @@ def decide(field, index, votes, terms, transfer=None):
             # A competing confirmation for this exact spelling beats a transfer.
             if transfer.targets[form] != {word}:
                 continue
-        if transfer and not matches and not blocked:
-            matches = transfer.corroborate(form, word, text)
+        links = set()
+        if transfer and not matches and not blocked and basis != "damaged-span":
+            matches = transfer.equivalent(hints, text)
             if matches:
-                basis = "project-pattern"
+                basis = "alias"
+            else:
+                matches = transfer.corroborate(form, word, text)
+                if matches:
+                    basis = "project-pattern"
+                else:
+                    links = transfer.associated(form, word, text)
+                    if links:
+                        basis = "shared-cues"
         evidence = {"word": word, "matched": sorted(matches), "confirmations": count,
                     "excluded_by": blocked, "basis": basis}
+        if links:
+            evidence["shared"] = sorted(links)
         if transfer and basis in ("learned-span", "project-pattern"):
             evidence["distinct_terms"] = transfer.by_shape.get(form, {}).get(word, 0)
             evidence["cue_sets"] = len(transfer.repeats.get((form, word), ()))
@@ -179,9 +194,12 @@ def decide(field, index, votes, terms, transfer=None):
     ranked = result["candidates"]
     ranked.sort(key=lambda r: (-len(r["matched"]), -r["confirmations"], r["word"]))
     supported = [row["word"] for row in ranked if row["matched"]]
+    if not supported:
+        supported = [r["word"] for r in ranked if r.get("shared")]
     if len(supported) == 1:
         word = supported[0]
-        result["basis"] = ranked[0]["basis"]
+        best = next(r for r in ranked if r["word"] == word)
+        result["basis"] = best["basis"]
         if word.casefold() == form:
             result["status"] = "keep"
         else:
@@ -202,6 +220,16 @@ SCHEMA = (
 def _review_fields(db, data, project, save, report, state):
     """Build a fresh decision for each input, even on an index cache hit."""
     active, index, votes, transfer, title_index = state
+    if "text" in data:
+        def lookup(token, neighbors):
+            row = decide({"id": "word", "raw": token, "context": neighbors},
+                         index, votes, active, transfer)
+            if row["status"] == "suggestion" and is_protected(row["value"]):
+                row.update(value=token, status="review", basis="protected-target")
+            return row
+
+        report["passage"] = review_text(data, lookup, transfer)
+        return report
     seen = set()
     report["fields"] = []
     for field in require_list(data.get("fields", []), "fields", empty=True):
@@ -210,6 +238,7 @@ def _review_fields(db, data, project, save, report, state):
             title_index.review(row, context_text(field.get("context", "")))
         if row["status"] == "suggestion" and is_protected(row["value"]):
             row.update(value=row["raw"], status="review", basis="protected-target")
+        row["confidence"] = confidence(row)
         key = row["id"]
         if key in seen:
             raise ValueError("Use a distinct occurrence id for each field")
@@ -225,7 +254,14 @@ def _review_fields(db, data, project, save, report, state):
 
 
 def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, cache=None):
-    check_keys(data, {"project_context", "anchors", "terms", "locales", "fields", "feedback", "titles", "retract"})
+    text_keys = {"text", "phrases", "protected_spans", "min_confidence"}
+    check_keys(data, {"project_context", "anchors", "terms", "locales", "fields",
+                      "feedback", "titles", "retract"} | text_keys)
+    if "text" in data:
+        if save or inspect or data.keys() & {"fields", "titles", "feedback", "retract"}:
+            raise ValueError("Passages are read only and cannot be mixed with fields or titles")
+    elif data.keys() & text_keys:
+        raise ValueError("Passage options require text")
     if project is not None:
         slug(project)
     if (save or inspect) and not project:
@@ -248,7 +284,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     titles = None
     if "titles" in data:
         titles = tuple(require_text(x, "title") for x in require_list(data["titles"], "titles"))
-    if cache is not None and project and not inspect and data.keys() <= {"fields", "titles"}:
+    if cache is not None and project and not inspect and data.keys() <= ({"fields", "titles"} | text_keys):
         version = db.execute("PRAGMA main.data_version").fetchone()[0]
         signature = (project, version, titles)
         if cache.get("signature") == signature:
@@ -343,6 +379,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
         report["learned_pairs"] = [{"observed": a, "intended": b, "distinct_words": n}
                                    for (a, b), n in sorted(learned.items())]
         report["terms"] = {word: {"cues": entry["cues"],
+                                  "aliases": entry.get("aliases", []),
                                   "exclude": entry.get("exclude", []),
                                   "variants": sorted(forms_for(word, entry, learned) | transfer.variants[word])}
                            for word, entry in active.items()}
@@ -363,6 +400,8 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
 
 def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False):
     path = Path(path)
+    if save and isinstance(data, dict) and "text" in data:
+        raise ValueError("Passages cannot be saved")
     if save:
         slug(project)
         path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -399,7 +438,8 @@ def main():
             payload = sys.stdin.buffer.read() if args.input == "-" else Path(args.input).read_bytes()
             data = json.loads(payload.decode("utf-8-sig"))
         save = args.save
-        if args.auto and args.project and not args.inspect:
+        if (args.auto and args.project and not args.inspect
+                and isinstance(data, dict) and "text" not in data):
             pref = args.db.parent / "preferences.json"
             if pref.is_file():
                 config = json.loads(pref.read_text(encoding="utf-8-sig"))

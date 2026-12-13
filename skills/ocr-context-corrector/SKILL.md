@@ -3,7 +3,7 @@ name: ocr-context-corrector
 description: Correct OCR in scans, screenshots and game interfaces using local context, project vocabulary, composite titles and confirmed feedback (OCR 纠错、词库学习、截图校对). Use for mixed scripts, visual confusions, catalog checks or feedback on a prior OCR reading. Skip ordinary copyediting.
 license: MIT
 metadata:
-  version: "4.1.1"
+  version: "4.2.0"
 ---
 
 # OCR Context Corrector
@@ -25,6 +25,12 @@ For vocabulary, repeated tasks or feedback, follow [context and learning](refere
 2. Build a small vocabulary for the current screen or document. Look for relevant resource keys, translation pairs, glossaries and confirmed examples within the authorized project. Include plausible misreads, synonyms and competing senses. Keep speculative terms temporary. Never import an entire workspace.
 3. Read both sides of the word, its grammatical role and the corresponding label. A game title selects a vocabulary. It cannot by itself decide a word. A nearby term must actually describe this occurrence. For example, `饭` can refer to food or a fan. `粉丝` in a soup recipe can mean noodles. Discount unrelated matches and cues copied from the suspect OCR itself.
 4. For ordinary words, consider an alternative even when the OCR is a valid word. In a singer's supporter label, `FUN` may mean `FAN`. In “have fun”, keep `fun`. A clear source takes priority over either inference. For identifiers or closed catalog fields use the exact-match rules below.
+
+## Review continuous text
+
+For OCR passages, run the [passage workflow](references/passages.md) one block at a time. Give known two-word phrases for missing spaces and protect verbatim spans. Never join separate table cells or columns. Use original offsets to inspect every proposed change, including deferred ones. The evidence tier is a review aid, not a probability. Keep uncertain text unchanged when the task requires fidelity.
+
+For aliases and context links, check the sense against the current sentence. A neighboring project term can be unrelated. Do not accept a low-confidence suggestion solely because the spelling looks plausible. Passage checks are read only.
 
 ## Match composite titles
 

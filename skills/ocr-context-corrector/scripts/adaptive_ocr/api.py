@@ -18,6 +18,16 @@ class Result:
     candidates: tuple
     basis: Optional[str] = None
     occurrence_id: Optional[str] = None
+    confidence: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class TextResult:
+    """Proposed text and auditable edits, with offsets into the original string."""
+
+    raw: str
+    text: str
+    edits: tuple
 
 
 def _strings(values, label):
@@ -63,10 +73,10 @@ class Corrector:
                            allow_new=allow_new, cache=self._cache)
 
     def add_term(self, word: str, *, context: Iterable[str], variants: Iterable[str] = (),
-                 exclude: Iterable[str] = ()) -> None:
+                 exclude: Iterable[str] = (), aliases: Iterable[str] = ()) -> None:
         """Replace the project definition of a single word."""
         entry = {"cues": _strings(context, "context"), "variants": _strings(variants, "variants"),
-                 "exclude": _strings(exclude, "exclude")}
+                 "exclude": _strings(exclude, "exclude"), "aliases": _strings(aliases, "aliases")}
         self._request({"terms": {word: entry}}, save=True)
 
     def correct(self, raw: str, *, context: str = "", protected: bool = False,
@@ -95,8 +105,16 @@ class Corrector:
             data["titles"] = _strings(titles, "titles")
         rows = self._request(data, save=record)["fields"]
         return [Result(row["raw"], row["value"], row["status"], tuple(row["candidates"]),
-                       row.get("basis"), row["id"] if record and row["status"] != "protected" else None)
-                for row in rows]
+                       row.get("basis"), row["id"] if record and row["status"] != "protected" else None,
+                       row.get("confidence")) for row in rows]
+
+    def correct_text(self, text: str, *, phrases: Iterable[str] = (),
+                     protected_spans: Iterable[tuple] = (), min_confidence: str = "medium") -> TextResult:
+        """Review one block of prose. Pass half-open character offsets for protected regions."""
+        data = {"text": text, "phrases": _strings(phrases, "phrases"),
+                "protected_spans": list(protected_spans), "min_confidence": min_confidence}
+        report = self._request(data)["passage"]
+        return TextResult(report["raw"], report["text"], tuple(report["edits"]))
 
     def learn(self, raw: str, correct: str, *, cues: Iterable[str], source: str,
               occurrence_id: Optional[str] = None) -> str:

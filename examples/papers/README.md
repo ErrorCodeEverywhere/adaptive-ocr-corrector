@@ -72,6 +72,27 @@ We split text on whitespace, ignored case and outer punctuation, and counted wor
 
 We configured the variants after checking these images. The results show what those rules fixed on these examples. They cannot predict accuracy on new papers. The helper did not restore words omitted by OCR.
 
+## Passage evaluation
+
+We froze the 4.2 code and tested three additional CC0 articles with 180 two-line regions and 5,159 reference words. We excluded one older article before OCR because its page layout was incompatible with the extraction protocol. The earlier papers were available for development. Only the original twelve training papers provided terms, feedback and phrase counts.
+
+**New test articles** · [0128182](https://doi.org/10.1371/journal.pone.0128182) · [0144089](https://doi.org/10.1371/journal.pone.0144089) · [0240097](https://doi.org/10.1371/journal.pone.0240097)
+
+We compared both releases using identical normalized OCR input, project vocabulary and simulated feedback. Passage mode additionally used two-word English phrases observed at least twice in eligible training text, reaching 1,580 phrases after 12 rounds. The table counts remaining word edits at 72 DPI. Lower is better.
+
+| Rounds | Labels | 4.1.1 fields | 4.2 fields | 4.2 passage, default | 4.2 passage, all |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 1,237 | 1,237 | 1,237 | 1,237 |
+| 1 | 73 | 1,217 | 1,216 | 1,225 | 1,216 |
+| 3 | 198 | 1,198 | 1,197 | 1,202 | 1,196 |
+| 6 | 357 | 1,180 | 1,177 | 1,188 | 1,177 |
+| 9 | 516 | 1,160 | 1,158 | 1,173 | 1,158 |
+| 12 | 784 | 1,148 | 1,145 | 1,168 | 1,145 |
+
+At round 12, field mode gained three edits over 4.1.1. Passage mode deferred 23 low evidence suggestions by default. Accepting all suggestions saved 92 word edits in 91 changes. One missing space can cost two edits. Without the phrase list, the all-suggestions count was 1,146. At 144 DPI all modes retained 75 word edits.
+
+The test joined normalized input tokens with single spaces to keep the baseline consistent. It tests fused words, not the recovery of original page layout or line breaks. Separate regression tests exercise original offsets, hyphenated wraps, protection and cue aliases. The tiers are heuristics. A lower error count here does not imply every weak suggestion is safe or that accuracy will rise every month.
+
 ## Feedback replay
 
 The three examples above illustrate hand-written vocabulary rules. We tested transfer separately by freezing the 4.1 matcher before scoring six additional papers. No vocabulary or labels from these six papers entered the learning database.
@@ -193,6 +214,27 @@ python skills/ocr-context-corrector/scripts/context.py examples/papers/paper-ter
 按空白分词，忽略大小写和词首尾的常规标点，统计词的插入、删除和替换次数。每个词的上下文取左右各最多两个词。
 
 三条规则是在核对这批图片后配置的。结果只说明它们在这些样例上修正了哪些误读，无法据此预测新论文的准确率。OCR 漏掉的词仍然缺失。
+
+### 整段校对评估
+
+固定 4.2 版代码后，另选三篇 CC0 论文中的 180 段双行正文，共 5,159 个参考词。另有一篇较早的论文因版式与裁剪流程不符，在识别前排除。之前的样本已用于调试。学习词汇、反馈和短语只来自最初的十二篇开发论文。
+
+**新测试论文** · [0128182](https://doi.org/10.1371/journal.pone.0128182) · [0144089](https://doi.org/10.1371/journal.pone.0144089) · [0240097](https://doi.org/10.1371/journal.pone.0240097)
+
+两版逐词模式使用相同的规范化 OCR 输入、词库和模拟反馈。整段模式另外使用训练正文中至少出现两次的英文双词短语，12 轮后共 1,580 条。下表统计 72 DPI 下剩余的词级编辑次数，越少越好。
+
+| 轮数 | 模拟反馈 | 4.1.1 逐词 | 4.2 逐词 | 4.2 整段默认 | 4.2 整段全部采纳 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 1,237 | 1,237 | 1,237 | 1,237 |
+| 1 | 73 | 1,217 | 1,216 | 1,225 | 1,216 |
+| 3 | 198 | 1,198 | 1,197 | 1,202 | 1,196 |
+| 6 | 357 | 1,180 | 1,177 | 1,188 | 1,177 |
+| 9 | 516 | 1,160 | 1,158 | 1,173 | 1,158 |
+| 12 | 784 | 1,148 | 1,145 | 1,168 | 1,145 |
+
+第 12 轮逐词模式比旧版少了 3 次编辑。整段模式默认将 23 条较弱建议留给人工复核。全部采纳时，91 处修改共减少 92 次编辑，因为一个缺失的空格可能造成两次词级编辑。去掉短语表后，全部采纳时剩 1,146 次。144 DPI 下各模式均为 75 次。
+
+为了与旧版使用相同输入，测试先将规范化后的词用单个空格连接。因此本表能衡量连写词拆分，不能衡量原始版面或换行恢复。跨行合并、字符位置、保护区间和线索别名另有回归测试。档位只表示证据强弱，不能保证弱建议都正确，也不能将回放轮数换算成实际使用月数。
 
 ### 多轮回放
 

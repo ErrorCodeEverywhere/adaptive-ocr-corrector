@@ -50,6 +50,26 @@ with Corrector("papers") as ocr:
 
 **连续校对时**，建议在同一线程内复用一个 `Corrector` 实例。它会保留最近一次使用的索引，每次仍按当前上下文判断。修改词库或反馈、更换标题列表，或其他连接提交修改后，下次查询会刷新索引。关闭实例即释放索引，单独启动的命令行进程不会共享它。
 
+### 整段校对
+
+用已知短语恢复遗漏的空格，用词库和附近的线索判断是否合并跨行断词。
+
+```python
+from adaptive_ocr import Corrector
+
+with Corrector("papers") as ocr:
+    ocr.add_term("climate", context=["change"])
+    raw = "A survey ofbirds. Cli-\nmate change."
+    result = ocr.correct_text(raw, phrases=["of birds"])
+    assert result.text == "A survey of birds. Climate change."
+    for edit in result.edits:
+        assert raw[edit["start"]:edit["end"]] == edit["raw"]
+```
+
+`correct_text()` 默认把中、高两档建议应用到原文的副本。低档建议仍列在 `edits` 中，标记为 `applied=False`。档位反映规则获得的证据支持程度，不是正确概率。表格单元格和分栏请分别输入，整段文字不会存入学习库。
+
+[查看输入格式、线索别名与保护区间](skills/ocr-context-corrector/references/passages.md)，或运行 `adaptive-ocr examples/passage.json` 查看[完整示例](examples/passage.json)。
+
 ### 返回状态速查
 
 `correct()` 返回单个结果，`correct_many()` 按输入顺序返回结果列表。
@@ -172,6 +192,14 @@ adaptive-ocr-match examples/fields.json
 两个工具都输出 JSON。`adaptive-ocr` 接受文件路径，也可以用 `-` 从标准输入读取。对应的模块入口是 `python -m adaptive_ocr`。`adaptive-ocr-match` 需要文件路径。Python 库的 `run(data, path, project, save=False)` 和 `match_fields(data)` 接受相同格式的数据。
 
 ## 实测效果
+
+### 4.2 版在三篇新论文上的表现
+
+测试集含 5,159 个参考词。72 DPI 原始 OCR 需要 1,237 次词级编辑。使用相同的词库和反馈，逐词模式下 **4.1.1 版剩 1,148 次，4.2 版剩 1,145 次**。144 DPI 下两版均为 75 次。
+
+新版整段模式默认保留较弱的建议供人工复核，剩 1,168 次。包含低档建议后剩 1,145 次。建议核对原图再采纳。[查看逐轮结果与限制](examples/papers/README.md#整段校对评估)。
+
+### 4.1 版的独立测试
 
 固定 4.1 版算法后，我们用六篇新的英文论文做了独立测试。每轮从另外十二篇论文中依次加入一篇的词汇和模拟反馈。两种分辨率都使用相同的 9,757 个参考词。
 
