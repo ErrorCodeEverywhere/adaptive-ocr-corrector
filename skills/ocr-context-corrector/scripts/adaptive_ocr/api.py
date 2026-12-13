@@ -37,6 +37,7 @@ class Corrector:
             location.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             path = str(location)
         self._db = sqlite3.connect(path)
+        self._cache = {}
 
     @property
     def project(self) -> str:
@@ -49,11 +50,17 @@ class Corrector:
         self.close()
 
     def close(self) -> None:
+        self._cache.clear()
         self._db.close()
 
     def _request(self, data, *, save=False, inspect=False, allow_new=False):
+        # data_version tracks other connections. Invalidate our own changes
+        # eagerly, including when a write is later rolled back.
+        if save and not data.keys() <= {"fields", "titles"}:
+            self._cache.clear()
         with self._db:
-            return process(self._db, data, self._project, save, inspect, allow_new=allow_new)
+            return process(self._db, data, self._project, save, inspect,
+                           allow_new=allow_new, cache=self._cache)
 
     def add_term(self, word: str, *, context: Iterable[str], variants: Iterable[str] = (),
                  exclude: Iterable[str] = ()) -> None:

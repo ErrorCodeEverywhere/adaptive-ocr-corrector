@@ -48,6 +48,8 @@ with Corrector("papers") as ocr:
 
 The first call prints `cen cell suggestion`. The second leaves `cen` unchanged. Each `Result` provides `raw`, `text`, `status`, `candidates` and optional `basis` and `occurrence_id`.
 
+**For repeated calls**, reuse one `Corrector` per thread. It keeps the most recent lookup index and checks each new reading against its own context. A vocabulary or feedback change, a different title list or another connection’s commit triggers a refresh on the next lookup. Closing the instance releases the index. Separate CLI invocations start fresh.
+
 ### Status reference
 
 `correct()` returns one result. `correct_many()` returns a list in input order.

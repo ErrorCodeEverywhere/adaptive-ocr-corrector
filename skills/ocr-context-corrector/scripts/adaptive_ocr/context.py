@@ -199,7 +199,32 @@ SCHEMA = (
 )
 
 
-def process(db, data, project=None, save=False, inspect=False, *, allow_new=False):
+def _review_fields(db, data, project, save, report, state):
+    """Build a fresh decision for each input, even on an index cache hit."""
+    active, index, votes, transfer, title_index = state
+    seen = set()
+    report["fields"] = []
+    for field in require_list(data.get("fields", []), "fields", empty=True):
+        row = decide(field, index, votes, active, transfer)
+        if title_index is not None:
+            title_index.review(row, context_text(field.get("context", "")))
+        if row["status"] == "suggestion" and is_protected(row["value"]):
+            row.update(value=row["raw"], status="review", basis="protected-target")
+        key = row["id"]
+        if key in seen:
+            raise ValueError("Use a distinct occurrence id for each field")
+        seen.add(key)
+        report["fields"].append(row)
+        if save and row["status"] != "protected":
+            earlier = db.execute("SELECT raw FROM events WHERE project=? AND id=?", (project, key)).fetchone()
+            if earlier and earlier[0] != row["raw"]:
+                raise ValueError("Occurrence id already used for another raw reading")
+            db.execute("INSERT OR IGNORE INTO events(project,id,raw,proposed) VALUES(?,?,?,?)",
+                       (project, key, row["raw"], row["value"]))
+    return report
+
+
+def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, cache=None):
     check_keys(data, {"project_context", "anchors", "terms", "locales", "fields", "feedback", "titles", "retract"})
     if project is not None:
         slug(project)
@@ -217,6 +242,21 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
         db.execute("BEGIN")
     exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='profiles'").fetchone()
     mode = "explicit" if project else "unscoped"
+    # The schema read above establishes the SQLite snapshot before the
+    # version check. Keep one entry per Corrector, never a global cache.
+    signature = None
+    titles = None
+    if "titles" in data:
+        titles = tuple(require_text(x, "title") for x in require_list(data["titles"], "titles"))
+    if cache is not None and project and not inspect and data.keys() <= {"fields", "titles"}:
+        version = db.execute("PRAGMA main.data_version").fetchone()[0]
+        signature = (project, version, titles)
+        if cache.get("signature") == signature:
+            if save and not cache["has_profile"]:
+                db.execute("INSERT OR IGNORE INTO profiles VALUES(?, '[]', '{}')", (project,))
+            report = {"project": project, "scope": mode, "saved": save,
+                      "confirmed": cache["confirmed"]}
+            return _review_fields(db, data, project, save, report, cache["state"])
     if not project and exists:
         text = context_text(data.get("project_context", ""))
         matched = [name for name, words in db.execute("SELECT project, anchors FROM profiles")
@@ -225,7 +265,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
             project, mode = matched[0], "inferred"
         elif matched:
             mode = "ambiguous"
-    anchors, terms = [], {}
+    anchors, terms, profile = [], {}, None
     if exists and project:
         profile = db.execute("SELECT anchors, terms FROM profiles WHERE project=?", (project,)).fetchone()
         if profile:
@@ -233,7 +273,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     if "anchors" in data:
         anchors = sorted(cues(data["anchors"]))
     terms.update(vocabulary(data.get("terms", {}), data.get("locales")))
-    if save:
+    if save and (profile is None or data.keys() & {"anchors", "terms", "locales"}):
         db.execute("INSERT OR REPLACE INTO profiles VALUES(?,?,?)",
                    (project, json.dumps(anchors), json.dumps(terms)))
     changed = set()
@@ -266,6 +306,11 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
                             (actual, source, json.dumps(hints), project, key, raw))
         if cursor.rowcount != 1:
             raise ValueError("Feedback must match an existing project, id and raw reading")
+    if save and "fields" not in data and titles is None:
+        # With no predictions requested, defer index construction to the next read.
+        count = db.execute("SELECT count(*) FROM events WHERE project=? AND actual IS NOT NULL",
+                           (project,)).fetchone()[0]
+        return {"project": project, "scope": mode, "saved": True, "confirmed": count, "fields": []}
     history = []
     if exists and project:
         history = [(raw, actual, json.loads(tags)) for raw, actual, tags in db.execute(
@@ -275,10 +320,14 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     index, votes = ({}, {}) if "titles" in data else build_index(active, history, learned)
     transfer = None if "titles" in data else Transfer(active, history)
     title_index = None
-    if "titles" in data:
-        titles = [require_text(x, "title") for x in require_list(data["titles"], "titles")]
+    if titles is not None:
         title_index = TitleIndex(titles, history)
+    state = (active, index, votes, transfer, title_index)
     report = {"project": project, "scope": mode, "saved": save, "confirmed": len(history)}
+    if signature is not None:
+        cache.update(signature=signature, state=state, has_profile=profile is not None,
+                     confirmed=len(history))
+        return _review_fields(db, data, project, save, report, state)
     if title_index is not None:
         report["title_patterns"] = {
             "marker": title_index.marker,
@@ -309,26 +358,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
             report["pending"] = [dict(zip(("id", "raw", "proposed"), row)) for row in db.execute(
                 "SELECT id,raw,proposed FROM events WHERE project=? AND actual IS NULL", (project,))]
         return report
-    seen = set()
-    report["fields"] = []
-    for field in require_list(data.get("fields", []), "fields", empty=True):
-        row = decide(field, index, votes, active, transfer)
-        if title_index is not None:
-            title_index.review(row, context_text(field.get("context", "")))
-        if row["status"] == "suggestion" and is_protected(row["value"]):
-            row.update(value=row["raw"], status="review", basis="protected-target")
-        key = row["id"]
-        if key in seen:
-            raise ValueError("Use a distinct occurrence id for each field")
-        seen.add(key)
-        report["fields"].append(row)
-        if save and row["status"] != "protected":
-            earlier = db.execute("SELECT raw FROM events WHERE project=? AND id=?", (project, key)).fetchone()
-            if earlier and earlier[0] != row["raw"]:
-                raise ValueError("Occurrence id already used for another raw reading")
-            db.execute("INSERT OR IGNORE INTO events(project,id,raw,proposed) VALUES(?,?,?,?)",
-                       (project, key, row["raw"], row["value"]))
-    return report
+    return _review_fields(db, data, project, save, report, state)
 
 
 def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False):

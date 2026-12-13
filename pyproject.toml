@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adaptive-ocr-corrector"
-version = "4.1.0"
+version = "4.1.1"
 description = "Review OCR text with local vocabulary, catalog matching and verified corrections."
 readme = "README.md"
 requires-python = ">=3.9"

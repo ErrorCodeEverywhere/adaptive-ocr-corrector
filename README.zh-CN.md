@@ -48,6 +48,8 @@ with Corrector("papers") as ocr:
 
 第一次调用输出 `cen cell suggestion`，第二次保留 `cen`。每个 `Result` 包含原文 `raw`、建议文字 `text`、状态 `status`、候选 `candidates`，以及可选的判断依据 `basis` 和记录编号 `occurrence_id`。
 
+**连续校对时**，建议在同一线程内复用一个 `Corrector` 实例。它会保留最近一次使用的索引，每次仍按当前上下文判断。修改词库或反馈、更换标题列表，或其他连接提交修改后，下次查询会刷新索引。关闭实例即释放索引，单独启动的命令行进程不会共享它。
+
 ### 返回状态速查
 
 `correct()` 返回单个结果，`correct_many()` 按输入顺序返回结果列表。
