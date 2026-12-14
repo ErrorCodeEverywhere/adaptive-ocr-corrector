@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.13.0 · 开发预览版**
+> **0.14.0 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -13,6 +13,29 @@
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
 **Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
+
+## 从项目资料中提取词汇
+
+可直接使用现有目录和术语表。示例中的虚构地名只在附近有对应的类别提示时才给出修改建议，结果保留来源文件和原始位置。
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from adaptive_ocr import ProjectContext
+
+with TemporaryDirectory() as tmp, ProjectContext("map", engine="paddle") as project:
+    path = Path(tmp) / "catalog.json"
+    path.write_text('{"district": ["Aetherion", "Redvale"]}', encoding="utf8")
+    project.refresh(tmp)
+    result = project.review("Visit the district Aetherlon today.")
+    assert result.text == "Visit the district Aetherion today."
+    assert result.edits[0].sources == ("catalog.json",)
+    assert project.review("Aetherlon today.").edits == ()
+```
+
+安装后在源码目录运行 `adaptive-ocr-project examples/project-screen.txt --project map --engine paddle --root examples/project`。只导入你信任的资料。文件格式、隔离和反馈撤回见[项目资料说明](skills/ocr-context-corrector/references/project.md)。
+
+在 4 个模拟项目的 64 DPI 测试中，PaddleOCR 和 0.13.0 轻量校对均找回 96 个名称中的 85 个，加入项目资料后为 90 个。96 DPI 和 144 DPI 下原本就已全部识别。目录覆盖 64 个名称，首次测试中目录外的名称没有改善。另用其他论文作为项目资料，在普通论文回放中没有额外提升。
 
 ## 多引擎联合复核
 
@@ -92,7 +115,7 @@ for row in result.readings:
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.13.0 源码目录，建议在新的虚拟环境中安装。
+需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.14.0 源码目录，建议在新的虚拟环境中安装。
 
 ```sh
 python -m pip install .

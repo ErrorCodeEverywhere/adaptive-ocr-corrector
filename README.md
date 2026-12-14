@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.13.0 · Development preview**
+> **0.14.0 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -13,6 +13,29 @@
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
 **Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
+
+## Learn vocabulary from a project
+
+Start with an existing catalog or glossary. The example below uses a fictional place name. A nearby field label helps disambiguate the spelling. The library reports the supporting file and the original offset.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from adaptive_ocr import ProjectContext
+
+with TemporaryDirectory() as tmp, ProjectContext("map", engine="paddle") as project:
+    path = Path(tmp) / "catalog.json"
+    path.write_text('{"district": ["Aetherion", "Redvale"]}', encoding="utf8")
+    project.refresh(tmp)
+    result = project.review("Visit the district Aetherlon today.")
+    assert result.text == "Visit the district Aetherion today."
+    assert result.edits[0].sources == ("catalog.json",)
+    assert project.review("Aetherlon today.").edits == ()
+```
+
+Try `adaptive-ocr-project examples/project-screen.txt --project map --engine paddle --root examples/project` from a checkout after installation. Only the input files you trust should become vocabulary. See [project sources](skills/ocr-context-corrector/references/project.md) for formats, isolation and verified feedback.
+
+On four synthetic project screens rendered at 64 DPI, PaddleOCR and the 0.13.0 lightweight path each recovered 85 of 96 names. Adding the catalog recovered 90. At 96 and 144 DPI all 96 names were already present. The catalog covered 64 names. Unlisted names did not improve in this first pass. Importing unrelated papers gave no additional benefit on our ordinary paper replays.
 
 ## Cross-check independent readings
 
@@ -92,7 +115,7 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. Open the unpacked 0.13.0 source directory and install in a fresh virtual environment.
+Use Python 3.9+ with SQLite support. Open the unpacked 0.14.0 source directory and install in a fresh virtual environment.
 
 ```sh
 python -m pip install .
