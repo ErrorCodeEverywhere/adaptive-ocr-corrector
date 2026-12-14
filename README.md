@@ -1,7 +1,7 @@
 <!-- ocr-chart:start -->
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/ocr-en-mobile.svg">
-  <img src="benchmarks/ocr-en.svg" width="100%" alt="20 half-scale English screenshots, 6,852 characters. PaddleOCR + Skill + local retries achieved 0.53% character error rate. 132 → 36 edits from 0.17.0a1 to 0.18.0a1. Rates for raw OCR, previous and current versions in order · Windows OCR 96.98% / 31.71% / 5.60% · Tesseract.js 50.39% / 48.37% / 48.37% · PaddleOCR 27.69% / 1.93% / 0.53%">
+  <img src="benchmarks/ocr-en.svg" width="100%" alt="20 half-scale English screenshots, 6,852 characters. PaddleOCR + Skill + local retries achieved 99.47% character accuracy. 98.07% → 99.47% from 0.17.0a1 to 0.18.0a1. Character accuracy for raw OCR, previous and current versions in order · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%">
 </picture>
 <!-- ocr-chart:end -->
 
@@ -24,19 +24,19 @@ An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? 
 <!-- ocr-comparison:start -->
 ## OCR comparison
 
-**0.18.0a1** · 20 half-scale English passages · 6,852 reference characters. Lower error rates are better.
+**0.18.0a1** · 20 half-scale English passages · 6,852 reference characters. Higher character accuracy is better.
 
-| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Reduction¹ |
+| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Gain¹ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Windows OCR | 96.98% | 96.98% | 5.60% | 5.60% | 94.22% |
-| Tesseract.js | 50.39% | 50.39% | 48.37% | 48.35% | 4.03% |
-| PaddleOCR | 27.69% | 27.67% | 0.53% | 0.51% | 98.10% |
+| Windows OCR | 3.02% | 3.02% | 94.40% | 94.40% | +91.37 pp |
+| Tesseract.js | 49.61% | 49.61% | 51.63% | 51.65% | +2.03 pp |
+| PaddleOCR | 72.31% | 72.33% | 99.47% | 99.49% | +27.16 pp |
 
-¹ The first four error rates are cumulative. Reduction compares raw OCR with Skill + Paddle retries, before the optional English model. Windows and Tesseract.js use a second engine for those retries.
+¹ Each step adds to the last. Gain compares Skill + Paddle retries with raw OCR in percentage points (pp), before the optional model. Windows and Tesseract.js use a second engine for those retries.
 
-- Best on the half-scale images — **PaddleOCR + Skill + Paddle retries + English model** (35/6,852, **0.51%**).
-- Best on the original 100% render — **PaddleOCR alone** (8/6,852, **0.12%**, tied for best).
-- Best after enlarging the same images 2× with 32 px of white padding — **PaddleOCR alone** (21/6,852, **0.31%**, tied for best).
+- Best on the half-scale images — **PaddleOCR + Skill + Paddle retries + English model** (**99.49%** accuracy, 35 edits in 6,852 characters).
+- Best on the original 100% render — **PaddleOCR alone** (**99.88%** accuracy, 8 edits in 6,852 characters, tied for best).
+- Best after enlarging the same images 2× with 32 px of white padding — **PaddleOCR alone** (**99.69%** accuracy, 21 edits in 6,852 characters, tied for best).
 
 The benchmark runs the Python pipeline shared by the Skill and library, with no manual fixes or prior feedback. [Method and update guide](benchmarks/README.md).
 

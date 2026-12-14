@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 506" width="960" height="506" role="img" aria-labelledby="title desc">
 <title id="title">英文 OCR 实测 · 0.18.0a1</title>
-<desc id="desc">半尺寸英文正文，20 张图，6,852 个字符。PaddleOCR + Skill + 局部重读的字符错误率为 0.53%。从 0.17.0a1 到 0.18.0a1，132 → 36 次字符编辑。原生、上版和本版的错误率依次为 · Windows OCR 96.98% / 31.71% / 5.60% · Tesseract.js 50.39% / 48.37% / 48.37% · PaddleOCR 27.69% / 1.93% / 0.53%</desc>
+<desc id="desc">半尺寸英文正文，20 张图，6,852 个字符。PaddleOCR + Skill + 局部重读的字符正确率为 99.47%。从 0.17.0a1 到 0.18.0a1，98.07% → 99.47%。原生、上版和本版的正确率依次为 · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%</desc>
 <defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#132941"/><stop offset=".58" stop-color="#101e33"/><stop offset="1" stop-color="#10192d"/></linearGradient></defs>
 <rect width="960" height="506" rx="18" fill="url(#ink)"/>
 <g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
 <g transform="translate(36 20)" fill="none" stroke="#53e3c2" stroke-width="2.2" stroke-linecap="round"><path d="M1 7V1H7 M17 1H23V7 M23 17V23H17 M7 23H1V17 M5 12H19"/></g>
 <text x="71" y="39" font-size="23" font-weight="700" text-anchor="start" fill="#f6f9ff">英文 OCR 实测</text>
 <text x="924" y="39" font-size="18" font-weight="400" text-anchor="end" fill="#b6c7da">20 张半尺寸截图 · 6,852 个参考字符</text>
-<text x="36" y="125" font-size="68" font-weight="700" text-anchor="start" fill="#53e3c2">0.53%</text>
+<text x="36" y="125" font-size="61" font-weight="700" text-anchor="start" fill="#53e3c2">99.47%</text>
 <text x="282" y="92" font-size="23" font-weight="700" text-anchor="start" fill="#f6f9ff">PaddleOCR + Skill + 局部重读</text>
-<text x="282" y="124" font-size="18" font-weight="400" text-anchor="start" fill="#b6c7da">v0.18.0a1 的字符错误率</text>
+<text x="282" y="124" font-size="18" font-weight="400" text-anchor="start" fill="#b6c7da">v0.18.0a1 的字符正确率</text>
 <path d="M666 69L666 132" stroke="#33465e" fill="none"/>
-<text x="696" y="96" font-size="35" font-weight="700" text-anchor="start" fill="#53e3c2">−72.7%</text>
-<text x="696" y="126" font-size="19" font-weight="400" text-anchor="start" fill="#f6f9ff">132 → 36 次字符编辑</text>
+<text x="696" y="96" font-size="29" font-weight="700" text-anchor="start" fill="#53e3c2">+1.40 个百分点</text>
+<text x="696" y="126" font-size="20" font-weight="400" text-anchor="start" fill="#f6f9ff">98.07% → 99.47%</text>
 <path d="M36 159L924 159" stroke="#33465e" fill="none"/>
 <text x="36" y="194" font-size="16" font-weight="700" text-anchor="start" fill="#b6c7da">首次识别</text>
-<text x="212" y="194" font-size="16" font-weight="700" text-anchor="start" fill="#b6c7da">字符错误率 · 越低越好</text>
+<text x="212" y="194" font-size="16" font-weight="700" text-anchor="start" fill="#b6c7da">字符正确率 · 越高越好</text>
 <rect x="587" y="184" width="11" height="11" rx="2" fill="#a8bbd0"/>
 <text x="604" y="194" font-size="16" font-weight="700" text-anchor="start" fill="#a8bbd0">原生 OCR</text>
 <rect x="695" y="184" width="11" height="11" rx="2" fill="#aaa3ff"/>
@@ -24,38 +24,38 @@
 <text x="838" y="194" font-size="16" font-weight="700" text-anchor="start" fill="#53e3c2">v0.18.0a1</text>
 <text x="36" y="246" font-size="21" font-weight="700" text-anchor="start" fill="#f6f9ff">PaddleOCR</text>
 <rect x="212" y="216" width="335" height="12" fill="#24364d" rx="2"/>
-<rect id="paddle-raw" x="212" y="216" width="92.7459" height="12" fill="#a8bbd0" rx="2.0000"/>
-<text x="674" y="246" font-size="21" font-weight="500" text-anchor="end" fill="#a8bbd0">27.69%</text>
+<rect id="paddle-raw" x="212" y="216" width="242.2541" height="12" fill="#a8bbd0" rx="2.0000"/>
+<text x="674" y="246" font-size="21" font-weight="500" text-anchor="end" fill="#a8bbd0">72.31%</text>
 <rect x="212" y="233" width="335" height="12" fill="#24364d" rx="2"/>
-<rect id="paddle-old_retry" x="212" y="233" width="6.4536" height="12" fill="#aaa3ff" rx="2.0000"/>
-<text x="799" y="246" font-size="21" font-weight="500" text-anchor="end" fill="#aaa3ff">1.93%</text>
+<rect id="paddle-old_retry" x="212" y="233" width="328.5464" height="12" fill="#aaa3ff" rx="2.0000"/>
+<text x="799" y="246" font-size="21" font-weight="500" text-anchor="end" fill="#aaa3ff">98.07%</text>
 <rect x="212" y="250" width="335" height="12" fill="#24364d" rx="2"/>
-<rect id="paddle-current_retry" x="212" y="250" width="1.7601" height="12" fill="#53e3c2" rx="0.8800"/>
-<text x="924" y="246" font-size="21" font-weight="700" text-anchor="end" fill="#53e3c2">0.53%</text>
+<rect id="paddle-current_retry" x="212" y="250" width="333.2399" height="12" fill="#53e3c2" rx="2.0000"/>
+<text x="924" y="246" font-size="21" font-weight="700" text-anchor="end" fill="#53e3c2">99.47%</text>
 <path d="M36 275L924 275" stroke="#273c53" fill="none"/>
 <text x="36" y="320" font-size="21" font-weight="700" text-anchor="start" fill="#f6f9ff">Windows OCR</text>
 <rect x="212" y="290" width="335" height="12" fill="#24364d" rx="2"/>
-<rect id="windows-raw" x="212" y="290" width="324.8796" height="12" fill="#a8bbd0" rx="2.0000"/>
-<text x="674" y="320" font-size="21" font-weight="500" text-anchor="end" fill="#a8bbd0">96.98%</text>
+<rect id="windows-raw" x="212" y="290" width="10.1204" height="12" fill="#a8bbd0" rx="2.0000"/>
+<text x="674" y="320" font-size="21" font-weight="500" text-anchor="end" fill="#a8bbd0">3.02%</text>
 <rect x="212" y="307" width="335" height="12" fill="#24364d" rx="2"/>
-<rect id="windows-old_retry" x="212" y="307" width="106.2398" height="12" fill="#aaa3ff" rx="2.0000"/>
-<text x="799" y="320" font-size="21" font-weight="500" text-anchor="end" fill="#aaa3ff">31.71%</text>
+<rect id="windows-old_retry" x="212" y="307" width="228.7602" height="12" fill="#aaa3ff" rx="2.0000"/>
+<text x="799" y="320" font-size="21" font-weight="500" text-anchor="end" fill="#aaa3ff">68.29%</text>
 <rect x="212" y="324" width="335" height="12" fill="#24364d" rx="2"/>
-<rect id="windows-current_retry" x="212" y="324" width="18.7741" height="12" fill="#53e3c2" rx="2.0000"/>
-<text x="924" y="320" font-size="21" font-weight="700" text-anchor="end" fill="#53e3c2">5.60%</text>
+<rect id="windows-current_retry" x="212" y="324" width="316.2259" height="12" fill="#53e3c2" rx="2.0000"/>
+<text x="924" y="320" font-size="21" font-weight="700" text-anchor="end" fill="#53e3c2">94.40%</text>
 <path d="M36 349L924 349" stroke="#273c53" fill="none"/>
 <text x="36" y="394" font-size="21" font-weight="700" text-anchor="start" fill="#f6f9ff">Tesseract.js</text>
 <rect x="212" y="364" width="335" height="12" fill="#24364d" rx="2"/>
-<rect id="tess-raw" x="212" y="364" width="168.8201" height="12" fill="#a8bbd0" rx="2.0000"/>
-<text x="674" y="394" font-size="21" font-weight="500" text-anchor="end" fill="#a8bbd0">50.39%</text>
+<rect id="tess-raw" x="212" y="364" width="166.1799" height="12" fill="#a8bbd0" rx="2.0000"/>
+<text x="674" y="394" font-size="21" font-weight="500" text-anchor="end" fill="#a8bbd0">49.61%</text>
 <rect x="212" y="381" width="335" height="12" fill="#24364d" rx="2"/>
-<rect id="tess-old_retry" x="212" y="381" width="162.0242" height="12" fill="#aaa3ff" rx="2.0000"/>
-<text x="799" y="394" font-size="21" font-weight="500" text-anchor="end" fill="#aaa3ff">48.37%</text>
+<rect id="tess-old_retry" x="212" y="381" width="172.9758" height="12" fill="#aaa3ff" rx="2.0000"/>
+<text x="799" y="394" font-size="21" font-weight="500" text-anchor="end" fill="#aaa3ff">51.63%</text>
 <rect x="212" y="398" width="335" height="12" fill="#24364d" rx="2"/>
-<rect id="tess-current_retry" x="212" y="398" width="162.0242" height="12" fill="#53e3c2" rx="2.0000"/>
-<text x="924" y="394" font-size="21" font-weight="700" text-anchor="end" fill="#53e3c2">48.37%</text>
+<rect id="tess-current_retry" x="212" y="398" width="172.9758" height="12" fill="#53e3c2" rx="2.0000"/>
+<text x="924" y="394" font-size="21" font-weight="700" text-anchor="end" fill="#53e3c2">51.63%</text>
 <path d="M36 430L924 430" stroke="#33465e" fill="none"/>
-<text x="36" y="460" font-size="17" font-weight="400" text-anchor="start" fill="#b6c7da">两版都使用 Skill 和 Paddle 局部重读。顶部百分比变化按同一批图的字符编辑数计算。</text>
-<text x="36" y="485" font-size="16" font-weight="400" text-anchor="start" fill="#f6f9ff">PaddleOCR 在本版基础上再加可选英文模型，字符错误率为 0.51%。</text>
+<text x="36" y="460" font-size="17" font-weight="400" text-anchor="start" fill="#b6c7da">两版均使用 Skill 和 Paddle 局部重读。只统计英文字母和数字，忽略大小写。</text>
+<text x="36" y="485" font-size="16" font-weight="400" text-anchor="start" fill="#f6f9ff">PaddleOCR 再加可选英文模型后，字符正确率为 99.49%。</text>
 </g>
 </svg>

@@ -4,9 +4,9 @@
 
 ## Reading the chart · 如何读图
 
-The first figure in each README uses the same half-scale passages and edit counts as the table. The three bars in each group show raw OCR, the previous release and the current release. All start at zero on the same linear scale. Both releases include the Skill and Paddle line retries. The headline highlights PaddleOCR, with its change calculated from the unrounded edit counts for the two releases. It excludes enlargement and the optional language model. Exact values and alternative setups are listed below the figure.
+The first figure in each README uses the same half-scale passages and edit counts as the table. The three bars in each group show raw OCR, the previous release and the current release. A full bar represents 100% character accuracy. Higher is better. Both releases include the Skill and Paddle line retries. The headline highlights PaddleOCR, with the change from the previous version in percentage points. The table compares the current version with raw OCR instead. It excludes enlargement and the optional language model. Exact values and alternative setups are listed below the figure.
 
-两份 README 的第一张图和表格使用同一组半尺寸英文正文数据。每组三根条形依次展示原生 OCR、上一版和当前版，统一从零起算。两版都使用 Skill 和 Paddle 局部重读。顶部突出显示 PaddleOCR，变化幅度按两版实际编辑数计算。未预先放大图片，也未使用可选英文模型。下方表格另列其他配置。
+两份 README 的第一张图和表格使用同一组半尺寸英文正文数据。每组三根条形依次展示原生 OCR、上一版和当前版，均从 0% 起算，满格代表 100% 字符正确率。两版都使用 Skill 和 Paddle 局部重读。顶部显示 PaddleOCR 相对上一版的正确率变化，表格则以原生 OCR 为基准。变化均用百分点表示。未预先放大图片，也未使用可选英文模型。下方表格另列其他配置。
 
 ## What the columns measure
 
@@ -23,7 +23,7 @@ The separate enlargement experiment takes the **50% PNGs** for prose, doubles bo
 
 ### Scoring and interpretation
 
-For each image, normalize with NFKC, case-fold and retain ASCII letters and digits in reading order. Sum character Levenshtein distances and divide by the group's total reference length. The relative reduction is `(raw edits − reviewed edits) / raw edits`. A negative value means more errors. With zero raw errors a regression shows as `N/A`, and the counts remain visible. The stricter check removes whitespace only. Neither metric verifies indentation or program behavior.
+For each image, normalize with NFKC, case-fold and retain ASCII letters and digits in reading order. Sum character Levenshtein distances and divide by the group's total reference length. Character accuracy is 100% minus this error rate, floored at 0% if insertions push the edit count above the reference length. Calculate percentage-point changes before rounding. The stricter check removes whitespace only. Neither metric verifies indentation or program behavior.
 
 Each winning preset minimizes total edits on the entire group. We never pick the best output separately for each image. On ties, the README highlights a configuration with fewer components. The full table shows all ties. The previous-version column uses the same line model and the same frozen inputs. The earliest catalog-only version cannot process open text on this benchmark.
 
@@ -45,7 +45,7 @@ Each winning preset minimizes total edits on the entire group. We never pick the
 - **再加 Paddle 重读** 让三个流程都可以调用同一个本地 Paddle 英文行模型。前两行属于双引擎组合。实际调用次数由首次识别结果决定。
 - **再加英文模型** 在正文校对时启用可选本地掩码模型，每个区域最多检查八个位置。完整表另列出不重读、只加模型的结果。
 
-每图分别做 NFKC 归一化、忽略大小写，只保留 ASCII 字母和数字，按阅读顺序计算编辑距离。总编辑数除以总参考字符数得到字符错误率。相对减错按「原生编辑数减去校对后编辑数，再除以原生编辑数」计算，负值表示退化。严格口径仅去掉空白。最佳方案以固定流程对整组的总编辑数为准，并列时主页优先展示组件更少的方案。
+每图分别做 NFKC 归一化、忽略大小写，只保留 ASCII 字母和数字，按阅读顺序计算编辑距离。总编辑数除以总参考字符数得到字符错误率。字符正确率为 100% 减去字符错误率。若插入错误导致编辑数超过参考字符数，正确率按 0% 显示，详细表保留实际编辑数。先用未舍入的正确率计算百分点变化，再保留两位小数。严格口径仅去掉空白。最佳方案以固定流程对整组的总编辑数为准，并列时主页优先展示组件更少的方案。
 
 **0.18.0a1 的限制。** Windows 在两张低清正文和四张低清代码图上没有输出。低清正文仅加 Skill 仍有 6,645 次编辑，调用 Paddle 重读 85 行后才降到 384 次。Tesseract.js 只触发 4 次重读。原尺寸 Paddle 代码的主指标持平，但保留标点和大小写后从 21 次增至 22 次。样本均为技术文档，不代表其他应用的日常表现。
 

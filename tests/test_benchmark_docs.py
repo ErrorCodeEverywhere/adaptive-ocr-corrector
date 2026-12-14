@@ -43,8 +43,7 @@ class ComparisonTests(unittest.TestCase):
                     for field in MODULE['SERIES']:
                         mark = bars[key+'-'+field]
                         self.assertAlmostEqual(float(mark.get('width'))/(304 if mobile else 335),
-                                               row[field]/max(n,max(r[k] for r in runs.values()
-                                                                    for k in MODULE['SERIES'])), places=6)
+                                               max(0, 1 - row[field]/n), places=6)
                 self.assertFalse(any(el.tag.endswith('}script') for el in svg.iter()))
 
     def test_chart_reacts_to_new_counts_and_regressions(self):
@@ -53,7 +52,9 @@ class ComparisonTests(unittest.TestCase):
             values = image['engines']['paddle']
             values['empty'] = 0
             values['edits'][2:4] = [1,2]
-        self.assertIn('+100.0%', MODULE['chart_svg'](data,False))
+        _, n, _ = MODULE['summarize'](data)['prose-small']
+        change = 100 * len(data['groups']['prose-small']) / n
+        self.assertIn(f"−{change:.2f} pp", MODULE['chart_svg'](data,False))
         for image in data['groups']['prose-small'].values():
             image['engines']['paddle']['edits'][2:4] = [0,0]
         self.assertIn('No change', MODULE['chart_svg'](data,False))
@@ -69,11 +70,33 @@ class ComparisonTests(unittest.TestCase):
             self.assertIn('src="benchmarks/ocr-'+tag+'.svg"',first)
             self.assertIn('alt="',first)
 
-    def test_zero_and_regression(self):
-        rate = MODULE['reduction']
-        self.assertEqual(rate(0,0),'0.00%')
-        self.assertEqual(rate(0,1),'N/A')
-        self.assertEqual(rate(4,5),'-25.00%')
+    def test_bounded_accuracy_and_percentage_points(self):
+        accuracy = MODULE['accuracy']
+        self.assertEqual(accuracy(0, 100), 1)
+        self.assertEqual(accuracy(100, 100), 0)
+        self.assertEqual(accuracy(125, 100), 0)
+        self.assertAlmostEqual(accuracy(36, 6852), 1 - 36/6852)
+        gain = MODULE['gain']
+        self.assertEqual(gain(132, 36, 6852, False), '+1.40 pp')
+        self.assertEqual(gain(132, 36, 6852, True), '+1.40 个百分点')
+        self.assertEqual(gain(0, 1, 100, False), '−1.00 pp')
+        self.assertEqual(gain(105, 125, 100, False), 'No change')
+
+    def test_full_track_means_perfect(self):
+        from xml.etree import ElementTree as ET
+        data = json.loads((ROOT/'benchmarks/english.json').read_text('utf8'))
+        for image in data['groups']['prose-small'].values():
+            values = image['engines']['paddle']
+            values['empty'] = 0
+            values['edits'][0] = 2 * image['chars']
+            values['edits'][2:4] = [image['chars'],0]
+        for mobile in (False,True):
+            svg = ET.fromstring(MODULE['chart_svg'](data,True,mobile))
+            bars = {e.get('id'): float(e.get('width')) for e in svg.iter()
+                    if e.tag.endswith('}rect') and e.get('id')}
+            self.assertEqual(bars['paddle-raw'],0)
+            self.assertEqual(bars['paddle-old_retry'],0)
+            self.assertEqual(bars['paddle-current_retry'],304 if mobile else 335)
 
 
 if __name__ == '__main__':
