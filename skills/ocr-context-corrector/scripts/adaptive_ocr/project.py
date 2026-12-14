@@ -321,10 +321,24 @@ class ProjectContext:
         self._snapshot()
         return dict(self._meta,sources=dict(self._meta['sources']))
 
-    def review(self,text,*,protected_spans=(),**options):
+    def select_reviews(self, records, *, limit=10):
+        """Rank a batch of OCR records without writing to storage."""
+        from .active import select_reviews
+        return select_reviews(self, records, limit=limit)
+
+    def confirm(self, item, actual, *, source):
+        """Confirm a review item, including a verified decision to keep the raw word."""
+        from .active import confirm
+        return confirm(self, item, actual, source=source)
+
+    def review(self,text,*,protected_spans=(),active_transfer=False,**options):
         """Return edits and preview without writing any OCR readings."""
         if not isinstance(text,str):
             raise ValueError("Project review requires text")
+        if type(active_transfer) is not bool:
+            raise ValueError("active_transfer must be boolean")
+        if active_transfer:
+            from .active import transfer
         index=self._snapshot()
         explicit=list(protected_spans)
         private=_clean_spans(text,explicit)
@@ -333,6 +347,8 @@ class ProjectContext:
             for start,end in _windows(part,index.han):
                 raw=part[start:end]
                 choice=index.get(raw,part[max(0,start-70):start],part[end:end+70])
+                if not choice and active_transfer and (index.votes or index.learned):
+                    choice=transfer(index,raw)
                 if not choice:continue
                 a,b=base+start,base+end
                 if choice[0]=='keep':

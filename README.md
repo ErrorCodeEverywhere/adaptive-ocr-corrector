@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.14.0 · Development preview**
+> **0.15.0 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -13,6 +13,32 @@
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
 **Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
+
+## Which words should I check first?
+
+Ask for a short queue across screenshots. Repeated spellings count once. In this example a reviewer has checked both errors against the originals. Both show the same n → m confusion, so the optional transfer preview can recognize a third word.
+
+```python
+from adaptive_ocr import ProjectContext
+
+records = [
+    {"id": "one", "text": "The folder is enpty. Check the danaged file."},
+    {"id": "two", "text": "The list is enpty."},
+]
+with ProjectContext("docs", engine="paddle") as project:
+    first, second = project.select_reviews(records, limit=2)
+    assert (first.raw, first.documents) == ("enpty", 2)
+    project.confirm(first, "empty", source="user")
+    key = project.confirm(second, "damaged", source="user")
+    result = project.review("Review the sanples", active_transfer=True)
+    assert result.text == "Review the samples"
+    project.retract(key)
+    assert not project.review("Review the sanples", active_transfer=True).edits
+```
+
+Use the original word as the answer if it was correct. Leave uncertain items unanswered. The [active review guide](skills/ocr-context-corrector/references/active.md) covers storage, scope, CLI and limits.
+
+**Screenshot check.** We used 15 simulated checks across three batches. On 24 new half-scale screenshots, content character edits fell from 1,398 with PaddleOCR to 1,393 with 0.14.0 and 1,385 with this preview. The corresponding error rates were 20.28%, 20.21% and 20.10%. At 75% scale all three needed 8 edits. [Method and limitations](skills/ocr-context-corrector/references/active.md#screenshot-evaluation).
 
 ## Learn vocabulary from a project
 
@@ -115,7 +141,7 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. Open the unpacked 0.14.0 source directory and install in a fresh virtual environment.
+Use Python 3.9+ with SQLite support. Open the unpacked 0.15.0 source directory and install in a fresh virtual environment.
 
 ```sh
 python -m pip install .

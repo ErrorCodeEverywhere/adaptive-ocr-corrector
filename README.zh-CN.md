@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.14.0 · 开发预览版**
+> **0.15.0 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -13,6 +13,32 @@
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
 **Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
+
+## 先复核哪些词？
+
+把多张截图的识别结果放进一个队列。相同拼写只问一次。下面的例子假设用户已核实两处错误，都是把 m 读成了 n。开启跨词预览后，程序可以把这个规律用在第三个词上。
+
+```python
+from adaptive_ocr import ProjectContext
+
+records = [
+    {"id": "one", "text": "The folder is enpty. Check the danaged file."},
+    {"id": "two", "text": "The list is enpty."},
+]
+with ProjectContext("docs", engine="paddle") as project:
+    first, second = project.select_reviews(records, limit=2)
+    assert (first.raw, first.documents) == ("enpty", 2)
+    project.confirm(first, "empty", source="user")
+    key = project.confirm(second, "damaged", source="user")
+    result = project.review("Review the sanples", active_transfer=True)
+    assert result.text == "Review the samples"
+    project.retract(key)
+    assert not project.review("Review the sanples", active_transfer=True).edits
+```
+
+如果核实后发现原文正确，就把原词作为答案。无法确认时可以跳过。[主动复核指南](skills/ocr-context-corrector/references/active.md) 介绍了如何保存、撤回和隔离项目记录。
+
+**截图实测。** 三组共模拟复核 15 个词。在 24 张半尺寸新截图上，原生 PaddleOCR、0.14.0 和本预览版分别需要 1,398、1,393 和 1,385 次字符编辑，错误率分别为 20.28%、20.21% 和 20.10%。同一内容按 75% 尺寸截图，三组都只需 8 次编辑。[测试方法和限制](skills/ocr-context-corrector/references/active.md#screenshot-evaluation)。
 
 ## 从项目资料中提取词汇
 
@@ -115,7 +141,7 @@ for row in result.readings:
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.14.0 源码目录，建议在新的虚拟环境中安装。
+需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.15.0 源码目录，建议在新的虚拟环境中安装。
 
 ```sh
 python -m pip install .

@@ -269,7 +269,7 @@ def _review_fields(db, data, project, save, report, state, semantic, adaptive):
     return report
 
 
-def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, cache=None, semantic=None, adaptive=True, engine=None):
+def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, confirm_only=False, cache=None, semantic=None, adaptive=True, engine=None):
     if type(adaptive) is not bool:
         raise ValueError("adaptive must be boolean")
     text_keys = {"text", "phrases", "protected_spans", "min_confidence", "ocr_tokens"}
@@ -367,6 +367,15 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
         if allow_new:
             db.execute("INSERT OR IGNORE INTO events(project,id,raw,proposed) VALUES(?,?,?,?)",
                        (project, key, raw, raw))
+        # Check and update in the same immediate transaction. Two reviewers
+        # must not overwrite one another on retry.
+        if confirm_only:
+            previous = db.execute("SELECT actual FROM events WHERE project=? AND id=? AND raw=?",
+                                  (project, key, raw)).fetchone()
+            if previous and previous[0] is not None:
+                if previous[0] != actual:
+                    raise ValueError("Retract the previous confirmation before changing it")
+                continue
         cursor = db.execute("UPDATE events SET actual=?, source=?, cues=? WHERE project=? AND id=? AND raw=?",
                             (actual, source, json.dumps(hints), project, key, raw))
         if cursor.rowcount != 1:

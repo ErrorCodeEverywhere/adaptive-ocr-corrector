@@ -3,7 +3,7 @@ name: ocr-context-corrector
 description: Correct OCR in scans, screenshots and game interfaces using local context, project vocabulary, composite titles and confirmed feedback (OCR 纠错、词库学习、截图校对). Use for mixed scripts, visual confusions, catalog checks or feedback on a prior OCR reading. Skip ordinary copyediting.
 license: MIT
 metadata:
-  version: "0.14.0"
+  version: "0.15.0"
 ---
 
 # OCR Context Corrector
@@ -75,6 +75,10 @@ For a wrapped heading, inspect both lines in the same column. Keep the original 
 Protect names, numbers, dates, money, units, formulas, code, paths and identifiers. Change these in a transcription only with direct source evidence or explicit user confirmation. A field rule or catalog may support a separate decoded value when the user requests matching. Never silently substitute that value for the transcription.
 
 See [visual checks](references/visual-checks.md) for mixed scripts, split glyphs, line breaks and technical notation. For codes, short catalog fields or repeated reads, use [field matching](references/field-matching.md). Its optional Python helper only proposes candidates.
+
+## Prioritize a small review budget
+
+When the user wants to choose what to check first, read [active review](references/active.md). Use [active.py](scripts/active.py) with opaque record IDs and marked private spans. Show the raw word, its location and any hypothesis separately. Check a representative crop before labeling. Leave uncertain items unanswered. In this workflow, save only verified answers with permission. Retract an active answer before changing it. A high priority does not establish correctness. Never apply a transfer preview to code or sensitive fields without checking the original.
 
 ## Learn from corrections
 
