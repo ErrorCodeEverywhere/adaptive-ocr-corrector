@@ -2,6 +2,10 @@
 
 [English README](../README.md#ocr-comparison) · [中文主页](../README.zh-CN.md#ocr-效果对比) · [All configurations / 完整数据](results.md) · [Per-image counts / 逐图计数](english.json)
 
+## 0.23 · Review requests / 复核分级
+
+[Decision counts, strict scoring and timing / 分级统计、严格口径与速度](review.md)
+
 ## Top chart · 首页对比图
 
 The 0.22 chart shows the same 500 English paragraphs at each size. GLM-OCR uses Accurate checks with three other readers available. PaddleOCR-VL includes the new formatting preview. Qwen and the three traditional engines retain their previous measurements. The four cards show overall character accuracy and its change in percentage points from PP-OCRv5 in 0.20. See [routing results](routing.md) for the change from 0.21.

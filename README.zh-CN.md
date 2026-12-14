@@ -7,6 +7,8 @@
 **GLM-OCR 英数综合正确率** · 0.21 单独识别 99.972% → 0.22 准确模式 99.973%。图顶的百分点变化以 0.20 的 PP-OCRv5 为基准。
 
 [三种复核模式](benchmarks/routing.md) · [实验方法与严格评分](benchmarks/vision.md) · [Gemini 小样本对照](benchmarks/model-study.md)
+
+**0.23.0a1** · 识别文本与 0.22 相同，准确模式需要人工检查的图片从 578 张降至 538 张。
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +17,13 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.22.0a1 预览版** · 解压后打开含有 `pyproject.toml` 的目录。模型权重需要单独下载。图中的准确模式使用四个本地引擎。[查看配置步骤](skills/ocr-context-corrector/references/routing.md#中文说明)。
+**0.23.0a1 预览版** · 解压上方 ZIP，打开包含 pyproject.toml 的目录。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+
+~~~sh
+python install_local.py --image
+~~~
+
+只做文字校对时可省略 --image。模型文件另行准备。[安装、离线自检与批处理](skills/ocr-context-corrector/references/start.md#中文说明) · [四引擎配置](skills/ocr-context-corrector/references/routing.md#中文说明)
 
 **Codex Agent Skill** — 把 `skills/ocr-context-corrector` 整个文件夹复制到你项目的 `.agents/skills/` 下。目录不存在时先创建。随附脚本需要带 SQLite 的 Python 3.9 或更新版本，无需另用 pip 安装。[查看其他安装位置](#agent-skill)。
 
@@ -49,7 +57,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.22.0a1 · 开发预览版**
+> **0.23.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -75,6 +83,16 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.23 · 人工复核与普通提示
+
+| 策略 | 0.22 需复核 | 0.23 需复核 | 降为普通提示 |
+| --- | ---: | ---: | ---: |
+| Fast | 0 | 0 | 0 |
+| Balanced | 182 | 180 | 2 |
+| Accurate | 578 | 538 | 40 |
+
+1,500 张图的识别文字均未改变。准确模式降级的 40 张图中，英数均正确，20 张仍有标点或大小写等差异。需要保留原有复核要求时，加上 --strict-review。[测试说明](benchmarks/review.md)
 
 ### 0.22 · 复核模式与格式清理
 

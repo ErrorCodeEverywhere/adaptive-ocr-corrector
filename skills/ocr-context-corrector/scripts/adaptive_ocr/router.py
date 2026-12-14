@@ -1,6 +1,7 @@
 """Explicit local engines, lazy cross-checks and conservative English previews."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from functools import partial
 from typing import Optional
@@ -37,6 +38,7 @@ class RoutedResult:
     warnings: tuple
     failures: dict
     review_required: bool
+    advisories: tuple = ()
 
 
 def _key(text):
@@ -120,11 +122,69 @@ def _confirm(main, peers):
                             support=tuple(peers),reason="confirmed-name" if name else "confirmed-spelling"),)
 
 
+def _surface_tokens(text):
+    """Ignore surrounding typography, not punctuation inside protected tokens."""
+    return tuple(value.strip("\"'“”‘’") if "_" in value and
+                 not any(c in value for c in "/\\@") else value
+                 for value in _CRITICAL.findall(text))
+
+
+def _minor_spelling_conflict(main, other):
+    """Recognize isolated corrupt spellings without changing either reading."""
+    if max(len(main), len(other)) > 4096:
+        return False
+    # Require identical word boundaries. Never dismiss omissions, accents,
+    # case changes, historical doubled letters, or competing dictionary words.
+    token = r"\w+(?:['’]\w+)*"
+    words = list(re.finditer(token, main))
+    alt = list(re.finditer(token, other))
+    if len(words) != len(alt) or len(words) < 5:
+        return False
+    changes = [(a,b) for a,b in zip(words,alt) if a.group() != b.group()]
+    if not 1 <= len(changes) <= 3:
+        return False
+    english = lexicon()
+    for a,b in changes:
+        x,y = a.group(),b.group()
+        if (not 3 <= len(x) <= 40 or not x.isascii()
+                or not y.isascii() or not x.isalpha() or not y.isalpha()
+                or not x.islower() or not y.islower() or x not in english
+                or y in english or changes_meaning(x,y)
+                or _locked(main,*a.span()) or _locked(other,*b.span())):
+            return False
+        if len(x) == len(y):
+            if sum(c != d for c,d in zip(x,y)) != 1:
+                return False
+        elif not any(x.replace(left, right, 1) == y for left,right in
+                     (("rn","m"), ("m","rn"), ("cl","d"), ("d","cl"), ("vv","w"), ("w","vv"))):
+            return False
+    return True
+
+
+def _advisory(main, peers):
+    """Advisories preserve the original and all evidence, never an auto-edit."""
+    tokens = _surface_tokens(main)
+    if any(_surface_tokens(v) != tokens for v in peers.values()):
+        return None
+    if all(_key(v) == _key(main) for v in peers.values()):
+        return "peer-typography"
+    if len(peers) != 2:
+        return None
+    # Require a second reader to agree on case, punctuation and word boundaries.
+    # Collapse whitespace runs only, so line breaks do not block agreement.
+    same = [k for k,v in peers.items() if " ".join(v.split()) == " ".join(main.split())]
+    others = [v for k,v in peers.items() if k not in same]
+    if len(same) == 1 and _minor_spelling_conflict(main, others[0]):
+        return "peer-spelling-outlier"
+    return None
+
+
 def _route(names, read, *, strategy, kind, ink_height):
     """The same decision function runs on live engines and frozen first passes."""
     small = ink_height is not None and ink_height <= 9
     order = _choose(names,strategy,kind,small)
     calls,failures,readings,flags = [],{}, {}, []
+    advisories = []
     def ask(key):
         calls.append(key)
         try:
@@ -193,12 +253,18 @@ def _route(names, read, *, strategy, kind, ink_height):
                     flags.remove(edits[0]["reason"])
                 flags.append("protected-token-disagreement")
                 text,edits=main,()
+            if (not failures and not edits and not result.review_required and not result.warnings
+                    and flags in (["readings-disagree"], ["protected-token-disagreement"])):
+                reason_code = _advisory(main, peers)
+                if reason_code:
+                    advisories.append(reason_code)
+                    flags.clear()
     if failures:
         flags.append("engine-failed")
     warnings=tuple(dict.fromkeys([*result.warnings,*flags]))
     return RoutedResult(next(iter(readings.values())).raw,text,primary,main,strategy,reason,
                         ink_height,tuple(calls),readings,edits,warnings,failures,
-                        bool(warnings or result.review_required or edits))
+                        bool(warnings or result.review_required or edits), tuple(advisories))
 
 
 class OCRRouter:
@@ -228,6 +294,8 @@ class OCRRouter:
         self.strategy=strategy
         self._stack=ExitStack()
         self._closed=False
+        self._overlap=False
+        self._pool=None
 
     def __enter__(self):
         if self._closed:
@@ -243,7 +311,7 @@ class OCRRouter:
 
     @classmethod
     def from_local(cls, *, server, model_dir, profiles=None, strategy="balanced",
-                   detector=None, reader=None, max_tokens=384):
+                   detector=None, reader=None, max_tokens=384, overlap=True):
         """Use only the explicitly supplied local model directory and paths."""
         from pathlib import Path
         from .vision_server import WEIGHTS
@@ -266,9 +334,18 @@ class OCRRouter:
                              max_tokens=max_tokens) for k in profiles}
         if detector is not None:
             factories["paddle"]=partial(OCR.from_local,detector,reader)
-        return cls(factories=factories,strategy=strategy)
+        if type(overlap) is not bool:
+            raise ValueError("overlap must be a boolean")
+        router = cls(factories=factories, strategy=strategy)
+        # Only these two owned engines are known to be independent. Custom
+        # readers stay serial. The PP-OCRv5 CPU reader stays on its owner thread.
+        router._overlap = overlap
+        return router
 
-    def read(self, source, *, kind="auto", strategy=None, protected_boxes=()):
+    def read(self, source, *, kind="auto", strategy=None, protected_boxes=(), strict_review=False):
+        """Use strict_review to require manual inspection even on minor differences."""
+        if type(strict_review) is not bool:
+            raise ValueError("strict_review must be boolean")
         if self._closed:
             raise RuntimeError("Router already closed")
         if tuple(protected_boxes):
@@ -284,5 +361,33 @@ class OCRRouter:
                     raise ValueError("Duplicate OCR instance")
                 self._readers[key]=reader
             return self._readers[key].read(frame,kind=kind)
-        return _route(self._names, read_one, strategy=self.strategy if strategy is None else strategy,
-                      kind=kind, ink_height=plan.ink_height)
+        selected = self.strategy if strategy is None else strategy
+        if (self._overlap and selected == "accurate" and kind in ("auto","text")
+                and {"glm-ocr","paddle"}.issubset(self._readers)):
+            # Accurate always asks both of these readers, including fallback.
+            # Only overlap warm reads. Never open factories in a worker thread.
+            if self._pool is None:
+                self._pool = self._stack.enter_context(ThreadPoolExecutor(max_workers=1))
+            first = self._pool.submit(read_one, "glm-ocr")
+            try:
+                paddle, error = read_one("paddle"), None
+            except (OSError, RuntimeError, ValueError, ImportError) as exc:
+                paddle, error = None, exc
+            except BaseException:
+                first.cancel()
+                raise
+
+            def fetch(key):
+                if key == "glm-ocr":
+                    return first.result()
+                if key == "paddle":
+                    if error is not None:
+                        raise error
+                    return paddle
+                return read_one(key)
+        else:
+            fetch = read_one
+        result = _route(self._names, fetch, strategy=selected, kind=kind, ink_height=plan.ink_height)
+        if strict_review and result.advisories:
+            return replace(result, review_required=True, warnings=result.warnings+result.advisories)
+        return result

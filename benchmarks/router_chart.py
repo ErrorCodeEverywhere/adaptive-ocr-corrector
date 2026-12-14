@@ -152,3 +152,42 @@ def block(stats,zh):
         f'  <source media="(max-width: 600px)" srcset="benchmarks/routing-{tag}-mobile.svg">',
         f'  <img src="benchmarks/routing-{tag}.svg" width="100%" alt="{escape(alt(stats,zh),quote=True)}">',
         "</picture>","",links,"<!-- ocr-chart:end -->"])
+
+
+def review_counts(data, prior):
+    """Only the review decision changes. The text scoreboard remains paired."""
+    if data["baseline"] != prior["version"] or set(data["scales"]) != set(SIZES):
+        raise ValueError("Expected the same 0.22 baseline")
+    totals = {m:[0,0,0] for m in ("fast","balanced","accurate")}
+    for scale, rows in data["scales"].items():
+        base = prior["scales"][scale]
+        if len(rows) != 500 or set(rows) != set(base):
+            raise ValueError("Missing samples for review")
+        for name,row in rows.items():
+            if row["sha"] != base[name]["sha"]:
+                raise ValueError("Review hashes differ")
+            for mode,counts in totals.items():
+                previous = base[name][mode][2]
+                current, advisory = row[mode]
+                if (any(type(n) is not int or n not in (0,1) for n in row[mode])
+                        or previous != current+advisory):
+                    raise ValueError("Unaccounted review decision")
+                counts[0] += previous
+                counts[1] += current
+                counts[2] += advisory
+    return totals
+
+
+def review_table(totals, zh):
+    lines = [
+        "### 0.23 · 人工复核与普通提示" if zh else "### 0.23 · Review requests and advisories",
+        "",
+        ("| 策略 | 0.22 需复核 | 0.23 需复核 | 降为普通提示 |" if zh else
+         "| Mode | 0.22 review | 0.23 review | Advisory only |"),
+        "| --- | ---: | ---: | ---: |"]
+    for mode,values in totals.items():
+        lines.append("| "+mode.title()+" | "+" | ".join(map(str,values))+" |")
+    lines.extend(["",
+        ("1,500 张图的识别文字均未改变。准确模式降级的 40 张图中，英数均正确，20 张仍有标点或大小写等差异。需要保留原有复核要求时，加上 --strict-review。[测试说明](benchmarks/review.md)" if zh else
+         "Output text was unchanged on all 1,500 images. All 40 Accurate advisories matched the reference letters and digits. Twenty still differed under strict scoring. Add --strict-review to retain the prior review threshold. [Evaluation](benchmarks/review.md)")])
+    return "\n".join(lines)

@@ -543,9 +543,11 @@ def update(check=False):
     combined = vision["with_routes"](scores, routing_scores)
     study=json.loads((ROOT/"benchmarks/model-study.json").read_text("utf8"))
     validate_study(study)
+    review = json.loads((ROOT/"benchmarks/review-500.json").read_text("utf8"))
+    notices = routing["review_counts"](review,routed)
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
-    require(match and match.group(1)==routed["version"], "Refresh the measurements for this version")
+    require(match and match.group(1)==review["version"], "Refresh the measurements for this version")
     notes=ROOT/"benchmarks/model-study.md"
     head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
     _,end=tail.split("<!-- shared:end -->")
@@ -556,7 +558,12 @@ def update(check=False):
         text=path.read_text("utf8")
         require(text.startswith(CHART_START) and text.count(CHART_START)==text.count(CHART_END)==1,
                 "The chart must be the first README block")
-        text=vision["headline"](combined,zh,routed=True,prior=scores)+text[text.index(CHART_END)+len(CHART_END):]
+        header = vision["headline"](combined,zh,routed=True,prior=scores)
+        note = ("**0.23.0a1** · 识别文本与 0.22 相同，准确模式需要人工检查的图片从 "
+                f"{notices['accurate'][0]} 张降至 {notices['accurate'][1]} 张。"
+                if zh else f"**0.23.0a1** · Same readings as 0.22. Accurate flagged {notices['accurate'][1]} images instead of {notices['accurate'][0]} for manual review.")
+        header = header.replace(CHART_END, "\n"+note+"\n"+CHART_END)
+        text=header+text[text.index(CHART_END)+len(CHART_END):]
         for mobile in (False, True):
             tag = "zh-CN" if zh else "en"
             filename = f"ocr-{tag}" + ("-mobile" if mobile else "") + ".svg"
@@ -564,7 +571,7 @@ def update(check=False):
             study_name = filename.replace("ocr-", "models-")
             changes[ROOT/"benchmarks"/study_name] = model_svg(study, zh, mobile)
             featured = filename.replace("ocr-", "engines-")
-            changes[ROOT/"benchmarks"/featured] = vision["svg"](combined,routed["version"],zh,mobile,routed=True)
+            changes[ROOT/"benchmarks"/featured] = vision["svg"](combined,review["version"],zh,mobile,routed=True)
             router_name = filename.replace("ocr-", "routing-")
             changes[ROOT/"benchmarks"/router_name] = routing["graphic"](routing_scores,routed["version"],zh,mobile)
             current_name = filename.replace("ocr-", "vision-")
@@ -575,9 +582,10 @@ def update(check=False):
         heading,body = vision["table"](current,scores,zh).split("\n",1)
         previous = vision["headline"](scores,zh).splitlines()[1:-3]
         title = "上一版 · 0.21.0a1" if zh else "Previous release · 0.21.0a1"
+        checklist = routing["review_table"](notices,zh)
         modes = routing["block"](routing_scores,zh).splitlines()[1:-1]
         subtitle = "0.22 · 复核模式与格式清理" if zh else "0.22 · Routing and formatting"
-        intro = "\n".join([heading, "", "### "+subtitle, "", *modes, "", "### "+title, "", *previous, body])
+        intro = "\n".join([heading, "", checklist, "", "### "+subtitle, "", *modes, "", "### "+title, "", *previous, body])
         label = "早期实验 · 50 段与 Gemini 小样本" if zh else "Pilot · 50 passages and a separate Gemini subset"
         archive = model_block(study,zh).splitlines()[1:-3]
         section = "\n".join([START,intro,*prior,"<details>",f"<summary>{label}</summary>","",

@@ -10,7 +10,7 @@ For each feature release, rerun the matched OCR benchmark and refresh the top ch
 
 ## Development series
 
-**0.22.0a1 is a development preview.** The project is open for evaluation. Keep a human in the loop for uncertain readings. We are still testing the API, storage format and limits of automatic correction.
+**0.23.0a1 is a development preview.** The project is open for evaluation. Keep a human in the loop for uncertain readings. We are still testing the API, storage format and limits of automatic correction.
 
 The early numbers were development milestones. Some appeared in public commits and installable snapshots. The table provides labels for comparing the same artifacts across the documentation. Previous commits, package metadata and recorded measurements retain their original identifiers. The labels do not imply retroactive releases or new measurements.
 
@@ -39,13 +39,14 @@ The early numbers were development milestones. Some appeared in public commits a
 | 0.19.1a1 | — | Margin-aware image preparation | 按边距选择图片处理方式 |
 | 0.20.0a1 | — | Local Windows OCR and Tesseract.js image adapters | 本地 Windows OCR 与 Tesseract.js 图片入口 |
 | 0.21.0a1 | — | Three local GGUF vision profiles and generation checks | 三种本地视觉模型和输出检查 |
-| **0.22.0a1** | — | Local routing, guarded review and VL text formatting | 本地引擎选择、复核保护及排版标记处理 |
+| 0.22.0a1 | — | Local routing, guarded review and VL text formatting | 本地引擎选择、复核保护及排版标记处理 |
+| **0.23.0a1** | — | Review priorities, concurrent checks, batch input and setup checks | 复核分级、并行检查、批量识别与安装自检 |
 
 The earlier 2.1 instructions predate the executable benchmark. E5 denotes a runtime option, not a separate release.
 
 ### Trying the new numbering
 
-Python orders 0.22.0a1 below 4.x. Use a fresh virtual environment and install from the 0.22.0a1 source directory with `python -m pip install .`. Verify the version with `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"`. An existing 4.x version constraint will not select 0.22.0a1. The Python import and skill name are unchanged. This numbering change does not migrate the learning database.
+Python orders 0.23.0a1 below 4.x. Use a fresh virtual environment and install from the 0.23.0a1 source directory with `python -m pip install .`. Verify the version with `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"`. An existing 4.x version constraint will not select 0.23.0a1. The Python import and skill name are unchanged. This numbering change does not migrate the learning database.
 
 ### Proposed criteria for 1.0.0
 
@@ -58,11 +59,11 @@ Before 1.0, increment the middle number for a feature milestone and the last num
 
 ## 中文说明
 
-**0.22.0a1 是开发预览版。** 适合试用、评估和人工辅助校对。接口、存储格式和自动纠错的适用范围仍在验证。公开仓库方便他人试用和反馈，1.0.0 表示维护者准备对已经说明的公共接口承担兼容性承诺。
+**0.23.0a1 是开发预览版。** 适合试用、评估和人工辅助校对。接口、存储格式和自动纠错的适用范围仍在验证。公开仓库方便他人试用和反馈，1.0.0 表示维护者准备对已经说明的公共接口承担兼容性承诺。
 
 上表给旧里程碑增加了开发编号，便于查阅。原始提交、旧安装包和实测记录保留原编号，不补发历史版本。2.1 是更早的文字说明，未参加可执行版本对照。E5 是运行选项。0.8.0 与原 4.4.0 的纠错逻辑相同，不重复计算性能提升。
 
-Python 的版本排序把 0.22.0a1 排在 4.x 之前。已有 4.x 约束的环境不会把它当成新版。建议新建虚拟环境，进入 0.22.0a1 源码目录，运行 `python -m pip install .`。用 `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"` 检查版本。导入名、技能名和学习数据库格式保持不变。
+Python 的版本排序把 0.23.0a1 排在 4.x 之前。已有 4.x 约束的环境不会把它当成新版。建议新建虚拟环境，进入 0.23.0a1 源码目录，运行 `python -m pip install .`。用 `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"` 检查版本。导入名、技能名和学习数据库格式保持不变。
 
 ### 建议的 1.0.0 标准
 

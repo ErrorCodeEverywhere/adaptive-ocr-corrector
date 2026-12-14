@@ -20,5 +20,5 @@ from .engine import tesseract_confidence
 from .context import run
 from .semantic import LocalE5
 
-__version__ = "0.22.0a1"
+__version__ = "0.23.0a1"
 __all__ = ["OCRRouter", "RoutedResult", "VisionResult", "OCR", "ImagePlan", "ImageResult", "plan_image", "EnglishResult", "Finding", "review_english", "PythonResult", "review_python", "PageResult", "review_page", "review_paddle_page", "OCRLine", "RetryRequest", "RetryDecision", "LayoutResult", "ink_bands", "review_layout", "paddle_lines", "review_paddle", "ReviewItem", "ProjectContext", "ProjectEdit", "ProjectResult", "review_joint", "recognize_joint", "JointResult", "EngineText", "ChineseBert", "segment_chinese", "review_document", "DocumentResult", "tesseract_confidence", "LocalE5", "Corrector", "Result", "TextResult", "match_fields", "run", "__version__"]

@@ -78,6 +78,18 @@ class ComparisonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m["summarize"](new,old)
 
+    def test_review_counts(self):
+        lib = runpy.run_path(str(ROOT/"benchmarks/router_chart.py"))
+        data = json.loads((ROOT/"benchmarks/review-500.json").read_text("utf8"))
+        base = json.loads((ROOT/"benchmarks/routing-500.json").read_text("utf8"))
+        results = lib["review_counts"](data,base)
+        self.assertEqual(results["accurate"],[578,538,40])
+        self.assertEqual(results["balanced"],[182,180,2])
+        item = next(iter(data["scales"]["50"].values()))
+        item["accurate"] = [1,1]
+        with self.assertRaises(ValueError):
+            lib["review_counts"](data,base)
+
     def test_current_and_bilingual(self):
         MODULE['update'](check=True)
 

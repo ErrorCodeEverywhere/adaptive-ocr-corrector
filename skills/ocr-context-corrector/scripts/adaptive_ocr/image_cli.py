@@ -12,6 +12,8 @@ from .router import OCRRouter
 
 
 def _reader(args, parser):
+    if args.serial and args.engine != "auto":
+        parser.error("--serial requires --engine auto")
     if args.engine != "tesseract-js" and (args.module_dir or args.language_file):
         parser.error("--module-dir and --language-file require --engine tesseract-js")
     if args.engine == "auto":
@@ -25,7 +27,7 @@ def _reader(args, parser):
                                     profiles=args.profiles if args.server else [],
                                     strategy=args.strategy or "balanced",
                                     max_tokens=384 if args.max_tokens is None else args.max_tokens,
-                                    detector=args.detector, reader=args.reader)
+                                    detector=args.detector, reader=args.reader, overlap=not args.serial)
     if args.strategy or args.profiles:
         parser.error("--strategy and --profiles require --engine auto")
     if args.engine in PROMPTS:
@@ -70,8 +72,14 @@ def _reader(args, parser):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("image", type=Path)
-    parser.add_argument("--engine", choices=("auto", "paddle", "windows", "tesseract-js", *PROMPTS), default="paddle")
+    parser.add_argument("image", type=Path, nargs="*",
+                        help="One or more PNGs. Multiple inputs emit one JSON record per image.")
+    parser.add_argument("--doctor", action="store_true", help="Check local files without running a model")
+    parser.add_argument("--local-dir", type=Path, help="Trusted directory with bin/ and models/")
+    parser.add_argument("--serial", action="store_true", help="Disable overlapping warm Accurate checks")
+    parser.add_argument("--strict-review", action="store_true",
+                        help="Treat advisory disagreements as review requests")
+    parser.add_argument("--engine", choices=("auto", "paddle", "windows", "tesseract-js", *PROMPTS), default=None)
     parser.add_argument("--strategy", choices=("fast","balanced","accurate"),
                         help="Routing policy for --engine auto (default balanced)")
     parser.add_argument("--profiles", choices=tuple(PROMPTS), nargs="+",
@@ -89,22 +97,52 @@ def main():
     parser.add_argument("--max-retries", type=int)
     parser.add_argument("--text", action="store_true", help="Print the preview only")
     args = parser.parse_args()
-    if not args.image.is_file():
-        parser.error("Supply an existing local PNG")
+    from .setup_check import local_paths, setup_report
+    if args.local_dir:
+        if args.server or args.model_dir or args.port is not None:
+            parser.error("Use --local-dir instead of --server, --model-dir or --port")
+        args.server, args.model_dir = local_paths(args.local_dir)
+    args.engine = args.engine or ("auto" if args.local_dir else "paddle")
+    if args.doctor:
+        if args.image or args.port is not None:
+            parser.error("--doctor checks packages and files only. Omit images and --port.")
+        profiles = [args.engine] if args.engine in PROMPTS else args.profiles
+        lines, ok = setup_report(server=args.server, model_dir=args.model_dir, profiles=profiles)
+        print("\n".join(lines))
+        if not ok:
+            raise SystemExit(1)
+        return
+    if not args.image or not all(path.is_file() for path in args.image):
+        parser.error("Supply existing local PNG files. Use --doctor to check dependencies.")
+    if args.strict_review and args.engine != "auto":
+        parser.error("--strict-review requires --engine auto")
+    if len(args.image)>1 and args.text:
+        parser.error("Use JSON for multiple inputs to preserve image boundaries")
     if args.max_retries is not None and args.max_retries < 0:
         parser.error("Use a nonnegative retry budget")
     os.environ["PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK"] = "True"
     try:
         with _reader(args, parser) as reader:
-            if args.engine == "auto":
-                result = reader.read(args.image, kind=args.kind)
-            else:
-                result = reader.read(args.image, kind=args.kind, max_retries=args.max_retries)
-        if args.text and args.engine in ("auto", *PROMPTS) and result.review_required:
-            print("Check vision output: " + ", ".join(result.warnings or ("review-required",)),
-                  file=sys.stderr)
-        text = result.text if args.text else json.dumps(asdict(result), ensure_ascii=False, indent=2)
-        sys.stdout.buffer.write((text + "\n").encode("utf8"))
+            batch = len(args.image)>1
+            for index, path in enumerate(args.image):
+                if args.engine == "auto":
+                    result = reader.read(path, kind=args.kind, strict_review=args.strict_review)
+                else:
+                    result = reader.read(path, kind=args.kind, max_retries=args.max_retries)
+                if args.text and args.engine in ("auto", *PROMPTS) and result.review_required:
+                    print("Check vision output: " + ", ".join(result.warnings or ("review-required",)),
+                          file=sys.stderr)
+                if args.text:
+                    text = result.text
+                    if getattr(result, "advisories", ()):
+                        print("Advisory: " + ", ".join(result.advisories), file=sys.stderr)
+                elif batch:
+                    text = json.dumps({"index": index, "result": asdict(result)}, ensure_ascii=False)
+                else:
+                    text = json.dumps(asdict(result), ensure_ascii=False, indent=2)
+                sys.stdout.buffer.write((text + "\n").encode("utf8"))
+                if batch:
+                    sys.stdout.buffer.flush()
     except (ValueError, ImportError, OSError, RuntimeError) as exc:
         parser.error(str(exc))
 

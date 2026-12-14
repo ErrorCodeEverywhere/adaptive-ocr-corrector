@@ -7,6 +7,8 @@
 **Overall GLM-OCR accuracy** · 99.972% with GLM alone in 0.21 → 99.973% with Accurate checks in 0.22. The chart shows percentage-point changes from PP-OCRv5 in 0.20.
 
 [Routing modes](benchmarks/routing.md) · [Methods and strict scores](benchmarks/vision.md) · [Separate Gemini subset](benchmarks/model-study.md)
+
+**0.23.0a1** · Same readings as 0.22. Accurate flagged 538 images instead of 578 for manual review.
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +17,13 @@
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.22.0a1 preview** · Extract the ZIP and open the folder containing `pyproject.toml`. Model weights are separate. [Configure the four local engines used for Accurate mode](skills/ocr-context-corrector/references/routing.md).
+**0.23.0a1 preview** · Extract the ZIP and open the folder containing pyproject.toml. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+
+~~~sh
+python install_local.py --image
+~~~
+
+Omit --image for text review only. Model files are separate. [Install, check setup and process a batch](skills/ocr-context-corrector/references/start.md) · [Four-engine configuration](skills/ocr-context-corrector/references/routing.md)
 
 **Codex Agent Skill** — Copy the entire `skills/ocr-context-corrector` folder into `.agents/skills/` in your project. Create the parent folders if needed. The bundled scripts need Python 3.9+ with SQLite. No separate pip install is needed. See [other installation options](#agent-skill).
 
@@ -49,7 +57,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.22.0a1 · Development preview**
+> **0.23.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -75,6 +83,16 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.23 · Review requests and advisories
+
+| Mode | 0.22 review | 0.23 review | Advisory only |
+| --- | ---: | ---: | ---: |
+| Fast | 0 | 0 | 0 |
+| Balanced | 182 | 180 | 2 |
+| Accurate | 578 | 538 | 40 |
+
+Output text was unchanged on all 1,500 images. All 40 Accurate advisories matched the reference letters and digits. Twenty still differed under strict scoring. Add --strict-review to retain the prior review threshold. [Evaluation](benchmarks/review.md)
 
 ### 0.22 · Routing and formatting
 
