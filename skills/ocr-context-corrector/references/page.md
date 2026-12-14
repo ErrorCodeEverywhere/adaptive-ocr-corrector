@@ -38,9 +38,11 @@ result = review_paddle_page(page, frame, recognizer=recognizer, mode="auto")
 - `full` also checks other weak rows within the budget. A stronger score can still produce a worse reading.
 - `recover` is opt-in for severe omissions in Han prose. It can accept a longer reading even if very little of the first reading survives. Review every `verify-fragment` flag against the image. For a badly damaged block try `--kind text --mode recover --max-retries 6` with a local image and model. This increases exposure to spurious readings.
 
-The default limit is three calls. Table and column modes suppress whole-row retries across separators. Crop individual cells or columns for a second pass. A decision marked `suggestion` is provisional. No mode stores feedback automatically.
+The initial limit is three calls. In automatic mode with the English pass enabled, the page reviewer can extend an unspecified limit to six for additional visible gaps after two strong English rereads. Pass `max_retries=3` or `--max-retries 3` to keep a hard limit. See [English review](english.md) for the post-pass and opt-out. Table and column modes suppress whole-row retries across separators. Crop individual cells or columns for a second pass. A decision marked `suggestion` is provisional. No mode stores feedback automatically.
 
 ## Evaluation
+
+These measurements describe the 0.17.0a1 preview.
 
 A first batch of 25 regions exposed cell alignment issues. After adjusting for small box overhangs, we evaluated 24 **different** regions at two resolutions. Six came from double-column ACL papers and 18 from Python documentation. Examples include [an ACL paper](https://aclanthology.org/2024.acl-long.609/), [function tables](https://docs.python.org/3.13/library/math.html) and [Chinese documentation](https://docs.python.org/zh-cn/3.13/library/queue.html). We used the PDF text layer, checked each line with a second extractor, and saved visible web text before recognition. The predictor received only OCR boxes, scores and pixels. All runs used empty feedback history and the same PP-OCRv5 mobile results.
 

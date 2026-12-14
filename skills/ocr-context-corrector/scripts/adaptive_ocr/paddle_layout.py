@@ -12,6 +12,9 @@ def paddle_lines(result):
     for b, text, score in zip(boxes, texts, scores):
         if len(b) != 4 or not all(isfinite(x) for x in b):
             raise ValueError("Expected four finite box coordinates")
+        # An empty decoder result is a gap, not a malformed text line.
+        if isinstance(text,str) and not text.strip():
+            continue
         lines.append(OCRLine(text, (floor(b[0]), floor(b[1]), ceil(b[2]), ceil(b[3])), float(score)))
     return tuple(lines)
 
@@ -92,8 +95,8 @@ def _geometry(gray, lines, kind):
 
 
 def review_paddle_page(result, image, *, kind="auto", dividers=(), recognizer=None,
-                       mode="auto", max_retries=3, protected_boxes=(), dark=False,
-                       character_width=None):
+                       mode="auto", max_retries=None, protected_boxes=(), dark=False,
+                       character_width=None, english=True):
     """Inspect a BGR frame without running recognition on an entire table or across columns."""
     import cv2
     from .structure import review_page
@@ -115,4 +118,4 @@ def review_paddle_page(result, image, *, kind="auto", dividers=(), recognizer=No
     read = _reader(gray, recognizer, dark, adaptive=True) if recognizer is not None else None
     return review_page(lines, kind=kind, dividers=dividers, bands=bands, retry=read,
                        mode=mode, max_retries=max_retries, protected_boxes=protected_boxes,
-                       character_width=character_width)
+                       character_width=character_width, english=english)

@@ -1,6 +1,13 @@
+<!-- ocr-chart:start -->
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/ocr-en-mobile.svg">
+  <img src="benchmarks/ocr-en.svg" width="100%" alt="20 half-scale English screenshots, 6,852 characters. PaddleOCR + Skill + local retries achieved 0.53% character error rate. 132 → 36 edits from 0.17.0a1 to 0.18.0a1. Rates for raw OCR, previous and current versions in order · Windows OCR 96.98% / 31.71% / 5.60% · Tesseract.js 50.39% / 48.37% / 48.37% · PaddleOCR 27.69% / 1.93% / 0.53%">
+</picture>
+<!-- ocr-chart:end -->
+
 # Adaptive OCR Corrector
 
-> **0.17.0a1 · Development preview**
+> **0.18.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -8,11 +15,80 @@
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[简体中文](README.zh-CN.md) · [Python quickstart](#python-quickstart) · [Agent Skill](#agent-skill) · [CLI](#command-line) · [Measured results](#measured-results)
+[简体中文](README.zh-CN.md) · [Python quickstart](#python-quickstart) · [Agent Skill](#agent-skill) · [CLI](#command-line) · [OCR comparison](#ocr-comparison) · [Earlier benchmarks](#earlier-benchmarks)
 
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
 **Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
+
+<!-- ocr-comparison:start -->
+## OCR comparison
+
+**0.18.0a1** · 20 half-scale English passages · 6,852 reference characters. Lower error rates are better.
+
+| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Reduction¹ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows OCR | 96.98% | 96.98% | 5.60% | 5.60% | 94.22% |
+| Tesseract.js | 50.39% | 50.39% | 48.37% | 48.35% | 4.03% |
+| PaddleOCR | 27.69% | 27.67% | 0.53% | 0.51% | 98.10% |
+
+¹ The first four error rates are cumulative. Reduction compares raw OCR with Skill + Paddle retries, before the optional English model. Windows and Tesseract.js use a second engine for those retries.
+
+- Best on the half-scale images — **PaddleOCR + Skill + Paddle retries + English model** (35/6,852, **0.51%**).
+- Best on the original 100% render — **PaddleOCR alone** (8/6,852, **0.12%**, tied for best).
+- Best after enlarging the same images 2× with 32 px of white padding — **PaddleOCR alone** (21/6,852, **0.31%**, tied for best).
+
+The benchmark runs the Python pipeline shared by the Skill and library, with no manual fixes or prior feedback. [Method and update guide](benchmarks/README.md).
+
+<details><summary>Original size, enlarged images, code and previous version</summary>
+
+Counts are character edits. Both versions can call the same Paddle line model. Better and worse count images compared with raw OCR.
+
+| Input | Engine | Raw | Skill only | 0.17.0a1 + retries | 0.18.0a1 + retries | Better / worse |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Prose 50% (20) | Windows OCR | 6,645 | 6,645 | 2,173 | 384 | 20 / 0 |
+| Prose 50% (20) | Tesseract.js | 3,453 | 3,453 | 3,314 | 3,314 | 4 / 0 |
+| Prose 50% (20) | PaddleOCR | 1,897 | 1,896 | 132 | 36 | 14 / 0 |
+| Prose 100% (20) | Windows OCR | 19 | 19 | 19 | 19 | 0 / 0 |
+| Prose 100% (20) | Tesseract.js | 17 | 17 | 17 | 17 | 0 / 0 |
+| Prose 100% (20) | PaddleOCR | 8 | 8 | 8 | 8 | 0 / 0 |
+| Prose 50% enlarged (20) | Windows OCR | 2,054 | 2,054 | 1,802 | 1,802 | 7 / 0 |
+| Prose 50% enlarged (20) | Tesseract.js | 129 | 128 | 129 | 128 | 1 / 0 |
+| Prose 50% enlarged (20) | PaddleOCR | 21 | 21 | 21 | 21 | 0 / 0 |
+| Code 50% (12) | Windows OCR | 2,242 | 2,242 | 1,293 | 824 | 12 / 0 |
+| Code 50% (12) | Tesseract.js | 1,529 | 1,529 | 1,399 | 1,399 | 6 / 0 |
+| Code 50% (12) | PaddleOCR | 516 | 172 | 61 | 61 | 6 / 0 |
+| Code 100% (12) | Windows OCR | 451 | 140 | 59 | 59 | 12 / 0 |
+| Code 100% (12) | Tesseract.js | 19 | 19 | 19 | 19 | 0 / 0 |
+| Code 100% (12) | PaddleOCR | 1 | 1 | 1 | 1 | 0 / 0 |
+
+The headline metric ignores whitespace, case and punctuation. Code may still fail to parse. [Full results and ties](benchmarks/results.md).
+
+</details>
+<!-- ocr-comparison:end -->
+
+## Check English prose and Python snippets
+
+A spelling error and a plausible word need different handling. The English pass can propose a supported spelling in the preview. A contextual alternative to a recognized word stays in the review list.
+
+```python
+from adaptive_ocr import review_english, review_python
+
+result = review_english("The optional arqument is passed to the function.")
+assert result.text == "The optional argument is passed to the function."
+flag = review_english("The boolean flag is true or fake.")
+assert flag.text == flag.raw
+assert flag.findings[0].proposed == "false"
+assert flag.findings[0].status == "review"
+
+snippet = review_python("def mean(values)\n    return sum(values) / len(values)")
+assert snippet.status == "suggestion"
+assert snippet.text.startswith("def mean(values):")
+```
+
+[English and Python review](skills/ocr-context-corrector/references/english.md) explains the evidence, limits and CLI. Python checks use the local parser without running the snippet.
+
+On the 20 half-scale English prose screenshots above, using PaddleOCR with local retries, 0.17.0a1 needed 132 content character edits and 0.18.0a1 needed 36. Rereading two incomplete images accounted for 95 of the 96 edits saved. Only one came from a spelling correction. Low-resolution code remained difficult. Only 2 of 12 snippets parsed under either version.
 
 ## Read columns, tables and code
 
@@ -32,7 +108,7 @@ assert page.order == ((0,), (2,), (1,))
 
 The new [page review guide](skills/ocr-context-corrector/references/page.md) covers the CLI, tab-separated tables, code indentation and local retries. The original `review_layout` remains available for a single text block.
 
-**Held-out test.** On 24 lower-resolution regions, content character edits fell from 3,876 with PaddleOCR and 3,481 with 0.16.0a1 to 537. Six two-column paper crops accounted for 2,901 of the 2,944 edits saved over the previous preview. Excluding them, edits fell from 578 to 535. Indentation and cell placement are scored separately. [Results and limitations](skills/ocr-context-corrector/references/page.md#evaluation).
+**0.17.0a1 held-out test.** On 24 lower-resolution regions, content character edits fell from 3,876 with PaddleOCR and 3,481 with 0.16.0a1 to 537. Six two-column paper crops accounted for 2,901 of the 2,944 edits saved over the previous preview. Excluding them, edits fell from 578 to 535. Indentation and cell placement are scored separately. [Results and limitations](skills/ocr-context-corrector/references/page.md#evaluation).
 
 ## Restore reading order before correcting words
 
@@ -51,7 +127,7 @@ assert block.ordered == "First part\nSecond line"
 assert block.order == ((2, 1), (0,))
 ```
 
-If you have the source image, [check for missing lines](skills/ocr-context-corrector/references/layout.md). The optional PaddleOCR adapter can reread up to three cropped lines per block using a local recognition model. Keep the original image and verify the preview, especially for code.
+If you have the source image, [check for missing lines](skills/ocr-context-corrector/references/layout.md). The single-block adapter defaults to three local line reads. Automatic page review can extend the budget for incomplete English prose. Keep the original image and verify the preview, especially for code.
 
 **Same-image comparison.** On 24 half-scale screenshots from the previous evaluation, PaddleOCR needed 1,398 content character edits. With the same feedback, 0.15.0 needed 1,385. Ordering the boxes brought that down to 697, then local retries to 203. The optional weak-line pass reduced it to 188. Most of the gain came from code layout. At 75% scale all five settings needed 8 edits. [How we measured this](skills/ocr-context-corrector/references/layout.md#measurement).
 
@@ -182,7 +258,7 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. Open the unpacked 0.17.0a1 source directory and install in a fresh virtual environment.
+Use Python 3.9+ with SQLite support. Open the unpacked 0.18.0a1 source directory and install in a fresh virtual environment.
 
 ```sh
 python -m pip install .
@@ -393,7 +469,9 @@ adaptive-ocr-match examples/fields.json
 
 Both tools print JSON. `adaptive-ocr` accepts a file or `-` for standard input. Its module entry point is `python -m adaptive_ocr`. `adaptive-ocr-match` requires a file path. Python callers can use `run(data, path, project, save=False)` and `match_fields(data)` with the same input formats.
 
-## Measured results
+## Earlier benchmarks
+
+These studies use different versions, inputs or metrics. For the current three-engine comparison, use the [table above](#ocr-comparison).
 
 ### 0.10.0 · Starting without a project history
 

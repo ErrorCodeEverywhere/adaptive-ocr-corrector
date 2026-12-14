@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--image", type=Path, help="Local source in the OCR coordinate frame")
     parser.add_argument("--line-model", type=Path, help="Trusted, installed recognition model directory")
     parser.add_argument("--name", choices=("en_PP-OCRv5_mobile_rec", "PP-OCRv5_mobile_rec"))
-    parser.add_argument("--max-retries", type=int, default=3)
+    parser.add_argument("--max-retries", type=int, help="Hard limit, including failed attempts")
     parser.add_argument("--retry-weak", action="store_true")
     parser.add_argument("--dark", action="store_true", help="Light text on a dark background")
     parser.add_argument("--kind", choices=("auto", "text", "code", "columns", "table"),
@@ -25,18 +25,19 @@ def main():
     parser.add_argument("--divider", type=int, action="append", help="Vertical x cut in pixels")
     parser.add_argument("--mode", choices=("off", "auto", "gaps", "full", "recover"))
     parser.add_argument("--character-width", type=float, help="Monospaced character pitch in pixels")
+    parser.add_argument("--no-english", action="store_true", help="Disable the page English post-pass")
     args = parser.parse_args()
-    if args.kind is None and (args.mode or args.divider or args.character_width is not None):
+    if args.kind is None and (args.mode or args.divider or args.character_width is not None or args.no_english):
         parser.error("Supply --kind for page options")
     if args.kind and args.retry_weak:
         parser.error("Use --mode full for page review")
     options = dict(kind=args.kind, dividers=args.divider or (), mode=args.mode or "auto",
-                   character_width=args.character_width, max_retries=args.max_retries)
+                   character_width=args.character_width, max_retries=args.max_retries, english=not args.no_english)
     if bool(args.name) != bool(args.line_model):
         parser.error("Specify both --name and --line-model")
     if (args.line_model or args.dark) and not args.image:
         parser.error("Image operations require --image")
-    if args.max_retries < 0 or (args.retry_weak and not args.line_model):
+    if (args.max_retries is not None and args.max_retries < 0) or (args.retry_weak and not args.line_model):
         parser.error("Use a nonnegative budget and a local model for --retry-weak")
     model = None
     try:
@@ -71,7 +72,8 @@ def main():
                                             dark=args.dark, **options)
             else:
                 result = review_paddle(obj, frame, recognizer=model, protected_boxes=protected,
-                                       max_retries=args.max_retries, retry_weak=args.retry_weak, dark=args.dark)
+                                       max_retries=3 if args.max_retries is None else args.max_retries,
+                                       retry_weak=args.retry_weak, dark=args.dark)
         sys.stdout.buffer.write((json.dumps(asdict(result), ensure_ascii=False, indent=2)+"\n").encode("utf8"))
     except (OSError, ImportError, KeyError, TypeError, ValueError) as exc:
         parser.error(str(exc))

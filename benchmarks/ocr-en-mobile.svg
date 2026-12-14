@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 626" width="456" height="626" role="img" aria-labelledby="title desc">
+<title id="title">English OCR benchmark · 0.18.0a1</title>
+<desc id="desc">20 half-scale English screenshots, 6,852 characters. PaddleOCR + Skill + local retries achieved 0.53% character error rate. 132 → 36 edits from 0.17.0a1 to 0.18.0a1. Rates for raw OCR, previous and current versions in order · Windows OCR 96.98% / 31.71% / 5.60% · Tesseract.js 50.39% / 48.37% / 48.37% · PaddleOCR 27.69% / 1.93% / 0.53%</desc>
+<defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#132941"/><stop offset=".58" stop-color="#101e33"/><stop offset="1" stop-color="#10192d"/></linearGradient></defs>
+<rect width="456" height="626" rx="18" fill="url(#ink)"/>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<g transform="translate(22 20)" fill="none" stroke="#53e3c2" stroke-width="2.2" stroke-linecap="round"><path d="M1 7V1H7 M17 1H23V7 M23 17V23H17 M7 23H1V17 M5 12H19"/></g>
+<text x="57" y="39" font-size="20" font-weight="700" text-anchor="start" fill="#f6f9ff">English OCR benchmark</text>
+<text x="434" y="38" font-size="16" font-weight="700" text-anchor="end" fill="#53e3c2">v0.18.0a1</text>
+<text x="22" y="68" font-size="16" font-weight="400" text-anchor="start" fill="#b6c7da">20 half-scale screenshots · 6,852 characters</text>
+<text x="22" y="102" font-size="20" font-weight="700" text-anchor="start" fill="#f6f9ff">PaddleOCR + Skill + local retries</text>
+<text x="22" y="158" font-size="49" font-weight="700" text-anchor="start" fill="#53e3c2">0.53%</text>
+<text x="22" y="181" font-size="16" font-weight="400" text-anchor="start" fill="#b6c7da">Character error rate</text>
+<path d="M224 120L224 183" stroke="#33465e" fill="none"/>
+<text x="246" y="147" font-size="29" font-weight="700" text-anchor="start" fill="#53e3c2">−72.7%</text>
+<text x="246" y="174" font-size="17" font-weight="400" text-anchor="start" fill="#f6f9ff">132 → 36 edits</text>
+<path d="M22 201L434 201" stroke="#33465e" fill="none"/>
+<text x="22" y="232" font-size="18" font-weight="700" text-anchor="start" fill="#f6f9ff">Error rate · lower is better</text>
+<rect x="22" y="252" width="11" height="11" rx="2" fill="#a8bbd0"/>
+<text x="39" y="262" font-size="15" font-weight="700" text-anchor="start" fill="#a8bbd0">Raw OCR</text>
+<rect x="149" y="252" width="11" height="11" rx="2" fill="#aaa3ff"/>
+<text x="166" y="262" font-size="15" font-weight="700" text-anchor="start" fill="#aaa3ff">v0.17.0a1</text>
+<rect x="293" y="252" width="11" height="11" rx="2" fill="#53e3c2"/>
+<text x="310" y="262" font-size="15" font-weight="700" text-anchor="start" fill="#53e3c2">v0.18.0a1</text>
+<text x="22" y="292" font-size="17" font-weight="700" text-anchor="start" fill="#f6f9ff">PaddleOCR</text>
+<rect x="22" y="300" width="304" height="10" fill="#24364d" rx="2"/>
+<rect id="paddle-raw" x="22" y="300" width="84.1635" height="10" fill="#a8bbd0" rx="2.0000"/>
+<text x="434" y="310" font-size="16" font-weight="500" text-anchor="end" fill="#a8bbd0">27.69%</text>
+<rect x="22" y="316" width="304" height="10" fill="#24364d" rx="2"/>
+<rect id="paddle-old_retry" x="22" y="316" width="5.8564" height="10" fill="#aaa3ff" rx="2.0000"/>
+<text x="434" y="326" font-size="16" font-weight="500" text-anchor="end" fill="#aaa3ff">1.93%</text>
+<rect x="22" y="332" width="304" height="10" fill="#24364d" rx="2"/>
+<rect id="paddle-current_retry" x="22" y="332" width="1.5972" height="10" fill="#53e3c2" rx="0.7986"/>
+<text x="434" y="342" font-size="16" font-weight="700" text-anchor="end" fill="#53e3c2">0.53%</text>
+<text x="22" y="381" font-size="17" font-weight="700" text-anchor="start" fill="#f6f9ff">Windows OCR</text>
+<rect x="22" y="389" width="304" height="10" fill="#24364d" rx="2"/>
+<rect id="windows-raw" x="22" y="389" width="294.8161" height="10" fill="#a8bbd0" rx="2.0000"/>
+<text x="434" y="399" font-size="16" font-weight="500" text-anchor="end" fill="#a8bbd0">96.98%</text>
+<rect x="22" y="405" width="304" height="10" fill="#24364d" rx="2"/>
+<rect id="windows-old_retry" x="22" y="405" width="96.4086" height="10" fill="#aaa3ff" rx="2.0000"/>
+<text x="434" y="415" font-size="16" font-weight="500" text-anchor="end" fill="#aaa3ff">31.71%</text>
+<rect x="22" y="421" width="304" height="10" fill="#24364d" rx="2"/>
+<rect id="windows-current_retry" x="22" y="421" width="17.0368" height="10" fill="#53e3c2" rx="2.0000"/>
+<text x="434" y="431" font-size="16" font-weight="700" text-anchor="end" fill="#53e3c2">5.60%</text>
+<text x="22" y="470" font-size="17" font-weight="700" text-anchor="start" fill="#f6f9ff">Tesseract.js</text>
+<rect x="22" y="478" width="304" height="10" fill="#24364d" rx="2"/>
+<rect id="tess-raw" x="22" y="478" width="153.1979" height="10" fill="#a8bbd0" rx="2.0000"/>
+<text x="434" y="488" font-size="16" font-weight="500" text-anchor="end" fill="#a8bbd0">50.39%</text>
+<rect x="22" y="494" width="304" height="10" fill="#24364d" rx="2"/>
+<rect id="tess-old_retry" x="22" y="494" width="147.0309" height="10" fill="#aaa3ff" rx="2.0000"/>
+<text x="434" y="504" font-size="16" font-weight="500" text-anchor="end" fill="#aaa3ff">48.37%</text>
+<rect x="22" y="510" width="304" height="10" fill="#24364d" rx="2"/>
+<rect id="tess-current_retry" x="22" y="510" width="147.0309" height="10" fill="#53e3c2" rx="2.0000"/>
+<text x="434" y="520" font-size="16" font-weight="700" text-anchor="end" fill="#53e3c2">48.37%</text>
+<path d="M22 546L434 546" stroke="#33465e" fill="none"/>
+<text x="22" y="569" font-size="15" font-weight="400" text-anchor="start" fill="#b6c7da">Both versions use the Skill and Paddle retries.</text>
+<text x="22" y="591" font-size="15" font-weight="400" text-anchor="start" fill="#b6c7da">Change vs the prior version, without the model.</text>
+<text x="22" y="613" font-size="15" font-weight="400" text-anchor="start" fill="#f6f9ff">With the optional model, PaddleOCR scores 0.51%.</text>
+</g>
+</svg>

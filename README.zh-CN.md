@@ -1,6 +1,13 @@
+<!-- ocr-chart:start -->
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/ocr-zh-CN-mobile.svg">
+  <img src="benchmarks/ocr-zh-CN.svg" width="100%" alt="半尺寸英文正文，20 张图，6,852 个字符。PaddleOCR + Skill + 局部重读的字符错误率为 0.53%。从 0.17.0a1 到 0.18.0a1，132 → 36 次字符编辑。原生、上版和本版的错误率依次为 · Windows OCR 96.98% / 31.71% / 5.60% · Tesseract.js 50.39% / 48.37% / 48.37% · PaddleOCR 27.69% / 1.93% / 0.53%">
+</picture>
+<!-- ocr-chart:end -->
+
 # Adaptive OCR Corrector
 
-> **0.17.0a1 · 开发预览版**
+> **0.18.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -8,11 +15,80 @@
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[English](README.md) · [Python 快速上手](#python-快速上手) · [Agent Skill](#agent-skill) · [命令行](#命令行) · [实测效果](#实测效果)
+[English](README.md) · [Python 快速上手](#python-快速上手) · [Agent Skill](#agent-skill) · [命令行](#命令行) · [OCR 效果对比](#ocr-效果对比) · [历史测试](#历史测试)
 
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
 **Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
+
+<!-- ocr-comparison:start -->
+## OCR 效果对比
+
+**0.18.0a1** · 20 张半尺寸英文正文截图 · 6,852 个参考字符。字符错误率越低越好。
+
+| 首次识别 | 原生 OCR | 仅加 Skill | 再加 Paddle 重读 | 再加英文模型 | 相对减错¹ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows OCR | 96.98% | 96.98% | 5.60% | 5.60% | 94.22% |
+| Tesseract.js | 50.39% | 50.39% | 48.37% | 48.35% | 4.03% |
+| PaddleOCR | 27.69% | 27.67% | 0.53% | 0.51% | 98.10% |
+
+¹ 四列错误率从左到右逐步加功能。减错幅度比较原生 OCR 和「Skill + Paddle 重读」，不含可选英文模型。Windows 和 Tesseract.js 的重读列都引入了第二个引擎。
+
+- **直接读半尺寸图**，本组最佳为 **PaddleOCR + Skill + Paddle 重读 + 英文模型**（35/6,852，**0.51%**）。
+- **原尺寸截图**，本组最佳为 **PaddleOCR 单独使用**（8/6,852，**0.12%**，并列最佳）。
+- **同一批小图先放大 2 倍，四周加 32 像素白边**，本组最佳为 **PaddleOCR 单独使用**（21/6,852，**0.31%**，并列最佳）。
+
+实测运行 Skill 与 Python 库共用的校对流程，不加人工改字或历史反馈。[测试方法与更新说明](benchmarks/README.md)。
+
+<details><summary>展开查看原尺寸、放大输入、代码和上一版对照</summary>
+
+数字为字符编辑数。两版均可调用同一 Paddle 行模型。改善和退化按新版加重读相对原生 OCR 的逐图净变化统计。
+
+| 输入 | 引擎 | 原生 | 仅加 Skill | 0.17.0a1 加重读 | 0.18.0a1 加重读 | 改善 / 退化 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 正文 50% (20) | Windows OCR | 6,645 | 6,645 | 2,173 | 384 | 20 / 0 |
+| 正文 50% (20) | Tesseract.js | 3,453 | 3,453 | 3,314 | 3,314 | 4 / 0 |
+| 正文 50% (20) | PaddleOCR | 1,897 | 1,896 | 132 | 36 | 14 / 0 |
+| 正文 100% (20) | Windows OCR | 19 | 19 | 19 | 19 | 0 / 0 |
+| 正文 100% (20) | Tesseract.js | 17 | 17 | 17 | 17 | 0 / 0 |
+| 正文 100% (20) | PaddleOCR | 8 | 8 | 8 | 8 | 0 / 0 |
+| 正文 50% 再放大 (20) | Windows OCR | 2,054 | 2,054 | 1,802 | 1,802 | 7 / 0 |
+| 正文 50% 再放大 (20) | Tesseract.js | 129 | 128 | 129 | 128 | 1 / 0 |
+| 正文 50% 再放大 (20) | PaddleOCR | 21 | 21 | 21 | 21 | 0 / 0 |
+| 代码 50% (12) | Windows OCR | 2,242 | 2,242 | 1,293 | 824 | 12 / 0 |
+| 代码 50% (12) | Tesseract.js | 1,529 | 1,529 | 1,399 | 1,399 | 6 / 0 |
+| 代码 50% (12) | PaddleOCR | 516 | 172 | 61 | 61 | 6 / 0 |
+| 代码 100% (12) | Windows OCR | 451 | 140 | 59 | 59 | 12 / 0 |
+| 代码 100% (12) | Tesseract.js | 19 | 19 | 19 | 19 | 0 / 0 |
+| 代码 100% (12) | PaddleOCR | 1 | 1 | 1 | 1 | 0 / 0 |
+
+主指标忽略空白、大小写和标点，不能判断代码是否可运行。[完整结果、并列情况和标点评分](benchmarks/results.md)。
+
+</details>
+<!-- ocr-comparison:end -->
+
+## 英文语境校对和 Python 语法检查
+
+如果上下文支持一个明显的拼写修正，英文校对会在预览里给出建议。遇到原本就成立的单词，即使另一个词更符合语境，程序也会保留原词并提示复核。
+
+```python
+from adaptive_ocr import review_english, review_python
+
+result = review_english("The optional arqument is passed to the function.")
+assert result.text == "The optional argument is passed to the function."
+flag = review_english("The boolean flag is true or fake.")
+assert flag.text == flag.raw
+assert flag.findings[0].proposed == "false"
+assert flag.findings[0].status == "review"
+
+snippet = review_python("def mean(values)\n    return sum(values) / len(values)")
+assert snippet.status == "suggestion"
+assert snippet.text.startswith("def mean(values):")
+```
+
+[英文与 Python 校对指南](skills/ocr-context-corrector/references/english.md) 介绍了判断依据、适用范围和命令行。Python 语法检查只解析文本，不运行代码。
+
+在上述 PaddleOCR 加局部重读的 20 张半尺寸英文正文截图中，内容字符编辑数从 0.17.0a1 的 132 次降至 36 次。减少的 96 次里，95 次来自补读两张残缺截图，1 次来自拼写修正。低清代码仍然困难，两版各有 2/12 段能通过语法解析。
 
 ## 双栏论文、表格和代码
 
@@ -32,7 +108,7 @@ assert page.order == ((0,), (2,), (1,))
 
 [页面校对指南](skills/ocr-context-corrector/references/page.md) 介绍了如何保留空单元格、估计代码缩进、选择中文重读模式以及使用命令行。单个普通文字块仍可使用 `review_layout`。
 
-**独立验证。** 在 24 张较低分辨率截图上，原生 PaddleOCR、0.16.0a1 和新版分别需要 3,876、3,481 和 537 次内容字符编辑。相较上一版减少的 2,944 次编辑中，2,901 次来自 6 个双栏论文区域。单看其余 18 张图，编辑数从 578 降到 535。代码缩进和表格位置另行评分。[方法与限制](skills/ocr-context-corrector/references/page.md#evaluation)。
+**0.17.0a1 独立验证。** 在 24 张较低分辨率截图上，原生 PaddleOCR、0.16.0a1 和新版分别需要 3,876、3,481 和 537 次内容字符编辑。相较上一版减少的 2,944 次编辑中，2,901 次来自 6 个双栏论文区域。单看其余 18 张图，编辑数从 578 降到 535。代码缩进和表格位置另行评分。[方法与限制](skills/ocr-context-corrector/references/page.md#evaluation)。
 
 ## 先恢复阅读顺序，再校对文字
 
@@ -51,7 +127,7 @@ assert block.ordered == "First part\nSecond line"
 assert block.order == ((2, 1), (0,))
 ```
 
-如果保留了原图，还可以[检测漏行并局部重读](skills/ocr-context-corrector/references/layout.md)。可选的 PaddleOCR 接口使用本地行识别模型，每个区域默认最多重读三行。请对照原图核实结果，尤其是代码和标识符。
+如果保留了原图，还可以[检测漏行并局部重读](skills/ocr-context-corrector/references/layout.md)。PaddleOCR 的单块接口默认最多重读三行。自动页面校对遇到残缺的英文正文时可以增加重读次数。请对照原图核实结果，尤其是代码和标识符。
 
 **同图对照。** 在上一轮的 24 张半尺寸验证截图上，原生 PaddleOCR 有 1,398 处内容字符差异，0.15.0 有 1,385 处。沿用相同反馈，按坐标恢复行序后剩 697 处，局部补读后剩 203 处。进一步复核低置信度行后剩 188 处。收益主要来自代码截图。相同内容按 75% 尺寸渲染，五种方案都是 8 处。[查看测试方法](skills/ocr-context-corrector/references/layout.md#measurement)。
 
@@ -182,7 +258,7 @@ for row in result.readings:
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.17.0a1 源码目录，建议在新的虚拟环境中安装。
+需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.18.0a1 源码目录，建议在新的虚拟环境中安装。
 
 ```sh
 python -m pip install .
@@ -393,7 +469,9 @@ adaptive-ocr-match examples/fields.json
 
 两个工具都输出 JSON。`adaptive-ocr` 接受文件路径，也可以用 `-` 从标准输入读取。对应的模块入口是 `python -m adaptive_ocr`。`adaptive-ocr-match` 需要文件路径。Python 库的 `run(data, path, project, save=False)` 和 `match_fields(data)` 接受相同格式的数据。
 
-## 实测效果
+## 历史测试
+
+以下实验使用不同版本、样本或评分口径。请用[顶部对照表](#ocr-效果对比)比较当前版本的三种引擎。
 
 ### 0.10.0 版零反馈测试
 

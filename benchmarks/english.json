@@ -1,0 +1,5571 @@
+{
+ "version": "0.18.0a1",
+ "previous": "0.17.0a1",
+ "date": "2026-12-14",
+ "corpus": "python-en-32-v1",
+ "references_sha256": "a310fbcde5f1b14285bb03c974792dc0e29503726ae8eb42c40c2fe1ca5d3da4",
+ "fields": [
+  "raw",
+  "current_only",
+  "old_retry",
+  "current_retry",
+  "model_only",
+  "model_retry"
+ ],
+ "groups": {
+  "prose-normal": {
+   "prose-tutorial-classes-0": {
+    "png": "d1a074e29ac06a42d61e6d2a2b1097c4e2add3bb2e20ac9cb58dd7ea983541f2",
+    "chars": 303,
+    "engines": {
+     "windows": {
+      "edits": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "strict": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-controlflow-0": {
+    "png": "85f5586570f91192b62dd31bd3d81a1272f6d5fdb98a4ee1ad28f80bc31fb593",
+    "chars": 306,
+    "engines": {
+     "windows": {
+      "edits": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-datastructures-0": {
+    "png": "518bee9fbb662acde0e686f8c8be2bd21610f776c75b01cd7f4730bffd65e05f",
+    "chars": 345,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-errors-0": {
+    "png": "d566af410c3e6b314bc706a0dbf27d9a4cda842a02596732f00a6b5c246b810b",
+    "chars": 285,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-inputoutput-0": {
+    "png": "5fc96c0c1c13ca53bbd363453d506898ae4ce1ba2be60070e0158c1d5afa8b2a",
+    "chars": 421,
+    "engines": {
+     "windows": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-interactive-0": {
+    "png": "c8dca6104f841f5aa8185d98b660134c5d1062b76fe5ddc9471f0b2f9ea42949",
+    "chars": 586,
+    "engines": {
+     "windows": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-introduction-0": {
+    "png": "75ed9561284a050412d51e0fa3a9bcb85d858ed4b057fdf662cfc5a58d522504",
+    "chars": 281,
+    "engines": {
+     "windows": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-modules-0": {
+    "png": "6ad42d7d6386ed0d2d417f470b8362b358458cc7673c98ea7ce725dcb7874052",
+    "chars": 349,
+    "engines": {
+     "windows": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       9,
+       9,
+       9,
+       9,
+       9,
+       9
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "strict": [
+       9,
+       9,
+       9,
+       9,
+       9,
+       9
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "strict": [
+       9,
+       9,
+       9,
+       9,
+       9,
+       9
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-stdlib-0": {
+    "png": "a1083e2accce0908315afa7f1a655065857ffad6efe1a053efadcd9c5571dd13",
+    "chars": 306,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-stdlib2-0": {
+    "png": "1a2e9797333361c5391c9a334a3019024846521f7cd2224646e885780e3f732f",
+    "chars": 362,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-venv-0": {
+    "png": "80680e730be3ea240d1de71e40e5958080f89d030a0d3012b7316b77ffa1bad2",
+    "chars": 325,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-whatnow-0": {
+    "png": "a811337500f890fd600a80fc0f990c6b193936579becb60b785864791d7b28fc",
+    "chars": 372,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-annotations-0": {
+    "png": "f40dcd85ebb1c6cb0df469b9727a32cdb303f819b4ee50893af7479f104dcf06",
+    "chars": 267,
+    "engines": {
+     "windows": {
+      "edits": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "strict": [
+       20,
+       20,
+       20,
+       20,
+       20,
+       20
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-argparse-0": {
+    "png": "7f7b4de5a8211ddaa3e4645ee841fbe03e83d13d5a6b13f5f0a66b48f80fdc4d",
+    "chars": 258,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-descriptor-0": {
+    "png": "a69e21403f01a0f7390e86f370625816a7500aa25b6a1d4928a4bfbb14034c72",
+    "chars": 299,
+    "engines": {
+     "windows": {
+      "edits": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "strict": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-enum-0": {
+    "png": "88cf7c627c30d24817aa03bb9949ac43a4f70dd9e2d9098d2e008c8199606053",
+    "chars": 429,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-free-threading-python-0": {
+    "png": "8f3eae665e88040a16647399b90a4cef182698ff3088be38f3a72cf00b5fc2ce",
+    "chars": 431,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-functional-0": {
+    "png": "73f1d0bf10b47132b76973ad5b1843254d887bdc9ecaf1cfcfb3e1d792ba3ca0",
+    "chars": 373,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-ipaddress-0": {
+    "png": "38c15adc36e6a7eb74b4980959469ce69db6f03b93d8cfed96129ac9683ca5ef",
+    "chars": 278,
+    "engines": {
+     "windows": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-isolating-extensions-0": {
+    "png": "e3fa58b04c171850dff78047117fc6195a88eed15a3daa464fee37197e1ef2cd",
+    "chars": 276,
+    "engines": {
+     "windows": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   }
+  },
+  "code-normal": {
+   "code-tutorial-classes-0": {
+    "png": "90508858bc356fd5ac8829a4d27644387c3d763d05202adb8d482b1b9260adbb",
+    "chars": 270,
+    "engines": {
+     "windows": {
+      "edits": [
+       97,
+       21,
+       21,
+       21,
+       21,
+       21
+      ],
+      "strict": [
+       122,
+       34,
+       34,
+       34,
+       34,
+       34
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-tutorial-controlflow-0": {
+    "png": "9740c84bbe1db88bb6877b9ba280d3ea3366707abb7cac79f4c6c7d29a3954c5",
+    "chars": 238,
+    "engines": {
+     "windows": {
+      "edits": [
+       35,
+       3,
+       4,
+       4,
+       3,
+       4
+      ],
+      "strict": [
+       70,
+       25,
+       19,
+       19,
+       25,
+       19
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "strict": [
+       20,
+       20,
+       20,
+       20,
+       20,
+       20
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-tutorial-errors-0": {
+    "png": "52ad21a2f5c7c12e556c6d2890bd741de9aac81687f212c3da7bb55e22577969",
+    "chars": 102,
+    "engines": {
+     "windows": {
+      "edits": [
+       8,
+       8,
+       5,
+       5,
+       8,
+       5
+      ],
+      "strict": [
+       17,
+       17,
+       13,
+       13,
+       17,
+       13
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-tutorial-modules-0": {
+    "png": "10ede580c4cc30015063e0c5e2d0bcee1e471fdeadb0cec0691109a849031299",
+    "chars": 165,
+    "engines": {
+     "windows": {
+      "edits": [
+       14,
+       14,
+       12,
+       12,
+       14,
+       12
+      ],
+      "strict": [
+       42,
+       42,
+       38,
+       38,
+       42,
+       38
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       12,
+       12,
+       12,
+       12,
+       12,
+       12
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       5,
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-tutorial-stdlib-0": {
+    "png": "c8759f6cd2d32e560cd093dfaf32a48442db04b311992e12e67b8dd9e5c56808",
+    "chars": 279,
+    "engines": {
+     "windows": {
+      "edits": [
+       79,
+       59,
+       4,
+       4,
+       59,
+       4
+      ],
+      "strict": [
+       108,
+       82,
+       8,
+       8,
+       82,
+       8
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-tutorial-stdlib2-0": {
+    "png": "c09ce3560131c76316a90330323f21bbb656e358c1c3cb5ed0492eb195d941cf",
+    "chars": 347,
+    "engines": {
+     "windows": {
+      "edits": [
+       83,
+       5,
+       2,
+       2,
+       5,
+       2
+      ],
+      "strict": [
+       103,
+       17,
+       9,
+       9,
+       17,
+       9
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       14,
+       14,
+       14,
+       14,
+       14,
+       14
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "code-howto-annotations-0": {
+    "png": "a665ea979aa0bb217b9a52c54f3cfdf56a49341e3124ee200b1239cb62b8b08b",
+    "chars": 64,
+    "engines": {
+     "windows": {
+      "edits": [
+       3,
+       3,
+       1,
+       1,
+       3,
+       1
+      ],
+      "strict": [
+       13,
+       13,
+       9,
+       9,
+       13,
+       9
+      ],
+      "empty": 0,
+      "reads": 2
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       3,
+       2,
+       3,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-howto-descriptor-0": {
+    "png": "00c63396b11ebd95c6334a95164361c427083d139c029f48399a38e0d4a972b0",
+    "chars": 187,
+    "engines": {
+     "windows": {
+      "edits": [
+       42,
+       15,
+       0,
+       0,
+       15,
+       0
+      ],
+      "strict": [
+       61,
+       30,
+       3,
+       3,
+       30,
+       3
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       7,
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 2
+     }
+    }
+   },
+   "code-howto-functional-0": {
+    "png": "2e2c7b157b8bdf052c95df1087202aae0624607e357c2e1870ee6bfd6b31c5c3",
+    "chars": 34,
+    "engines": {
+     "windows": {
+      "edits": [
+       12,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       12,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-howto-isolating-extensions-0": {
+    "png": "20ea140012ffe7afe31e93789d9e8ac21f6586d087c0d4beaad36fe9ec707937",
+    "chars": 93,
+    "engines": {
+     "windows": {
+      "edits": [
+       11,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       17,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-howto-logging-cookbook-0": {
+    "png": "ac29518c1be7aa49ee0e882dcf1b5568b9a261c6bc6885272814f7ae63f97ac5",
+    "chars": 343,
+    "engines": {
+     "windows": {
+      "edits": [
+       58,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       77,
+       12,
+       12,
+       12,
+       12,
+       12
+      ],
+      "empty": 0,
+      "reads": 2
+     },
+     "tess": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       18,
+       18,
+       18,
+       18,
+       18,
+       18
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-howto-unicode-0": {
+    "png": "3c11c9f1272f71ece96810defd2ea8a9b30216f3b5d48fd597d97a243ce61e68",
+    "chars": 186,
+    "engines": {
+     "windows": {
+      "edits": [
+       9,
+       9,
+       7,
+       7,
+       9,
+       7
+      ],
+      "strict": [
+       15,
+       15,
+       11,
+       11,
+       15,
+       11
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "tess": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   }
+  },
+  "prose-small": {
+   "prose-tutorial-classes-0": {
+    "png": "f617d78843658d96bc2b8339aa573706a7086dbc50ca64d2f5ba76af79b80aea",
+    "chars": 303,
+    "engines": {
+     "windows": {
+      "edits": [
+       301,
+       301,
+       83,
+       83,
+       301,
+       83
+      ],
+      "strict": [
+       318,
+       318,
+       87,
+       87,
+       318,
+       87
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       113,
+       113,
+       113,
+       113,
+       113,
+       113
+      ],
+      "strict": [
+       124,
+       124,
+       124,
+       124,
+       124,
+       124
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       90,
+       90,
+       0,
+       0,
+       90,
+       0
+      ],
+      "strict": [
+       93,
+       93,
+       1,
+       1,
+       93,
+       1
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "prose-tutorial-controlflow-0": {
+    "png": "cfe1deb424c1954e9b8fddebb2132d6ae6745b1fee3fd1b931655a02e90f7058",
+    "chars": 306,
+    "engines": {
+     "windows": {
+      "edits": [
+       283,
+       283,
+       81,
+       1,
+       283,
+       1
+      ],
+      "strict": [
+       297,
+       297,
+       84,
+       1,
+       297,
+       1
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       134,
+       134,
+       134,
+       134,
+       134,
+       134
+      ],
+      "strict": [
+       145,
+       145,
+       145,
+       145,
+       145,
+       145
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       89,
+       88,
+       1,
+       0,
+       88,
+       0
+      ],
+      "strict": [
+       91,
+       90,
+       1,
+       0,
+       90,
+       0
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "prose-tutorial-datastructures-0": {
+    "png": "285f1abbafc1423aad6d463fa4c6da6b8f65f8b54b73dbf109ba9574186b516b",
+    "chars": 345,
+    "engines": {
+     "windows": {
+      "edits": [
+       339,
+       339,
+       81,
+       1,
+       339,
+       1
+      ],
+      "strict": [
+       349,
+       349,
+       86,
+       1,
+       349,
+       1
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       125,
+       125,
+       125,
+       125,
+       125,
+       125
+      ],
+      "strict": [
+       129,
+       129,
+       129,
+       129,
+       129,
+       129
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-errors-0": {
+    "png": "3d1cc7d0e5553a5176a73ae0a490c0926e465fce1fb6630aea1bc6e1cbbffbac",
+    "chars": 285,
+    "engines": {
+     "windows": {
+      "edits": [
+       278,
+       278,
+       9,
+       9,
+       278,
+       9
+      ],
+      "strict": [
+       285,
+       285,
+       10,
+       10,
+       285,
+       10
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       162,
+       162,
+       162,
+       162,
+       162,
+       162
+      ],
+      "strict": [
+       168,
+       168,
+       168,
+       168,
+       168,
+       168
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       187,
+       187,
+       2,
+       2,
+       187,
+       2
+      ],
+      "strict": [
+       191,
+       191,
+       2,
+       2,
+       191,
+       2
+      ],
+      "empty": 0,
+      "reads": 2
+     }
+    }
+   },
+   "prose-tutorial-inputoutput-0": {
+    "png": "835f8a0fed37ba269d6c4294127b8bee0b412bbdb07ad614af7810df05c76162",
+    "chars": 421,
+    "engines": {
+     "windows": {
+      "edits": [
+       421,
+       421,
+       167,
+       0,
+       421,
+       0
+      ],
+      "strict": [
+       445,
+       445,
+       177,
+       1,
+       445,
+       1
+      ],
+      "empty": 1,
+      "reads": 5
+     },
+     "tess": {
+      "edits": [
+       221,
+       221,
+       221,
+       221,
+       221,
+       221
+      ],
+      "strict": [
+       238,
+       238,
+       238,
+       238,
+       238,
+       238
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       275,
+       275,
+       55,
+       0,
+       275,
+       0
+      ],
+      "strict": [
+       292,
+       292,
+       58,
+       1,
+       292,
+       1
+      ],
+      "empty": 0,
+      "reads": 4
+     }
+    }
+   },
+   "prose-tutorial-interactive-0": {
+    "png": "4eec4e1e1080d0344adb8986c74b790a9f1796da86ea8812eb0ba10c16097f2f",
+    "chars": 586,
+    "engines": {
+     "windows": {
+      "edits": [
+       571,
+       571,
+       306,
+       79,
+       571,
+       79
+      ],
+      "strict": [
+       593,
+       593,
+       321,
+       86,
+       593,
+       86
+      ],
+      "empty": 0,
+      "reads": 6
+     },
+     "tess": {
+      "edits": [
+       318,
+       318,
+       318,
+       318,
+       318,
+       318
+      ],
+      "strict": [
+       331,
+       331,
+       331,
+       331,
+       331,
+       331
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       0,
+       0
+      ],
+      "strict": [
+       6,
+       6,
+       6,
+       6,
+       5,
+       5
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-introduction-0": {
+    "png": "4526a8c722f4dd51d1f4ad769d23fcc90f7d587c6955883bbf5aa426e892133f",
+    "chars": 281,
+    "engines": {
+     "windows": {
+      "edits": [
+       270,
+       270,
+       83,
+       2,
+       270,
+       2
+      ],
+      "strict": [
+       277,
+       277,
+       85,
+       2,
+       277,
+       2
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       117,
+       117,
+       96,
+       96,
+       117,
+       96
+      ],
+      "strict": [
+       123,
+       123,
+       101,
+       101,
+       123,
+       101
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "paddle": {
+      "edits": [
+       89,
+       89,
+       2,
+       2,
+       89,
+       2
+      ],
+      "strict": [
+       90,
+       90,
+       2,
+       2,
+       90,
+       2
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "prose-tutorial-modules-0": {
+    "png": "e39e7035e62ff08257ea03af3520f837fa41e544950bbbf8191effded9c73185",
+    "chars": 349,
+    "engines": {
+     "windows": {
+      "edits": [
+       344,
+       344,
+       104,
+       26,
+       344,
+       26
+      ],
+      "strict": [
+       363,
+       363,
+       119,
+       38,
+       363,
+       38
+      ],
+      "empty": 0,
+      "reads": 5
+     },
+     "tess": {
+      "edits": [
+       183,
+       183,
+       107,
+       107,
+       183,
+       107
+      ],
+      "strict": [
+       197,
+       197,
+       121,
+       121,
+       197,
+       121
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "paddle": {
+      "edits": [
+       78,
+       78,
+       2,
+       2,
+       78,
+       2
+      ],
+      "strict": [
+       89,
+       89,
+       10,
+       10,
+       89,
+       10
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "prose-tutorial-stdlib-0": {
+    "png": "e7a4c8180643cf41f901b823021e2a0eda9ed8aaad3e0080b75fc8f05a4cc712",
+    "chars": 306,
+    "engines": {
+     "windows": {
+      "edits": [
+       285,
+       285,
+       77,
+       3,
+       285,
+       3
+      ],
+      "strict": [
+       292,
+       292,
+       81,
+       5,
+       292,
+       5
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       201,
+       201,
+       201,
+       201,
+       201,
+       201
+      ],
+      "strict": [
+       211,
+       211,
+       211,
+       211,
+       211,
+       211
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-stdlib2-0": {
+    "png": "887b059d27eb73073e731344fbbdfcfbe42b7d2f56eccb98839d58504b73ef62",
+    "chars": 362,
+    "engines": {
+     "windows": {
+      "edits": [
+       357,
+       357,
+       85,
+       2,
+       357,
+       2
+      ],
+      "strict": [
+       365,
+       365,
+       86,
+       2,
+       365,
+       2
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       169,
+       169,
+       169,
+       169,
+       169,
+       169
+      ],
+      "strict": [
+       173,
+       173,
+       173,
+       173,
+       173,
+       173
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "strict": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-venv-0": {
+    "png": "1631acfbcd5ffdfc8c16357c7ade7d8feef9a65325eb1a59e503b1c38eaa8066",
+    "chars": 325,
+    "engines": {
+     "windows": {
+      "edits": [
+       322,
+       322,
+       95,
+       0,
+       322,
+       0
+      ],
+      "strict": [
+       330,
+       330,
+       97,
+       1,
+       330,
+       1
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       181,
+       181,
+       181,
+       181,
+       181,
+       181
+      ],
+      "strict": [
+       190,
+       190,
+       190,
+       190,
+       190,
+       190
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       192,
+       192,
+       0,
+       0,
+       192,
+       0
+      ],
+      "strict": [
+       196,
+       196,
+       1,
+       1,
+       196,
+       1
+      ],
+      "empty": 0,
+      "reads": 2
+     }
+    }
+   },
+   "prose-tutorial-whatnow-0": {
+    "png": "1fbc7e2ce1631808fe61eebdbd61dcd2b104eac292f0737fed25b431c1503587",
+    "chars": 372,
+    "engines": {
+     "windows": {
+      "edits": [
+       349,
+       349,
+       151,
+       2,
+       349,
+       2
+      ],
+      "strict": [
+       365,
+       365,
+       161,
+       6,
+       365,
+       6
+      ],
+      "empty": 0,
+      "reads": 5
+     },
+     "tess": {
+      "edits": [
+       244,
+       244,
+       215,
+       215,
+       244,
+       215
+      ],
+      "strict": [
+       256,
+       256,
+       226,
+       226,
+       256,
+       226
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "paddle": {
+      "edits": [
+       118,
+       118,
+       4,
+       4,
+       118,
+       4
+      ],
+      "strict": [
+       126,
+       126,
+       9,
+       9,
+       126,
+       9
+      ],
+      "empty": 0,
+      "reads": 2
+     }
+    }
+   },
+   "prose-howto-annotations-0": {
+    "png": "851e6e633ce32167952547574e8122f063c22b7e6f22d3e80e7771d75bfd2b12",
+    "chars": 267,
+    "engines": {
+     "windows": {
+      "edits": [
+       253,
+       253,
+       81,
+       1,
+       253,
+       1
+      ],
+      "strict": [
+       287,
+       287,
+       95,
+       10,
+       287,
+       10
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       114,
+       114,
+       114,
+       114,
+       114,
+       114
+      ],
+      "strict": [
+       137,
+       137,
+       137,
+       137,
+       137,
+       137
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       11,
+       11,
+       11,
+       11,
+       11,
+       11
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-argparse-0": {
+    "png": "0fdfabb506a00e2cc742eddbb40e0d69efea282176780044b368299b6f36b112",
+    "chars": 258,
+    "engines": {
+     "windows": {
+      "edits": [
+       258,
+       258,
+       24,
+       0,
+       258,
+       0
+      ],
+      "strict": [
+       271,
+       271,
+       25,
+       0,
+       271,
+       0
+      ],
+      "empty": 1,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       83,
+       83,
+       83,
+       83,
+       83,
+       83
+      ],
+      "strict": [
+       93,
+       93,
+       93,
+       93,
+       93,
+       93
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       81,
+       81,
+       0,
+       0,
+       81,
+       0
+      ],
+      "strict": [
+       82,
+       82,
+       0,
+       0,
+       82,
+       0
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "prose-howto-descriptor-0": {
+    "png": "6100f497ae1b5f2f397b98e396651a4e4516b4657e213804e6b9b248c8ed53cb",
+    "chars": 299,
+    "engines": {
+     "windows": {
+      "edits": [
+       291,
+       291,
+       85,
+       0,
+       291,
+       0
+      ],
+      "strict": [
+       301,
+       301,
+       90,
+       3,
+       301,
+       3
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       180,
+       180,
+       180,
+       180,
+       179,
+       179
+      ],
+      "strict": [
+       193,
+       193,
+       193,
+       193,
+       192,
+       192
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       91,
+       91,
+       0,
+       0,
+       91,
+       0
+      ],
+      "strict": [
+       95,
+       95,
+       3,
+       3,
+       95,
+       3
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "prose-howto-enum-0": {
+    "png": "c3a773f397f7d56671333b2596c0161ddcd9c3368c041faa5b28af9be092d38f",
+    "chars": 429,
+    "engines": {
+     "windows": {
+      "edits": [
+       419,
+       419,
+       150,
+       5,
+       419,
+       5
+      ],
+      "strict": [
+       440,
+       440,
+       163,
+       5,
+       440,
+       5
+      ],
+      "empty": 0,
+      "reads": 5
+     },
+     "tess": {
+      "edits": [
+       244,
+       244,
+       244,
+       244,
+       244,
+       244
+      ],
+      "strict": [
+       260,
+       260,
+       260,
+       260,
+       260,
+       260
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       298,
+       298,
+       45,
+       5,
+       298,
+       5
+      ],
+      "strict": [
+       309,
+       309,
+       48,
+       5,
+       309,
+       5
+      ],
+      "empty": 0,
+      "reads": 4
+     }
+    }
+   },
+   "prose-howto-free-threading-python-0": {
+    "png": "99a6d2a5556cd56f52f6f0aad7b2b78ee24e25eb25e4546cdd3a063fabfcacbe",
+    "chars": 431,
+    "engines": {
+     "windows": {
+      "edits": [
+       408,
+       408,
+       170,
+       5,
+       408,
+       5
+      ],
+      "strict": [
+       420,
+       420,
+       174,
+       5,
+       420,
+       5
+      ],
+      "empty": 0,
+      "reads": 5
+     },
+     "tess": {
+      "edits": [
+       191,
+       191,
+       191,
+       191,
+       191,
+       191
+      ],
+      "strict": [
+       201,
+       201,
+       201,
+       201,
+       201,
+       201
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       125,
+       125,
+       14,
+       14,
+       125,
+       14
+      ],
+      "strict": [
+       132,
+       132,
+       15,
+       15,
+       132,
+       15
+      ],
+      "empty": 0,
+      "reads": 3
+     }
+    }
+   },
+   "prose-howto-functional-0": {
+    "png": "2cde2d8a013b92027e2a423a105c2d6eeafd11a15189eb80b09fce05e0137891",
+    "chars": 373,
+    "engines": {
+     "windows": {
+      "edits": [
+       362,
+       362,
+       91,
+       3,
+       362,
+       3
+      ],
+      "strict": [
+       372,
+       372,
+       94,
+       4,
+       372,
+       4
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       177,
+       177,
+       177,
+       177,
+       177,
+       177
+      ],
+      "strict": [
+       184,
+       184,
+       184,
+       184,
+       184,
+       184
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-ipaddress-0": {
+    "png": "68b8451dd3b624b746ffcc0551828a8c546c11c84625dcbaed7faa41644c99f9",
+    "chars": 278,
+    "engines": {
+     "windows": {
+      "edits": [
+       267,
+       267,
+       162,
+       162,
+       267,
+       162
+      ],
+      "strict": [
+       277,
+       277,
+       167,
+       167,
+       277,
+       167
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       155,
+       155,
+       142,
+       142,
+       155,
+       142
+      ],
+      "strict": [
+       164,
+       164,
+       150,
+       150,
+       164,
+       150
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "paddle": {
+      "edits": [
+       83,
+       83,
+       0,
+       0,
+       83,
+       0
+      ],
+      "strict": [
+       88,
+       88,
+       0,
+       0,
+       88,
+       0
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "prose-howto-isolating-extensions-0": {
+    "png": "c6d147048c87d0fb4f7ac92a133ee5d78c772a052b3bd8a0d2ce1171f65eb3a1",
+    "chars": 276,
+    "engines": {
+     "windows": {
+      "edits": [
+       267,
+       267,
+       88,
+       0,
+       267,
+       0
+      ],
+      "strict": [
+       277,
+       277,
+       91,
+       1,
+       277,
+       1
+      ],
+      "empty": 0,
+      "reads": 4
+     },
+     "tess": {
+      "edits": [
+       141,
+       141,
+       141,
+       141,
+       141,
+       141
+      ],
+      "strict": [
+       150,
+       150,
+       150,
+       150,
+       150,
+       150
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       94,
+       94,
+       0,
+       0,
+       94,
+       0
+      ],
+      "strict": [
+       96,
+       96,
+       0,
+       0,
+       96,
+       0
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   }
+  },
+  "code-small": {
+   "code-tutorial-classes-0": {
+    "png": "72938332a0203166ff7b88abad9e5fd435410a2219840bbd2640a2a4c216b397",
+    "chars": 270,
+    "engines": {
+     "windows": {
+      "edits": [
+       248,
+       248,
+       162,
+       115,
+       248,
+       115
+      ],
+      "strict": [
+       313,
+       313,
+       208,
+       153,
+       313,
+       153
+      ],
+      "empty": 0,
+      "reads": 6
+     },
+     "tess": {
+      "edits": [
+       172,
+       172,
+       172,
+       172,
+       172,
+       172
+      ],
+      "strict": [
+       229,
+       229,
+       229,
+       229,
+       229,
+       229
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       67,
+       23,
+       15,
+       15,
+       23,
+       15
+      ],
+      "strict": [
+       89,
+       30,
+       20,
+       20,
+       30,
+       20
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "code-tutorial-controlflow-0": {
+    "png": "828746829f32bdf322c4ceb6f71b42108715abb37d479ca0ebdd8d8ccfdb3f6b",
+    "chars": 238,
+    "engines": {
+     "windows": {
+      "edits": [
+       238,
+       238,
+       149,
+       78,
+       238,
+       78
+      ],
+      "strict": [
+       301,
+       301,
+       184,
+       107,
+       301,
+       107
+      ],
+      "empty": 1,
+      "reads": 6
+     },
+     "tess": {
+      "edits": [
+       165,
+       165,
+       148,
+       148,
+       165,
+       148
+      ],
+      "strict": [
+       231,
+       231,
+       211,
+       211,
+       231,
+       211
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "paddle": {
+      "edits": [
+       67,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "strict": [
+       90,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-tutorial-errors-0": {
+    "png": "d7338729af80acb6a81fbcb66981f685fc077ad554691e3c9d5786e4d874dc54",
+    "chars": 102,
+    "engines": {
+     "windows": {
+      "edits": [
+       92,
+       92,
+       66,
+       66,
+       92,
+       66
+      ],
+      "strict": [
+       124,
+       124,
+       89,
+       89,
+       124,
+       89
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       61,
+       61,
+       61,
+       61,
+       61,
+       61
+      ],
+      "strict": [
+       86,
+       86,
+       86,
+       86,
+       86,
+       86
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "paddle": {
+      "edits": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-tutorial-modules-0": {
+    "png": "8d993b0467456d402a7a0adcaedcd626da4fa9a8a8abf99c58fba1da9ceb8fe2",
+    "chars": 165,
+    "engines": {
+     "windows": {
+      "edits": [
+       165,
+       165,
+       96,
+       96,
+       165,
+       96
+      ],
+      "strict": [
+       218,
+       218,
+       139,
+       139,
+       218,
+       139
+      ],
+      "empty": 1,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       156,
+       156,
+       123,
+       123,
+       156,
+       123
+      ],
+      "strict": [
+       210,
+       210,
+       173,
+       173,
+       210,
+       173
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "paddle": {
+      "edits": [
+       52,
+       52,
+       4,
+       4,
+       52,
+       4
+      ],
+      "strict": [
+       74,
+       70,
+       13,
+       13,
+       70,
+       13
+      ],
+      "empty": 0,
+      "reads": 2
+     }
+    }
+   },
+   "code-tutorial-stdlib-0": {
+    "png": "d5b8279217239ab26d3af7bfb32f45dfd73fe649b7c201001ec8fee30c914675",
+    "chars": 279,
+    "engines": {
+     "windows": {
+      "edits": [
+       265,
+       265,
+       161,
+       119,
+       265,
+       119
+      ],
+      "strict": [
+       316,
+       316,
+       194,
+       144,
+       316,
+       144
+      ],
+      "empty": 0,
+      "reads": 6
+     },
+     "tess": {
+      "edits": [
+       161,
+       161,
+       161,
+       161,
+       161,
+       161
+      ],
+      "strict": [
+       208,
+       208,
+       208,
+       208,
+       208,
+       208
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "strict": [
+       11,
+       11,
+       11,
+       11,
+       11,
+       11
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-tutorial-stdlib2-0": {
+    "png": "3717a479fca503f005afe82ba28799c784499fdc113abb4c909b479a7e8bbf48",
+    "chars": 347,
+    "engines": {
+     "windows": {
+      "edits": [
+       343,
+       343,
+       229,
+       131,
+       343,
+       131
+      ],
+      "strict": [
+       413,
+       413,
+       281,
+       164,
+       413,
+       164
+      ],
+      "empty": 0,
+      "reads": 6
+     },
+     "tess": {
+      "edits": [
+       267,
+       267,
+       225,
+       225,
+       267,
+       225
+      ],
+      "strict": [
+       343,
+       343,
+       292,
+       292,
+       343,
+       292
+      ],
+      "empty": 0,
+      "reads": 2
+     },
+     "paddle": {
+      "edits": [
+       141,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "strict": [
+       194,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "empty": 0,
+      "reads": 1
+     }
+    }
+   },
+   "code-howto-annotations-0": {
+    "png": "f0fd5142aff74fcc1f30d14dc0fe4274c8280ceb71cc2bca0b42d1f4573b138c",
+    "chars": 64,
+    "engines": {
+     "windows": {
+      "edits": [
+       59,
+       59,
+       20,
+       20,
+       59,
+       20
+      ],
+      "strict": [
+       76,
+       76,
+       30,
+       30,
+       76,
+       30
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       43,
+       43,
+       22,
+       22,
+       43,
+       22
+      ],
+      "strict": [
+       56,
+       56,
+       31,
+       31,
+       56,
+       31
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-howto-descriptor-0": {
+    "png": "8205fa8f7432471a38bf67e819a6fdc345c0e45dbc180025ea6dc95f812ae02f",
+    "chars": 187,
+    "engines": {
+     "windows": {
+      "edits": [
+       187,
+       187,
+       90,
+       30,
+       187,
+       30
+      ],
+      "strict": [
+       220,
+       220,
+       113,
+       38,
+       220,
+       38
+      ],
+      "empty": 1,
+      "reads": 6
+     },
+     "tess": {
+      "edits": [
+       105,
+       105,
+       105,
+       105,
+       105,
+       105
+      ],
+      "strict": [
+       134,
+       134,
+       134,
+       134,
+       134,
+       134
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       11,
+       11,
+       11,
+       11,
+       11,
+       11
+      ],
+      "empty": 0,
+      "reads": 2
+     }
+    }
+   },
+   "code-howto-functional-0": {
+    "png": "6358ca48545aafeb48cd9f75f3b8c61480ac9dba668ebdc5fa86d8e6d29be576",
+    "chars": 34,
+    "engines": {
+     "windows": {
+      "edits": [
+       34,
+       34,
+       6,
+       6,
+       34,
+       6
+      ],
+      "strict": [
+       42,
+       42,
+       11,
+       11,
+       42,
+       11
+      ],
+      "empty": 1,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       18,
+       18,
+       10,
+       10,
+       18,
+       10
+      ],
+      "strict": [
+       22,
+       22,
+       14,
+       14,
+       22,
+       14
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-howto-isolating-extensions-0": {
+    "png": "99fccec657199df1f51fca6c9d32594850ca3b6a0d96eb121544e4efcb768ef8",
+    "chars": 93,
+    "engines": {
+     "windows": {
+      "edits": [
+       88,
+       88,
+       32,
+       12,
+       88,
+       12
+      ],
+      "strict": [
+       109,
+       109,
+       40,
+       19,
+       109,
+       19
+      ],
+      "empty": 0,
+      "reads": 6
+     },
+     "tess": {
+      "edits": [
+       73,
+       73,
+       64,
+       64,
+       73,
+       64
+      ],
+      "strict": [
+       96,
+       96,
+       86,
+       86,
+       96,
+       86
+      ],
+      "empty": 0,
+      "reads": 2
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "code-howto-logging-cookbook-0": {
+    "png": "5d79c0319f66eba5ee801897b39db66757c2d8a4a17138ad054be38c286b6dfd",
+    "chars": 343,
+    "engines": {
+     "windows": {
+      "edits": [
+       340,
+       340,
+       187,
+       109,
+       340,
+       109
+      ],
+      "strict": [
+       405,
+       405,
+       231,
+       141,
+       405,
+       141
+      ],
+      "empty": 0,
+      "reads": 6
+     },
+     "tess": {
+      "edits": [
+       171,
+       171,
+       171,
+       171,
+       171,
+       171
+      ],
+      "strict": [
+       236,
+       236,
+       236,
+       236,
+       236,
+       236
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "paddle": {
+      "edits": [
+       115,
+       60,
+       5,
+       5,
+       60,
+       5
+      ],
+      "strict": [
+       156,
+       85,
+       21,
+       21,
+       85,
+       21
+      ],
+      "empty": 0,
+      "reads": 3
+     }
+    }
+   },
+   "code-howto-unicode-0": {
+    "png": "a281ba7bd84aa51161d2c37e0d5864db0c3dffe24a9cf5d8db1922c19abaffe5",
+    "chars": 186,
+    "engines": {
+     "windows": {
+      "edits": [
+       183,
+       183,
+       95,
+       42,
+       183,
+       42
+      ],
+      "strict": [
+       231,
+       231,
+       119,
+       58,
+       231,
+       58
+      ],
+      "empty": 0,
+      "reads": 6
+     },
+     "tess": {
+      "edits": [
+       137,
+       137,
+       137,
+       137,
+       137,
+       137
+      ],
+      "strict": [
+       180,
+       180,
+       180,
+       180,
+       180,
+       180
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       56,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "strict": [
+       69,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   }
+  },
+  "prose-resized": {
+   "prose-tutorial-classes-0": {
+    "png": "96fc35ea0a150b9fa0a25f6047c0134783962f8134b4aa82b825db7e3837ed59",
+    "chars": 303,
+    "engines": {
+     "windows": {
+      "edits": [
+       116,
+       116,
+       59,
+       59,
+       116,
+       59
+      ],
+      "strict": [
+       134,
+       134,
+       72,
+       72,
+       134,
+       72
+      ],
+      "empty": 0,
+      "reads": 2
+     },
+     "tess": {
+      "edits": [
+       14,
+       14,
+       14,
+       14,
+       14,
+       14
+      ],
+      "strict": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-controlflow-0": {
+    "png": "732251bfb80c346648088cafbafffa8675f38cea76f6bf1ad8a8186ea05cceba",
+    "chars": 306,
+    "engines": {
+     "windows": {
+      "edits": [
+       79,
+       79,
+       66,
+       66,
+       79,
+       66
+      ],
+      "strict": [
+       91,
+       91,
+       76,
+       76,
+       91,
+       76
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "tess": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "strict": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-datastructures-0": {
+    "png": "6aa04fc55b2a7645c9b9e8e53d6ab6ffe6e90fd871a7d5aa0949be2180e26680",
+    "chars": 345,
+    "engines": {
+     "windows": {
+      "edits": [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100
+      ],
+      "strict": [
+       108,
+       108,
+       108,
+       108,
+       108,
+       108
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-errors-0": {
+    "png": "06f56728e9a5376058cda9c5a55997d613e7361430d48d22ee3cf8c487459f62",
+    "chars": 285,
+    "engines": {
+     "windows": {
+      "edits": [
+       90,
+       90,
+       90,
+       90,
+       90,
+       90
+      ],
+      "strict": [
+       92,
+       92,
+       92,
+       92,
+       92,
+       92
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       7,
+       7,
+       7,
+       7,
+       6,
+       6
+      ],
+      "strict": [
+       9,
+       9,
+       9,
+       9,
+       8,
+       8
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "strict": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-inputoutput-0": {
+    "png": "4ec59839b3e07351f32e6824ee0e2dc2ca7981bbee38fa2b148948bf9c595479",
+    "chars": 421,
+    "engines": {
+     "windows": {
+      "edits": [
+       133,
+       133,
+       133,
+       133,
+       133,
+       133
+      ],
+      "strict": [
+       153,
+       153,
+       153,
+       153,
+       153,
+       153
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       12,
+       12,
+       12,
+       12,
+       12,
+       12
+      ],
+      "strict": [
+       16,
+       16,
+       16,
+       16,
+       16,
+       16
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-interactive-0": {
+    "png": "8aaf17303bd5ea033b3e97272549b820d68bcafbe08d8a7b5fe40ddcdc62df4c",
+    "chars": 586,
+    "engines": {
+     "windows": {
+      "edits": [
+       183,
+       183,
+       152,
+       152,
+       183,
+       152
+      ],
+      "strict": [
+       202,
+       202,
+       166,
+       166,
+       202,
+       166
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "tess": {
+      "edits": [
+       8,
+       8,
+       8,
+       8,
+       7,
+       7
+      ],
+      "strict": [
+       16,
+       16,
+       16,
+       16,
+       15,
+       15
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-introduction-0": {
+    "png": "a920a7f1c06e07ec3eafc1107ae1be5c44cb45db8e94bd7664e7816caaeba8e7",
+    "chars": 281,
+    "engines": {
+     "windows": {
+      "edits": [
+       94,
+       94,
+       94,
+       94,
+       94,
+       94
+      ],
+      "strict": [
+       101,
+       101,
+       101,
+       101,
+       101,
+       101
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-modules-0": {
+    "png": "c9cf1e2d207a88d57cf78056371eb337a148a2c3aa7556839a6792ab90865f42",
+    "chars": 349,
+    "engines": {
+     "windows": {
+      "edits": [
+       111,
+       111,
+       99,
+       99,
+       111,
+       99
+      ],
+      "strict": [
+       130,
+       130,
+       117,
+       117,
+       130,
+       117
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "tess": {
+      "edits": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "strict": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       9,
+       9,
+       9,
+       9,
+       9,
+       9
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-stdlib-0": {
+    "png": "1496fdcc784086bff007f4a2d976ff4f8e9680d5e1c73193a914caf0a2c08748",
+    "chars": 306,
+    "engines": {
+     "windows": {
+      "edits": [
+       115,
+       115,
+       115,
+       115,
+       115,
+       115
+      ],
+      "strict": [
+       121,
+       121,
+       121,
+       121,
+       121,
+       121
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "tess": {
+      "edits": [
+       9,
+       9,
+       9,
+       9,
+       9,
+       9
+      ],
+      "strict": [
+       9,
+       9,
+       9,
+       9,
+       9,
+       9
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "strict": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-stdlib2-0": {
+    "png": "6d53fcf8d8fb0cf233652313d7debb1c9134e02a5ac7d8822e227159e206d580",
+    "chars": 362,
+    "engines": {
+     "windows": {
+      "edits": [
+       81,
+       81,
+       81,
+       81,
+       81,
+       81
+      ],
+      "strict": [
+       92,
+       92,
+       92,
+       92,
+       92,
+       92
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-venv-0": {
+    "png": "ee3d98097c0f1c7e111be3bc477f3804edcbf926dd9cca23d9b3e764f7bf239d",
+    "chars": 325,
+    "engines": {
+     "windows": {
+      "edits": [
+       105,
+       105,
+       105,
+       105,
+       105,
+       105
+      ],
+      "strict": [
+       107,
+       107,
+       107,
+       107,
+       107,
+       107
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "strict": [
+       7,
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-tutorial-whatnow-0": {
+    "png": "7b69af9e128a24facff6243735f7cba3149672ac0b2b72e067214bfe6c55717b",
+    "chars": 372,
+    "engines": {
+     "windows": {
+      "edits": [
+       147,
+       147,
+       56,
+       56,
+       147,
+       56
+      ],
+      "strict": [
+       158,
+       158,
+       62,
+       62,
+       158,
+       62
+      ],
+      "empty": 0,
+      "reads": 3
+     },
+     "tess": {
+      "edits": [
+       9,
+       9,
+       9,
+       9,
+       9,
+       9
+      ],
+      "strict": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-annotations-0": {
+    "png": "9fc338d6a78ecbc0c01d936fec224b513735404d4f7f0ed24db68ea5066fd359",
+    "chars": 267,
+    "engines": {
+     "windows": {
+      "edits": [
+       83,
+       83,
+       47,
+       47,
+       83,
+       47
+      ],
+      "strict": [
+       108,
+       108,
+       60,
+       60,
+       108,
+       60
+      ],
+      "empty": 0,
+      "reads": 2
+     },
+     "tess": {
+      "edits": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "strict": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       7,
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-argparse-0": {
+    "png": "c0589d1fb5e483acfa76d2d4dd9f7b6bb00f7b071324450b4a9ca55e849806e6",
+    "chars": 258,
+    "engines": {
+     "windows": {
+      "edits": [
+       66,
+       66,
+       54,
+       54,
+       66,
+       54
+      ],
+      "strict": [
+       76,
+       76,
+       64,
+       64,
+       76,
+       64
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "tess": {
+      "edits": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "strict": [
+       8,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-descriptor-0": {
+    "png": "7115f22a78c08e10454583ae7fb3d7cd74013c0966f129c21b9d7fb8d9d311ef",
+    "chars": 299,
+    "engines": {
+     "windows": {
+      "edits": [
+       81,
+       81,
+       81,
+       81,
+       81,
+       81
+      ],
+      "strict": [
+       90,
+       90,
+       90,
+       90,
+       90,
+       90
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       7,
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-enum-0": {
+    "png": "54c2f5564cfabc3daf2117dd82f503a1a2af025d9496847f409f84f408b6ce78",
+    "chars": 429,
+    "engines": {
+     "windows": {
+      "edits": [
+       105,
+       105,
+       105,
+       105,
+       105,
+       105
+      ],
+      "strict": [
+       117,
+       117,
+       117,
+       117,
+       117,
+       117
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "strict": [
+       7,
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-free-threading-python-0": {
+    "png": "44cb360f77100409256db7bffd8e9d38f57d5806340040b3a947b76cea1ede0d",
+    "chars": 431,
+    "engines": {
+     "windows": {
+      "edits": [
+       123,
+       123,
+       123,
+       123,
+       123,
+       123
+      ],
+      "strict": [
+       135,
+       135,
+       135,
+       135,
+       135,
+       135
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       8,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "strict": [
+       12,
+       12,
+       12,
+       12,
+       12,
+       12
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "strict": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-functional-0": {
+    "png": "46926406b3792610477a1c378ba484c1b881c764a951a22145065e1b6d929621",
+    "chars": 373,
+    "engines": {
+     "windows": {
+      "edits": [
+       82,
+       82,
+       82,
+       82,
+       82,
+       82
+      ],
+      "strict": [
+       92,
+       92,
+       92,
+       92,
+       92,
+       92
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "strict": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "strict": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-ipaddress-0": {
+    "png": "51d85b0a5f27d8ac9be82aaa3be631a3c7a3a7a4da83b4033c21beba00d014ba",
+    "chars": 278,
+    "engines": {
+     "windows": {
+      "edits": [
+       86,
+       86,
+       86,
+       86,
+       86,
+       86
+      ],
+      "strict": [
+       94,
+       94,
+       94,
+       94,
+       94,
+       94
+      ],
+      "empty": 0,
+      "reads": 1
+     },
+     "tess": {
+      "edits": [
+       5,
+       5,
+       5,
+       5,
+       4,
+       4
+      ],
+      "strict": [
+       5,
+       5,
+       5,
+       5,
+       4,
+       4
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   },
+   "prose-howto-isolating-extensions-0": {
+    "png": "6222065461729c09d3881de6b72da782117e5e0e4bb167d37a29a145e06c28ea",
+    "chars": 276,
+    "engines": {
+     "windows": {
+      "edits": [
+       74,
+       74,
+       74,
+       74,
+       74,
+       74
+      ],
+      "strict": [
+       85,
+       85,
+       85,
+       85,
+       85,
+       85
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "tess": {
+      "edits": [
+       3,
+       2,
+       3,
+       2,
+       1,
+       1
+      ],
+      "strict": [
+       4,
+       3,
+       4,
+       3,
+       2,
+       2
+      ],
+      "empty": 0,
+      "reads": 0
+     },
+     "paddle": {
+      "edits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "strict": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "empty": 0,
+      "reads": 0
+     }
+    }
+   }
+  }
+ }
+}

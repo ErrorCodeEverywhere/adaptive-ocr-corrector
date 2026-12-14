@@ -1,12 +1,14 @@
 """Read-only previews for horizontal pages. No dictionaries or reference text required."""
 from bisect import bisect_right
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from statistics import median
 from math import isfinite
 from difflib import SequenceMatcher
 import keyword
 import re
 
+from .english import review_english, retry_safe
+from .syntax import review_python
 from .layout import (OCRLine, RetryDecision, _box, _center, _height, _intersects,
                      _rows, _requests, _accept, _score)
 
@@ -26,6 +28,7 @@ class PageResult:
     cells: tuple
     decisions: tuple
     flags: tuple
+    analysis: object = None
 
 
 def _gaps(lines, h):
@@ -55,7 +58,7 @@ def _anchors(rows, lines, h):
     return tuple(max(1, int(x-.5*h)) for x in starts[1:])
 
 
-def _detect(lines, rows, requested, cuts):
+def _detect(lines, rows, requested, cuts, english):
     if not lines:
         return ("text" if requested == "auto" else requested), cuts
     h = median(_height(i.box) for i in lines)
@@ -76,7 +79,12 @@ def _detect(lines, rows, requested, cuts):
         if all(len(part) >= 3 and median(len(x.text) for x in part) >= 18
                and median(x.box[2]-x.box[0] for x in part) >= 7*h for part in parts):
             return "columns", gaps
-    if sum(bool(_PY.search(r[2].strip())) for r in rows) >= 2:
+    header = any(re.match(r"^(?:async +def|def|class) +[A-Za-z_]\w*(?:\(.*\))?\s*:$", r[2].strip())
+                 for r in rows)
+    loop = any(re.match(r"^(?:with |for .+ in ).*:$", r[2].strip()) and
+               i+1 < len(rows) and rows[i+1][0][0]-r[0][0] >= h
+               and re.search(r"\w+\s*\(", rows[i+1][2]) for i,r in enumerate(rows))
+    if (english and (header or loop)) or sum(bool(_PY.search(r[2].strip())) for r in rows) >= 2:
         return "code", ()
     if len(rows) >= 3 and (anchors or gaps) and sum(len(r[1]) >= 2 for r in rows) >= .60*len(rows):
         return "table", cuts or anchors or gaps
@@ -186,17 +194,22 @@ def _proposals(lines, rows, bands, protected, mode):
 
 
 def review_page(lines, *, kind="auto", dividers=(), bands=(), retry=None, mode="auto",
-                max_retries=3, protected_boxes=(), character_width=None):
+                max_retries=None, protected_boxes=(), character_width=None, english=True):
     """One horizontal page. Use explicit kind and cuts for ambiguous layouts.
 
     mode='gaps' skips low-score repeats, 'auto' includes short-height Han
     lines, 'full' also checks other weak lines. 'off' never calls the reader.
     """
+    if type(english) is not bool:
+        raise ValueError("english must be boolean")
     lines = tuple(lines)
     if kind not in _KINDS or mode not in ("off", "gaps", "auto", "full", "recover"):
         raise ValueError("Invalid page kind or retry mode")
     if any(not isinstance(x, OCRLine) for x in lines):
         raise ValueError("Expected OCRLine objects")
+    adaptive = max_retries is None and english and mode == "auto"
+    if max_retries is None:
+        max_retries = 3
     if type(max_retries) is not int or max_retries < 0 or (retry is not None and not callable(retry)):
         raise ValueError("Invalid retry budget or reader")
     if character_width is not None and (type(character_width) not in (int, float)
@@ -215,7 +228,7 @@ def review_page(lines, *, kind="auto", dividers=(), bands=(), retry=None, mode="
     raw = "\n".join(x.text for x in lines)
     rows = list(_rows(lines))
     flags = []
-    selected, cuts = _detect(lines, rows, kind, cuts)
+    selected, cuts = _detect(lines, rows, kind, cuts, english)
     cells = ()
     decisions = []
     if selected in ("columns", "table"):
@@ -248,7 +261,7 @@ def review_page(lines, *, kind="auto", dividers=(), bands=(), retry=None, mode="
         order = [row[1] for row in rows]
         ordered = "\n".join(r[2] for r in rows)
         entries = [(r[0], r[2]) for r in rows]
-        used = weak = 0
+        used = weak = strong = 0
         for _, _, _, index, request in _proposals(lines, rows, bands, protected, mode):
             if request.reason == "weak":
                 auto = (selected == "text" and len(_HAN.findall(request.original)) >= 4
@@ -256,6 +269,14 @@ def review_page(lines, *, kind="auto", dividers=(), bands=(), retry=None, mode="
                 if mode != "full" and not (mode in ("auto", "recover") and auto):
                     decisions.append(RetryDecision(request, "review"))
                     continue
+            # Extend only an implicit budget, only for substantial gaps after
+            # two good local readings of English prose. Never spend extra
+            # calls on merely low-confidence words or on an uncertain script.
+            if (used == 3 and adaptive and strong >= 2 and selected == "text"
+                    and request.reason in ("missing", "partial") and not _HAN.search(raw)
+                    and not any(_HAN.search(d.candidate or "") for d in decisions)):
+                max_retries = 6
+                flags.append("extended-english-budget")
             if mode == "off" or retry is None or used >= max_retries:
                 decisions.append(RetryDecision(request, "review" if retry is None else "deferred"))
                 continue
@@ -270,6 +291,10 @@ def review_page(lines, *, kind="auto", dividers=(), bands=(), retry=None, mode="
                 decisions.append(RetryDecision(request, "failed"))
                 continue
             ok = _accept(request, value, score)
+            if (ok and english and selected == "text" and request.reason == "weak"
+                    and not _HAN.search(raw) and not retry_safe(request.original,value)):
+                ok = False
+                flags.append("original-word-veto-"+str(index))
             if not ok and selected == "text" and mode == "recover" and _fragment(request, value, score):
                 flags.append("verify-fragment-"+str(index))
                 ok = True
@@ -281,6 +306,9 @@ def review_page(lines, *, kind="auto", dividers=(), bands=(), retry=None, mode="
                     flags.append("partial-han-"+str(index))
             decisions.append(RetryDecision(request, "suggestion" if ok else "review", value, score))
             if ok:
+                if (score >= .93 and request.reason in ("missing","partial")
+                        and len(re.findall(r"[A-Za-z]{2,}",value)) >= 4):
+                    strong += 1
                 if index is None:
                     entries.append((request.box, applied))
                 else:
@@ -288,5 +316,27 @@ def review_page(lines, *, kind="auto", dividers=(), bands=(), retry=None, mode="
         entries.sort(key=lambda x: _center(x[0]))
         text = (_code(entries, protected, character_width, flags) if selected == "code"
                 else "\n".join(row[1] for row in entries))
+    analysis = None
+    # Source box coordinates do not map to the reordered string. If any
+    # protected region exists, skip this optional post-pass altogether.
+    if english and not protected and not _HAN.search(raw) and not _HAN.search(text):
+        if selected == "text":
+            analysis = review_english(text)
+        elif selected == "code":
+            analysis = review_python(text)
+            # Do not turn a parser hint into indentation that conflicts with
+            # visible alignment. Standalone text has no such geometry.
+            if (analysis.findings and analysis.findings[0].reason == "missing-block-indent"):
+                i = analysis.error_line - 1
+                if (not 0 < i < len(entries) or
+                        entries[i][0][0]-entries[i-1][0][0] < .35*_height(entries[i][0])):
+                    analysis = replace(analysis, text=text, status="review",
+                                       findings=(replace(analysis.findings[0],status="review"),))
+            if analysis.status == "review":
+                flags.append("check-python-syntax")
+            elif analysis.status == "suggestion":
+                flags.append("verify-python-edit")
+        if analysis is not None:
+            text = analysis.text
     return PageResult(raw, ordered, text, selected, tuple(order), cuts, cells,
-                      tuple(decisions), tuple(flags))
+                      tuple(decisions), tuple(flags), analysis)
