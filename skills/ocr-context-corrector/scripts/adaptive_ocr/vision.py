@@ -24,6 +24,7 @@ class VisionResult(ImageResult):
     engine: str = ""
     finish_reason: str = ""
     findings: tuple = ()
+    format_edits: tuple = ()
 
 
 def _choose(plan, engine):
@@ -104,21 +105,55 @@ class LocalVision:
         return _decode(payload)
 
     def read_region(self, frame, plan):
-        from .english import review_english
         plan = _choose(plan, self.engine)
         raw, finish = self._generate(_prepare(frame, plan))
-        warnings = []
-        if finish != "stop":
-            warnings.append("output-truncated" if finish == "length" else "unexpected-stop")
-        if not raw.strip():
-            warnings.append("empty-output")
-        if re.search(r"(.{8,64})\1{3,}", raw, re.DOTALL):
-            warnings.append("repeated-output")
-        text, findings = raw, ()
-        if not warnings and plan.selected.endswith("review"):
+        return _review_region(raw, finish, self.engine, plan)
+
+
+# Only a literal text wrapper emitted by the document parser. Never evaluate TeX.
+_DECORATION = re.compile(r'\\\(\\underline\{\\text\{((?:[^{}\\\r\n]|\\_){1,128})\}\}\\\)')
+_SOURCE = re.compile(r"\\|[$\x60{}]|(?i:\b(?:latex|tex|markup|literal|source code|command)\b)")
+
+
+def _plain_preview(raw):
+    """Strip a complete text decoration in prose, retaining raw offsets for review."""
+    if r"\underline" not in raw:
+        return raw, ()
+    outside = _DECORATION.sub(" ", raw)
+    if _SOURCE.search(outside) or len(re.findall(r"\b[A-Za-z]{2,}\b", outside)) < 4:
+        return raw, ()
+    edits = []
+    def replace_match(match):
+        plain = match[1].replace(r"\_", "_")
+        if (not re.fullmatch(r"[A-Za-z][A-Za-z_.]*(?:,? [A-Za-z][A-Za-z_.]*){0,3}(?:\(\))?", plain)
+                or any(c.isdigit() for c in plain)):
+            return match[0]
+        edits.append(dict(start=match.start(), end=match.end(), raw=match[0], text=plain))
+        return plain
+    text = _DECORATION.sub(replace_match, raw)
+    return text, tuple(edits)
+
+
+def _review_region(raw, finish, engine, plan):
+    from .english import review_english
+    warnings = []
+    if finish != "stop":
+        warnings.append("output-truncated" if finish == "length" else "unexpected-stop")
+    if not raw.strip():
+        warnings.append("empty-output")
+    if re.search(r"(.{8,64})\1{3,}", raw, re.DOTALL):
+        warnings.append("repeated-output")
+    text, findings, edits = raw, (), ()
+    if not warnings and plan.selected.endswith("review"):
+        if engine == "paddleocr-vl" and r"\underline" in raw:
+            text, edits = _plain_preview(raw)
+            # Findings normally point into raw text. Do not mix offsets or
+            # auto-correct markup, even when it is intentionally retained.
+            warnings.append("decoration-preview" if edits else "check-markup")
+        else:
             result = review_english(raw)
             text, findings = result.text, result.findings
-        warnings.extend(_warnings(raw))
-        return VisionResult(raw, text, plan, (), None,
-                            bool(warnings or findings or text != raw), tuple(warnings),
-                            self.engine, finish, findings)
+    warnings.extend(_warnings(raw))
+    return VisionResult(raw, text, plan, (), None,
+                        bool(warnings or findings or text != raw), tuple(warnings),
+                        engine, finish, findings, edits)

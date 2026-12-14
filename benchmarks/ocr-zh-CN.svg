@@ -13,7 +13,7 @@
 <path d="M32 96H928" stroke="#334861" fill="none"/>
 <text x="32" y="123" font-size="20" font-weight="700" text-anchor="start" fill="#f6f9ff">100%   原尺寸</text>
 <text x="928" y="123" font-size="17" font-weight="500" text-anchor="end" fill="#c0cfe0">文字约 14–16 px</text>
-<text x="32" y="157" font-size="18" font-weight="600" text-anchor="start" fill="#f6f9ff">PaddleOCR</text>
+<text x="32" y="157" font-size="18" font-weight="700" text-anchor="start" fill="#66CDFF">PaddleOCR</text>
 <text x="328.0" y="151" font-size="18" font-weight="700" text-anchor="middle" fill="#b3c6db">83.751%</text>
 <rect x="221" y="157" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="100-paddle-raw" x="221" y="157" width="179.227945" height="8" rx="2.0000" fill="#b3c6db"/>
@@ -23,7 +23,7 @@
 <text x="818.0" y="151" font-size="18" font-weight="700" text-anchor="middle" fill="#56e6c4">99.917%</text>
 <rect x="711" y="157" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="100-paddle-hybrid" x="711" y="157" width="213.822506" height="8" rx="2.0000" fill="#56e6c4"/>
-<text x="32" y="195" font-size="18" font-weight="600" text-anchor="start" fill="#f6f9ff">Windows OCR</text>
+<text x="32" y="195" font-size="18" font-weight="700" text-anchor="start" fill="#FFAA70">Windows OCR</text>
 <text x="328.0" y="189" font-size="18" font-weight="700" text-anchor="middle" fill="#b3c6db">98.200%</text>
 <rect x="221" y="195" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="100-windows-raw" x="221" y="195" width="210.148679" height="8" rx="2.0000" fill="#b3c6db"/>
@@ -33,7 +33,7 @@
 <text x="818.0" y="189" font-size="18" font-weight="700" text-anchor="middle" fill="#56e6c4">98.701%</text>
 <rect x="711" y="195" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="100-windows-hybrid" x="711" y="195" width="211.219766" height="8" rx="2.0000" fill="#56e6c4"/>
-<text x="32" y="233" font-size="18" font-weight="600" text-anchor="start" fill="#f6f9ff">Tesseract.js</text>
+<text x="32" y="233" font-size="18" font-weight="700" text-anchor="start" fill="#C5A4FF">Tesseract.js</text>
 <text x="328.0" y="227" font-size="18" font-weight="700" text-anchor="middle" fill="#b3c6db">99.704%</text>
 <rect x="221" y="233" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="100-tess-raw" x="221" y="233" width="213.366529" height="8" rx="2.0000" fill="#b3c6db"/>
@@ -46,7 +46,7 @@
 <path d="M32 256H928" stroke="#334861" fill="none"/>
 <text x="32" y="283" font-size="20" font-weight="700" text-anchor="start" fill="#f6f9ff">75%   中等尺寸</text>
 <text x="928" y="283" font-size="17" font-weight="500" text-anchor="end" fill="#c0cfe0">文字约 12 px</text>
-<text x="32" y="317" font-size="18" font-weight="600" text-anchor="start" fill="#f6f9ff">PaddleOCR</text>
+<text x="32" y="317" font-size="18" font-weight="700" text-anchor="start" fill="#66CDFF">PaddleOCR</text>
 <text x="328.0" y="311" font-size="18" font-weight="700" text-anchor="middle" fill="#b3c6db">77.834%</text>
 <rect x="221" y="317" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="75-paddle-raw" x="221" y="317" width="166.564644" height="8" rx="2.0000" fill="#b3c6db"/>
@@ -56,7 +56,7 @@
 <text x="818.0" y="311" font-size="18" font-weight="700" text-anchor="middle" fill="#56e6c4">99.828%</text>
 <rect x="711" y="317" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="75-paddle-hybrid" x="711" y="317" width="213.632770" height="8" rx="2.0000" fill="#56e6c4"/>
-<text x="32" y="355" font-size="18" font-weight="600" text-anchor="start" fill="#f6f9ff">Windows OCR</text>
+<text x="32" y="355" font-size="18" font-weight="700" text-anchor="start" fill="#FFAA70">Windows OCR</text>
 <text x="328.0" y="349" font-size="18" font-weight="700" text-anchor="middle" fill="#b3c6db">96.824%</text>
 <rect x="221" y="355" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="75-windows-raw" x="221" y="355" width="207.203192" height="8" rx="2.0000" fill="#b3c6db"/>
@@ -66,7 +66,7 @@
 <text x="818.0" y="349" font-size="18" font-weight="700" text-anchor="middle" fill="#56e6c4">97.337%</text>
 <rect x="711" y="355" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="75-windows-hybrid" x="711" y="355" width="208.300290" height="8" rx="2.0000" fill="#56e6c4"/>
-<text x="32" y="393" font-size="18" font-weight="600" text-anchor="start" fill="#f6f9ff">Tesseract.js</text>
+<text x="32" y="393" font-size="18" font-weight="700" text-anchor="start" fill="#C5A4FF">Tesseract.js</text>
 <text x="328.0" y="387" font-size="18" font-weight="700" text-anchor="middle" fill="#b3c6db">97.857%</text>
 <rect x="221" y="393" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="75-tess-raw" x="221" y="393" width="209.414220" height="8" rx="2.0000" fill="#b3c6db"/>
@@ -79,7 +79,7 @@
 <path d="M32 416H928" stroke="#334861" fill="none"/>
 <text x="32" y="443" font-size="20" font-weight="700" text-anchor="start" fill="#ffcb87">50%   小字压力测试</text>
 <text x="928" y="443" font-size="17" font-weight="500" text-anchor="end" fill="#c0cfe0">文字约 6–8 px</text>
-<text x="32" y="477" font-size="18" font-weight="600" text-anchor="start" fill="#f6f9ff">PaddleOCR</text>
+<text x="32" y="477" font-size="18" font-weight="700" text-anchor="start" fill="#66CDFF">PaddleOCR</text>
 <text x="328.0" y="471" font-size="18" font-weight="700" text-anchor="middle" fill="#b3c6db">67.780%</text>
 <rect x="221" y="477" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="50-paddle-raw" x="221" y="477" width="145.049579" height="8" rx="2.0000" fill="#b3c6db"/>
@@ -89,7 +89,7 @@
 <text x="818.0" y="471" font-size="18" font-weight="700" text-anchor="middle" fill="#56e6c4">99.625%</text>
 <rect x="711" y="477" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="50-paddle-hybrid" x="711" y="477" width="213.196685" height="8" rx="2.0000" fill="#56e6c4"/>
-<text x="32" y="515" font-size="18" font-weight="600" text-anchor="start" fill="#f6f9ff">Windows OCR</text>
+<text x="32" y="515" font-size="18" font-weight="700" text-anchor="start" fill="#FFAA70">Windows OCR</text>
 <text x="328.0" y="509" font-size="18" font-weight="700" text-anchor="middle" fill="#b3c6db">1.455%</text>
 <rect x="221" y="515" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="50-windows-raw" x="221" y="515" width="3.113801" height="8" rx="1.5569" fill="#b3c6db"/>
@@ -99,7 +99,7 @@
 <text x="818.0" y="509" font-size="18" font-weight="700" text-anchor="middle" fill="#56e6c4">95.454%</text>
 <rect x="711" y="515" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="50-windows-hybrid" x="711" y="515" width="204.271475" height="8" rx="2.0000" fill="#56e6c4"/>
-<text x="32" y="553" font-size="18" font-weight="600" text-anchor="start" fill="#f6f9ff">Tesseract.js</text>
+<text x="32" y="553" font-size="18" font-weight="700" text-anchor="start" fill="#C5A4FF">Tesseract.js</text>
 <text x="328.0" y="547" font-size="18" font-weight="700" text-anchor="middle" fill="#b3c6db">40.129%</text>
 <rect x="221" y="553" width="214" height="8" rx="2" fill="#35465e"/>
 <rect id="50-tess-raw" x="221" y="553" width="85.875116" height="8" rx="2.0000" fill="#b3c6db"/>

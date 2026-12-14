@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 937" width="516" height="937" role="img" aria-labelledby="title desc">
+<title id="title">英文 OCR · 三种复核策略</title><desc id="desc">每档 500 段。各行依次为 0.21 和 0.22 的英数正确率。 100% · Fast 99.9814% / 99.9814% · Balanced 99.9814% / 99.9814% · Accurate 99.9814% / 99.9821% · PaddleOCR-VL 98.9761% / 99.8777% 75% · Fast 99.9864% / 99.9864% · Balanced 99.9864% / 99.9864% · Accurate 99.9864% / 99.9864% · PaddleOCR-VL 99.4251% / 99.8806% 50% · Fast 99.9492% / 99.9492% · Balanced 99.9492% / 99.9499% · Accurate 99.9492% / 99.9507% · PaddleOCR-VL 99.4301% / 99.8019%</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142d46"/><stop offset="1" stop-color="#0d182b"/></linearGradient></defs>
+<rect width="516" height="937" rx="18" fill="url(#bg)"/>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="16" y="35" font-size="21" fill="#f8fbff" font-weight="700" text-anchor="start">英文 OCR · 三种复核策略</text>
+<text x="500" y="35" font-size="15" fill="#ffce89" font-weight="700" text-anchor="end">0.22.0a1 预览版</text>
+<text x="16" y="62" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="start">同一组 500 段英文 · 每档 139,858 个英数字符</text>
+<rect x="16.0" y="74" width="238.0" height="58" rx="9" fill="#203b54"/>
+<text x="27.0" y="95" font-size="15" fill="#A9ED76" font-weight="700" text-anchor="start">GLM 准确模式 · 总错误数</text>
+<text x="27.0" y="121" font-size="20" fill="#58e6c5" font-weight="700" text-anchor="start">116 → 113</text>
+<rect x="262.0" y="74" width="238.0" height="58" rx="9" fill="#203b54"/>
+<text x="273.0" y="95" font-size="15" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL · 总错误数</text>
+<text x="273.0" y="121" font-size="20" fill="#58e6c5" font-weight="700" text-anchor="start">3,033 → 615</text>
+<text x="16" y="162" font-size="16" fill="#b9d2eb" font-weight="700" text-anchor="start">方案</text>
+<text x="198.0" y="162" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">0.21</text>
+<text x="310.0" y="162" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">0.22</text>
+<text x="401" y="162" font-size="16" fill="#ffce89" font-weight="700" text-anchor="middle">全对</text>
+<text x="471" y="162" font-size="16" fill="#b9d2eb" font-weight="700" text-anchor="middle">复核</text>
+<path d="M16 173H500" stroke="#3c526c"/>
+<text x="16" y="197" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">100%  原尺寸</text>
+<text x="500" y="197" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="end">字高约 14–16 px</text>
+<text x="16" y="226" font-size="15" fill="#66CDFF" font-weight="700" text-anchor="start">Fast</text>
+<text x="198.0" y="222" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="148" y="226" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-fast-old" x="148" y="226" width="99.981410" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="222" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="260" y="226" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-fast-new" x="260" y="226" width="99.981410" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="226" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">485</text>
+<text x="471" y="226" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">0</text>
+<text x="16" y="264" font-size="15" fill="#FFAA70" font-weight="700" text-anchor="start">Balanced</text>
+<text x="198.0" y="260" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="148" y="264" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-balanced-old" x="148" y="264" width="99.981410" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="260" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="260" y="264" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-balanced-new" x="260" y="264" width="99.981410" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="264" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">485</text>
+<text x="471" y="264" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">32</text>
+<text x="16" y="302" font-size="15" fill="#C5A4FF" font-weight="700" text-anchor="start">Accurate</text>
+<text x="198.0" y="298" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="148" y="302" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-accurate-old" x="148" y="302" width="99.981410" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="298" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9821%</text>
+<rect x="260" y="302" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-accurate-new" x="260" y="302" width="99.982125" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="302" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">486</text>
+<text x="471" y="302" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">113</text>
+<text x="16" y="340" font-size="15" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL</text>
+<text x="198.0" y="336" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">98.9761%</text>
+<rect x="148" y="340" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-vl22-old" x="148" y="340" width="98.976104" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="336" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.8777%</text>
+<rect x="260" y="340" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-vl22-new" x="260" y="340" width="99.877733" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="340" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">467</text>
+<text x="471" y="340" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">61</text>
+<path d="M16 361H500" stroke="#3c526c"/>
+<text x="16" y="385" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">75%  中等尺寸</text>
+<text x="500" y="385" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="end">字高约 12 px</text>
+<text x="16" y="414" font-size="15" fill="#66CDFF" font-weight="700" text-anchor="start">Fast</text>
+<text x="198.0" y="410" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="148" y="414" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-fast-old" x="148" y="414" width="99.986415" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="410" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="260" y="414" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-fast-new" x="260" y="414" width="99.986415" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="414" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">486</text>
+<text x="471" y="414" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">0</text>
+<text x="16" y="452" font-size="15" fill="#FFAA70" font-weight="700" text-anchor="start">Balanced</text>
+<text x="198.0" y="448" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="148" y="452" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-balanced-old" x="148" y="452" width="99.986415" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="448" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="260" y="452" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-balanced-new" x="260" y="452" width="99.986415" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="452" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">486</text>
+<text x="471" y="452" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">32</text>
+<text x="16" y="490" font-size="15" fill="#C5A4FF" font-weight="700" text-anchor="start">Accurate</text>
+<text x="198.0" y="486" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="148" y="490" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-accurate-old" x="148" y="490" width="99.986415" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="486" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="260" y="490" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-accurate-new" x="260" y="490" width="99.986415" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="490" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">486</text>
+<text x="471" y="490" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">181</text>
+<text x="16" y="528" font-size="15" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL</text>
+<text x="198.0" y="524" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.4251%</text>
+<rect x="148" y="528" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-vl22-old" x="148" y="528" width="99.425131" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="524" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.8806%</text>
+<rect x="260" y="528" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-vl22-new" x="260" y="528" width="99.880593" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="528" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">464</text>
+<text x="471" y="528" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">29</text>
+<path d="M16 549H500" stroke="#3c526c"/>
+<text x="16" y="573" font-size="18" fill="#ffce89" font-weight="700" text-anchor="start">50%  小字压力测试</text>
+<text x="500" y="573" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="end">字高约 6–8 px</text>
+<text x="16" y="602" font-size="15" fill="#66CDFF" font-weight="700" text-anchor="start">Fast</text>
+<text x="198.0" y="598" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9492%</text>
+<rect x="148" y="602" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-fast-old" x="148" y="602" width="99.949234" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="598" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9492%</text>
+<rect x="260" y="602" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-fast-new" x="260" y="602" width="99.949234" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="602" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">455</text>
+<text x="471" y="602" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">0</text>
+<text x="16" y="640" font-size="15" fill="#FFAA70" font-weight="700" text-anchor="start">Balanced</text>
+<text x="198.0" y="636" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9492%</text>
+<rect x="148" y="640" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-balanced-old" x="148" y="640" width="99.949234" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="636" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9499%</text>
+<rect x="260" y="640" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-balanced-new" x="260" y="640" width="99.949949" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="640" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">456</text>
+<text x="471" y="640" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">118</text>
+<text x="16" y="678" font-size="15" fill="#C5A4FF" font-weight="700" text-anchor="start">Accurate</text>
+<text x="198.0" y="674" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9492%</text>
+<rect x="148" y="678" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-accurate-old" x="148" y="678" width="99.949234" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="674" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9507%</text>
+<rect x="260" y="678" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-accurate-new" x="260" y="678" width="99.950664" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="678" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">457</text>
+<text x="471" y="678" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">284</text>
+<text x="16" y="716" font-size="15" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL</text>
+<text x="198.0" y="712" font-size="16" fill="#c3bbff" font-weight="700" text-anchor="middle">99.4301%</text>
+<rect x="148" y="716" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-vl22-old" x="148" y="716" width="99.430136" height="6" rx="2" fill="#c3bbff"/>
+<text x="310.0" y="712" font-size="16" fill="#58e6c5" font-weight="700" text-anchor="middle">99.8019%</text>
+<rect x="260" y="716" width="100" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-vl22-new" x="260" y="716" width="99.801942" height="6" rx="2" fill="#58e6c5"/>
+<text x="401" y="716" font-size="16" fill="#ffce89" font-weight="600" text-anchor="middle">420</text>
+<text x="471" y="716" font-size="16" fill="#b9d2eb" font-weight="600" text-anchor="middle">25</text>
+<path d="M16 737H500" stroke="#3c526c"/>
+<text x="16" y="763" font-size="15" fill="#b9d2eb" font-weight="400" text-anchor="start">满格为 100%，只计英数字符，忽略大小写。</text>
+<text x="16" y="789" font-size="15" fill="#b9d2eb" font-weight="400" text-anchor="start">全对与复核列均为新版每 500 张中的图片数。</text>
+<text x="16" y="815" font-size="15" fill="#b9d2eb" font-weight="400" text-anchor="start">复核含有建议修改的图片，两列可以重叠。</text>
+<text x="16" y="841" font-size="15" fill="#b9d2eb" font-weight="400" text-anchor="start">前三行与 0.21 的 GLM 对比。</text>
+<text x="16" y="867" font-size="15" fill="#b9d2eb" font-weight="400" text-anchor="start">末行对比同一 VL 模型清理排版标记前后。</text>
+<text x="16" y="893" font-size="15" fill="#b9d2eb" font-weight="400" text-anchor="start">本图基于已保存的英文识别输出。</text>
+</g>
+</svg>

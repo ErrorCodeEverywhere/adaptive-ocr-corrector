@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/vision-en-mobile.svg">
-  <img src="benchmarks/vision-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. Lower edit totals are better. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 Total edits · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033">
+  <source media="(max-width: 600px)" srcset="benchmarks/engines-en-mobile.svg">
+  <img src="benchmarks/engines-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. Lower edit totals are better. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 Total edits · 0.20 PP-OCRv5 881 · GLM-OCR 113 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 615">
 </picture>
 
-**GLM-OCR with 2× enlargement and padding** vs PP-OCRv5 with retries in 0.20 · 881 → 116 alphanumeric edits across three scales (−86.83%).
+**GLM-OCR with Accurate checks** · Total alphanumeric errors vs GLM alone in 0.21 dropped from 116 to 113. The percentages at the top use PP-OCRv5 in 0.20 as the baseline.
 
-[Methods and strict scores](benchmarks/vision.md) · [Separate Gemini subset](benchmarks/model-study.md)
+[Routing modes](benchmarks/routing.md) · [Methods and strict scores](benchmarks/vision.md) · [Separate Gemini subset](benchmarks/model-study.md)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.21.0a1 preview** · Extract the ZIP and open the directory containing `pyproject.toml`. You can try text review immediately. To reproduce the GLM setup, install llama.cpp and the matching pair of model files. [Vision setup](skills/ocr-context-corrector/references/vision.md).
+**0.22.0a1 preview** · Extract the ZIP and open the folder containing `pyproject.toml`. Model weights are separate. [Configure the four local engines used for Accurate mode](skills/ocr-context-corrector/references/routing.md).
 
 **Codex Agent Skill** — Copy the entire `skills/ocr-context-corrector` folder into `.agents/skills/` in your project. Create the parent folders if needed. The bundled scripts need Python 3.9+ with SQLite. No separate pip install is needed. See [other installation options](#agent-skill).
 
@@ -49,7 +49,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.21.0a1 · Development preview**
+> **0.22.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -63,8 +63,36 @@ An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? 
 
 **Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
 
+## Route a local image
+
+**0.22.0a1** adds three optional policies. Fast prefers one available reader. Balanced checks small text, sensitive tokens and warnings. Accurate requests a second reading even on ordinary prose. Routing defaults to Balanced when selected. Existing single-engine commands still work.
+
+~~~sh
+adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/llama-server --model-dir ./models
+~~~
+
+This example uses local vision models only. To match the four-engine comparison, also supply a PP-OCRv5 detector and line reader. [Full setup](skills/ocr-context-corrector/references/routing.md) · [Results and limitations](benchmarks/routing.md)
+
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.22 · Routing and formatting
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/routing-en-mobile.svg">
+  <img src="benchmarks/routing-en.svg" width="100%" alt="500 passages per scale. Alphanumeric accuracy in 0.21 and 0.22. 100% · Fast 99.9814% / 99.9814% · Balanced 99.9814% / 99.9814% · Accurate 99.9814% / 99.9821% · PaddleOCR-VL 98.9761% / 99.8777% 75% · Fast 99.9864% / 99.9864% · Balanced 99.9864% / 99.9864% · Accurate 99.9864% / 99.9864% · PaddleOCR-VL 99.4251% / 99.8806% 50% · Fast 99.9492% / 99.9492% · Balanced 99.9492% / 99.9499% · Accurate 99.9492% / 99.9507% · PaddleOCR-VL 99.4301% / 99.8019%">
+</picture>
+
+[Routing and new samples](benchmarks/routing.md) · [Vision profiles](benchmarks/vision.md) · [Gemini subset](benchmarks/model-study.md)
+
+### Previous release · 0.21.0a1
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/vision-en-mobile.svg">
+  <img src="benchmarks/vision-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. Lower edit totals are better. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 Total edits · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033">
+</picture>
+
+**GLM-OCR with 2× enlargement and padding** vs PP-OCRv5 with retries in 0.20 · 881 → 116 alphanumeric edits across three scales (−86.83%).
 
 The baseline is PP-OCRv5 with automatic preprocessing and line retries in 0.20.0a1. Choose a new vision profile explicitly. This comparison changes both model and input processing. English spelling review did not further reduce the edit counts on these images.
 

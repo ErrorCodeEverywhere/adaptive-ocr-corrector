@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/vision-zh-CN-mobile.svg">
-  <img src="benchmarks/vision-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 三档字符错误总数（越少越好） · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033">
+  <source media="(max-width: 600px)" srcset="benchmarks/engines-zh-CN-mobile.svg">
+  <img src="benchmarks/engines-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 三档字符错误总数（越少越好） · 0.20 PP-OCRv5 881 · GLM-OCR 113 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 615">
 </picture>
 
-**从 0.20 的 PP-OCRv5 加重读，换到 0.21 的 GLM-OCR 加两倍放大和白边**，三档英数字符错误总数从 881 变为 116（−86.83%）。
+**GLM-OCR 准确模式** · 相比 0.21 的 GLM 单独识别，三档英数错误总数从 116 降至 113。图顶百分比以 0.20 的 PP-OCRv5 为基准。
 
-[实验方法与严格评分](benchmarks/vision.md) · [Gemini 小样本对照](benchmarks/model-study.md)
+[三种复核模式](benchmarks/routing.md) · [实验方法与严格评分](benchmarks/vision.md) · [Gemini 小样本对照](benchmarks/model-study.md)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.21.0a1 预览版** · 解压后打开含有 `pyproject.toml` 的目录。文字校对可直接试用。GLM 的图中成绩需要另行安装 llama.cpp 和两个模型文件。[视觉模型安装步骤](skills/ocr-context-corrector/references/vision.md#中文说明)。
+**0.22.0a1 预览版** · 解压后打开含有 `pyproject.toml` 的目录。模型权重需要单独下载。图中的准确模式使用四个本地引擎。[查看配置步骤](skills/ocr-context-corrector/references/routing.md#中文说明)。
 
 **Codex Agent Skill** — 把 `skills/ocr-context-corrector` 整个文件夹复制到你项目的 `.agents/skills/` 下。目录不存在时先创建。随附脚本需要带 SQLite 的 Python 3.9 或更新版本，无需另用 pip 安装。[查看其他安装位置](#agent-skill)。
 
@@ -49,7 +49,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.21.0a1 · 开发预览版**
+> **0.22.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -63,8 +63,36 @@ OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` �
 
 **Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
 
+## 自动选择本地 OCR
+
+**0.22.0a1** 增加三种可选策略。Fast 优先使用一个可用引擎。Balanced 会检查小字、数字和识别警告。Accurate 主动核对第二份读数。根据已配置的模型，最多调用四个引擎。选用路由时默认 Balanced，原有单引擎命令仍可用。
+
+~~~sh
+adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/llama-server --model-dir ./models
+~~~
+
+该命令只使用本地视觉模型。要复现上图的四引擎配置，还需指定 PP-OCRv5 的检测和行识别目录。[完整安装示例](skills/ocr-context-corrector/references/routing.md#中文说明) · [评估与限制](benchmarks/routing.md)
+
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.22 · 复核模式与格式清理
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/routing-zh-CN-mobile.svg">
+  <img src="benchmarks/routing-zh-CN.svg" width="100%" alt="每档 500 段。各行依次为 0.21 和 0.22 的英数正确率。 100% · Fast 99.9814% / 99.9814% · Balanced 99.9814% / 99.9814% · Accurate 99.9814% / 99.9821% · PaddleOCR-VL 98.9761% / 99.8777% 75% · Fast 99.9864% / 99.9864% · Balanced 99.9864% / 99.9864% · Accurate 99.9864% / 99.9864% · PaddleOCR-VL 99.4251% / 99.8806% 50% · Fast 99.9492% / 99.9492% · Balanced 99.9492% / 99.9499% · Accurate 99.9492% / 99.9507% · PaddleOCR-VL 99.4301% / 99.8019%">
+</picture>
+
+[路由与新样本测试](benchmarks/routing.md) · [视觉模型](benchmarks/vision.md) · [Gemini 小样本](benchmarks/model-study.md)
+
+### 上一版 · 0.21.0a1
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/vision-zh-CN-mobile.svg">
+  <img src="benchmarks/vision-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 三档字符错误总数（越少越好） · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033">
+</picture>
+
+**从 0.20 的 PP-OCRv5 加重读，换到 0.21 的 GLM-OCR 加两倍放大和白边**，三档英数字符错误总数从 881 变为 116（−86.83%）。
 
 基准为 0.20.0a1 的 PP-OCRv5 自动选图与局部重读。新模型需要手动选择。跨版本对比同时改变了模型和输入处理方式。在这批图片上，后续英文拼写复核没有进一步减少英数编辑。
 

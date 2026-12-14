@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 795" width="982" height="795" role="img" aria-labelledby="title desc">
+<title id="title">English OCR · routing modes</title><desc id="desc">500 passages per scale. Alphanumeric accuracy in 0.21 and 0.22. 100% · Fast 99.9814% / 99.9814% · Balanced 99.9814% / 99.9814% · Accurate 99.9814% / 99.9821% · PaddleOCR-VL 98.9761% / 99.8777% 75% · Fast 99.9864% / 99.9864% · Balanced 99.9864% / 99.9864% · Accurate 99.9864% / 99.9864% · PaddleOCR-VL 99.4251% / 99.8806% 50% · Fast 99.9492% / 99.9492% · Balanced 99.9492% / 99.9499% · Accurate 99.9492% / 99.9507% · PaddleOCR-VL 99.4301% / 99.8019%</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142d46"/><stop offset="1" stop-color="#0d182b"/></linearGradient></defs>
+<rect width="982" height="795" rx="18" fill="url(#bg)"/>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="30" y="35" font-size="27" fill="#f8fbff" font-weight="700" text-anchor="start">English OCR · routing modes</text>
+<text x="952" y="35" font-size="17" fill="#ffce89" font-weight="700" text-anchor="end">0.22.0a1 preview</text>
+<text x="30" y="62" font-size="18" fill="#b9d2eb" font-weight="400" text-anchor="start">500 passages · 139,858 letters and digits per scale</text>
+<rect x="30.0" y="74" width="457.0" height="58" rx="9" fill="#203b54"/>
+<text x="41.0" y="95" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="start">GLM + Accurate · total edits</text>
+<text x="41.0" y="121" font-size="20" fill="#58e6c5" font-weight="700" text-anchor="start">116 → 113</text>
+<rect x="495.0" y="74" width="457.0" height="58" rx="9" fill="#203b54"/>
+<text x="506.0" y="95" font-size="17" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL · total edits</text>
+<text x="506.0" y="121" font-size="20" fill="#58e6c5" font-weight="700" text-anchor="start">3,033 → 615</text>
+<text x="30" y="154" font-size="16" fill="#b9d2eb" font-weight="700" text-anchor="start">Profile</text>
+<text x="336.0" y="154" font-size="17" fill="#c3bbff" font-weight="700" text-anchor="middle">0.21</text>
+<text x="554.0" y="154" font-size="17" fill="#58e6c5" font-weight="700" text-anchor="middle">0.22</text>
+<text x="751" y="154" font-size="17" fill="#ffce89" font-weight="700" text-anchor="middle">Exact</text>
+<text x="897" y="154" font-size="17" fill="#b9d2eb" font-weight="700" text-anchor="middle">Check</text>
+<path d="M30 165H952" stroke="#3c526c"/>
+<text x="30" y="189" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">100%  Original</text>
+<text x="952" y="189" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="end">Text ~14–16 px</text>
+<text x="30" y="218" font-size="18" fill="#66CDFF" font-weight="700" text-anchor="start">Fast</text>
+<text x="336.0" y="214" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="241" y="218" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-fast-old" x="241" y="218" width="189.964678" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="214" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="459" y="218" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-fast-new" x="459" y="218" width="189.964678" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="218" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">485 / 500</text>
+<text x="897" y="218" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">0 / 500</text>
+<text x="30" y="249" font-size="18" fill="#FFAA70" font-weight="700" text-anchor="start">Balanced</text>
+<text x="336.0" y="245" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="241" y="249" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-balanced-old" x="241" y="249" width="189.964678" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="245" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="459" y="249" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-balanced-new" x="459" y="249" width="189.964678" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="249" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">485 / 500</text>
+<text x="897" y="249" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">32 / 500</text>
+<text x="30" y="280" font-size="18" fill="#C5A4FF" font-weight="700" text-anchor="start">Accurate</text>
+<text x="336.0" y="276" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9814%</text>
+<rect x="241" y="280" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-accurate-old" x="241" y="280" width="189.964678" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="276" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9821%</text>
+<rect x="459" y="280" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-accurate-new" x="459" y="280" width="189.966037" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="280" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">486 / 500</text>
+<text x="897" y="280" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">113 / 500</text>
+<text x="30" y="311" font-size="18" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL</text>
+<text x="336.0" y="307" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">98.9761%</text>
+<rect x="241" y="311" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-vl22-old" x="241" y="311" width="188.054598" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="307" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.8777%</text>
+<rect x="459" y="311" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r100-vl22-new" x="459" y="311" width="189.767693" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="311" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">467 / 500</text>
+<text x="897" y="311" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">61 / 500</text>
+<path d="M30 329H952" stroke="#3c526c"/>
+<text x="30" y="353" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">75%  Medium</text>
+<text x="952" y="353" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="end">Text ~12 px</text>
+<text x="30" y="382" font-size="18" fill="#66CDFF" font-weight="700" text-anchor="start">Fast</text>
+<text x="336.0" y="378" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="241" y="382" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-fast-old" x="241" y="382" width="189.974188" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="378" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="459" y="382" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-fast-new" x="459" y="382" width="189.974188" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="382" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">486 / 500</text>
+<text x="897" y="382" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">0 / 500</text>
+<text x="30" y="413" font-size="18" fill="#FFAA70" font-weight="700" text-anchor="start">Balanced</text>
+<text x="336.0" y="409" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="241" y="413" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-balanced-old" x="241" y="413" width="189.974188" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="409" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="459" y="413" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-balanced-new" x="459" y="413" width="189.974188" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="413" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">486 / 500</text>
+<text x="897" y="413" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">32 / 500</text>
+<text x="30" y="444" font-size="18" fill="#C5A4FF" font-weight="700" text-anchor="start">Accurate</text>
+<text x="336.0" y="440" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="241" y="444" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-accurate-old" x="241" y="444" width="189.974188" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="440" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9864%</text>
+<rect x="459" y="444" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-accurate-new" x="459" y="444" width="189.974188" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="444" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">486 / 500</text>
+<text x="897" y="444" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">181 / 500</text>
+<text x="30" y="475" font-size="18" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL</text>
+<text x="336.0" y="471" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.4251%</text>
+<rect x="241" y="475" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-vl22-old" x="241" y="475" width="188.907749" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="471" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.8806%</text>
+<rect x="459" y="475" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r75-vl22-new" x="459" y="475" width="189.773127" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="475" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">464 / 500</text>
+<text x="897" y="475" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">29 / 500</text>
+<path d="M30 493H952" stroke="#3c526c"/>
+<text x="30" y="517" font-size="18" fill="#ffce89" font-weight="700" text-anchor="start">50%  Tiny text</text>
+<text x="952" y="517" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="end">Text ~6–8 px</text>
+<text x="30" y="546" font-size="18" fill="#66CDFF" font-weight="700" text-anchor="start">Fast</text>
+<text x="336.0" y="542" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9492%</text>
+<rect x="241" y="546" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-fast-old" x="241" y="546" width="189.903545" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="542" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9492%</text>
+<rect x="459" y="546" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-fast-new" x="459" y="546" width="189.903545" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="546" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">455 / 500</text>
+<text x="897" y="546" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">0 / 500</text>
+<text x="30" y="577" font-size="18" fill="#FFAA70" font-weight="700" text-anchor="start">Balanced</text>
+<text x="336.0" y="573" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9492%</text>
+<rect x="241" y="577" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-balanced-old" x="241" y="577" width="189.903545" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="573" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9499%</text>
+<rect x="459" y="577" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-balanced-new" x="459" y="577" width="189.904904" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="577" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">456 / 500</text>
+<text x="897" y="577" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">118 / 500</text>
+<text x="30" y="608" font-size="18" fill="#C5A4FF" font-weight="700" text-anchor="start">Accurate</text>
+<text x="336.0" y="604" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.9492%</text>
+<rect x="241" y="608" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-accurate-old" x="241" y="608" width="189.903545" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="604" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.9507%</text>
+<rect x="459" y="608" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-accurate-new" x="459" y="608" width="189.906262" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="608" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">457 / 500</text>
+<text x="897" y="608" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">284 / 500</text>
+<text x="30" y="639" font-size="18" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL</text>
+<text x="336.0" y="635" font-size="18" fill="#c3bbff" font-weight="700" text-anchor="middle">99.4301%</text>
+<rect x="241" y="639" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-vl22-old" x="241" y="639" width="188.917259" height="6" rx="2" fill="#c3bbff"/>
+<text x="554.0" y="635" font-size="18" fill="#58e6c5" font-weight="700" text-anchor="middle">99.8019%</text>
+<rect x="459" y="639" width="190" height="6" rx="2" fill="#384f68"/>
+<rect id="r50-vl22-new" x="459" y="639" width="189.623690" height="6" rx="2" fill="#58e6c5"/>
+<text x="751" y="639" font-size="17" fill="#ffce89" font-weight="600" text-anchor="middle">420 / 500</text>
+<text x="897" y="639" font-size="17" fill="#b9d2eb" font-weight="600" text-anchor="middle">25 / 500</text>
+<path d="M30 657H952" stroke="#3c526c"/>
+<text x="30" y="683" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="start">Full bar = 100% on letters and digits, ignoring case. Exact and Check refer to 0.22.</text>
+<text x="30" y="709" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="start">Check counts flagged images, including proposed edits. An exact reading can still require review.</text>
+<text x="30" y="735" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="start">The first three rows use GLM as the baseline. The last compares PaddleOCR-VL before and after cleanup.</text>
+<text x="30" y="761" font-size="16" fill="#b9d2eb" font-weight="400" text-anchor="start">All four local models were available. Results replay saved outputs on matching English screenshots.</text>
+</g>
+</svg>

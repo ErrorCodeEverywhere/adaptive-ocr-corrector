@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+COLORS = json.loads(Path(__file__).with_name("chart-colors.json").read_text("utf8"))
+
 ROOT = Path(__file__).resolve().parents[1]
 START = "<!-- ocr-comparison:start -->"
 END = "<!-- ocr-comparison:end -->"
@@ -225,7 +227,7 @@ def chart_svg(data, zh, mobile=False):
         for row_idx,engine in enumerate(("paddle","windows","tess")):
             row = groups[group][2][engine]
             y = top + (60+row_idx*50 if mobile else 55+row_idx*38)
-            text(pad,y+6,ENGINES[engine],16 if mobile else 18,white,600)
+            text(pad,y+6,ENGINES[engine],16 if mobile else 18,COLORS[engine],700)
             for col,field in enumerate(series):
                 value = accuracy(row[field],total)
                 x = origins[col]
@@ -369,7 +371,7 @@ def model_svg(data, zh, mobile):
         block=data["groups"]["local50"][s]
         for row,(k,name,last) in enumerate(STUDY_ENGINES):
             line=y+48+row*dy
-            txt(pad,line+4,name,15 if mobile else 17,weight=600)
+            txt(pad,line+4,name,15 if mobile else 17,COLORS[k],700)
             for col,mode in enumerate(("raw","zoom",last)):
                 key=k+"_"+mode
                 v=study_value(block,key)
@@ -380,7 +382,7 @@ def model_svg(data, zh, mobile):
                 svg.append(f'<rect id="s{s}-{key}" x="{x}" y="{line+4}" width="{v*bar:.6f}" height="6" rx="2" fill="{colors[col]}"/>')
     # The cloud subset has its own visual boundary and explicit denominator.
     svg.append(f'<rect x="{pad-6}" y="{bottom}" width="{w-2*pad+12}" height="{88 if mobile else 76}" rx="10" fill="#203751"/>')
-    txt(pad+6,bottom+25,tr("Gemini Neon · web","Gemini Neon · 网页版"),17,weight=700)
+    txt(pad+6,bottom+25,tr("Gemini Neon · web","Gemini Neon · 网页版"),17,COLORS["gemini"],700)
     txt(w-pad-6,bottom+25,tr("4 passages only","仅测其中 4 段"),16,gold,700,"end")
     for i,(s,_) in enumerate(STUDY_SIZES):
         v=study_value(data["groups"]["shared4"][s],"gemini")
@@ -535,11 +537,15 @@ def update(check=False):
     vision=runpy.run_path(str(ROOT/"benchmarks/vision_chart.py"))
     current=json.loads((ROOT/"benchmarks/vision-500.json").read_text("utf8"))
     scores=vision["summarize"](current,paired)
+    routing = runpy.run_path(str(ROOT/"benchmarks/router_chart.py"))
+    routed = json.loads((ROOT/"benchmarks/routing-500.json").read_text("utf8"))
+    routing_scores = routing["summarize"](routed,current)
+    combined = vision["with_routes"](scores, routing_scores)
     study=json.loads((ROOT/"benchmarks/model-study.json").read_text("utf8"))
     validate_study(study)
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
-    require(match and match.group(1)==current["version"], "Refresh the measurements for this version")
+    require(match and match.group(1)==routed["version"], "Refresh the measurements for this version")
     notes=ROOT/"benchmarks/model-study.md"
     head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
     _,end=tail.split("<!-- shared:end -->")
@@ -550,19 +556,28 @@ def update(check=False):
         text=path.read_text("utf8")
         require(text.startswith(CHART_START) and text.count(CHART_START)==text.count(CHART_END)==1,
                 "The chart must be the first README block")
-        text=vision["headline"](scores,zh)+text[text.index(CHART_END)+len(CHART_END):]
+        text=vision["headline"](combined,zh,routed=True,prior=scores)+text[text.index(CHART_END)+len(CHART_END):]
         for mobile in (False, True):
             tag = "zh-CN" if zh else "en"
             filename = f"ocr-{tag}" + ("-mobile" if mobile else "") + ".svg"
             changes[ROOT/"benchmarks"/filename] = chart_svg(paired,zh,mobile)
             study_name = filename.replace("ocr-", "models-")
             changes[ROOT/"benchmarks"/study_name] = model_svg(study, zh, mobile)
+            featured = filename.replace("ocr-", "engines-")
+            changes[ROOT/"benchmarks"/featured] = vision["svg"](combined,routed["version"],zh,mobile,routed=True)
+            router_name = filename.replace("ocr-", "routing-")
+            changes[ROOT/"benchmarks"/router_name] = routing["graphic"](routing_scores,routed["version"],zh,mobile)
             current_name = filename.replace("ocr-", "vision-")
             changes[ROOT/"benchmarks"/current_name] = vision["svg"](scores,current["version"],zh,mobile)
         require(text.count(START)==text.count(END)==1 and text.index(START)<text.index(END),
                 "Benchmark markers missing or duplicated")
         prior = paired_table(paired,zh).splitlines()[2:-1]
-        intro = vision["table"](current,scores,zh)
+        heading,body = vision["table"](current,scores,zh).split("\n",1)
+        previous = vision["headline"](scores,zh).splitlines()[1:-3]
+        title = "上一版 · 0.21.0a1" if zh else "Previous release · 0.21.0a1"
+        modes = routing["block"](routing_scores,zh).splitlines()[1:-1]
+        subtitle = "0.22 · 复核模式与格式清理" if zh else "0.22 · Routing and formatting"
+        intro = "\n".join([heading, "", "### "+subtitle, "", *modes, "", "### "+title, "", *previous, body])
         label = "早期实验 · 50 段与 Gemini 小样本" if zh else "Pilot · 50 passages and a separate Gemini subset"
         archive = model_block(study,zh).splitlines()[1:-3]
         section = "\n".join([START,intro,*prior,"<details>",f"<summary>{label}</summary>","",

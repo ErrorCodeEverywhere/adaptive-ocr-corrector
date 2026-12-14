@@ -8,11 +8,26 @@ import sys
 
 from .image import OCR, _MODES
 from .vision import PROMPTS
+from .router import OCRRouter
 
 
 def _reader(args, parser):
     if args.engine != "tesseract-js" and (args.module_dir or args.language_file):
         parser.error("--module-dir and --language-file require --engine tesseract-js")
+    if args.engine == "auto":
+        if args.mode != "auto" or args.port is not None or args.max_retries is not None:
+            parser.error("Routing uses automatic image modes and local model directories")
+        if args.profiles and not args.server:
+            parser.error("--profiles needs --server and --model-dir")
+        if bool(args.server) != bool(args.model_dir) or not (args.server or args.detector):
+            parser.error("Supply --server and --model-dir or a PP-OCRv5 detector and reader")
+        return OCRRouter.from_local(server=args.server, model_dir=args.model_dir,
+                                    profiles=args.profiles if args.server else [],
+                                    strategy=args.strategy or "balanced",
+                                    max_tokens=384 if args.max_tokens is None else args.max_tokens,
+                                    detector=args.detector, reader=args.reader)
+    if args.strategy or args.profiles:
+        parser.error("--strategy and --profiles require --engine auto")
     if args.engine in PROMPTS:
         if args.detector or args.reader:
             parser.error("Vision models do not use --detector or --reader")
@@ -56,7 +71,11 @@ def _reader(args, parser):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
-    parser.add_argument("--engine", choices=("paddle", "windows", "tesseract-js", *PROMPTS), default="paddle")
+    parser.add_argument("--engine", choices=("auto", "paddle", "windows", "tesseract-js", *PROMPTS), default="paddle")
+    parser.add_argument("--strategy", choices=("fast","balanced","accurate"),
+                        help="Routing policy for --engine auto (default balanced)")
+    parser.add_argument("--profiles", choices=tuple(PROMPTS), nargs="+",
+                        help="Restrict automatic selection to these local vision profiles")
     parser.add_argument("--server", type=Path, help="Path to a trusted local llama-server executable")
     parser.add_argument("--model-dir", type=Path, help="Local vision GGUF and projector directory")
     parser.add_argument("--port", type=int, help="Trusted llama-server port on 127.0.0.1")
@@ -77,8 +96,11 @@ def main():
     os.environ["PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK"] = "True"
     try:
         with _reader(args, parser) as reader:
-            result = reader.read(args.image, kind=args.kind, max_retries=args.max_retries)
-        if args.text and args.engine in PROMPTS and result.review_required:
+            if args.engine == "auto":
+                result = reader.read(args.image, kind=args.kind)
+            else:
+                result = reader.read(args.image, kind=args.kind, max_retries=args.max_retries)
+        if args.text and args.engine in ("auto", *PROMPTS) and result.review_required:
             print("Check vision output: " + ", ".join(result.warnings or ("review-required",)),
                   file=sys.stderr)
         text = result.text if args.text else json.dumps(asdict(result), ensure_ascii=False, indent=2)

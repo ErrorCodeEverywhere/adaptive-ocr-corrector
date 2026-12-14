@@ -2,11 +2,29 @@
 
 [English README](../README.md#ocr-comparison) · [中文主页](../README.zh-CN.md#ocr-效果对比) · [All configurations / 完整数据](results.md) · [Per-image counts / 逐图计数](english.json)
 
-## Current comparison · 当前版本对比
+## Top chart · 首页对比图
+
+The 0.22 chart shows the same 500 English paragraphs at each size. GLM-OCR uses Accurate checks with three other readers available. PaddleOCR-VL includes the new formatting preview. Qwen and the three traditional engines retain their previous measurements. The four totals compare character edits with PP-OCRv5 in 0.20. See [routing results](routing.md) for the change from 0.21.
+
+首页图每档均为同一批 500 段英文。GLM-OCR 使用准确模式，另有三个可用的复核引擎。PaddleOCR-VL 包含新版排版清理。Qwen 与三种传统引擎沿用先前结果。顶部错误总数以 0.20 的 PP-OCRv5 为基准。[查看相对 0.21 的变化](routing.md)。
+
+The same engine keeps its label color across sizes, languages and layouts. Bar colors identify processing stages. Edit chart-colors.json and run python benchmarks/render.py to refresh both layouts.
+
+同一引擎在不同字高、语言和屏幕尺寸中使用相同的名称颜色。长条颜色区分处理阶段。调整名称配色后，运行上述生成命令即可同步更新所有图表。
+
+## Routing comparison · 路由对比
+
+The headline uses routing-500.json and validates frame hashes against vision-500.json. 首页路由图与 0.21 逐张校验哈希。
+
+[0.22.0a1 results and limitations · 复核效果和适用范围](routing.md)
+
+Run python benchmarks/render.py to build the current comparison from routing-500.json and the same frame hashes in vision-500.json. Verify it with python benchmarks/render.py --check. Earlier comparisons retain their original configurations.
+
+## Previous comparison · 早期版本对比
 
 [0.21.0a1 methodology and limits · 0.21.0a1 方法和限制](vision.md)
 
-The current chart reads vision-500.json and checks every frame hash against three-scales.json before rendering. Run python benchmarks/render.py to regenerate the charts, then python benchmarks/render.py --check to check the files. Earlier studies retain their own versions and datasets.
+The 0.21 chart reads vision-500.json and checks every frame hash against three-scales.json before rendering. Run python benchmarks/render.py to regenerate the charts, then python benchmarks/render.py --check to check the files. Earlier studies retain their own versions and datasets.
 
 新版图表使用 vision-500.json，并与 three-scales.json 逐张校验截图哈希。更新后用上述两条命令重新生成并校验。下文保留历史测试的版本和样本范围。
 

@@ -1,6 +1,10 @@
 """Bilingual 0.21 preview figures. Read edit counts only, never source text."""
 from html import escape
+import json
+from pathlib import Path
 import re
+
+COLORS = json.loads(Path(__file__).with_name("chart-colors.json").read_text("utf8"))
 
 
 SCALES = (("100", "14–16"), ("75", "12"), ("50", "6–8"))
@@ -87,7 +91,21 @@ def alt(scores, zh):
     return desc
 
 
-def svg(scores, version, zh, mobile):
+def with_routes(scores, routes):
+    """Use the matching 0.22 previews. Never mutate the archived 0.21 chart."""
+    combined = {}
+    for scale, rows in scores.items():
+        combined[scale] = dict(rows)
+        for engine, mode in (("glm", "accurate"), ("vl", "vl22")):
+            r = routes[scale][mode]
+            if r["before"] != rows[engine]["edits"]:
+                raise ValueError("Mismatched route baseline")
+            combined[scale][engine] = dict(rows[engine], final=r["new"],
+                                            edits=r["edits"], exact=r["exact"])
+    return combined
+
+
+def svg(scores, version, zh, mobile, *, routed=False):
     def tr(en,cn):
         return cn if zh else en
     w,h = (500,1208) if mobile else (1000,1006)
@@ -114,7 +132,7 @@ def svg(scores, version, zh, mobile):
     text(w-pad,35,"v"+version+" "+tr("PREVIEW","预览版"),15 if mobile else 17,gold,600,"end")
     text(pad,63,tr("500 passages · 139,858 letters and digits per scale",
                    "同一批 500 段英文 · 每档 139,858 个英数字符"),16 if mobile else 18,pale)
-# Counts span the same three scales. Changes here are relative edit counts,
+    # Counts span the same three scales. Changes here are relative edit counts,
     # while the main bars below always use a 0–100% character accuracy scale.
     counts = totals(scores)
     baseline = counts["paddle"]
@@ -122,6 +140,8 @@ def svg(scores, version, zh, mobile):
                    "三档字符错误总数（越少越好）· 较 0.20 的变化"),16 if mobile else 18,gold,600)
     names = {"paddle":"0.20 · PP-OCRv5","glm":"GLM-OCR",
              "qwen":"Qwen3-VL-2B","vl":"PaddleOCR-VL-1.8"}
+    if routed:
+        names["glm"] = tr("GLM-OCR + Accurate", "GLM-OCR · 准确模式")
     gap = 8 if mobile else 12
     ncols = 2 if mobile else 4
     width = (w - 2*pad - gap*(ncols-1))/ncols
@@ -132,7 +152,7 @@ def svg(scores, version, zh, mobile):
         color = mint if edits < baseline else ("#ffb49d" if edits > baseline else pale)
         label = tr("baseline","基准") if not idx else edit_change(edits,baseline,zh)
         s.append(f'<rect x="{x}" y="{y}" width="{width}" height="68" rx="8" fill="#203950"/>')
-        text(x+12,y+23,name,16,pale,600)
+        text(x+12,y+23,name,16,COLORS[key],700)
         text(x+12,y+53,f"{edits:,}",23,"#ffffff",700)
         text(x+width-12,y+52,label,16,color,700,"end")
     text(pad,top-12,tr("Engine","识别引擎"),16,pale,600)
@@ -148,9 +168,11 @@ def svg(scores, version, zh, mobile):
         text(pad,y+24,scale+"%  "+label,18 if mobile else 20,gold if i==2 else "#ffffff",700)
         text(w-pad,y+24,tr(f"Text ~{px} px",f"字高约 {px} px"),16,pale,400,"end")
         for j,(key,name) in enumerate({**OLD,**NEW}.items()):
+            if routed and key == "glm" and not mobile:
+                name = tr("GLM-OCR + Accurate","GLM-OCR · 准确模式")
             v = scores[scale][key]
             yy = y + 47 + (33 if mobile else 29)*j + (6 if j>=3 else 0)
-            text(pad,yy+4,name,15 if mobile else 18,"#f6faff" if j<3 else "#ccc6ff",600)
+            text(pad,yy+4,name,15 if mobile else 18,COLORS[key],700)
             for x,field,col in zip(cols,("raw","final"),(pale,mint)):
                 percent=v[field]
                 star="*" if field=="raw" and v["overflow"] else ""
@@ -183,12 +205,24 @@ def svg(scores, version, zh, mobile):
                   "¹ 前三行沿用 0.20 加 Paddle 局部重读，后三行使用视觉模型识别整段，再做英文校对。",
                   "GLM 和 Qwen 放大两倍并加 32 像素白边，PaddleOCR-VL 保持原尺寸。",
                   "* 重复输出导致原生错误率超过 100%，正确率按零显示，不列百分点变化。"])
+    if routed:
+        notes = list(notes)
+        notes[3 if mobile else 1] = tr(
+            "GLM uses Accurate cross-checks. Qwen uses 2×." if mobile else
+            "¹ First three rows use 0.20 with Paddle retries. GLM uses 0.22 Accurate cross-checks. Qwen uses the 0.21 profile.",
+            "GLM 启用准确模式交叉核对，Qwen 使用两倍放大。" if mobile else
+            "¹ 前三行沿用 0.20 加 Paddle 重读。GLM 启用 0.22 准确模式交叉核对，Qwen 沿用 0.21 配置。")
+        notes[4 if mobile else 2] = tr(
+            "GLM also uses 2×. VL removes text decoration." if mobile else
+            "GLM and Qwen use 2× plus a 32 px border. PaddleOCR-VL keeps the original size and cleans up text decoration.",
+            "GLM 也放大两倍。VL 保持原尺寸，清理排版标记。" if mobile else
+            "GLM 和 Qwen 放大两倍并加 32 像素白边。PaddleOCR-VL 保留原尺寸并清理排版标记。")
     for i,note in enumerate(notes):
         text(pad,end+24+i*24,note,15 if mobile else 16,pale)
     return "\n".join(s+["</g>","</svg>",""])
 
 
-def headline(scores,zh):
+def headline(scores,zh,*,routed=False,prior=None):
     tag = "zh-CN" if zh else "en"
     link = ("[实验方法与严格评分](benchmarks/vision.md) · [Gemini 小样本对照](benchmarks/model-study.md)"
             if zh else "[Methods and strict scores](benchmarks/vision.md) · [Separate Gemini subset](benchmarks/model-study.md)")
@@ -198,9 +232,17 @@ def headline(scores,zh):
               f"三档英数字符错误总数从 {before:,} 变为 {after:,}（{edit_change(after,before,zh)}）。"
               if zh else f"**GLM-OCR with 2× enlargement and padding** vs PP-OCRv5 with retries in 0.20 · "
               f"{before:,} → {after:,} alphanumeric edits across three scales ({edit_change(after,before,zh)}).")
+    prefix = "engines" if routed else "vision"
+    if routed:
+        effect = ("**GLM-OCR 准确模式** · 相比 0.21 的 GLM 单独识别，三档英数错误总数从 "
+                  if zh else "**GLM-OCR with Accurate checks** · Total alphanumeric errors vs GLM alone in 0.21 dropped from ")
+        previous = totals(prior)["glm"]
+        effect += (f"{previous:,} 降至 {after:,}。图顶百分比以 0.20 的 PP-OCRv5 为基准。" if zh else
+                   f"{previous:,} to {after:,}. The percentages at the top use PP-OCRv5 in 0.20 as the baseline.")
+        link = ("[三种复核模式](benchmarks/routing.md) · " if zh else "[Routing modes](benchmarks/routing.md) · ") + link
     return "\n".join(["<!-- ocr-chart:start -->", "<picture>",
-        f'  <source media="(max-width: 600px)" srcset="benchmarks/vision-{tag}-mobile.svg">',
-        f'  <img src="benchmarks/vision-{tag}.svg" width="100%" alt="{escape(alt(scores,zh),quote=True)}">',
+        f'  <source media="(max-width: 600px)" srcset="benchmarks/{prefix}-{tag}-mobile.svg">',
+        f'  <img src="benchmarks/{prefix}-{tag}.svg" width="100%" alt="{escape(alt(scores,zh),quote=True)}">',
         "</picture>", "", effect, "", link, "<!-- ocr-chart:end -->"])
 
 

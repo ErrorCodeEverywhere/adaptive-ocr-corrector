@@ -57,6 +57,26 @@ class ComparisonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             lib["summarize"](data,old)
 
+    def test_router_scores_and_pairing(self):
+        import xml.etree.ElementTree as ET
+        m = runpy.run_path(str(ROOT/"benchmarks/router_chart.py"))
+        old = json.loads((ROOT/"benchmarks/vision-500.json").read_text("utf8"))
+        new = json.loads((ROOT/"benchmarks/routing-500.json").read_text("utf8"))
+        scores = m["summarize"](new,old)
+        for mobile in (False,True):
+            chart=ET.fromstring(m["graphic"](scores,new["version"],True,mobile))
+            bars={el.get("id"):float(el.get("width")) for el in chart.iter()
+                  if el.tag.endswith("}rect") and el.get("id")}
+            self.assertEqual(len(bars),24)
+            for size,items in scores.items():
+                for key,row in items.items():
+                    for field in ("old","new"):
+                        width=bars[f"r{size}-{key}-{field}"]
+                        self.assertAlmostEqual(width/(100 if mobile else 190),row[field],places=6)
+        new["scales"]["100"].popitem()
+        with self.assertRaises(ValueError):
+            m["summarize"](new,old)
+
     def test_current_and_bilingual(self):
         MODULE['update'](check=True)
 
@@ -104,17 +124,38 @@ class ComparisonTests(unittest.TestCase):
         self.assertIn(f"{1-runs['paddle']['current_retry']/n:.2%}",MODULE["chart_svg"](data,False))
         self.assertIn("−",MODULE["gain"](1,2,100,True))
 
+    def test_model_colors_and_current_scores(self):
+        import xml.etree.ElementTree as ET
+        palette = MODULE["COLORS"]
+        mapping = {"PP-OCRv5":"paddle","Windows OCR":"windows","Tesseract.js":"tess",
+                   "GLM-OCR":"glm","Qwen3-VL-2B":"qwen","PaddleOCR-VL":"vl"}
+        self.assertEqual(len({palette[k] for k in mapping.values()}),6)
+        for path in (ROOT/"benchmarks").glob("*.svg"):
+            texts = [el for el in ET.parse(path).iter() if el.tag.endswith("}text")]
+            for name,key in mapping.items():
+                matches = [t for t in texts if name in t.text and t.get("font-weight") in ("600","700")]
+                if path.name.startswith("engines-"):
+                    self.assertGreaterEqual(len(matches),3)
+                for t in matches:
+                    self.assertEqual(t.get("fill"),palette[key], (path.name,t.text))
+            if path.name.startswith("engines-"):
+                labels = {t.text for t in texts}
+                self.assertTrue({"113", "615", "787", "881"} <= labels)
+
     def test_top_picture_points_to_the_generated_files(self):
         for zh, filename in ((False,'README.md'),(True,'README.zh-CN.md')):
             text = (ROOT/filename).read_text('utf8')
             tag = 'zh-CN' if zh else 'en'
             self.assertTrue(text.startswith(MODULE['CHART_START']))
             first = text.split(MODULE['CHART_END'],1)[0]
-            self.assertIn('srcset="benchmarks/vision-'+tag+'-mobile.svg"',first)
-            self.assertIn('src="benchmarks/vision-'+tag+'.svg"',first)
+            self.assertIn('srcset="benchmarks/engines-'+tag+'-mobile.svg"',first)
+            self.assertIn('src="benchmarks/engines-'+tag+'.svg"',first)
             self.assertIn('alt="',first)
             self.assertIn('benchmarks/model-study.md', first)
             self.assertIn('benchmarks/vision.md', first)
+            self.assertIn('benchmarks/routing.md', first)
+            self.assertIn('src="benchmarks/routing-'+tag+'.svg"', text.split(MODULE["START"])[1])
+            self.assertIn('src="benchmarks/vision-'+tag+'.svg"', text.split(MODULE["START"])[1])
             self.assertIn('src="benchmarks/models-'+tag+'.svg"', text.split(MODULE["START"])[1])
             self.assertIn('src="benchmarks/ocr-'+tag+'.svg"', text.split(MODULE["START"])[1])
 
