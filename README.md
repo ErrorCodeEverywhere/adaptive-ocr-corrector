@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.10.0 · Development preview**
+> **0.12.0 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -13,6 +13,23 @@
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
 **Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
+
+## Simplified Chinese and mixed text
+
+The new document reviewer detects Han characters, checks word boundaries and compares likely glyph confusions. It can also restore spaces in some English phrases embedded in Chinese. The example uses a simulated error. No model download or user history is required.
+
+```python
+from adaptive_ocr import review_document, segment_chinese
+
+raw = "玑器学习使用LargeLanguageModel。"
+result = review_document(raw)
+assert result.text == "机器学习使用Large Language Model。"
+print(segment_chinese("机器学习与语言模型"))
+```
+
+Use `--language en` for the previous English path, or `--language zh` to force the Chinese path when OCR loses the script. For optional semantic review, see [Chinese review](skills/ocr-context-corrector/references/chinese.md). Protect names and identifiers explicitly. Unverified proposals are for review.
+
+On six new Chinese abstracts rendered at 72 DPI, Balanced reduced Windows OCR content edits from 309 to 295. Tesseract.js remained at 1,619 when most text was unreadable. On six mixed abstracts at 144 DPI, PaddleOCR already matched the letters and digits. Word-boundary recovery cut English token edits from 9 to 2. Texts came from [ACL Anthology](https://aclanthology.org/venues/ccl/) with independent XML references. These small test sets do not establish performance on other domains.
 
 ## Review a document without training
 
@@ -32,6 +49,12 @@ for row in result.readings:
 
 Install from this checkout in a fresh environment with `python -m pip install .` and try `adaptive-ocr-document examples/document.txt`. The lightweight mode needs no model download. Use [document review](skills/ocr-context-corrector/references/document.md) for page boundaries, score input, optional English model, privacy and limits. Earlier field and passage APIs keep their existing behavior. The bundled English word list is subject to the [CMU notice](skills/ocr-context-corrector/scripts/adaptive_ocr/CMU-LICENSE.txt).
 
+## Balanced review
+
+Use `adaptive-ocr-document scan.txt --mode balanced --model ./model` to run the lightweight pass first. The optional local English model then checks a limited number of unresolved words against the original context. Use `--max-masks 12` to cap positions per document. One position may need several inference passes. See [model files and routing](skills/ocr-context-corrector/references/document.md).
+
+On four English papers at 72 DPI (4,274 reference words), the Windows readings needed 637 edits with light review and 628 with either balanced or deep review. Median correction times were 41 ms, 2.18 s and 3.35 s. With Tesseract.js on the original small crops, balanced review took 2.01 s versus 22.24 s for deep review but left 32 more edits. Enlarging those same images by 2× and adding 32 white pixels on each side **before OCR** reduced the raw Tesseract.js edit count from 2,554 to 243. Both semantic modes then needed 111 edits. These timings exclude image recognition and model loading. Run a comparison with your own scans before choosing a mode.
+
 ## Try a real OCR error
 
 ![The printed words cell size in the second line of a plant science paper](examples/papers/water-144.png)
@@ -49,7 +72,7 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. Open the unpacked 0.10.0 source directory and install in a fresh virtual environment.
+Use Python 3.9+ with SQLite support. Open the unpacked 0.12.0 source directory and install in a fresh virtual environment.
 
 ```sh
 python -m pip install .

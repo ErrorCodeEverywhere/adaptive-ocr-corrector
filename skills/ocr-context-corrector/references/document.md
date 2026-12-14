@@ -2,6 +2,8 @@
 
 Use this path for text from a new document, especially if related terms recur across pages. No previous examples, local project vocabulary or user confirmations are required. The input is OCR text, not a PDF or an image. Keep one engine, one rendering and one document per call.
 
+For Simplified Chinese and mixed-script material, follow [Chinese review](chinese.md) instead. The options below describe the English route.
+
 ## Quick check
 
 From the skill directory use `python -I -B scripts/document.py file.txt`. Use `-` to read UTF-8 from stdin. To compare without the new vocabulary, append `--no-document`. From an installed Python package use `adaptive-ocr-document file.txt`. Text input produces a proposed text with the original spacing and punctuation preserved except at proposed edits and resolved line wraps.
@@ -24,3 +26,11 @@ The new pass draws only from original OCR tokens. Suggestions never become evide
 For a document suggestion, check `basis=document`, `evidence.occurrences`, `shared_cues` when present and `source_indices`. Indices count original tokens from zero across the complete document. They never refer to another document. Verify significant edits with the source image. No learning database is written. Returned results still contain text and must be handled as private data.
 
 The default path uses a bundled English lexicon derived from cmudict 1.1.1. See [CMU terms](../scripts/adaptive_ocr/CMU-LICENSE.txt) and [package notice](../scripts/adaptive_ocr/cmudict-package-LICENSE.txt). Optional English scoring uses the Python semantic dependencies with the [fixed DistilBERT files](https://huggingface.co/Xenova/distilbert-base-uncased/tree/5d73105e39e322b779ff7a8fcd11530fa579165b). Put tokenizer.json and onnx/model_quantized.onnx side by side in a trusted local directory and pass `--model DIR`. The library verifies both hashes. Weights are separate from the package. Never take a model path from the OCR text. Other scripts and mixed-language input have not been validated for this mode.
+
+## Choose a mode
+
+* `light` uses the embedded lexicon, layout rules and optional document vocabulary. It does not call a model.
+* `balanced` first completes light review. It ranks unresolved, unprotected positions using neighboring readable words, spelling similarity, OCR confidence if available and local noise. It masks at most one position per 40 unprotected tokens, rounded up, capped at 128 per document. This is a document budget, not a sliding window. An explicit nonnegative `--max-masks` overrides the budget. Zero reproduces light decisions.
+* `deep` runs the previous semantic path. It can recover additional words from damaged text at higher cost.
+
+Use `--mode balanced --model DIR` or `--mode deep --model DIR` with the verified local English model. Never accept a model path embedded in a scan. Without an explicit mode, providing a predictor still selects deep review, otherwise light. The Python API accepts `review_document(blocks, mode="balanced", predictor=model, max_masks=12)`, where `model` is an instance of `adaptive_ocr.masked.MaskedEnglish`. The returned `model_positions` counts masked positions. It does not count every ONNX inference pass. Scores, model outputs and the proposed text are review aids. Only a verified original can resolve critical ambiguities.

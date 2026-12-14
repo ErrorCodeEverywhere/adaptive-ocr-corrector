@@ -104,7 +104,7 @@ class SentenceReviewer:
         self.learned_prefixes = {p for p, terms in prefix_examples.items() if len(terms) >= 3}
         self.calls = 0
 
-    def review(self, blocks):
+    def review(self, blocks, *, selected=None):
         """Each block contains dicts with raw, optional scores, protected and end."""
         results = []
         for block in blocks:
@@ -121,17 +121,17 @@ class SentenceReviewer:
                 if not blocked:
                     fields.append((raw, raw.casefold(), scores))
                 if blocked or field.get("end") or raw.endswith((".", "?", "!", ";")):
-                    results.extend(self._segment(fields))
+                    results.extend(self._segment(fields, selected, len(results)))
                     fields = []
                     if blocked:
                         results.append(Reading(raw, raw, "protected", "protected"))
-            results.extend(self._segment(fields))
+            results.extend(self._segment(fields, selected, len(results)))
         return results
 
     def _familiar(self, word):
         return False
 
-    def _segment(self, fields):
+    def _segment(self, fields, selected=None, start=0):
         words = [w for _, w, _ in fields]
         noisy = block_risk(fields, self.known, self.english)
         # Prefix/suffix unions predict the vocabulary with the current word hidden.
@@ -142,6 +142,9 @@ class SentenceReviewer:
         for i, (raw, word, scores) in enumerate(fields):
             pool = prefix | suffix[i+1]
             prefix |= self.cues.get(word, 0)
+            if selected is not None and start+i not in selected:
+                yield Reading(raw, raw, "review", "skipped")
+                continue
             verified = self.confirmed.get(word, ())
             if boundary(fields, i):
                 joined = fields[i-1][0][:-1] + raw

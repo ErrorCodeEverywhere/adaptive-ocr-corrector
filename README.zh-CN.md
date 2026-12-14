@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.10.0 · 开发预览版**
+> **0.12.0 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -13,6 +13,23 @@
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
 **Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
+
+## 简体中文和中英文混排
+
+程序检测汉字、划分词语、比对相似字形，并尝试恢复部分英文词组丢失的空格。下面用模拟错字演示，轻量模式无需下载模型，也不用先建项目词库。
+
+```python
+from adaptive_ocr import review_document, segment_chinese
+
+raw = "玑器学习使用LargeLanguageModel。"
+result = review_document(raw)
+assert result.text == "机器学习使用Large Language Model。"
+print(segment_chinese("机器学习与语言模型"))
+```
+
+传入 `--language en` 可固定走原英文流程。如果识别时丢失了大量汉字，可用 `--language zh` 指明语言。可选语义模型与限制详见[中文校对说明](skills/ocr-context-corrector/references/chinese.md)。请保护专名和标识符，重要修改应核对原图。
+
+在 6 篇新中文摘要的 72 DPI 测试中，Windows OCR 的正文字符编辑数经 Balanced 校对由 309 降到 295。Tesseract.js 原文严重残缺，仍需 1,619 次编辑。另 6 篇混排摘要在 144 DPI 下，PaddleOCR 的正文字符已经吻合，英文词段编辑次数经空格恢复由 9 降到 2。原文来自 [ACL Anthology](https://aclanthology.org/venues/ccl/)，以独立 XML 为答案。样本规模较小，尚不能推断其他场景的效果。
 
 ## 不用预先学习，直接校对整份文档
 
@@ -32,6 +49,12 @@ for row in result.readings:
 
 在新的虚拟环境中从源码目录运行 `python -m pip install .`，再试 `adaptive-ocr-document examples/document.txt`。轻量模式不用下载模型。分页输入、置信度、可选英文模型和局限见[文档校对说明](skills/ocr-context-corrector/references/document.md)。旧的单词和整段接口保持原行为。随包附带的英文词表适用 [CMU 授权说明](skills/ocr-context-corrector/scripts/adaptive_ocr/CMU-LICENSE.txt)。
 
+## Balanced 按需复核
+
+运行 `adaptive-ocr-document scan.txt --mode balanced --model ./model`，先用轻量模式校对，只把仍有疑问的少数词交给本地英文模型。可用 `--max-masks 12` 限制每份文档的复核位置数。一个位置可能需要多次模型计算。详见[模型与使用说明](skills/ocr-context-corrector/references/document.md)。
+
+在 4 篇英文论文的 72 DPI 测试中，共有 4,274 个参考词。Windows 轻量、Balanced、深度模式分别剩 637、628、628 次编辑，校对耗时中位数约 41 毫秒、2.18 秒、3.35 秒。Tesseract.js 直接读低清小图时，Balanced 比深度模式从 22.24 秒缩短到 2.01 秒，但多留下 32 次错误。识别前将同一图片放大两倍、四周各补 32 像素白边，原始错误就从 2,554 降至 243 次。两种语义模式随后均剩 111 次。计时不含识图和加载模型。实际效果需要按输入单独验证。
+
 ## 从论文截图看一个真实误读
 
 ![植物科学论文第二行中的 cell size 原文](examples/papers/water-144.png)
@@ -49,7 +72,7 @@ for row in result.readings:
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.10.0 源码目录，建议在新的虚拟环境中安装。
+需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.12.0 源码目录，建议在新的虚拟环境中安装。
 
 ```sh
 python -m pip install .

@@ -41,10 +41,10 @@ class Combined(SentenceReviewer):
         return (weight is not None and weight <= .60 and len(word) >= 4
                 and row.evidence["cost"] <= 10 and word not in self.confirmed)
 
-    def review(self, blocks):
+    def review(self, blocks, *, selected=None):
         if not isinstance(blocks, (list, tuple)) or any(not isinstance(b, (list, tuple)) for b in blocks):
             raise ValueError("Expected a list of token lists")
-        decisions = super().review(blocks)
+        decisions = super().review(blocks, selected=selected)
         pending, slots = [], []
         k = 0
         for block in blocks:
@@ -91,7 +91,7 @@ class Combined(SentenceReviewer):
     def _queue(self, segment, decisions, pending, slots):
         for i, (index, field) in enumerate(segment):
             row = decisions[index]
-            if row.basis in {"word-boundary", "missing-space"}:
+            if row.basis in {"word-boundary", "missing-space", "skipped"}:
                 continue
             if row.status == "suggestion" and not self.allow_extra(row, field):
                 decisions[index] = Reading(row.raw, row.raw, "review", "deferred", row.evidence)

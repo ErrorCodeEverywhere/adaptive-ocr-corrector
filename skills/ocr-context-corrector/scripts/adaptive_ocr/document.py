@@ -6,7 +6,9 @@ import re
 from typing import Optional
 
 from .api import Corrector
+from .chinese import HAN, review_chinese
 from .combined import Combined
+from .balanced import select_positions
 from .engine import read_scores, assess
 from .passage import tokenize
 from .safeguards import LEADING, changes_meaning, lexicon, reflow
@@ -26,6 +28,8 @@ class DocumentResult:
     blocks: tuple
     term_count: int
     text: Optional[str] = None
+    mode: str = "light"
+    model_positions: int = 0
 
 
 def _cost(a, b):
@@ -292,14 +296,51 @@ def _render(text, spans, blocks, rows):
     return "".join(result)+text[last:]
 
 
-def review_document(document, *, use_document=True, predictor=None, protected_spans=()):
+def review_document(document, *, use_document=True, predictor=None, protected_spans=(),
+                    mode=None, max_masks=None, language="auto", chinese_model=None):
     """Process one document with no project DB. Pass text or a list of token blocks.
 
     The document vocabulary expires at return. Source indices count tokens from
     zero across blocks. Do not pool independent documents in the same call.
+
+    Omit mode for the original behavior (deep with a predictor, light otherwise).
+    Han text automatically selects Chinese review. Use language='en' to force
+    the legacy English route. Balanced caps positions, not ONNX passes.
+    Set chinese_model for Chinese semantic review.
     """
     if type(use_document) is not bool:
         raise ValueError("use_document must be boolean")
+    if language not in ("auto", "en", "zh", "mixed"):
+        raise ValueError("language must be auto, en, zh or mixed")
+    chinese = language in ("zh", "mixed")
+    if language == "auto":
+        if isinstance(document, str):
+            chinese = bool(HAN.search(document))
+        elif isinstance(document, (list, tuple)):
+            chinese = any(isinstance(f, dict) and isinstance(f.get("raw"), str)
+                          and HAN.search(f["raw"]) for block in document
+                          if isinstance(block, (list, tuple)) for f in block)
+    if chinese:
+        if mode is None:
+            mode = "deep" if chinese_model is not None else "light"
+        if mode not in ("light", "balanced", "deep"):
+            raise ValueError("mode must be light, balanced or deep")
+        if max_masks is not None and (mode != "balanced" or type(max_masks) is not int or max_masks < 0):
+            raise ValueError("max_masks requires balanced mode and a nonnegative integer")
+        if mode != "light" and chinese_model is None:
+            raise ValueError("Chinese semantic review needs chinese_model or --zh-model DIR")
+        rows,blocks,count,text,used=review_chinese(
+            document, protected_spans=list(protected_spans), use_document=use_document,
+            model=chinese_model, mode=mode, max_masks=max_masks)
+        return DocumentResult(rows,blocks,count,text,mode,used)
+    if mode is None:
+        mode = "deep" if predictor is not None else "light"
+    if mode not in ("light", "balanced", "deep"):
+        raise ValueError("mode must be light, balanced or deep")
+    if mode != "light" and predictor is None:
+        raise ValueError("Balanced and deep require a predictor or --model DIR")
+    if max_masks is not None and (mode != "balanced" or type(max_masks) is not int or max_masks < 0):
+        raise ValueError("max_masks requires balanced mode and a nonnegative integer")
     is_text = isinstance(document,str)
     if is_text:
         blocks, spans = _from_text(document,list(protected_spans))
@@ -308,12 +349,29 @@ def review_document(document, *, use_document=True, predictor=None, protected_sp
             raise ValueError("Use protected fields with structured input")
         blocks = document
     with Corrector("ephemeral") as empty:
-        rows = Combined(empty,predictor).review(blocks)
-    size = 0
-    if use_document:
-        vocab = _Vocabulary(blocks,rows)
-        size = len(vocab.terms)
-        rows = vocab.apply(rows)
+        initial = Combined(empty, predictor if mode == "deep" else None)
+        rows = initial.review(blocks)
+        positions = initial.calls
+        vocab = _Vocabulary(blocks, rows) if use_document else None
+        size = len(vocab.terms) if vocab else 0
+        if vocab:
+            rows = vocab.apply(rows)
+        if mode == "balanced":
+            semantic = Combined(empty, predictor)
+            selected = select_positions(blocks, rows, semantic, max_masks)
+            if selected:
+                # The model sees the original text, not earlier guesses.
+                proposals = semantic.review(blocks, selected=selected)
+                positions = semantic.calls
+                for i in selected:
+                    proposal = proposals[i]
+                    if proposal.basis == "masked" and proposal.status == "suggestion":
+                        rows[i] = proposal
+                if vocab:
+                    # Reuse the same frozen evidence to check semantic conflicts.
+                    checked = vocab.apply(rows)
+                    for i in selected:
+                        rows[i] = checked[i]
     rendered = _render(document,spans,blocks,rows) if is_text else None
     continuous = tuple(tuple(seq) for seq in reflow(blocks,rows))
-    return DocumentResult(tuple(rows), continuous, size, rendered)
+    return DocumentResult(tuple(rows), continuous, size, rendered, mode, positions)
