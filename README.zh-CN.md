@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.8.0 · 开发预览版**
+> **0.10.0 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -13,6 +13,24 @@
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
 **Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
+
+## 不用预先学习，直接校对整份文档
+
+第一页的拼写可以帮助核对第四页。每次只传一份文档，程序从这份文档的 OCR 原文中临时提取词条，不打开已有项目库。下面用两个模拟错字演示。
+
+```python
+from adaptive_ocr import review_document
+
+raw = "The thermal conductivity of copper is high. The therrnal conductivily was measured."
+result = review_document(raw)
+assert result.text == raw.replace("therrnal conductivily", "thermal conductivity")
+assert review_document(raw, use_document=False).text == raw
+for row in result.readings:
+    if row.basis == "document":
+        print(row.raw, row.text, row.evidence["source_indices"])
+```
+
+在新的虚拟环境中从源码目录运行 `python -m pip install .`，再试 `adaptive-ocr-document examples/document.txt`。轻量模式不用下载模型。分页输入、置信度、可选英文模型和局限见[文档校对说明](skills/ocr-context-corrector/references/document.md)。旧的单词和整段接口保持原行为。随包附带的英文词表适用 [CMU 授权说明](skills/ocr-context-corrector/scripts/adaptive_ocr/CMU-LICENSE.txt)。
 
 ## 从论文截图看一个真实误读
 
@@ -31,7 +49,7 @@ OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` �
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.8.0 源码目录，建议在新的虚拟环境中安装。
+需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.10.0 源码目录，建议在新的虚拟环境中安装。
 
 ```sh
 python -m pip install .
@@ -169,6 +187,23 @@ with Corrector("routes") as ocr:
 
 这类建议的置信度为低，默认整段校对不会直接应用。要恢复旧版行为，可用 `Corrector("routes", adaptive=False)` 或命令行参数 `--no-adaptive`。详见[评分规则与局限](skills/ocr-context-corrector/references/ranking.md)。
 
+### 结合 OCR 引擎的置信度
+
+有时原词是对的，只是看起来像词库里的另一个词。遇到引擎把握很高的读数，工具会保留原词，把候选交给人复核。下面用示例分数演示两种结果。
+
+```python
+from adaptive_ocr import Corrector, tesseract_confidence
+
+with Corrector("papers", engine="tesseract-eng") as ocr:
+    ocr.add_term("cell", context=["size"], variants=["cen"])
+    held = ocr.correct("cen", context="size", ocr_confidence=tesseract_confidence(96))
+    assert (held.text, held.status, held.ocr_evidence["proposed"]) == ("cen", "review", "cell")
+    weak = ocr.correct("cen", context="size", char_confidences=[0.99, 0.99, 0.14])
+    assert (weak.text, weak.status) == ("cell", "suggestion")
+```
+
+词分数和对齐后的字符分数都用 0 到 1 表示，缺失时省略。指定 `engine` 后，同一项目下不同引擎各自维护词库和已确认的纠错记录。省略它会沿用原项目的记录。可查看[命令行输入示例](examples/confidence.json)及[阈值、正文位置与反馈说明](skills/ocr-context-corrector/references/engine.md)。
+
 ### 可选的本地语义向量
 
 原有规则难以判断词义时，可以让程序比较附近的词和已有候选的含义。[示例](examples/semantic.json)给 `boet` 设置了两种读法。使用指定模型时，“sailing across a lake”提示 `boat`，“winter footwear”提示 `boot`。
@@ -226,6 +261,32 @@ adaptive-ocr-match examples/fields.json
 两个工具都输出 JSON。`adaptive-ocr` 接受文件路径，也可以用 `-` 从标准输入读取。对应的模块入口是 `python -m adaptive_ocr`。`adaptive-ocr-match` 需要文件路径。Python 库的 `run(data, path, project, save=False)` 和 `match_fields(data)` 接受相同格式的数据。
 
 ## 实测效果
+
+### 0.10.0 版零反馈测试
+
+我们另选 4 篇英文论文的摘要和引言，共 4,274 个参考词。每篇文章、每种引擎和分辨率都从空项目开始。只用 PDF 出图，标准答案来自另行下载的出版社 XML。下表展示 72 DPI 下采纳建议后剩余的词级编辑次数。
+
+| 引擎 | 原始 OCR | 公开版 0.8.0 | 轻量模式关闭词库 | 分块建词库 | 整篇共享 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows | 767 | 767 | 671 | 661 | 637 |
+| Tesseract.js | 2,554 | 2,554 | 2,539 | 2,534 | 2,528 |
+
+与同一轻量流程关闭临时词库相比，Windows 少 34 次编辑（5.07%），Tesseract.js 少 11 次（0.43%）。Windows 使用放大并补边的图片，Tesseract.js 直接读取原图，因此仅作引擎内对比。144 DPI 时临时词库只让 Windows 少了 1 次编辑，216 DPI 两者都持平。样本只有 4 篇，其他领域需要另行验证。
+
+### 0.9.0 版接入 Tesseract 置信度后的表现
+
+我们用 Tesseract.js 6.0.1 重新识别了两组论文，每组八篇。0.8.0 和 0.9.0 使用另外 12 篇论文产生的同一批 986 条模拟反馈。下表假设采纳所有逐词建议，数字越小越好。两组论文在开发期间都用过。这次的 OCR 原文与此前的 Windows 测试不同，结果分开列出。
+
+| 参考词数 | DPI | 原始编辑数 | 最早可复测版 0.1.0 | 0.8.0 | 0.9.0 词与字符分数 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 13,139 | 72 | 3,603 | 3,599 | 3,588 | 3,587 |
+| 13,139 | 144 | 98 | 98 | 100 | 98 |
+| 13,498 | 72 | 3,817 | 3,814 | 3,800 | 3,800 |
+| 13,498 | 144 | 113 | 113 | 117 | 113 |
+
+144 DPI 下，新版拦住了旧版引入的全部 6 次误改。第二组 72 DPI 下，挡住了 2 次误改，也漏掉了 2 次正确修改。只用词分数时，第一组低清结果还少 1 次编辑，其他三组持平。这批数据没有显示字符分数带来额外收益。省略分数后，两版的逐词输出一致。
+
+在第二组低清数据上，模拟反馈从 200 条增至 986 条时，带分数的版本从 3,812 次编辑降到 3,800 次。词库也在同步扩大，个人长期使用的收益还需要另行验证。
 
 ### 0.8.0 版在八篇新论文上的表现
 

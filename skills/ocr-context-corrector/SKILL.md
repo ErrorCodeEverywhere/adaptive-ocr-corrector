@@ -3,7 +3,7 @@ name: ocr-context-corrector
 description: Correct OCR in scans, screenshots and game interfaces using local context, project vocabulary, composite titles and confirmed feedback (OCR 纠错、词库学习、截图校对). Use for mixed scripts, visual confusions, catalog checks or feedback on a prior OCR reading. Skip ordinary copyediting.
 license: MIT
 metadata:
-  version: "0.8.0"
+  version: "0.10.0"
 ---
 
 # OCR Context Corrector
@@ -17,6 +17,10 @@ Keep what was read separate from what the evidence supports. Use the host's visi
 3. Keep the raw reading and locate the smallest suspect span by page, line, cell or region. Check reading order, orientation, columns, headers and line wraps. Keep separate records separate. A blank cell is not zero.
 4. If the source is available, inspect the original closely. Compare an enlarged crop with its surrounding text or try another reading of the same region. If preprocessing hides a stroke, check the original. Repeating the same OCR output adds no evidence.
 
+## Review one document without a project history
+
+When the user wants a fresh start, a document-local glossary, or no learning history, follow [document review](references/document.md). Use [document.py](scripts/document.py) once per document with all related pages. Do not combine documents, alternate OCR passes or reference answers. Keep this route separate from project lookup and feedback. Do not use `--auto`, a project database or any training labels for this route. Use original OCR text as evidence and keep unresolved alternatives visible. Preserve verbatim requests.
+
 ## Identify the project and the sense of the word
 
 For vocabulary, repeated tasks or feedback, follow [context and learning](references/context-learning.md). Use the bundled [context helper](scripts/context.py) with `--auto` for eligible non-sensitive occurrences in a known project. If no local storage or Python is available, use the same reasoning in the session and say when feedback could not be saved.
@@ -25,6 +29,10 @@ For vocabulary, repeated tasks or feedback, follow [context and learning](refere
 2. Build a small vocabulary for the current screen or document. Look for relevant resource keys, translation pairs, glossaries and confirmed examples within the authorized project. Include plausible misreads, synonyms and competing senses. Keep speculative terms temporary. Never import an entire workspace.
 3. Read both sides of the word, its grammatical role and the corresponding label. A game title selects a vocabulary. It cannot by itself decide a word. A nearby term must actually describe this occurrence. For example, `饭` can refer to food or a fan. `粉丝` in a soup recipe can mean noodles. Discount unrelated matches and cues copied from the suspect OCR itself.
 4. For ordinary words, consider an alternative even when the OCR is a valid word. In a singer's supporter label, `FUN` may mean `FAN`. In “have fun”, keep `fun`. A clear source takes priority over either inference. For identifiers or closed catalog fields use the exact-match rules below.
+
+## Use recognition scores when available
+
+Follow [OCR confidence and independent histories](references/engine.md) when the engine supplies word or character scores. Pass the actual scores, keep the raw text on a hold and check the image before correcting it. Never invent scores or learn from predictions. Keep the same explicit project and engine for feedback and retraction.
 
 ## Review unresolved word candidates
 

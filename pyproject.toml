@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adaptive-ocr-corrector"
-version = "0.8.0"
+version = "0.10.0"
 description = "Review OCR text with local vocabulary, catalog matching and verified corrections."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -22,6 +22,7 @@ Repository = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector"
 Issues = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/issues"
 
 [project.scripts]
+adaptive-ocr-document = "adaptive_ocr.document_cli:main"
 adaptive-ocr = "adaptive_ocr.context:main"
 adaptive-ocr-match = "adaptive_ocr.match_fields:main"
 
@@ -29,3 +30,6 @@ adaptive-ocr-match = "adaptive_ocr.match_fields:main"
 package-dir = {"" = "skills/ocr-context-corrector/scripts"}
 packages = ["adaptive_ocr"]
 include-package-data = false
+
+[tool.setuptools.package-data]
+adaptive_ocr = ["english.txt", "CMU-LICENSE.txt", "cmudict-package-LICENSE.txt"]

@@ -15,6 +15,7 @@ Each eligible candidate receives the following points.
 | Spelling similarity | 2–3 | Three for a weighted edit cost up to 10, two up to 20 |
 | Vocabulary | 0–1 | One when the term has at least two configured cues |
 | Local text | 1–2 | One or two distinct nearby fragments after filtering |
+| [OCR evidence](engine.md) | 0–1 | One when the available scores all indicate a weak reading |
 
 Local text points count how much context is available. They do not measure its meaning. Scores are heuristics, not probabilities. Replaying the same feedback ID does not increase support.
 

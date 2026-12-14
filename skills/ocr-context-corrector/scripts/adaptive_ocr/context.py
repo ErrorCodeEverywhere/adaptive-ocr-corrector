@@ -8,6 +8,7 @@ import re
 import sqlite3
 import sys
 
+from .engine import apply_guard, read_scores
 from .ranking import rank_unresolved
 from .semantic import LocalE5, rerank
 from .passage import confidence, review_text
@@ -28,7 +29,7 @@ SEEDS = {
 
 def slug(value):
     if not isinstance(value, str) or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,79}", value):
-        raise ValueError("Use a short lowercase project key or occurrence id")
+        raise ValueError("Use a short lowercase project, engine or occurrence id")
     return value
 
 
@@ -131,7 +132,7 @@ def is_protected(value):
 
 
 def decide(field, index, votes, terms, transfer=None):
-    check_keys(field, {"id", "raw", "context", "protected"})
+    check_keys(field, {"id", "raw", "context", "protected", "ocr_confidence", "char_confidences"})
     key = slug(field.get("id"))
     raw = require_text(field.get("raw"), "raw")
     text = context_text(field.get("context", ""))
@@ -223,11 +224,11 @@ def _review_fields(db, data, project, save, report, state, semantic, adaptive):
     """Build a fresh decision for each input, even on an index cache hit."""
     active, index, votes, transfer, title_index = state
     if "text" in data:
-        def lookup(token, neighbors):
+        def lookup(token, neighbors, scores):
             row = decide({"id": "word", "raw": token, "context": neighbors},
                          index, votes, active, transfer)
             if adaptive:
-                rank_unresolved(row, neighbors, active, transfer)
+                rank_unresolved(row, neighbors, active, transfer, scores)
             rerank(row, neighbors, semantic, active, index, transfer)
             if row["status"] == "suggestion" and is_protected(row["value"]):
                 row.update(value=token, status="review", basis="protected-target")
@@ -239,15 +240,20 @@ def _review_fields(db, data, project, save, report, state, semantic, adaptive):
     report["fields"] = []
     for field in require_list(data.get("fields", []), "fields", empty=True):
         row = decide(field, index, votes, active, transfer)
+        scores = None
+        if "ocr_confidence" in field or "char_confidences" in field:
+            scores = read_scores(row["raw"], field)
         if title_index is not None:
             title_index.review(row, context_text(field.get("context", "")))
         else:
             nearby = context_text(field.get("context", ""))
             if adaptive:
-                rank_unresolved(row, nearby, active, transfer)
+                rank_unresolved(row, nearby, active, transfer, scores)
             rerank(row, nearby, semantic, active, index, transfer)
         if row["status"] == "suggestion" and is_protected(row["value"]):
             row.update(value=row["raw"], status="review", basis="protected-target")
+        if scores is not None:
+            apply_guard(row, scores)
         row["confidence"] = confidence(row)
         key = row["id"]
         if key in seen:
@@ -263,10 +269,10 @@ def _review_fields(db, data, project, save, report, state, semantic, adaptive):
     return report
 
 
-def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, cache=None, semantic=None, adaptive=True):
+def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, cache=None, semantic=None, adaptive=True, engine=None):
     if type(adaptive) is not bool:
         raise ValueError("adaptive must be boolean")
-    text_keys = {"text", "phrases", "protected_spans", "min_confidence"}
+    text_keys = {"text", "phrases", "protected_spans", "min_confidence", "ocr_tokens"}
     check_keys(data, {"project_context", "anchors", "terms", "locales", "fields",
                       "feedback", "titles", "retract"} | text_keys)
     if "text" in data:
@@ -276,6 +282,18 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
         raise ValueError("Passage options require text")
     if project is not None:
         slug(project)
+    if engine is not None:
+        if project is None:
+            raise ValueError("An engine requires an explicit project")
+        # Both slugs exclude @. Legacy projects are unchanged and disjoint.
+        project = project + "@" + slug(engine)
+
+    def header(count):
+        info = {"project": project, "scope": mode, "saved": save, "confirmed": count}
+        if engine is not None:
+            info.update(project=project.split("@", 1)[0], engine=engine)
+        return info
+
     if (save or inspect) and not project:
         raise ValueError("Specify --project for saving or inspection")
     if ("feedback" in data or "retract" in data) and not save:
@@ -302,13 +320,12 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
         if cache.get("signature") == signature:
             if save and not cache["has_profile"]:
                 db.execute("INSERT OR IGNORE INTO profiles VALUES(?, '[]', '{}')", (project,))
-            report = {"project": project, "scope": mode, "saved": save,
-                      "confirmed": cache["confirmed"]}
+            report = header(cache["confirmed"])
             return _review_fields(db, data, project, save, report, cache["state"], semantic, adaptive)
     if not project and exists:
         text = context_text(data.get("project_context", ""))
         matched = [name for name, words in db.execute("SELECT project, anchors FROM profiles")
-                   if any(contains(text, a) for a in json.loads(words))]
+                   if "@" not in name and any(contains(text, a) for a in json.loads(words))]
         if len(matched) == 1:
             project, mode = matched[0], "inferred"
         elif matched:
@@ -358,7 +375,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
         # With no predictions requested, defer index construction to the next read.
         count = db.execute("SELECT count(*) FROM events WHERE project=? AND actual IS NOT NULL",
                            (project,)).fetchone()[0]
-        return {"project": project, "scope": mode, "saved": True, "confirmed": count, "fields": []}
+        return dict(header(count), fields=[])
     history = []
     if exists and project:
         history = [(raw, actual, json.loads(tags)) for raw, actual, tags in db.execute(
@@ -371,7 +388,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     if titles is not None:
         title_index = TitleIndex(titles, history)
     state = (active, index, votes, transfer, title_index)
-    report = {"project": project, "scope": mode, "saved": save, "confirmed": len(history)}
+    report = header(len(history))
     if signature is not None:
         cache.update(signature=signature, state=state, has_profile=profile is not None,
                      confirmed=len(history))
@@ -410,7 +427,12 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     return _review_fields(db, data, project, save, report, state, semantic, adaptive)
 
 
-def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False, *, semantic=None, adaptive=True):
+def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False, *, semantic=None, adaptive=True, engine=None):
+    if engine is not None:
+        if project is None:
+            raise ValueError("An engine requires an explicit project")
+        slug(engine)
+        slug(project)
     path = Path(path)
     if save and isinstance(data, dict) and "text" in data:
         raise ValueError("Passages cannot be saved")
@@ -424,7 +446,7 @@ def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False, *, seman
         db = sqlite3.connect(":memory:")
     try:
         with db:
-            return process(db, data, project, save, inspect, semantic=semantic, adaptive=adaptive)
+            return process(db, data, project, save, inspect, semantic=semantic, adaptive=adaptive, engine=engine)
     finally:
         db.close()
 
@@ -442,6 +464,7 @@ def main():
                         help="Optional verified local E5 folder for word and passage review")
     parser.add_argument("--no-adaptive", action="store_true",
                         help="Disable scoring of unresolved spellings for comparison with 0.7.0")
+    parser.add_argument("--engine", help="Keep learning separate inside this project, e.g. tesseract-eng")
     args = parser.parse_args()
     try:
         if args.inspect:
@@ -463,7 +486,7 @@ def main():
                 save = config.get("learning") is True
         matcher = LocalE5(args.semantic_model) if args.semantic_model else None
         result = run(data, args.db, args.project, save, args.inspect,
-                     semantic=matcher, adaptive=not args.no_adaptive)
+                     semantic=matcher, adaptive=not args.no_adaptive, engine=args.engine)
         sys.stdout.buffer.write((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode())
     except (OSError, ValueError, sqlite3.Error, RuntimeError) as exc:
         parser.error(str(exc))

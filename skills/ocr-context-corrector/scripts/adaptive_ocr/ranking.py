@@ -1,6 +1,7 @@
 """A conservative second pass for unconfirmed, shape-supported candidates."""
 from collections import defaultdict
 
+from .engine import assess
 from .semantic import STOP, fragments
 from .titles import distance
 from .transfer import trigrams
@@ -64,7 +65,7 @@ def score_candidate(raw, word, terms, transfer, neighbors):
             "distinct_targets": shape, "distinct_cue_sets": repeats}
 
 
-def rank_unresolved(row, text, terms, transfer):
+def rank_unresolved(row, text, terms, transfer, scores=None):
     """Suggest a candidate only after the established checks have abstained."""
     items = row["candidates"]
     if row["status"] != "review" or not items or len(items) > 8 or not text:
@@ -82,6 +83,10 @@ def rank_unresolved(row, text, terms, transfer):
     for candidate in items:
         evidence = score_candidate(raw, candidate["word"], terms, transfer, nearby)
         if evidence is not None:
+            reading = assess(row["raw"], candidate["word"], scores)
+            if reading and reading["action"] == "weak-reading":
+                evidence["points"]["ocr"] = 1
+                evidence["score"] += 1
             candidate["ranking"] = evidence
             scored.append(candidate)
     if not scored:

@@ -3,6 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 import re
 
+from .engine import assess, passage_scores
 from .match_fields import require_list, require_text
 from .titles import contains
 from .transfer import cue_hits
@@ -139,6 +140,7 @@ def review_text(data, lookup, transfer):
             raise ValueError("Phrase boundaries must be stable under case folding")
         splits["".join(parts).casefold()].add(len(parts[0]))
     tokens = list(tokenize(text, data.get("protected_spans", [])))
+    readings = passage_scores(data, tokens)
     edits, pieces = [], []
     last = pos = 0
     while pos < len(tokens):
@@ -148,7 +150,8 @@ def review_text(data, lookup, transfer):
             continue
         raw = token.value
         end = token.end
-        row = lookup(raw, neighbors(tokens, text, pos - 1, 1))
+        scores = readings.get(token.start)
+        row = lookup(raw, neighbors(tokens, text, pos - 1, 1), scores)
         change = None
         # An explicit two-word spelling can preserve letters that a weaker
         # token-level rule would drop. Never override confirmed/known words.
@@ -173,8 +176,14 @@ def review_text(data, lookup, transfer):
             continue
         replacement, reason, strength, matched = change
         applied = LEVELS[strength] >= LEVELS[level]
+        # Word scores say nothing about whitespace at a token boundary.
+        ocr = None if reason in {"split", "join", "line-wrap"} else assess(raw, replacement, scores)
+        if ocr and ocr["action"] == "hold":
+            applied = False
         edits.append(dict(start=token.start, end=end, raw=text[token.start:end], text=replacement,
                           basis=reason, confidence=strength, applied=applied, evidence=matched))
+        if ocr:
+            edits[-1]["ocr_evidence"] = ocr
         if applied:
             pieces.extend((text[last:token.start], replacement))
             last = end

@@ -19,6 +19,7 @@ class Result:
     basis: Optional[str] = None
     occurrence_id: Optional[str] = None
     confidence: Optional[str] = None
+    ocr_evidence: Optional[dict] = None
 
 
 @dataclass(frozen=True)
@@ -40,8 +41,9 @@ class Corrector:
     """Use as a context manager. Omit db_path for a private in-memory database."""
 
     def __init__(self, project: str, db_path: Optional[Union[str, Path]] = None, *, semantic=None,
-                 adaptive: bool = True):
+                 adaptive: bool = True, engine: Optional[str] = None):
         self._project = slug(project)
+        self._engine = slug(engine) if engine is not None else None
         if type(adaptive) is not bool:
             raise ValueError("adaptive must be boolean")
         self._adaptive = adaptive
@@ -57,6 +59,10 @@ class Corrector:
     @property
     def project(self) -> str:
         return self._project
+
+    @property
+    def engine(self) -> Optional[str]:
+        return self._engine
 
     def __enter__(self):
         return self
@@ -76,7 +82,7 @@ class Corrector:
         with self._db:
             return process(self._db, data, self._project, save, inspect,
                            allow_new=allow_new, cache=self._cache,
-                           semantic=self._semantic, adaptive=self._adaptive)
+                           semantic=self._semantic, adaptive=self._adaptive, engine=self._engine)
 
     def add_term(self, word: str, *, context: Iterable[str], variants: Iterable[str] = (),
                  exclude: Iterable[str] = (), aliases: Iterable[str] = ()) -> None:
@@ -87,9 +93,16 @@ class Corrector:
 
     def correct(self, raw: str, *, context: str = "", protected: bool = False,
                 titles: Optional[Iterable[str]] = None,
-                occurrence_id: Optional[str] = None) -> Result:
+                occurrence_id: Optional[str] = None, ocr_confidence: Optional[float] = None,
+                char_confidences: Optional[Iterable[Optional[float]]] = None) -> Result:
         """Review without saving. Supply occurrence_id to record a pending observation."""
         field = {"raw": raw, "context": context, "protected": protected}
+        if ocr_confidence is not None:
+            field["ocr_confidence"] = ocr_confidence
+        if char_confidences is not None:
+            if isinstance(char_confidences, (str, bytes, bytearray, dict, set, frozenset)):
+                raise ValueError("Character confidences must be an ordered sequence of numbers")
+            field["char_confidences"] = list(char_confidences)
         if occurrence_id is not None:
             field["id"] = occurrence_id
         return self.correct_many([field], titles=titles, record=occurrence_id is not None)[0]
@@ -112,13 +125,15 @@ class Corrector:
         rows = self._request(data, save=record)["fields"]
         return [Result(row["raw"], row["value"], row["status"], tuple(row["candidates"]),
                        row.get("basis"), row["id"] if record and row["status"] != "protected" else None,
-                       row.get("confidence")) for row in rows]
+                       row.get("confidence"), row.get("ocr_evidence")) for row in rows]
 
     def correct_text(self, text: str, *, phrases: Iterable[str] = (),
-                     protected_spans: Iterable[tuple] = (), min_confidence: str = "medium") -> TextResult:
+                     protected_spans: Iterable[tuple] = (), min_confidence: str = "medium",
+                     ocr_tokens: Iterable[dict] = ()) -> TextResult:
         """Review one block of prose. Pass half-open character offsets for protected regions."""
         data = {"text": text, "phrases": _strings(phrases, "phrases"),
-                "protected_spans": list(protected_spans), "min_confidence": min_confidence}
+                "protected_spans": list(protected_spans), "min_confidence": min_confidence,
+                "ocr_tokens": list(ocr_tokens)}
         report = self._request(data)["passage"]
         return TextResult(report["raw"], report["text"], tuple(report["edits"]))
 

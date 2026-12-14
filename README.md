@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.8.0 · Development preview**
+> **0.10.0 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -13,6 +13,24 @@
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
 **Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
+
+## Review a document without training
+
+A spelling on page one can help on page four. Pass all the blocks of one document in a single call. The library builds a temporary vocabulary from the original readings. It never opens a saved project profile. The following example uses invented typos.
+
+```python
+from adaptive_ocr import review_document
+
+raw = "The thermal conductivity of copper is high. The therrnal conductivily was measured."
+result = review_document(raw)
+assert result.text == raw.replace("therrnal conductivily", "thermal conductivity")
+assert review_document(raw, use_document=False).text == raw
+for row in result.readings:
+    if row.basis == "document":
+        print(row.raw, row.text, row.evidence["source_indices"])
+```
+
+Install from this checkout in a fresh environment with `python -m pip install .` and try `adaptive-ocr-document examples/document.txt`. The lightweight mode needs no model download. Use [document review](skills/ocr-context-corrector/references/document.md) for page boundaries, score input, optional English model, privacy and limits. Earlier field and passage APIs keep their existing behavior. The bundled English word list is subject to the [CMU notice](skills/ocr-context-corrector/scripts/adaptive_ocr/CMU-LICENSE.txt).
 
 ## Try a real OCR error
 
@@ -31,7 +49,7 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. Open the unpacked 0.8.0 source directory and install in a fresh virtual environment.
+Use Python 3.9+ with SQLite support. Open the unpacked 0.10.0 source directory and install in a fresh virtual environment.
 
 ```sh
 python -m pip install .
@@ -169,6 +187,23 @@ with Corrector("routes") as ocr:
 
 These suggestions are low confidence. The default passage threshold leaves them unapplied. For the previous behavior, use `Corrector("routes", adaptive=False)` or pass `--no-adaptive` on the command line. [Scoring rules and limitations](skills/ocr-context-corrector/references/ranking.md) explain when the matcher abstains.
 
+### Use OCR confidence
+
+An OCR engine may read a valid word that resembles a familiar correction. With a strong reading, the helper keeps the word and flags the alternative for review. The example uses illustrative scores.
+
+```python
+from adaptive_ocr import Corrector, tesseract_confidence
+
+with Corrector("papers", engine="tesseract-eng") as ocr:
+    ocr.add_term("cell", context=["size"], variants=["cen"])
+    held = ocr.correct("cen", context="size", ocr_confidence=tesseract_confidence(96))
+    assert (held.text, held.status, held.ocr_evidence["proposed"]) == ("cen", "review", "cell")
+    weak = ocr.correct("cen", context="size", char_confidences=[0.99, 0.99, 0.14])
+    assert (weak.text, weak.status) == ("cell", "suggestion")
+```
+
+Supply word or aligned character scores on a 0–1 scale. Omit unavailable scores. The engine key keeps each engine’s vocabulary and verified corrections separate within a project. Omit the key to use the original history. See the [CLI input](examples/confidence.json) and [thresholds, passage offsets and feedback](skills/ocr-context-corrector/references/engine.md).
+
 ### Optional local vectors
 
 When the existing spelling rules leave more than one possibility, you can compare nearby text with the candidates' meanings. The [example](examples/semantic.json) gives `boet` two possible readings. With the pinned model, “sailing across a lake” suggested `boat` and “winter footwear” suggested `boot`.
@@ -226,6 +261,32 @@ adaptive-ocr-match examples/fields.json
 Both tools print JSON. `adaptive-ocr` accepts a file or `-` for standard input. Its module entry point is `python -m adaptive_ocr`. `adaptive-ocr-match` requires a file path. Python callers can use `run(data, path, project, save=False)` and `match_fields(data)` with the same input formats.
 
 ## Measured results
+
+### 0.10.0 · Starting without a project history
+
+We used four new English articles (4,274 reference words across abstracts and introductions). Each document, engine and resolution started with an empty project. We rendered the PDFs and scored against separately downloaded publisher XML. The table counts word edits left after accepting suggestions at 72 DPI.
+
+| Engine | Raw OCR | Public 0.8.0 | Lightweight, glossary off | Per image region | Whole document |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows | 767 | 767 | 671 | 661 | 637 |
+| Tesseract.js | 2,554 | 2,554 | 2,539 | 2,534 | 2,528 |
+
+The document vocabulary alone saved 34 edits (5.07%) on Windows and 11 (0.43%) on Tesseract.js relative to the same lightweight pipeline with it disabled. Windows received enlarged images with padding. Tesseract.js received the original crops. Use these numbers for comparisons within each engine. At 144 DPI the vocabulary saved one Windows edit. At 216 DPI it saved none. The test covers four articles, and other domains may behave differently.
+
+### Version 0.9.0 with Tesseract scores
+
+We ran Tesseract.js 6.0.1 on two sets of eight papers each. Both versions used the same 986 simulated confirmations from 12 separate papers. We counted every field suggestion as accepted. These are repeat tests on familiar documents. The earlier Windows OCR runs used different readings.
+
+| Reference words | DPI | Raw edits | Earliest matcher (0.1.0) | 0.8.0 | 0.9.0 with word and character scores |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 13,139 | 72 | 3,603 | 3,599 | 3,588 | 3,587 |
+| 13,139 | 144 | 98 | 98 | 100 | 98 |
+| 13,498 | 72 | 3,817 | 3,814 | 3,800 | 3,800 |
+| 13,498 | 144 | 113 | 113 | 117 | 113 |
+
+At 144 DPI the guard blocked all six harmful edits. On the second 72 DPI set it blocked two harmful edits and two useful fixes. Word scores alone did one edit better on the first 72 DPI set and tied elsewhere. We found no extra gain from character scores here. Without scores, the 0.9.0 predictions matched 0.8.0.
+
+On the second 72 DPI set, increasing simulated feedback from 200 to 986 labels reduced edits from 3,812 to 3,800 with scores. This replay also expanded the vocabulary. It cannot predict gains for an individual user.
 
 ### Version 0.8.0 on eight new papers
 
