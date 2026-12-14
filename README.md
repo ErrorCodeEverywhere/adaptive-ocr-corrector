@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.12.0 · Development preview**
+> **0.13.0 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -13,6 +13,26 @@
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
 **Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
+
+## Cross-check independent readings
+
+Use one engine for routine scans. When independent readings of the same region are available, you can compare them before the usual light review. This example uses synthetic inputs.
+
+```python
+from adaptive_ocr import review_joint
+
+readings = {
+    "primary": "The sampxe was clear and easy to read.",
+    "other_a": "The sample was clear and easy to read.",
+    "other_b": "The sample was clear and easy to read.",
+}
+result = review_joint(readings, primary="primary")
+assert result.raw == readings["primary"]
+assert result.text == readings["other_a"]
+assert result.edits[0]["support"] == ["other_a", "other_b"]
+```
+
+Run `adaptive-ocr-joint examples/joint.json --primary paddle`. See [joint review](skills/ocr-context-corrector/references/joint.md) to supply your own local OCR callbacks and control when they run. On a small Chinese development set, full cross-checking saved just one extra character over the primary with light review. Do not assume that more engines will improve the transcription.
 
 ## Simplified Chinese and mixed text
 
@@ -72,7 +92,7 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. Open the unpacked 0.12.0 source directory and install in a fresh virtual environment.
+Use Python 3.9+ with SQLite support. Open the unpacked 0.13.0 source directory and install in a fresh virtual environment.
 
 ```sh
 python -m pip install .

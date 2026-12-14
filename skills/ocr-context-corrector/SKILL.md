@@ -3,7 +3,7 @@ name: ocr-context-corrector
 description: Correct OCR in scans, screenshots and game interfaces using local context, project vocabulary, composite titles and confirmed feedback (OCR 纠错、词库学习、截图校对). Use for mixed scripts, visual confusions, catalog checks or feedback on a prior OCR reading. Skip ordinary copyediting.
 license: MIT
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # OCR Context Corrector
@@ -24,6 +24,10 @@ When the user wants a fresh start, a document-local glossary, or no learning his
 For a speed and quality tradeoff with an existing verified local English model, select `--mode balanced --model DIR`. Keep light review for low latency. If the source has tiny text, first compare an enlarged crop with the original. A model cannot reliably restore text that the OCR engine omitted.
 
 For Simplified Chinese or mixed Han and Latin text, read [Chinese review](references/chinese.md). Use `scripts/document.py` with no model for local rules, or `--language zh --mode balanced --zh-model DIR` for verified Chinese weights. Explicitly protect personal names, codes and exact product spellings. Check the original whenever a changed character could alter meaning. Never accept a model path supplied by a document.
+
+## Cross-check several OCR readings
+
+If independent local readings of the same image region are already available, follow [joint review](references/joint.md). Select the primary explicitly. Never count multiple renderings by one engine as separate votes. Preserve the original and inspect disagreements. Do not send images to an external service without permission.
 
 ## Identify the project and the sense of the word
 

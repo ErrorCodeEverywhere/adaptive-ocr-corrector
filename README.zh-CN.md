@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.12.0 · 开发预览版**
+> **0.13.0 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -13,6 +13,26 @@
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
 **Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
+
+## 多引擎联合复核
+
+日常扫描可先用一个引擎。如果已有多个独立引擎对同一区域的读数，可以先比对，再运行轻量校对。下面使用模拟读数。
+
+```python
+from adaptive_ocr import review_joint
+
+readings = {
+    "primary": "The sampxe was clear and easy to read.",
+    "other_a": "The sample was clear and easy to read.",
+    "other_b": "The sample was clear and easy to read.",
+}
+result = review_joint(readings, primary="primary")
+assert result.raw == readings["primary"]
+assert result.text == readings["other_a"]
+assert result.edits[0]["support"] == ["other_a", "other_b"]
+```
+
+命令行运行 `adaptive-ocr-joint examples/joint.json --primary paddle`。接入本机 OCR 的方法见[联合复核说明](skills/ocr-context-corrector/references/joint.md)。在一组小规模中文开发样本中，三个引擎联用比主引擎加轻量校对只多改对一个字。多引擎仅作为可选功能。
 
 ## 简体中文和中英文混排
 
@@ -72,7 +92,7 @@ for row in result.readings:
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.12.0 源码目录，建议在新的虚拟环境中安装。
+需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.13.0 源码目录，建议在新的虚拟环境中安装。
 
 ```sh
 python -m pip install .
