@@ -24,7 +24,7 @@ from adaptive_ocr import review_document, segment_chinese
 raw = "玑器学习使用LargeLanguageModel。"
 result = review_document(raw)
 assert result.text == "机器学习使用Large Language Model。"
-print(segment_chinese("机器学习与语言模型"))
+assert "机器" in segment_chinese("机器学习与语言模型")
 ```
 
 传入 `--language en` 可固定走原英文流程。如果识别时丢失了大量汉字，可用 `--language zh` 指明语言。可选语义模型与限制详见[中文校对说明](skills/ocr-context-corrector/references/chinese.md)。请保护专名和标识符，重要修改应核对原图。

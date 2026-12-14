@@ -24,7 +24,7 @@ from adaptive_ocr import review_document, segment_chinese
 raw = "玑器学习使用LargeLanguageModel。"
 result = review_document(raw)
 assert result.text == "机器学习使用Large Language Model。"
-print(segment_chinese("机器学习与语言模型"))
+assert "机器" in segment_chinese("机器学习与语言模型")
 ```
 
 Use `--language en` for the previous English path, or `--language zh` to force the Chinese path when OCR loses the script. For optional semantic review, see [Chinese review](skills/ocr-context-corrector/references/chinese.md). Protect names and identifiers explicitly. Unverified proposals are for review.
