@@ -11,9 +11,9 @@
 
 ## 如何安装
 
-**[下载 ZIP 压缩包](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
+**[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-也可以在 GitHub 仓库首页选择 **Code → Download ZIP**。解压后打开 `adaptive-ocr-corrector-main` 文件夹，确认里面有 `pyproject.toml`。根据使用方式，选择下面一种安装方法即可。
+也可以在 GitHub 仓库首页选择 **Code → Download ZIP**。本地预览请使用对应版本源码包。下载主分支后，解压并打开 `adaptive-ocr-corrector-main` 文件夹，确认里面有 `pyproject.toml`。根据使用方式，选择下面一种安装方法即可。
 
 **Codex Agent Skill** — 把 `skills/ocr-context-corrector` 整个文件夹复制到你项目的 `.agents/skills/` 下。目录不存在时先创建。随附脚本需要带 SQLite 的 Python 3.9 或更新版本，无需另用 pip 安装。[查看其他安装位置](#agent-skill)。
 
@@ -47,7 +47,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.18.0a1 · 开发预览版**
+> **0.20.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -64,90 +64,47 @@ OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` �
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
 
-### 公开版回归测试 · 20 段正文
-
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/ocr-zh-CN-mobile.svg">
-  <img src="benchmarks/ocr-zh-CN.svg" width="100%" alt="同一组 20 段英文，6,852 个参考字符。原生、上版、本版正确率。两版均启用 Paddle 局部重读。 原尺寸 100% (16 px) · Windows OCR 99.72% / 99.72% / 99.72% · Tesseract.js 99.75% / 99.75% / 99.75% · PaddleOCR 99.88% / 99.88% / 99.88% 中等尺寸 75% (12 px) · Windows OCR 98.51% / 99.30% / 99.33% · Tesseract.js 99.49% / 99.49% / 99.49% · PaddleOCR 86.62% / 99.87% / 99.87% 小字压力测试 50% (8 px) · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%">
+  <img src="benchmarks/ocr-zh-CN.svg" width="100%" alt="500 段英文，原生、单引擎、加 Paddle 重读。 100% · Windows OCR 98.200% / 98.543% / 98.701% · Tesseract.js 99.704% / 99.705% / 99.713% · PaddleOCR 83.751% / 92.510% / 99.917% 75% · Windows OCR 96.824% / 97.031% / 97.337% · Tesseract.js 97.857% / 97.862% / 97.876% · PaddleOCR 77.834% / 97.648% / 99.828% 50% · Windows OCR 1.455% / 60.404% / 95.454% · Tesseract.js 40.129% / 95.067% / 95.192% · PaddleOCR 67.780% / 99.625% / 99.625%">
 </picture>
 
-**0.18.0a1** · Python 3.13 官方文档的同一批 20 段英文正文，分别渲染三档尺寸。每组 6,852 个参考字符，只计字母和数字。正确率越高越好。
+每档 500 段相同的英文正文，共 139,858 个参考英数字符。正确率越高越好。
 
-| 渲染比例 | 笔画高度约 | 截图宽 × 高（像素） | 同一行文字的实测大小 |
-| --- | ---: | --- | --- |
-| 100% · 原尺寸 | 16 px | 762–802 × 104–185 | ![100%](benchmarks/sample-100.png) |
-| 75% · 中等尺寸 | 12 px | 572–602 × 78–139 | ![75%](benchmarks/sample-75.png) |
-| 50% · 小字压力测试 | 8 px | 381–401 × 52–93 | ![50%](benchmarks/sample-50.png) |
-
-截图节选自 [Python 教程](https://docs.python.org/3.13/tutorial/classes.html)的英文原文，© Python Software Foundation。[许可说明](https://docs.python.org/3.13/license.html)。实际显示大小取决于屏幕。
-
-### 100% · 原尺寸
-
-| 首次识别 | 原生 OCR | 仅加 Skill | 再加 Paddle 重读 | 再加英文模型 | 正确率变化¹ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Windows OCR | 99.72% | 99.72% | 99.72% | 99.72% | 持平 |
-| Tesseract.js | 99.75% | 99.75% | 99.75% | 99.75% | 持平 |
-| PaddleOCR | 99.88% | 99.88% | 99.88% | 99.88% | 持平 |
-
-本组最佳为 **PaddleOCR 单独使用**（正确率 **99.88%**，6,852 个字符中有 8 处编辑差异，并列最佳）。
-
-### 75% · 中等尺寸
-
-| 首次识别 | 原生 OCR | 仅加 Skill | 再加 Paddle 重读 | 再加英文模型 | 正确率变化¹ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Windows OCR | 98.51% | 98.54% | 99.33% | 99.33% | +0.82 个百分点 |
-| Tesseract.js | 99.49% | 99.49% | 99.49% | 99.49% | 持平 |
-| PaddleOCR | 86.62% | 86.62% | 99.87% | 99.87% | +13.25 个百分点 |
-
-本组最佳为 **PaddleOCR + Skill + Paddle 重读**（正确率 **99.87%**，6,852 个字符中有 9 处编辑差异，并列最佳）。
-
-### 50% · 小字压力测试
-
-| 首次识别 | 原生 OCR | 仅加 Skill | 再加 Paddle 重读 | 再加英文模型 | 正确率变化¹ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Windows OCR | 3.02% | 3.02% | 94.40% | 94.40% | +91.37 个百分点 |
-| Tesseract.js | 49.61% | 49.61% | 51.63% | 51.65% | +2.03 个百分点 |
-| PaddleOCR | 72.31% | 72.33% | 99.47% | 99.49% | +27.16 个百分点 |
-
-本组最佳为 **PaddleOCR + Skill + Paddle 重读 + 英文模型**（正确率 **99.49%**，6,852 个字符中有 35 处编辑差异）。
-
-¹ 变化按未舍入的正确率计算，比较加 Paddle 重读后与原生 OCR 的差值，不含可选模型。Windows 和 Tesseract.js 在重读时引入了第二个引擎。
-
-**为什么 50% 时 Windows 只有 3.02%？** 6,852 个参考字符中，原生引擎总共只输出了 211 个字母和数字，两张图完全没有输出。这是小字漏读压力测试，不能代表正常桌面表现。
-
-把同一批 50% 小图放大两倍并加 32 像素白边后，最佳为 **PaddleOCR 单独使用**（正确率 **99.69%**，6,852 个字符中有 21 处编辑差异，并列最佳）。
-
-实测运行 Skill 与 Python 库共用的校对流程，不加人工改字或历史反馈。[测试方法与更新说明](benchmarks/README.md)。
-
-<details><summary>展开查看原尺寸、放大输入、代码和上一版对照</summary>
-
-数字为字符编辑数。两版均可调用同一 Paddle 行模型。改善和退化按新版加重读相对原生 OCR 的逐图净变化统计。
-
-| 输入 | 引擎 | 原生 | 仅加 Skill | 0.17.0a1 加重读 | 0.18.0a1 加重读 | 改善 / 退化 |
+| 比例 | 引擎 | 原生 | 上版¹ | 仅预处理 | 单引擎复核 | 加 Paddle 重读 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 正文 100% (20) | Windows OCR | 19 | 19 | 19 | 19 | 0 / 0 |
-| 正文 100% (20) | Tesseract.js | 17 | 17 | 17 | 17 | 0 / 0 |
-| 正文 100% (20) | PaddleOCR | 8 | 8 | 8 | 8 | 0 / 0 |
-| 正文 75% (20) | Windows OCR | 102 | 100 | 48 | 46 | 4 / 0 |
-| 正文 75% (20) | Tesseract.js | 35 | 35 | 35 | 35 | 0 / 0 |
-| 正文 75% (20) | PaddleOCR | 917 | 917 | 9 | 9 | 8 / 0 |
-| 正文 50% (20) | Windows OCR | 6,645 | 6,645 | 2,173 | 384 | 20 / 0 |
-| 正文 50% (20) | Tesseract.js | 3,453 | 3,453 | 3,314 | 3,314 | 4 / 0 |
-| 正文 50% (20) | PaddleOCR | 1,897 | 1,896 | 132 | 36 | 14 / 0 |
-| 正文 50% 再放大 (20) | Windows OCR | 2,054 | 2,054 | 1,802 | 1,802 | 7 / 0 |
-| 正文 50% 再放大 (20) | Tesseract.js | 129 | 128 | 129 | 128 | 1 / 0 |
-| 正文 50% 再放大 (20) | PaddleOCR | 21 | 21 | 21 | 21 | 0 / 0 |
-| 代码 50% (12) | Windows OCR | 2,242 | 2,242 | 1,293 | 824 | 12 / 0 |
-| 代码 50% (12) | Tesseract.js | 1,529 | 1,529 | 1,399 | 1,399 | 6 / 0 |
-| 代码 50% (12) | PaddleOCR | 516 | 172 | 61 | 61 | 6 / 0 |
-| 代码 100% (12) | Windows OCR | 451 | 140 | 59 | 59 | 12 / 0 |
-| 代码 100% (12) | Tesseract.js | 19 | 19 | 19 | 19 | 0 / 0 |
-| 代码 100% (12) | PaddleOCR | 1 | 1 | 1 | 1 | 0 / 0 |
+| 100% | PaddleOCR | 83.751% | **99.917%** | 92.510% | 92.510% | **99.917%** |
+| 100% | Windows OCR | 98.200% | 98.529% | 98.363% | 98.543% | **98.701%** |
+| 100% | Tesseract.js | 99.704% | **99.713%** | 99.704% | 99.705% | **99.713%** |
+| 75% | PaddleOCR | 77.834% | **99.828%** | 97.523% | 97.648% | **99.828%** |
+| 75% | Windows OCR | 96.824% | 97.179% | 96.998% | 97.031% | **97.337%** |
+| 75% | Tesseract.js | 97.857% | **97.876%** | 97.857% | 97.862% | **97.876%** |
+| 50% | PaddleOCR | 67.780% | **99.625%** | 99.617% | **99.625%** | **99.625%** |
+| 50% | Windows OCR | 1.455% | **95.454%** | 60.400% | 60.404% | **95.454%** |
+| 50% | Tesseract.js | 40.129% | 41.785% | 95.051% | 95.067% | **95.192%** |
 
-主指标忽略空白、大小写和标点，不能判断代码是否可运行。[完整结果、并列情况和标点评分](benchmarks/results.md)。
+¹ PaddleOCR 的上版为 0.19.1a1 自动模式。Windows 和 Tesseract.js 当时还没有图片适配器，使用 0.18.0a1 加重读作为基线。
 
-</details>
+仅预处理列是单引擎选图后的首次识别，随后一列加入版面和文字复核。启用 Paddle 重读后，Windows 对小字保留原尺寸以便恢复漏行，因此首次识别也会改变。
+
+样本是从 Python 文档和英文书籍紧贴段落裁出的截图，边距会影响原生分数。选图规则曾用本批数据调整，属于回归测试。主指标忽略大小写、标点和空白。[方法和限制](benchmarks/README.md) · [早期固定输入测试](benchmarks/results.md)
+
 <!-- ocr-comparison:end -->
+
+## 直接读取英文 PNG
+
+**0.20.0a1** 支持 Windows OCR 和 Tesseract.js。两者默认独立运行，只有指定本地 `--reader` 才启用 Paddle 局部重读。以下示例需要 Windows 英语 OCR 语言包。[Tesseract.js 安装与 Python 示例](skills/ocr-context-corrector/references/image.md)
+
+~~~sh
+python -m pip install ".[image]"
+adaptive-ocr-image page.png --engine windows
+~~~
+
+**0.19.1a1** 新增只加白边的 `pad` 和 `pad_review`。旧 100 个区域从 65 次编辑降至 55 次，但此前的 9 个退化案例仍有 6 个未解决。试验与复查分开记录在[图片接口说明](skills/ocr-context-corrector/references/image.md)。
+
+使用本地 PP-OCRv5 移动版模型目录创建 `OCR.from_local(detector_dir, recognition_dir)`，也可以传入已初始化的 `OCR(engine, recognizer=reader)`。调用 `ocr.read("page.png")` 即可查看处理方式、原始识别和校对预览。[安装、命令行和使用限制](skills/ocr-context-corrector/references/image.md)。
+
+0.19.0a1 另用 **100 个新区域** 试跑图片入口，共 37,959 个参考字符。旧流程、自动选择、固定放大再校对分别有 185、65、55 次编辑。自动选择较旧流程改善 17 个区域，9 个退化。这批图不计入今后的正式验收。
 
 ## 英文语境校对和 Python 语法检查
 

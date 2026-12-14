@@ -98,11 +98,20 @@ def review_paddle_page(result, image, *, kind="auto", dividers=(), recognizer=No
                        mode="auto", max_retries=None, protected_boxes=(), dark=False,
                        character_width=None, english=True):
     """Inspect a BGR frame without running recognition on an entire table or across columns."""
+    return review_lines(paddle_lines(result), image, kind=kind, dividers=dividers,
+                        recognizer=recognizer, mode=mode, max_retries=max_retries,
+                        protected_boxes=protected_boxes, dark=dark,
+                        character_width=character_width, english=english)
+
+
+def review_lines(lines, image, *, kind="auto", dividers=(), recognizer=None,
+                 mode="auto", max_retries=None, protected_boxes=(), dark=False,
+                 character_width=None, english=True):
+    """Review engine-neutral lines in working-image coordinates."""
     import cv2
     from .structure import review_page
     if image.ndim != 3 or image.shape[2] != 3 or str(image.dtype) != "uint8":
         raise ValueError("Expected an 8-bit BGR image")
-    lines = paddle_lines(result)
     height, width = image.shape[:2]
     if any(x.box[2] > width or x.box[3] > height for x in lines):
         raise ValueError("OCR boxes exceed image dimensions")

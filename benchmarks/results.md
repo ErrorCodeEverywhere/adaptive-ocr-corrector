@@ -1,6 +1,6 @@
 # Engine results · 引擎实测
 
-0.18.0a1 · 2026-12-14 · [Method · 方法](README.md)
+0.19.1a1 · 2026-12-14 · [Method · 方法](README.md)
 
 Each column is a fixed pipeline for the whole group. Bold indicates the lowest count, including ties.
 每列都对整组图片使用固定流程。粗体标出各组最低编辑数，包括并列。

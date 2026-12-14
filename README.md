@@ -11,9 +11,9 @@
 
 ## How to install
 
-**[Download ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
+**[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-You can also choose **Code → Download ZIP** on GitHub. Extract the archive and open `adaptive-ocr-corrector-main`, the folder containing `pyproject.toml`. Choose one option below.
+You can also choose **Code → Download ZIP** on GitHub. For local previews use the matching source archive. For the main branch, extract the archive and open `adaptive-ocr-corrector-main`, the folder containing `pyproject.toml`. Choose one option below.
 
 **Codex Agent Skill** — Copy the entire `skills/ocr-context-corrector` folder into `.agents/skills/` in your project. Create the parent folders if needed. The bundled scripts need Python 3.9+ with SQLite. No separate pip install is needed. See [other installation options](#agent-skill).
 
@@ -47,7 +47,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.18.0a1 · Development preview**
+> **0.20.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -64,90 +64,47 @@ An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? 
 <!-- ocr-comparison:start -->
 ## OCR comparison
 
-### Release regression test · 20 passages
-
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/ocr-en-mobile.svg">
-  <img src="benchmarks/ocr-en.svg" width="100%" alt="Same 20 English passages, 6,852 characters. Raw, prior and current accuracy. Both versions use Paddle line retries. Original 100% (16 px) · Windows OCR 99.72% / 99.72% / 99.72% · Tesseract.js 99.75% / 99.75% / 99.75% · PaddleOCR 99.88% / 99.88% / 99.88% Medium 75% (12 px) · Windows OCR 98.51% / 99.30% / 99.33% · Tesseract.js 99.49% / 99.49% / 99.49% · PaddleOCR 86.62% / 99.87% / 99.87% Tiny text stress test 50% (8 px) · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%">
+  <img src="benchmarks/ocr-en.svg" width="100%" alt="500 English passages. Raw, single engine and Paddle retries. 100% · Windows OCR 98.200% / 98.543% / 98.701% · Tesseract.js 99.704% / 99.705% / 99.713% · PaddleOCR 83.751% / 92.510% / 99.917% 75% · Windows OCR 96.824% / 97.031% / 97.337% · Tesseract.js 97.857% / 97.862% / 97.876% · PaddleOCR 77.834% / 97.648% / 99.828% 50% · Windows OCR 1.455% / 60.404% / 95.454% · Tesseract.js 40.129% / 95.067% / 95.192% · PaddleOCR 67.780% / 99.625% / 99.625%">
 </picture>
 
-**0.18.0a1** · The same 20 passages from the Python 3.13 docs at three render scales. Each group has 6,852 reference letters and digits. Higher is better.
+The same 500 English passages at each scale. Each row covers 139,858 letters and digits. Higher is better.
 
-| Render | Approx. ink height | Crop width × height (px) | Same line at each scale |
-| --- | ---: | --- | --- |
-| 100% · Original | 16 px | 762–802 × 104–185 | ![100%](benchmarks/sample-100.png) |
-| 75% · Medium | 12 px | 572–602 × 78–139 | ![75%](benchmarks/sample-75.png) |
-| 50% · Tiny text stress test | 8 px | 381–401 × 52–93 | ![50%](benchmarks/sample-50.png) |
-
-Source snippets from the [Python tutorial](https://docs.python.org/3.13/tutorial/classes.html), © Python Software Foundation. [License](https://docs.python.org/3.13/license.html). Display size depends on your screen.
-
-### 100% · Original
-
-| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Gain¹ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Windows OCR | 99.72% | 99.72% | 99.72% | 99.72% | No change |
-| Tesseract.js | 99.75% | 99.75% | 99.75% | 99.75% | No change |
-| PaddleOCR | 99.88% | 99.88% | 99.88% | 99.88% | No change |
-
-Best on this group — **PaddleOCR alone** (**99.88%** accuracy, 8 edits in 6,852 characters, tied for best).
-
-### 75% · Medium
-
-| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Gain¹ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Windows OCR | 98.51% | 98.54% | 99.33% | 99.33% | +0.82 pp |
-| Tesseract.js | 99.49% | 99.49% | 99.49% | 99.49% | No change |
-| PaddleOCR | 86.62% | 86.62% | 99.87% | 99.87% | +13.25 pp |
-
-Best on this group — **PaddleOCR + Skill + Paddle retries** (**99.87%** accuracy, 9 edits in 6,852 characters, tied for best).
-
-### 50% · Tiny text stress test
-
-| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Gain¹ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Windows OCR | 3.02% | 3.02% | 94.40% | 94.40% | +91.37 pp |
-| Tesseract.js | 49.61% | 49.61% | 51.63% | 51.65% | +2.03 pp |
-| PaddleOCR | 72.31% | 72.33% | 99.47% | 99.49% | +27.16 pp |
-
-Best on this group — **PaddleOCR + Skill + Paddle retries + English model** (**99.49%** accuracy, 35 edits in 6,852 characters).
-
-¹ Each step adds to the last. Gain compares Skill + Paddle retries with raw OCR, in percentage points. The optional model is excluded. Windows and Tesseract.js use a second engine for retries.
-
-**Why the drop at 50%?** Windows returned only 211 letters and digits for 6,852 reference characters, including two empty readings. This tiny-text stress test does not represent normal desktop use.
-
-Best after enlarging the 50% inputs 2× with 32 px of white padding — **PaddleOCR alone** (**99.69%** accuracy, 21 edits in 6,852 characters, tied for best).
-
-The benchmark runs the Python pipeline shared by the Skill and library, with no manual fixes or prior feedback. [Method and update guide](benchmarks/README.md).
-
-<details><summary>Original size, enlarged images, code and previous version</summary>
-
-Counts are character edits. Both versions can call the same Paddle line model. Better and worse count images compared with raw OCR.
-
-| Input | Engine | Raw | Skill only | 0.17.0a1 + retries | 0.18.0a1 + retries | Better / worse |
+| Scale | Engine | Raw | Prior¹ | Prepared | Single engine | With Paddle retries |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Prose 100% (20) | Windows OCR | 19 | 19 | 19 | 19 | 0 / 0 |
-| Prose 100% (20) | Tesseract.js | 17 | 17 | 17 | 17 | 0 / 0 |
-| Prose 100% (20) | PaddleOCR | 8 | 8 | 8 | 8 | 0 / 0 |
-| Prose 75% (20) | Windows OCR | 102 | 100 | 48 | 46 | 4 / 0 |
-| Prose 75% (20) | Tesseract.js | 35 | 35 | 35 | 35 | 0 / 0 |
-| Prose 75% (20) | PaddleOCR | 917 | 917 | 9 | 9 | 8 / 0 |
-| Prose 50% (20) | Windows OCR | 6,645 | 6,645 | 2,173 | 384 | 20 / 0 |
-| Prose 50% (20) | Tesseract.js | 3,453 | 3,453 | 3,314 | 3,314 | 4 / 0 |
-| Prose 50% (20) | PaddleOCR | 1,897 | 1,896 | 132 | 36 | 14 / 0 |
-| Prose 50% enlarged (20) | Windows OCR | 2,054 | 2,054 | 1,802 | 1,802 | 7 / 0 |
-| Prose 50% enlarged (20) | Tesseract.js | 129 | 128 | 129 | 128 | 1 / 0 |
-| Prose 50% enlarged (20) | PaddleOCR | 21 | 21 | 21 | 21 | 0 / 0 |
-| Code 50% (12) | Windows OCR | 2,242 | 2,242 | 1,293 | 824 | 12 / 0 |
-| Code 50% (12) | Tesseract.js | 1,529 | 1,529 | 1,399 | 1,399 | 6 / 0 |
-| Code 50% (12) | PaddleOCR | 516 | 172 | 61 | 61 | 6 / 0 |
-| Code 100% (12) | Windows OCR | 451 | 140 | 59 | 59 | 12 / 0 |
-| Code 100% (12) | Tesseract.js | 19 | 19 | 19 | 19 | 0 / 0 |
-| Code 100% (12) | PaddleOCR | 1 | 1 | 1 | 1 | 0 / 0 |
+| 100% | PaddleOCR | 83.751% | **99.917%** | 92.510% | 92.510% | **99.917%** |
+| 100% | Windows OCR | 98.200% | 98.529% | 98.363% | 98.543% | **98.701%** |
+| 100% | Tesseract.js | 99.704% | **99.713%** | 99.704% | 99.705% | **99.713%** |
+| 75% | PaddleOCR | 77.834% | **99.828%** | 97.523% | 97.648% | **99.828%** |
+| 75% | Windows OCR | 96.824% | 97.179% | 96.998% | 97.031% | **97.337%** |
+| 75% | Tesseract.js | 97.857% | **97.876%** | 97.857% | 97.862% | **97.876%** |
+| 50% | PaddleOCR | 67.780% | **99.625%** | 99.617% | **99.625%** | **99.625%** |
+| 50% | Windows OCR | 1.455% | **95.454%** | 60.400% | 60.404% | **95.454%** |
+| 50% | Tesseract.js | 40.129% | 41.785% | 95.051% | 95.067% | **95.192%** |
 
-The headline metric ignores whitespace, case and punctuation. Code may still fail to parse. [Full results and ties](benchmarks/results.md).
+¹ Prior uses 0.19.1a1 auto for PaddleOCR and 0.18.0a1 with line retries for Windows and Tesseract.js. Those two had no 0.19.1 image adapter.
 
-</details>
+Prepared shows the single engine’s first reading after image selection. The next column adds layout and text review. With Paddle retries, Windows keeps tiny text at its original scale so the reader can recover missing lines. This changes the first pass, too.
+
+These are tightly cropped paragraphs from Python documentation and books. The router was adjusted on this set. Margins affect the raw score. This regression test excludes case, punctuation and spaces. [Method and limitations](benchmarks/README.md) · [Earlier fixed-input tests](benchmarks/results.md)
+
 <!-- ocr-comparison:end -->
+
+## Start with a PNG
+
+**0.20.0a1** adds Windows OCR and Tesseract.js. Each runs on its own unless you supply a local Paddle `--reader`. This example requires Windows with English OCR installed. [Tesseract.js setup and Python examples](skills/ocr-context-corrector/references/image.md)
+
+~~~sh
+python -m pip install ".[image]"
+adaptive-ocr-image page.png --engine windows
+~~~
+
+**0.19.1a1** adds `pad` and `pad_review` to add a white border without enlarging the text. Content edits fell from 65 to 55 on the original 100 regions. Six of the nine earlier losses remain. See [image review](skills/ocr-context-corrector/references/image.md) for the initial evaluations and replays.
+
+Use `OCR.from_local(detector_dir, recognition_dir)` with local PP-OCRv5 mobile weights, or pass your initialized PaddleOCR engine to `OCR(engine, recognizer=reader)`. Call `ocr.read("page.png")` to inspect the chosen scale, raw reading and preview. [Installation, CLI and limitations](skills/ocr-context-corrector/references/image.md).
+
+In 0.19.0a1 a **separate 100-region pilot** tested the new image entry point. On 37,959 letters and digits, the previous workflow needed 185 edits, automatic selection needed 65 and always enlarging before review needed 55. Automatic selection improved 17 regions and worsened 9 against the previous workflow. This pilot is excluded from the planned release evaluation.
 
 ## Check English prose and Python snippets
 

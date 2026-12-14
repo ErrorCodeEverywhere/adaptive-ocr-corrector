@@ -10,6 +10,25 @@ MODULE = runpy.run_path(str(ROOT/'benchmarks/render.py'))
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_paired_bars_and_guards(self):
+        import xml.etree.ElementTree as ET
+        data = json.loads((ROOT/'benchmarks/three-scales.json').read_text('utf8'))
+        groups = MODULE["paired_summary"](data)
+        for mobile in (True, False):
+            svg = ET.fromstring(MODULE["chart_svg"](data, True, mobile))
+            bars = {b.get("id"): float(b.get("width")) for b in svg.iter()
+                    if b.tag.endswith("}rect") and b.get("id")}
+            self.assertEqual(len(bars), 27)
+            for size, (count, n, engines) in groups.items():
+                self.assertEqual(count,500)
+                for engine, row in engines.items():
+                    for field in ("raw","solo","hybrid"):
+                        width = bars[f"{size}-{engine}-{field}"]
+                        self.assertAlmostEqual(width/(86 if mobile else 214),1-row[field]/n,places=6)
+        data["scales"]["75"].popitem()
+        with self.assertRaises(ValueError):
+            MODULE["paired_summary"](data)
+
     def test_current_and_bilingual(self):
         MODULE['update'](check=True)
 

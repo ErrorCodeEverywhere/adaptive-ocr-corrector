@@ -2,9 +2,9 @@
 
 [English README](../README.md) · [中文主页](../README.zh-CN.md) · [Aggregate counts / 汇总计数](model-study.json) · [Release tests / 公开版测试](README.md)
 
-**2026-12-14 · Experimental evaluation using the 0.20.0a1 preview.** The published package has its own [20-passage comparison](../README.md#ocr-comparison). Installing it does not enable the experimental vision models or the Gemini web app.
+**2026-12-14 · Experimental evaluation using the 0.20.0a1 preview.** The published package has its own [500-passage comparison](../README.md#ocr-comparison). Installing it does not enable the experimental vision models or the Gemini web app.
 
-**2026-12-14 · 本次实验使用 0.20.0a1 预览版。** 公开版的[对比测试](../README.zh-CN.md#ocr-效果对比)使用另一组 20 段英文。安装公开版不会启用这些实验性视觉模型或 Gemini 网页服务。
+**2026-12-14 · 本次实验使用 0.20.0a1 预览版。** 公开版的[对比测试](../README.zh-CN.md#ocr-效果对比)使用包含这 50 段在内的 500 段英文。安装公开版不会启用这些实验性视觉模型或 Gemini 网页服务。
 
 ## Inputs and scoring · 输入与计分
 

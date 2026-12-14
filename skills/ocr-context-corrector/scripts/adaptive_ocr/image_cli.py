@@ -1,0 +1,68 @@
+"""Read an English PNG with a local engine. Image processing runs before recognition."""
+import argparse
+from dataclasses import asdict
+import json
+import os
+from pathlib import Path
+import sys
+
+from .image import OCR, _MODES
+
+
+def _reader(args, parser):
+    if args.engine != "tesseract-js" and (args.module_dir or args.language_file):
+        parser.error("--module-dir and --language-file require --engine tesseract-js")
+    if args.engine == "paddle":
+        if not args.detector or not args.reader:
+            parser.error("PaddleOCR requires --detector and --reader")
+        return OCR.from_local(args.detector, args.reader, mode=args.mode)
+    if args.detector:
+        parser.error("--detector is only used by PaddleOCR")
+    if args.engine == "tesseract-js" and not (args.module_dir and args.language_file):
+        parser.error("Tesseract.js requires --module-dir and --language-file")
+    recognizer = None
+    if args.reader:
+        if args.mode in ("direct", "pad", "enlarge"):
+            parser.error("A secondary --reader needs a review mode")
+        if not all((args.reader / f).is_file() for f in
+                   ("inference.json", "inference.yml", "inference.pdiparams")):
+            parser.error("Provide a complete local English PP-OCRv5 mobile reader directory")
+        from paddleocr import TextRecognition
+        recognizer = TextRecognition(model_name="en_PP-OCRv5_mobile_rec",
+                                     model_dir=str(args.reader), device="cpu", cpu_threads=4,
+                                     enable_mkldnn=True)
+    if args.engine == "windows":
+        return OCR.windows(mode=args.mode, recognizer=recognizer)
+    return OCR.tesseract_js(args.module_dir, args.language_file,
+                            mode=args.mode, recognizer=recognizer)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("image", type=Path)
+    parser.add_argument("--engine", choices=("paddle", "windows", "tesseract-js"), default="paddle")
+    parser.add_argument("--detector", type=Path, help="Local Paddle detector directory")
+    parser.add_argument("--reader", type=Path, help="Local Paddle line model. Optional for other engines.")
+    parser.add_argument("--module-dir", type=Path, help="Trusted local node_modules/tesseract.js")
+    parser.add_argument("--language-file", type=Path, help="Local eng.traineddata.gz")
+    parser.add_argument("--mode", choices=_MODES, default="auto")
+    parser.add_argument("--kind", choices=("auto", "columns", "table", "text", "code"), default="auto")
+    parser.add_argument("--max-retries", type=int)
+    parser.add_argument("--text", action="store_true", help="Print the preview only")
+    args = parser.parse_args()
+    if not args.image.is_file():
+        parser.error("Supply an existing local PNG")
+    if args.max_retries is not None and args.max_retries < 0:
+        parser.error("Use a nonnegative retry budget")
+    os.environ["PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK"] = "True"
+    try:
+        with _reader(args, parser) as reader:
+            result = reader.read(args.image, kind=args.kind, max_retries=args.max_retries)
+        text = result.text if args.text else json.dumps(asdict(result), ensure_ascii=False, indent=2)
+        sys.stdout.buffer.write((text + "\n").encode("utf8"))
+    except (ValueError, ImportError, OSError, RuntimeError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

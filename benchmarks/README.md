@@ -10,11 +10,29 @@ The headline chart uses aggregate counts from `model-study.json`. Keep the 50-pa
 
 首页实验图使用 `model-study.json` 汇总数据，50 段与 4 段需分开计分。下面的公开版回归图使用 `english.json`，与软件版本对应。上述生成命令会更新两组图表。
 
-## Release comparison · 公开版对比图
+## 0.20.0a1 · Paired English screenshots / 三档英文截图
+
+The release chart uses [per-image counts](three-scales.json) for 250 Python 3.13 documentation passages from 48 pages and 250 passages from 27 Project Gutenberg books. Each paragraph was tightly cropped from cached HTML at Chrome device scale factors 1, 0.75 and 0.50. Median ink heights by source were approximately 14–16, 12 and 6–8 px. Reference text came from the DOM. We sum per-crop Levenshtein distances after NFKC, case folding and filtering to ASCII letters and digits. Accuracy is one minus total distance divided by 139,858 reference characters per scale. A long omission counts for its full length. These are repeated measurements on the same paragraphs.
+
+The first column reuses the frozen original predictions. The new adapters used Windows Media OCR en-US and Tesseract.js 6.0.1 with English LSTM in single-block mode at 150 DPI. Paddle used PP-OCRv5 mobile detection and English recognition. No agent decisions or learned feedback were measured. A tight crop can cause a detector to miss entire lines. On the 250 original-size book crops, a separate run with a fixed white border reduced native Paddle edits from 22,629 to 12. Do not extrapolate the raw baseline to full pages.
+
+The first shared policy hurt Tesseract.js at 75% and Windows with retries at 50%. The revised policy was evaluated on the same set. For Windows with retries the first pass may differ from the single-engine run. The right column includes the whole policy change. Future validation must hold out these sources.
+
+公开版对比图使用同样的 500 段英文正文。其中 250 段来自 48 个 Python 文档页面，另 250 段来自 27 本英文书籍。按固定段落位置渲染三档截图，参考答案来自网页文字。原生列沿用同图存档。按段计算编辑距离后汇总，忽略大小写、标点与空白。这里没有测智能体独立判断或学习效果。原尺寸书籍单独加白边后，原生 Paddle 编辑数从 22,629 降到 12。裁切方式影响很大。Windows 加重读的流程可能同时改变首次识别。该批数据用于调整选图策略，今后盲测需要排除这些来源。
+
+For future releases update `three-scales.json` with measured paired counts, then run `python benchmarks/render.py` and `python benchmarks/render.py --check`. The section below documents the archived 20-passage experiment. Keep `english.json` and its results under the original version until that experiment is independently rerun.
+
+后续发版请用实测数据更新 `three-scales.json` 并运行上面两条命令。下文仅记录早期 20 段实验，未重跑时保留 `english.json` 的历史版本号。
+
+## Archived fixed-input protocol · 早期固定输入流程
 
 The figure uses the same 20 English passages at three Chrome device scale factors. At 1.00, 0.75 and 0.50 the median height of visible ink per line was about 16, 12 and 8 pixels. We measured consecutive rows with at least two dark pixels (grayscale below 177) and took the median per image and then across images. These are crop dimensions and text heights, not monitor resolutions or PDF DPI. The 50% group is a small-text stress test. A full bar means 100% character accuracy. Both versions include the Skill and local Paddle line retries. Neither uses the optional language model or prior enlargement. The small excerpts are rendered from the same [Python documentation](https://docs.python.org/3.13/tutorial/classes.html), © Python Software Foundation, under the [PSF license](https://docs.python.org/3.13/license.html).
 
 三档采用同一批 20 段英文，Chrome 设备渲染比例分别为 100%、75% 和 50%。每行至少两个像素的灰度低于 177 时算作有笔画的像素行，对连续行的高度先取图内中位数，再对各图取中位数，分别约 16、12、8 像素。这些数值是段落截图的文字高度，不能换算成显示器分辨率或 PDF DPI。50% 是小字压力测试。满格表示正确率 100%。新旧两版均有 Skill 和 Paddle 局部重读，未预先放大或启用可选英文模型。
+
+The 0.19.0a1 and 0.19.1a1 columns verify compatibility on fixed OCR inputs. The new PNG router runs **before** first-pass OCR and is deliberately excluded from this table. Its separate pilot is described in [image input](../skills/ocr-context-corrector/references/image.md).
+
+0.19.0a1 和 0.19.1a1 固定输入对照只检查首次识别之后的处理。新入口在首次识别前选取图片尺寸，单独见[图片试跑](../skills/ocr-context-corrector/references/image.md)。
 
 ## What the columns measure
 
@@ -57,4 +75,4 @@ Each winning preset minimizes total edits on the entire group. We never pick the
 
 **0.18.0a1 的限制。** Windows 在两张低清正文和四张低清代码图上没有输出。低清正文仅加 Skill 仍有 6,645 次编辑，调用 Paddle 重读 85 行后才降到 384 次。Tesseract.js 只触发 4 次重读。原尺寸 Paddle 代码的主指标持平，但保留标点和大小写后从 21 次增至 22 次。样本均为技术文档，不代表其他应用的日常表现。
 
-**每次更新**都要用固定输入重新测量，记录上一版和当前版，更新公开版数据 `english.json` 后执行 `python benchmarks/render.py`，再用 `python benchmarks/render.py --check` 检查。脚本同步生成置顶图、手机用图、双语表格和明细，不会运行 OCR。两份 README 顶部保留独立实验图，公开版对比图放在效果对比章节。公开数据只含逐图统计和摘要，不包含原文、截图、模型或个人数据库。测评范围变动时要注明，历史结果保留原版本号。
+**复跑早期对照时**要用固定输入重新测量，记录上一版和当前版，更新 `english.json` 后执行 `python benchmarks/render.py`，再用 `python benchmarks/render.py --check` 检查。脚本同步生成置顶图、手机用图、双语表格和明细，不会运行 OCR。图表必须保留在两份 README 的最上方。公开数据只含逐图统计和摘要，不包含原文、截图、模型或个人数据库。测评范围变动时要注明，历史结果保留原版本号。

@@ -1,4 +1,5 @@
 """Contextual review of OCR text with optional local feedback."""
+from .image import OCR, ImagePlan, ImageResult, plan_image
 from .english import EnglishResult, Finding, review_english
 from .syntax import PythonResult, review_python
 from .layout import OCRLine, RetryRequest, RetryDecision, LayoutResult, ink_bands, review_layout
@@ -17,5 +18,5 @@ from .engine import tesseract_confidence
 from .context import run
 from .semantic import LocalE5
 
-__version__ = "0.18.0a1"
-__all__ = ["EnglishResult", "Finding", "review_english", "PythonResult", "review_python", "PageResult", "review_page", "review_paddle_page", "OCRLine", "RetryRequest", "RetryDecision", "LayoutResult", "ink_bands", "review_layout", "paddle_lines", "review_paddle", "ReviewItem", "ProjectContext", "ProjectEdit", "ProjectResult", "review_joint", "recognize_joint", "JointResult", "EngineText", "ChineseBert", "segment_chinese", "review_document", "DocumentResult", "tesseract_confidence", "LocalE5", "Corrector", "Result", "TextResult", "match_fields", "run", "__version__"]
+__version__ = "0.20.0a1"
+__all__ = ["OCR", "ImagePlan", "ImageResult", "plan_image", "EnglishResult", "Finding", "review_english", "PythonResult", "review_python", "PageResult", "review_page", "review_paddle_page", "OCRLine", "RetryRequest", "RetryDecision", "LayoutResult", "ink_bands", "review_layout", "paddle_lines", "review_paddle", "ReviewItem", "ProjectContext", "ProjectEdit", "ProjectResult", "review_joint", "recognize_joint", "JointResult", "EngineText", "ChineseBert", "segment_chinese", "review_document", "DocumentResult", "tesseract_confidence", "LocalE5", "Corrector", "Result", "TextResult", "match_fields", "run", "__version__"]

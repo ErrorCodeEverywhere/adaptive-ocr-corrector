@@ -81,7 +81,81 @@ SIZES = (
 )
 
 
+AUTO_FIELDS = ("raw", "previous", "prepared", "solo", "hybrid")
+AUTO_SIZES = (
+    ("100", "100%", "14–16", "Original", "原尺寸"),
+    ("75", "75%", "12", "Medium", "中等尺寸"),
+    ("50", "50%", "6–8", "Tiny text", "小字压力测试"),
+)
+
+
+def paired_summary(data):
+    """Reject missing or mismatched samples before generating release figures."""
+    require(tuple(data["fields"]) == AUTO_FIELDS, "Check column order")
+    scales = data["scales"]
+    require(set(scales) == {"100", "75", "50"}, "Check render scales")
+    references = {k: v["n"] for k, v in scales["100"].items()}
+    require(len(references) == 500 and sum(references.values()) == 139858, "Check paired set")
+    seen, result = set(), {}
+    for size, rows in scales.items():
+        require({k: v["n"] for k,v in rows.items()} == references, "Mismatched passages")
+        runs = {engine: dict.fromkeys(AUTO_FIELDS, 0) for engine in ENGINES}
+        for item in rows.values():
+            require(type(item["n"]) is int and item["n"] > 0, "Invalid reference length")
+            digest = item["sha"]
+            require(re.fullmatch("[a-f0-9]{64}", digest) and digest not in seen, "Duplicate or invalid frame")
+            seen.add(digest)
+            require(set(item["engines"]) == set(ENGINES), "Missing engine")
+            for engine, values in item["engines"].items():
+                require(len(values) == len(AUTO_FIELDS), "Missing score")
+                for field, edits in zip(AUTO_FIELDS, values):
+                    require(type(edits) is int and edits >= 0, "Invalid distance")
+                    runs[engine][field] += edits
+        result[size] = (len(rows), sum(references.values()), runs)
+    return result
+
+
+def paired_table(data, zh):
+    def tr(en,cn):
+        return cn if zh else en
+    rows = paired_summary(data)
+    lines = [START, tr("## OCR comparison", "## OCR 效果对比"), "",
+             *chart_block(data,zh).splitlines()[1:-1], "",
+             tr("The same 500 English passages at each scale. Each row covers 139,858 letters and digits. Higher is better.",
+                "每档 500 段相同的英文正文，共 139,858 个参考英数字符。正确率越高越好。"), "",
+             tr("| Scale | Engine | Raw | Prior¹ | Prepared | Single engine | With Paddle retries |",
+                "| 比例 | 引擎 | 原生 | 上版¹ | 仅预处理 | 单引擎复核 | 加 Paddle 重读 |"),
+             "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
+    for size, scale, *_ in AUTO_SIZES:
+        count, total, engines = rows[size]
+        for key in ("paddle","windows","tess"):
+            row = engines[key]
+            best = min(row.values())
+            cells = [f"{accuracy(row[k],total):.3%}" for k in AUTO_FIELDS]
+            cells = [f"**{v}**" if row[k] == best else v for k,v in zip(AUTO_FIELDS,cells)]
+            lines.append("| " + " | ".join([scale, ENGINES[key], *cells]) + " |")
+    lines.extend(["",
+        tr("¹ Prior uses 0.19.1a1 auto for PaddleOCR and 0.18.0a1 with line retries for Windows and Tesseract.js. Those two had no 0.19.1 image adapter.",
+           "¹ PaddleOCR 的上版为 0.19.1a1 自动模式。Windows 和 Tesseract.js 当时还没有图片适配器，使用 0.18.0a1 加重读作为基线。"), "",
+        tr("Prepared shows the single engine’s first reading after image selection. The next column adds layout and text review. With Paddle retries, Windows keeps tiny text at its original scale so the reader can recover missing lines. This changes the first pass, too.",
+           "仅预处理列是单引擎选图后的首次识别，随后一列加入版面和文字复核。启用 Paddle 重读后，Windows 对小字保留原尺寸以便恢复漏行，因此首次识别也会改变。"), "",
+        tr("These are tightly cropped paragraphs from Python documentation and books. The router was adjusted on this set. Margins affect the raw score. This regression test excludes case, punctuation and spaces. [Method and limitations](benchmarks/README.md) · [Earlier fixed-input tests](benchmarks/results.md)",
+           "样本是从 Python 文档和英文书籍紧贴段落裁出的截图，边距会影响原生分数。选图规则曾用本批数据调整，属于回归测试。主指标忽略大小写、标点和空白。[方法和限制](benchmarks/README.md) · [早期固定输入测试](benchmarks/results.md)"), "", END])
+    return "\n".join(lines)
+
+
 def chart_copy(data, zh):
+    if "scales" in data:
+        groups = paired_summary(data)
+        desc = ("500 段英文，原生、单引擎、加 Paddle 重读。" if zh else
+                "500 English passages. Raw, single engine and Paddle retries.")
+        for key, scale, *_ in AUTO_SIZES:
+            _, total, runs = groups[key]
+            desc += " " + scale
+            for engine, name in ENGINES.items():
+                desc += " · " + name + " " + " / ".join(
+                    f"{accuracy(runs[engine][k], total):.3%}" for k in ("raw","solo","hybrid"))
+        return desc
     groups = summarize(data)
     n, total, _ = groups["prose-normal"]
     desc = (f"同一组 {n} 段英文，{total:,} 个参考字符。原生、上版、本版正确率。两版均启用 Paddle 局部重读。"
@@ -95,9 +169,12 @@ def chart_copy(data, zh):
 
 
 def chart_svg(data, zh, mobile=False):
-    groups = summarize(data)
-    count, total, _ = groups["prose-normal"]
-    old, new = data["previous"], data["version"]
+    paired = "scales" in data
+    groups = paired_summary(data) if paired else summarize(data)
+    count, total, _ = groups["100" if paired else "prose-normal"]
+    old, new = data.get("previous","0"), data["version"]
+    sizes = [(g,s,h,"",en,cn) for g,s,h,en,cn in AUTO_SIZES] if paired else SIZES
+    series = ("raw","solo","hybrid") if paired else SERIES
     for version in (old, new):
         require(re.fullmatch(r"[0-9][a-zA-Z0-9.+-]{0,16}", version), "Invalid chart version")
 
@@ -108,7 +185,9 @@ def chart_svg(data, zh, mobile=False):
     pad = 19 if mobile else 32
     white, muted, line = "#f6f9ff", "#c0cfe0", "#334861"
     colors = ("#b3c6db", "#b5afff", "#56e6c4")
-    title = tr("English OCR by text size", "英文 OCR 正确率 · 三档对照")
+    title = tr("English OCR · Fixed inputs", "英文 OCR · 固定输入正确率")
+    if paired:
+        title = tr("English OCR", "英文 OCR 正确率") + " · v" + new
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="title desc">',
            f'<title id="title">{title} · {new}</title>', f'<desc id="desc">{escape(chart_copy(data,zh))}</desc>',
            '<defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#132941"/>'
@@ -130,29 +209,39 @@ def chart_svg(data, zh, mobile=False):
     text(pad,102 if mobile else 80,tr("Engine","首次识别"),16,muted,700)
     origins = (143,248,353) if mobile else (221,466,711)
     span = 86 if mobile else 214
-    for i, name in enumerate((tr("Raw OCR","原生 OCR"),"v"+old,"v"+new)):
+    labels = ((tr("Raw","原生"),tr("Single","单引擎"),tr("+ Paddle","+ 重读"))
+              if paired else (tr("Raw OCR","原生 OCR"),"v"+old,"v"+new))
+    for i, name in enumerate(labels):
         text(origins[i]+span/2,102 if mobile else 80,name,15 if mobile else 18,colors[i],700,"middle")
-    for idx,(group, scale, px, size, en, cn) in enumerate(SIZES):
+    for idx,(group, scale, px, size, en, cn) in enumerate(sizes):
         top = (118+idx*194) if mobile else (96+idx*160)
         rule(top)
         label = f"{scale}   {cn if zh else en}"
         text(pad,top+27,label,18 if mobile else 20,"#ffcb87" if idx==2 else white,700)
         dims = tr(f"~{px} px text",f"文字约 {px} px")
-        text(width-pad,top+27, dims if mobile else f"{dims}     ·     {size} px",
+        text(width-pad,top+27, dims if mobile or paired else f"{dims}     ·     {size} px",
              15 if mobile else 17,muted,500,"end")
         for row_idx,engine in enumerate(("paddle","windows","tess")):
             row = groups[group][2][engine]
             y = top + (60+row_idx*50 if mobile else 55+row_idx*38)
             text(pad,y+6,ENGINES[engine],16 if mobile else 18,white,600)
-            for col,field in enumerate(SERIES):
+            for col,field in enumerate(series):
                 value = accuracy(row[field],total)
                 x = origins[col]
-                text(x+span/2,y,f"{value:.2%}",17 if mobile else 18,colors[col],700,"middle")
+                text(x+span/2,y,f"{value:.3%}" if paired else f"{value:.2%}",16 if mobile else 18,colors[col],700,"middle")
                 length = span*value
                 svg.append(f'<rect x="{x}" y="{y+6}" width="{span}" height="8" rx="2" fill="#35465e"/>')
                 svg.append(f'<rect id="{group}-{engine}-{field}" x="{x}" y="{y+6}" width="{length:.6f}" '
                            f'height="8" rx="{min(2,length/2):.4f}" fill="{colors[col]}"/>')
-    if mobile:
+    if paired:
+        footnotes = [
+            tr("Full bar = 100% on letters and digits.", "满格代表英数字符正确率 100%，忽略大小写。"),
+            tr("Single = auto image + review, no retries.", "单引擎包含自动选图与复核，不重读。"),
+            tr("+ Paddle uses local line retries. Tight crops.", "重读使用本地 Paddle 行模型。样本为紧裁截图。")]
+        rule(700 if mobile else 576)
+        for i, note in enumerate(footnotes):
+            text(pad,(724 if mobile else 603)+i*23,note,15 if mobile else 17,muted if i else white)
+    elif mobile:
         rule(700)
         text(pad,724,tr("Full bar = 100% accuracy on letters and digits.","满格代表 100% 正确率，只计英文字母和数字。"),15,white)
         text(pad,747,tr("Both versions use the Skill and Paddle retries.","两版均使用 Skill 和 Paddle 局部重读。"),15,muted)
@@ -357,10 +446,7 @@ def render(data, zh):
                                                           f"（正确率 **{accuracy(best,n):.2%}**，{n:,} 个字符中有 {best:,} 处编辑差异{suffix}）")
 
     count,n,runs=results["prose-small"]
-    release_chart = chart_block(data,zh).splitlines()[1:-1]
     lines=[START,tr("## OCR comparison","## OCR 效果对比"),"",
-           tr("### Release regression test · 20 passages","### 公开版回归测试 · 20 段正文"),"",
-           *release_chart,"",
            tr(f"**{version}** · The same {count} passages from the Python 3.13 docs at three render scales. Each group has {n:,} reference letters and digits. Higher is better.",
               f"**{version}** · Python 3.13 官方文档的同一批 {count} 段英文正文，分别渲染三档尺寸。每组 {n:,} 个参考字符，只计字母和数字。正确率越高越好。"),"",
            tr("| Render | Approx. ink height | Crop width × height (px) | Same line at each scale |",
@@ -444,11 +530,12 @@ def shared_table(study):
 
 def update(check=False):
     data=json.loads((ROOT/"benchmarks/english.json").read_text("utf8"))
+    paired=json.loads((ROOT/"benchmarks/three-scales.json").read_text("utf8"))
     study=json.loads((ROOT/"benchmarks/model-study.json").read_text("utf8"))
     validate_study(study)
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
-    require(match and match.group(1)==data["version"], "Refresh the measurements for this version")
+    require(match and match.group(1)==paired["version"], "Refresh the measurements for this version")
     notes=ROOT/"benchmarks/model-study.md"
     head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
     _,end=tail.split("<!-- shared:end -->")
@@ -463,12 +550,12 @@ def update(check=False):
         for mobile in (False, True):
             tag = "zh-CN" if zh else "en"
             filename = f"ocr-{tag}" + ("-mobile" if mobile else "") + ".svg"
-            changes[ROOT/"benchmarks"/filename] = chart_svg(data,zh,mobile)
+            changes[ROOT/"benchmarks"/filename] = chart_svg(paired,zh,mobile)
             study_name = filename.replace("ocr-", "models-")
             changes[ROOT/"benchmarks"/study_name] = model_svg(study, zh, mobile)
         require(text.count(START)==text.count(END)==1 and text.index(START)<text.index(END),
                 "Benchmark markers missing or duplicated")
-        changes[path]=text[:text.index(START)]+render(data,zh)+text[text.index(END)+len(END):]
+        changes[path]=text[:text.index(START)]+paired_table(paired,zh)+text[text.index(END)+len(END):]
     for path,new in changes.items():
         if not path.exists() or new!=path.read_text("utf8"):
             require(not check, f"Stale {path.name}. Run python benchmarks/render.py")

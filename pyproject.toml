@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adaptive-ocr-corrector"
-version = "0.18.0a1"
+version = "0.20.0a1"
 description = "Review OCR text with local vocabulary, catalog matching and verified corrections."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -15,6 +15,7 @@ keywords = ["ocr", "postcorrection", "agent-skills", "text-recognition"]
 dependencies = []
 
 [project.optional-dependencies]
+image = ["numpy>=1.24", "Pillow>=9.1", "opencv-python>=4.7"]
 semantic = ["numpy>=1.24", "onnxruntime>=1.17", "tokenizers>=0.20"]
 
 [project.urls]
@@ -22,6 +23,7 @@ Repository = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector"
 Issues = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/issues"
 
 [project.scripts]
+adaptive-ocr-image = "adaptive_ocr.image_cli:main"
 adaptive-ocr-english = "adaptive_ocr.english_cli:main"
 adaptive-ocr-layout = "adaptive_ocr.layout_cli:main"
 adaptive-ocr-active = "adaptive_ocr.active_cli:main"
@@ -37,4 +39,4 @@ packages = ["adaptive_ocr"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-adaptive_ocr = ["han-shapes.txt", "han-terms.txt", "jieba-LICENSE.txt", "english.txt", "CMU-LICENSE.txt", "cmudict-package-LICENSE.txt"]
+adaptive_ocr = ["tesseract.cjs", "windows.ps1", "han-shapes.txt", "han-terms.txt", "jieba-LICENSE.txt", "english.txt", "CMU-LICENSE.txt", "cmudict-package-LICENSE.txt"]
