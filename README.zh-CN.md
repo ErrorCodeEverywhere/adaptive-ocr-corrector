@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.16.0a1 · 开发预览版**
+> **0.17.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -13,6 +13,26 @@
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
 **Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
+
+## 双栏论文、表格和代码
+
+双栏论文按列阅读，表格按行阅读。`review_page` 可以推断版面，也允许手动指定分界线。
+
+```python
+from adaptive_ocr import OCRLine, review_page
+
+page = review_page([
+    OCRLine("A", (5, 2, 36, 14)),
+    OCRLine("C", (145, 2, 178, 14)),
+    OCRLine("B", (5, 22, 36, 34)),
+], kind="columns", dividers=[100])
+assert page.text == "A\nB\nC"
+assert page.order == ((0,), (2,), (1,))
+```
+
+[页面校对指南](skills/ocr-context-corrector/references/page.md) 介绍了如何保留空单元格、估计代码缩进、选择中文重读模式以及使用命令行。单个普通文字块仍可使用 `review_layout`。
+
+**独立验证。** 在 24 张较低分辨率截图上，原生 PaddleOCR、0.16.0a1 和新版分别需要 3,876、3,481 和 537 次内容字符编辑。相较上一版减少的 2,944 次编辑中，2,901 次来自 6 个双栏论文区域。单看其余 18 张图，编辑数从 578 降到 535。代码缩进和表格位置另行评分。[方法与限制](skills/ocr-context-corrector/references/page.md#evaluation)。
 
 ## 先恢复阅读顺序，再校对文字
 
@@ -162,7 +182,7 @@ for row in result.readings:
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.16.0a1 源码目录，建议在新的虚拟环境中安装。
+需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.17.0a1 源码目录，建议在新的虚拟环境中安装。
 
 ```sh
 python -m pip install .

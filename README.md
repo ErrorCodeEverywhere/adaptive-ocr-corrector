@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.16.0a1 · Development preview**
+> **0.17.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -13,6 +13,26 @@
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
 **Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
+
+## Read columns, tables and code
+
+A two-column article reads down each column. A table reads across each row. Use `review_page` to infer the layout or specify the boundaries yourself.
+
+```python
+from adaptive_ocr import OCRLine, review_page
+
+page = review_page([
+    OCRLine("A", (5, 2, 36, 14)),
+    OCRLine("C", (145, 2, 178, 14)),
+    OCRLine("B", (5, 22, 36, 34)),
+], kind="columns", dividers=[100])
+assert page.text == "A\nB\nC"
+assert page.order == ((0,), (2,), (1,))
+```
+
+The new [page review guide](skills/ocr-context-corrector/references/page.md) covers the CLI, tab-separated tables, code indentation and local retries. The original `review_layout` remains available for a single text block.
+
+**Held-out test.** On 24 lower-resolution regions, content character edits fell from 3,876 with PaddleOCR and 3,481 with 0.16.0a1 to 537. Six two-column paper crops accounted for 2,901 of the 2,944 edits saved over the previous preview. Excluding them, edits fell from 578 to 535. Indentation and cell placement are scored separately. [Results and limitations](skills/ocr-context-corrector/references/page.md#evaluation).
 
 ## Restore reading order before correcting words
 
@@ -162,7 +182,7 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. Open the unpacked 0.16.0a1 source directory and install in a fresh virtual environment.
+Use Python 3.9+ with SQLite support. Open the unpacked 0.17.0a1 source directory and install in a fresh virtual environment.
 
 ```sh
 python -m pip install .

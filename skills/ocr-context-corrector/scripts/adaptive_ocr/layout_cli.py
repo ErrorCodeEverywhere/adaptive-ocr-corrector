@@ -7,7 +7,8 @@ from pathlib import Path
 import sys
 
 from .layout import review_layout
-from .paddle_layout import paddle_lines, review_paddle
+from .paddle_layout import paddle_lines, review_paddle, review_paddle_page
+from .structure import review_page
 
 
 def main():
@@ -19,7 +20,18 @@ def main():
     parser.add_argument("--max-retries", type=int, default=3)
     parser.add_argument("--retry-weak", action="store_true")
     parser.add_argument("--dark", action="store_true", help="Light text on a dark background")
+    parser.add_argument("--kind", choices=("auto", "text", "code", "columns", "table"),
+                        help="Enable page review. Omit for the legacy single-block behavior")
+    parser.add_argument("--divider", type=int, action="append", help="Vertical x cut in pixels")
+    parser.add_argument("--mode", choices=("off", "auto", "gaps", "full", "recover"))
+    parser.add_argument("--character-width", type=float, help="Monospaced character pitch in pixels")
     args = parser.parse_args()
+    if args.kind is None and (args.mode or args.divider or args.character_width is not None):
+        parser.error("Supply --kind for page options")
+    if args.kind and args.retry_weak:
+        parser.error("Use --mode full for page review")
+    options = dict(kind=args.kind, dividers=args.divider or (), mode=args.mode or "auto",
+                   character_width=args.character_width, max_retries=args.max_retries)
     if bool(args.name) != bool(args.line_model):
         parser.error("Specify both --name and --line-model")
     if (args.line_model or args.dark) and not args.image:
@@ -35,7 +47,10 @@ def main():
         protected = obj.get("protected_boxes", ())
         lines = paddle_lines(obj)
         if args.image is None:
-            result = review_layout(lines, protected_boxes=protected)
+            if args.kind:
+                result = review_page(lines, protected_boxes=protected, **options)
+            else:
+                result = review_layout(lines, protected_boxes=protected)
         else:
             import cv2
             import numpy as np
@@ -51,8 +66,12 @@ def main():
                 from paddleocr import TextRecognition
                 model = TextRecognition(model_name=args.name, model_dir=str(args.line_model),
                                         device="cpu", cpu_threads=4, enable_mkldnn=True)
-            result = review_paddle(obj, frame, recognizer=model, protected_boxes=protected,
-                                   max_retries=args.max_retries, retry_weak=args.retry_weak, dark=args.dark)
+            if args.kind:
+                result = review_paddle_page(obj, frame, recognizer=model, protected_boxes=protected,
+                                            dark=args.dark, **options)
+            else:
+                result = review_paddle(obj, frame, recognizer=model, protected_boxes=protected,
+                                       max_retries=args.max_retries, retry_weak=args.retry_weak, dark=args.dark)
         sys.stdout.buffer.write((json.dumps(asdict(result), ensure_ascii=False, indent=2)+"\n").encode("utf8"))
     except (OSError, ImportError, KeyError, TypeError, ValueError) as exc:
         parser.error(str(exc))
