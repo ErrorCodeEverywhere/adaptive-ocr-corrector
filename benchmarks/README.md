@@ -2,23 +2,31 @@
 
 [English README](../README.md#ocr-comparison) · [中文主页](../README.zh-CN.md#ocr-效果对比) · [All configurations / 完整数据](results.md) · [Per-image counts / 逐图计数](english.json)
 
-## README headline · 首页实验图
+## Current comparison · 当前版本对比
+
+[0.21.0a1 methodology and limits · 0.21.0a1 方法和限制](vision.md)
+
+The current chart reads vision-500.json and checks every frame hash against three-scales.json before rendering. Run python benchmarks/render.py to regenerate the charts, then python benchmarks/render.py --check to check the files. Earlier studies retain their own versions and datasets.
+
+新版图表使用 vision-500.json，并与 three-scales.json 逐张校验截图哈希。更新后用上述两条命令重新生成并校验。下文保留历史测试的版本和样本范围。
+
+## Archived pilot · 早期实验
 
 [Six local engines and a separate Gemini subset · 六种本地引擎与 Gemini 小样本](model-study.md)
 
-The headline chart uses aggregate counts from `model-study.json`. Keep the 50-passage and 4-passage groups separate. The release test below uses `english.json` and stays linked to the package version. Run `python benchmarks/render.py` to regenerate both sets of charts.
+The earlier pilot uses aggregate counts from `model-study.json`. Keep the 50-passage and 4-passage groups separate. The release test below uses `english.json` and stays linked to the package version. Run `python benchmarks/render.py` to regenerate both sets of charts.
 
-首页实验图使用 `model-study.json` 汇总数据，50 段与 4 段需分开计分。下面的公开版回归图使用 `english.json`，与软件版本对应。上述生成命令会更新两组图表。
+早期实验图使用 `model-study.json` 汇总数据，50 段与 4 段需分开计分。下面的公开版回归图使用 `english.json`，与软件版本对应。上述生成命令会更新两组图表。
 
 ## 0.20.0a1 · Paired English screenshots / 三档英文截图
 
-The release chart uses [per-image counts](three-scales.json) for 250 Python 3.13 documentation passages from 48 pages and 250 passages from 27 Project Gutenberg books. Each paragraph was tightly cropped from cached HTML at Chrome device scale factors 1, 0.75 and 0.50. Median ink heights by source were approximately 14–16, 12 and 6–8 px. Reference text came from the DOM. We sum per-crop Levenshtein distances after NFKC, case folding and filtering to ASCII letters and digits. Accuracy is one minus total distance divided by 139,858 reference characters per scale. A long omission counts for its full length. These are repeated measurements on the same paragraphs.
+The earlier 0.20 chart uses [per-image counts](three-scales.json) for 250 Python 3.13 documentation passages from 48 pages and 250 passages from 27 Project Gutenberg books. Each paragraph was tightly cropped from cached HTML at Chrome device scale factors 1, 0.75 and 0.50. Median ink heights by source were approximately 14–16, 12 and 6–8 px. Reference text came from the DOM. We sum per-crop Levenshtein distances after NFKC, case folding and filtering to ASCII letters and digits. Accuracy is one minus total distance divided by 139,858 reference characters per scale. A long omission counts for its full length. These are repeated measurements on the same paragraphs.
 
 The first column reuses the frozen original predictions. The new adapters used Windows Media OCR en-US and Tesseract.js 6.0.1 with English LSTM in single-block mode at 150 DPI. Paddle used PP-OCRv5 mobile detection and English recognition. No agent decisions or learned feedback were measured. A tight crop can cause a detector to miss entire lines. On the 250 original-size book crops, a separate run with a fixed white border reduced native Paddle edits from 22,629 to 12. Do not extrapolate the raw baseline to full pages.
 
 The first shared policy hurt Tesseract.js at 75% and Windows with retries at 50%. The revised policy was evaluated on the same set. For Windows with retries the first pass may differ from the single-engine run. The right column includes the whole policy change. Future validation must hold out these sources.
 
-公开版对比图使用同样的 500 段英文正文。其中 250 段来自 48 个 Python 文档页面，另 250 段来自 27 本英文书籍。按固定段落位置渲染三档截图，参考答案来自网页文字。原生列沿用同图存档。按段计算编辑距离后汇总，忽略大小写、标点与空白。这里没有测智能体独立判断或学习效果。原尺寸书籍单独加白边后，原生 Paddle 编辑数从 22,629 降到 12。裁切方式影响很大。Windows 加重读的流程可能同时改变首次识别。该批数据用于调整选图策略，今后盲测需要排除这些来源。
+0.20 对比图使用同样的 500 段英文正文。其中 250 段来自 48 个 Python 文档页面，另 250 段来自 27 本英文书籍。按固定段落位置渲染三档截图，参考答案来自网页文字。原生列沿用同图存档。按段计算编辑距离后汇总，忽略大小写、标点与空白。这里没有测智能体独立判断或学习效果。原尺寸书籍单独加白边后，原生 Paddle 编辑数从 22,629 降到 12。裁切方式影响很大。Windows 加重读的流程可能同时改变首次识别。该批数据用于调整选图策略，今后盲测需要排除这些来源。
 
 For future releases update `three-scales.json` with measured paired counts, then run `python benchmarks/render.py` and `python benchmarks/render.py --check`. The section below documents the archived 20-passage experiment. Keep `english.json` and its results under the original version until that experiment is independently rerun.
 

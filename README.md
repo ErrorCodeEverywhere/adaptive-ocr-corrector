@@ -1,10 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/models-en-mobile.svg">
-  <img src="benchmarks/models-en.svg" width="100%" alt="50 English passages. Alphanumeric accuracy for raw, fixed 2× plus padding and automatic review. 100% · PP-OCRv5 83.639% / 99.879% / 99.865%. Windows OCR 98.339% / 98.581% / 98.966%. Tesseract.js 99.722% / 99.843% / 99.722%. PaddleOCR-VL-1.8 99.023% / 97.826% / 98.831%. GLM-OCR 99.993% / 99.979% / 100.000%. Qwen3-VL-2B 68.062% / 99.914% / 80.210%.  75% · PP-OCRv5 79.789% / 99.808% / 99.750%. Windows OCR 96.122% / 98.253% / 97.041%. Tesseract.js 96.863% / 99.850% / 96.863%. PaddleOCR-VL-1.8 99.587% / 98.660% / 99.130%. GLM-OCR 98.988% / 99.979% / 99.772%. Qwen3-VL-2B 54.060% / 99.872% / 71.541%.  50% · PP-OCRv5 70.008% / 99.572% / 99.587%. Windows OCR 1.454% / 59.564% / 94.054%. Tesseract.js 40.714% / 94.760% / 95.052%. PaddleOCR-VL-1.8 98.995% / 98.161% / 98.161%. GLM-OCR 0.000% / 99.936% / 99.936%. Qwen3-VL-2B 0.000% / 99.722% / 99.722%. Gemini Neon on 4 passages only, by scale: 100.000% / 100.000% / 100.000%">
+  <source media="(max-width: 600px)" srcset="benchmarks/vision-en-mobile.svg">
+  <img src="benchmarks/vision-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. Lower edit totals are better. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 Total edits · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033">
 </picture>
 
-[Methods, matched results and limitations](benchmarks/model-study.md) · Some models are experimental and not bundled with the release.
+**GLM-OCR with 2× enlargement and padding** vs PP-OCRv5 with retries in 0.20 · 881 → 116 alphanumeric edits across three scales (−86.83%).
+
+[Methods and strict scores](benchmarks/vision.md) · [Separate Gemini subset](benchmarks/model-study.md)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -13,7 +15,7 @@
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-You can also choose **Code → Download ZIP** on GitHub. For local previews use the matching source archive. For the main branch, extract the archive and open `adaptive-ocr-corrector-main`, the folder containing `pyproject.toml`. Choose one option below.
+**0.21.0a1 preview** · Extract the ZIP and open the directory containing `pyproject.toml`. You can try text review immediately. To reproduce the GLM setup, install llama.cpp and the matching pair of model files. [Vision setup](skills/ocr-context-corrector/references/vision.md).
 
 **Codex Agent Skill** — Copy the entire `skills/ocr-context-corrector` folder into `.agents/skills/` in your project. Create the parent folders if needed. The bundled scripts need Python 3.9+ with SQLite. No separate pip install is needed. See [other installation options](#agent-skill).
 
@@ -47,7 +49,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.20.0a1 · Development preview**
+> **0.21.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -63,6 +65,24 @@ An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? 
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+The baseline is PP-OCRv5 with automatic preprocessing and line retries in 0.20.0a1. Choose a new vision profile explicitly. This comparison changes both model and input processing. English spelling review did not further reduce the edit counts on these images.
+
+| Scale | Profile | Raw | Reviewed | Δ vs 0.20 (pp) | Edits | Strict accuracy |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 100% | GLM-OCR | 99.926% | 99.981% | +0.064 | 26 | 99.369% |
+| 100% | Qwen3-VL-2B | 76.890% | 99.911% | -0.006 | 125 | 99.628% |
+| 100% | PaddleOCR-VL-1.8 | 98.976% | 98.976% | -0.941 | 1,432 | 98.016% |
+| 75% | GLM-OCR | 98.959% | 99.986% | +0.158 | 19 | 99.391% |
+| 75% | Qwen3-VL-2B | 56.187% | 99.866% | +0.038 | 187 | 99.520% |
+| 75% | PaddleOCR-VL-1.8 | 99.425% | 99.425% | -0.403 | 804 | 98.703% |
+| 50% | GLM-OCR | 0.000% | 99.949% | +0.325 | 71 | 99.286% |
+| 50% | Qwen3-VL-2B | 0.000% | 99.660% | +0.036 | 475 | 99.089% |
+| 50% | PaddleOCR-VL-1.8 | 99.430% | 99.430% | -0.194 | 797 | 98.530% |
+
+Strict scoring keeps punctuation and case, ignoring whitespace. This is a regression study of English paragraphs. The first 50 passages informed the presets.
+
+### Previous release · 0.20.0a1
 
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/ocr-en-mobile.svg">
@@ -89,9 +109,28 @@ Prepared shows the single engine’s first reading after image selection. The ne
 
 These are tightly cropped paragraphs from Python documentation and books. The router was adjusted on this set. Margins affect the raw score. This regression test excludes case, punctuation and spaces. [Method and limitations](benchmarks/README.md) · [Earlier fixed-input tests](benchmarks/results.md)
 
+<details>
+<summary>Pilot · 50 passages and a separate Gemini subset</summary>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/models-en-mobile.svg">
+  <img src="benchmarks/models-en.svg" width="100%" alt="50 English passages. Alphanumeric accuracy for raw, fixed 2× plus padding and automatic review. 100% · PP-OCRv5 83.639% / 99.879% / 99.865%. Windows OCR 98.339% / 98.581% / 98.966%. Tesseract.js 99.722% / 99.843% / 99.722%. PaddleOCR-VL-1.8 99.023% / 97.826% / 98.831%. GLM-OCR 99.993% / 99.979% / 100.000%. Qwen3-VL-2B 68.062% / 99.914% / 80.210%.  75% · PP-OCRv5 79.789% / 99.808% / 99.750%. Windows OCR 96.122% / 98.253% / 97.041%. Tesseract.js 96.863% / 99.850% / 96.863%. PaddleOCR-VL-1.8 99.587% / 98.660% / 99.130%. GLM-OCR 98.988% / 99.979% / 99.772%. Qwen3-VL-2B 54.060% / 99.872% / 71.541%.  50% · PP-OCRv5 70.008% / 99.572% / 99.587%. Windows OCR 1.454% / 59.564% / 94.054%. Tesseract.js 40.714% / 94.760% / 95.052%. PaddleOCR-VL-1.8 98.995% / 98.161% / 98.161%. GLM-OCR 0.000% / 99.936% / 99.936%. Qwen3-VL-2B 0.000% / 99.722% / 99.722%. Gemini Neon on 4 passages only, by scale: 100.000% / 100.000% / 100.000%">
+</picture>
+
+[Method / 实验方法](benchmarks/model-study.md)
+
+</details>
 <!-- ocr-comparison:end -->
 
 ## Start with a PNG
+
+**0.21.0a1** adds optional local GLM-OCR, Qwen3-VL-2B and PaddleOCR-VL-1.8 profiles for English text regions. Reuse an existing server or start one from local files. [Setup, CLI and Python examples](skills/ocr-context-corrector/references/vision.md)
+
+For a trusted GLM-OCR server already running on this machine at port 8080, run the following command.
+
+~~~sh
+adaptive-ocr-image page.png --engine glm-ocr --port 8080
+~~~
 
 **0.20.0a1** adds Windows OCR and Tesseract.js. Each runs on its own unless you supply a local Paddle `--reader`. This example requires Windows with English OCR installed. [Tesseract.js setup and Python examples](skills/ocr-context-corrector/references/image.md)
 

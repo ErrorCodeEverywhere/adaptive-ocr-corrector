@@ -1,5 +1,6 @@
 """Build the bilingual OCR scorecard from per-image edit counts."""
 import argparse
+import runpy
 from html import escape
 import json
 from pathlib import Path
@@ -531,11 +532,14 @@ def shared_table(study):
 def update(check=False):
     data=json.loads((ROOT/"benchmarks/english.json").read_text("utf8"))
     paired=json.loads((ROOT/"benchmarks/three-scales.json").read_text("utf8"))
+    vision=runpy.run_path(str(ROOT/"benchmarks/vision_chart.py"))
+    current=json.loads((ROOT/"benchmarks/vision-500.json").read_text("utf8"))
+    scores=vision["summarize"](current,paired)
     study=json.loads((ROOT/"benchmarks/model-study.json").read_text("utf8"))
     validate_study(study)
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
-    require(match and match.group(1)==paired["version"], "Refresh the measurements for this version")
+    require(match and match.group(1)==current["version"], "Refresh the measurements for this version")
     notes=ROOT/"benchmarks/model-study.md"
     head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
     _,end=tail.split("<!-- shared:end -->")
@@ -546,16 +550,24 @@ def update(check=False):
         text=path.read_text("utf8")
         require(text.startswith(CHART_START) and text.count(CHART_START)==text.count(CHART_END)==1,
                 "The chart must be the first README block")
-        text=model_block(study,zh)+text[text.index(CHART_END)+len(CHART_END):]
+        text=vision["headline"](scores,zh)+text[text.index(CHART_END)+len(CHART_END):]
         for mobile in (False, True):
             tag = "zh-CN" if zh else "en"
             filename = f"ocr-{tag}" + ("-mobile" if mobile else "") + ".svg"
             changes[ROOT/"benchmarks"/filename] = chart_svg(paired,zh,mobile)
             study_name = filename.replace("ocr-", "models-")
             changes[ROOT/"benchmarks"/study_name] = model_svg(study, zh, mobile)
+            current_name = filename.replace("ocr-", "vision-")
+            changes[ROOT/"benchmarks"/current_name] = vision["svg"](scores,current["version"],zh,mobile)
         require(text.count(START)==text.count(END)==1 and text.index(START)<text.index(END),
                 "Benchmark markers missing or duplicated")
-        changes[path]=text[:text.index(START)]+paired_table(paired,zh)+text[text.index(END)+len(END):]
+        prior = paired_table(paired,zh).splitlines()[2:-1]
+        intro = vision["table"](current,scores,zh)
+        label = "早期实验 · 50 段与 Gemini 小样本" if zh else "Pilot · 50 passages and a separate Gemini subset"
+        archive = model_block(study,zh).splitlines()[1:-3]
+        section = "\n".join([START,intro,*prior,"<details>",f"<summary>{label}</summary>","",
+                              *archive,"","[Method / 实验方法](benchmarks/model-study.md)","","</details>",END])
+        changes[path]=text[:text.index(START)]+section+text[text.index(END)+len(END):]
     for path,new in changes.items():
         if not path.exists() or new!=path.read_text("utf8"):
             require(not check, f"Stale {path.name}. Run python benchmarks/render.py")

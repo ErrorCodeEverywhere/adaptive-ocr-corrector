@@ -29,6 +29,34 @@ class ComparisonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             MODULE["paired_summary"](data)
 
+    def test_vision_pairing_and_scaling(self):
+        import xml.etree.ElementTree as ET
+        lib = runpy.run_path(str(ROOT/"benchmarks/vision_chart.py"))
+        data = json.loads((ROOT/"benchmarks/vision-500.json").read_text("utf8"))
+        old = json.loads((ROOT/"benchmarks/three-scales.json").read_text("utf8"))
+        scores = lib["summarize"](data, old)
+        self.assertEqual(lib["totals"](scores),
+                         {"paddle":881, "glm":116, "qwen":787, "vl":3033})
+        self.assertEqual(lib["edit_change"](116,881,False),"−86.83%")
+        self.assertEqual(lib["edit_change"](3033,881,True),"+244.27%")
+        self.assertEqual(lib["edit_change"](0,0,False),"—")
+        self.assertIn("−86.83%",lib["headline"](scores, False))
+        self.assertIn("+244.27%",lib["svg"](scores,data["version"],False,True))
+        for mobile in (True,False):
+            svg = ET.fromstring(lib["svg"](scores,data["version"],True,mobile))
+            bars = {b.get("id"):float(b.get("width")) for b in svg.iter()
+                    if b.tag.endswith("}rect") and b.get("id")}
+            self.assertEqual(len(bars),36)
+            for size,group in scores.items():
+                for name, row in group.items():
+                    for field in ("raw","final"):
+                        w = bars[f"s{size}-{name}-{field}"]
+                        self.assertAlmostEqual(w/(98 if mobile else 213), row[field], places=6)
+        sample = next(iter(data["scales"]["50"].values()))
+        sample["sha"]="0"*64
+        with self.assertRaises(ValueError):
+            lib["summarize"](data,old)
+
     def test_current_and_bilingual(self):
         MODULE['update'](check=True)
 
@@ -82,10 +110,12 @@ class ComparisonTests(unittest.TestCase):
             tag = 'zh-CN' if zh else 'en'
             self.assertTrue(text.startswith(MODULE['CHART_START']))
             first = text.split(MODULE['CHART_END'],1)[0]
-            self.assertIn('srcset="benchmarks/models-'+tag+'-mobile.svg"',first)
-            self.assertIn('src="benchmarks/models-'+tag+'.svg"',first)
+            self.assertIn('srcset="benchmarks/vision-'+tag+'-mobile.svg"',first)
+            self.assertIn('src="benchmarks/vision-'+tag+'.svg"',first)
             self.assertIn('alt="',first)
             self.assertIn('benchmarks/model-study.md', first)
+            self.assertIn('benchmarks/vision.md', first)
+            self.assertIn('src="benchmarks/models-'+tag+'.svg"', text.split(MODULE["START"])[1])
             self.assertIn('src="benchmarks/ocr-'+tag+'.svg"', text.split(MODULE["START"])[1])
 
     def test_model_study_scales_and_denominators(self):

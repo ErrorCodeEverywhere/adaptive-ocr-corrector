@@ -32,5 +32,6 @@ jobs:
           python -m pip install ".[image]"
           python -I -B -X utf8 -m unittest discover -s tests -p "test_image.py"
           python -I -B -X utf8 -m unittest discover -s tests -p "test_engines.py"
+          python -I -B -X utf8 -m unittest discover -s tests -p "test_vision.py"
       - run: adaptive-ocr examples/context.json --db local/demo.sqlite3
       - run: adaptive-ocr-match examples/fields.json

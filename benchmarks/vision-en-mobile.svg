@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="1208" viewBox="0 0 500 1208" role="img" aria-labelledby="title desc">
+<title id="title">English OCR accuracy · 0.21.0a1</title><desc id="desc">500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. Lower edit totals are better. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 Total edits · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142d46"/><stop offset="1" stop-color="#0d182b"/></linearGradient></defs>
+<rect width="500" height="1208" rx="18" fill="url(#bg)"/>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="16" y="36" font-size="23" fill="#f8fbff" font-weight="700" text-anchor="start">English OCR accuracy</text>
+<text x="484" y="35" font-size="15" fill="#ffd087" font-weight="600" text-anchor="end">v0.21.0a1 PREVIEW</text>
+<text x="16" y="63" font-size="16" fill="#c4d6ee" font-weight="400" text-anchor="start">500 passages · 139,858 letters and digits per scale</text>
+<text x="16" y="91" font-size="16" fill="#ffd087" font-weight="600" text-anchor="start">Total character errors vs 0.20 · lower is better</text>
+<rect x="16.0" y="103" width="230.0" height="68" rx="8" fill="#203950"/>
+<text x="28.0" y="126" font-size="16" fill="#c4d6ee" font-weight="600" text-anchor="start">0.20 · PP-OCRv5</text>
+<text x="28.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">881</text>
+<text x="234.0" y="155" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="end">baseline</text>
+<rect x="254.0" y="103" width="230.0" height="68" rx="8" fill="#203950"/>
+<text x="266.0" y="126" font-size="16" fill="#c4d6ee" font-weight="600" text-anchor="start">GLM-OCR</text>
+<text x="266.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">116</text>
+<text x="472.0" y="155" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">−86.83%</text>
+<rect x="16.0" y="179" width="230.0" height="68" rx="8" fill="#203950"/>
+<text x="28.0" y="202" font-size="16" fill="#c4d6ee" font-weight="600" text-anchor="start">Qwen3-VL-2B</text>
+<text x="28.0" y="232" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">787</text>
+<text x="234.0" y="231" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">−10.67%</text>
+<rect x="254.0" y="179" width="230.0" height="68" rx="8" fill="#203950"/>
+<text x="266.0" y="202" font-size="16" fill="#c4d6ee" font-weight="600" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="266.0" y="232" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">3,033</text>
+<text x="472.0" y="231" font-size="16" fill="#ffb49d" font-weight="700" text-anchor="end">+244.27%</text>
+<text x="16" y="288" font-size="16" fill="#c4d6ee" font-weight="600" text-anchor="start">Engine</text>
+<text x="219.0" y="288" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">Raw</text>
+<text x="330.0" y="288" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">Reviewed¹</text>
+<text x="441" y="288" font-size="16" fill="#ffd087" font-weight="700" text-anchor="middle">Exact</text>
+<path d="M16 300H484" stroke="#405777"/>
+<text x="16" y="324" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">100%  Original</text>
+<text x="484" y="324" font-size="16" fill="#c4d6ee" font-weight="400" text-anchor="end">Text ~14–16 px</text>
+<text x="16" y="351" font-size="15" fill="#f6faff" font-weight="600" text-anchor="start">PP-OCRv5</text>
+<text x="219.0" y="347" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">83.751%</text>
+<rect x="170" y="351" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-paddle-raw" x="170" y="351" width="82.076349" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="347" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.917%</text>
+<rect x="281" y="351" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-paddle-final" x="281" y="351" width="97.918718" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="350" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">424 / 500</text>
+<text x="16" y="384" font-size="15" fill="#f6faff" font-weight="600" text-anchor="start">Windows OCR</text>
+<text x="219.0" y="380" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">98.200%</text>
+<rect x="170" y="384" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-windows-raw" x="170" y="384" width="96.236311" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="380" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">98.701%</text>
+<rect x="281" y="384" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-windows-final" x="281" y="384" width="96.726809" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="383" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">188 / 500</text>
+<text x="16" y="417" font-size="15" fill="#f6faff" font-weight="600" text-anchor="start">Tesseract.js</text>
+<text x="219.0" y="413" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">99.704%</text>
+<rect x="170" y="417" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-tess-raw" x="170" y="417" width="97.709906" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="413" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.713%</text>
+<rect x="281" y="417" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-tess-final" x="281" y="417" width="97.718314" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="416" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">285 / 500</text>
+<text x="16" y="456" font-size="15" fill="#ccc6ff" font-weight="600" text-anchor="start">GLM-OCR</text>
+<text x="219.0" y="452" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">99.926%</text>
+<rect x="170" y="456" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-glm-raw" x="170" y="456" width="97.927827" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="452" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.981%</text>
+<rect x="281" y="456" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-glm-final" x="281" y="456" width="97.981782" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="455" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">485 / 500</text>
+<text x="16" y="489" font-size="15" fill="#ccc6ff" font-weight="600" text-anchor="start">Qwen3-VL-2B</text>
+<text x="219.0" y="485" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">76.890%</text>
+<rect x="170" y="489" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-qwen-raw" x="170" y="489" width="75.352329" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="485" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.911%</text>
+<rect x="281" y="489" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-qwen-final" x="281" y="489" width="97.912411" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="488" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">449 / 500</text>
+<text x="16" y="522" font-size="15" fill="#ccc6ff" font-weight="600" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="219.0" y="518" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">98.976%</text>
+<rect x="170" y="522" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-vl-raw" x="170" y="522" width="96.996582" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="518" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">98.976%</text>
+<rect x="281" y="522" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s100-vl-final" x="281" y="522" width="96.996582" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="521" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">413 / 500</text>
+<path d="M16 544H484" stroke="#405777"/>
+<text x="16" y="568" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">75%  Medium</text>
+<text x="484" y="568" font-size="16" fill="#c4d6ee" font-weight="400" text-anchor="end">Text ~12 px</text>
+<text x="16" y="595" font-size="15" fill="#f6faff" font-weight="600" text-anchor="start">PP-OCRv5</text>
+<text x="219.0" y="591" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">77.834%</text>
+<rect x="170" y="595" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-paddle-raw" x="170" y="595" width="76.277267" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="591" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.828%</text>
+<rect x="281" y="595" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-paddle-final" x="281" y="595" width="97.831829" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="594" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">345 / 500</text>
+<text x="16" y="628" font-size="15" fill="#f6faff" font-weight="600" text-anchor="start">Windows OCR</text>
+<text x="219.0" y="624" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">96.824%</text>
+<rect x="170" y="628" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-windows-raw" x="170" y="628" width="94.887443" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="624" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">97.337%</text>
+<rect x="281" y="628" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-windows-final" x="281" y="628" width="95.389853" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="627" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">60 / 500</text>
+<text x="16" y="661" font-size="15" fill="#f6faff" font-weight="600" text-anchor="start">Tesseract.js</text>
+<text x="219.0" y="657" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">97.857%</text>
+<rect x="170" y="661" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-tess-raw" x="170" y="661" width="95.899970" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="657" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">97.876%</text>
+<rect x="281" y="661" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-tess-final" x="281" y="661" width="95.918188" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="660" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">87 / 500</text>
+<text x="16" y="700" font-size="15" fill="#ccc6ff" font-weight="600" text-anchor="start">GLM-OCR</text>
+<text x="219.0" y="696" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">98.959%</text>
+<rect x="170" y="700" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-glm-raw" x="170" y="700" width="96.979765" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="696" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.986%</text>
+<rect x="281" y="700" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-glm-final" x="281" y="700" width="97.986686" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="699" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">486 / 500</text>
+<text x="16" y="733" font-size="15" fill="#ccc6ff" font-weight="600" text-anchor="start">Qwen3-VL-2B</text>
+<text x="219.0" y="729" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">56.187%</text>
+<rect x="170" y="733" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-qwen-raw" x="170" y="733" width="55.063250" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="729" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.866%</text>
+<rect x="281" y="733" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-qwen-final" x="281" y="733" width="97.868967" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="732" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">436 / 500</text>
+<text x="16" y="766" font-size="15" fill="#ccc6ff" font-weight="600" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="219.0" y="762" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">99.425%</text>
+<rect x="170" y="766" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-vl-raw" x="170" y="766" width="97.436629" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="762" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.425%</text>
+<rect x="281" y="766" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s75-vl-final" x="281" y="766" width="97.436629" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="765" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">442 / 500</text>
+<path d="M16 788H484" stroke="#405777"/>
+<text x="16" y="812" font-size="18" fill="#ffd087" font-weight="700" text-anchor="start">50%  Tiny text</text>
+<text x="484" y="812" font-size="16" fill="#c4d6ee" font-weight="400" text-anchor="end">Text ~6–8 px</text>
+<text x="16" y="839" font-size="15" fill="#f6faff" font-weight="600" text-anchor="start">PP-OCRv5</text>
+<text x="219.0" y="835" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">67.780%</text>
+<rect x="170" y="839" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-paddle-raw" x="170" y="839" width="66.424573" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="835" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.625%</text>
+<rect x="281" y="839" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-paddle-final" x="281" y="839" width="97.632127" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="838" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">250 / 500</text>
+<text x="16" y="872" font-size="15" fill="#f6faff" font-weight="600" text-anchor="start">Windows OCR</text>
+<text x="219.0" y="868" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">1.455%</text>
+<rect x="170" y="872" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-windows-raw" x="170" y="872" width="1.425946" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="868" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">95.454%</text>
+<rect x="281" y="872" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-windows-final" x="281" y="872" width="93.544881" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="871" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">55 / 500</text>
+<text x="16" y="905" font-size="15" fill="#f6faff" font-weight="600" text-anchor="start">Tesseract.js</text>
+<text x="219.0" y="901" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">40.129%</text>
+<rect x="170" y="905" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-tess-raw" x="170" y="905" width="39.325988" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="901" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">95.192%</text>
+<rect x="281" y="905" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-tess-final" x="281" y="905" width="93.288421" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="904" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">14 / 500</text>
+<text x="16" y="944" font-size="15" fill="#ccc6ff" font-weight="600" text-anchor="start">GLM-OCR</text>
+<text x="219.0" y="940" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">0.000%*</text>
+<rect x="170" y="944" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-glm-raw" x="170" y="944" width="0.000000" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="940" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.949%</text>
+<rect x="281" y="944" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-glm-final" x="281" y="944" width="97.950250" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="943" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">455 / 500</text>
+<text x="16" y="977" font-size="15" fill="#ccc6ff" font-weight="600" text-anchor="start">Qwen3-VL-2B</text>
+<text x="219.0" y="973" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">0.000%*</text>
+<rect x="170" y="977" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-qwen-raw" x="170" y="977" width="0.000000" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="973" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.660%</text>
+<rect x="281" y="977" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-qwen-final" x="281" y="977" width="97.667162" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="976" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">357 / 500</text>
+<text x="16" y="1010" font-size="15" fill="#ccc6ff" font-weight="600" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="219.0" y="1006" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">99.430%</text>
+<rect x="170" y="1010" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-vl-raw" x="170" y="1010" width="97.441534" height="6" rx="2" fill="#c4d6ee"/>
+<text x="330.0" y="1006" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">99.430%</text>
+<rect x="281" y="1010" width="98" height="6" rx="2" fill="#364a62"/>
+<rect id="s50-vl-final" x="281" y="1010" width="97.441534" height="6" rx="2" fill="#62edce"/>
+<text x="441" y="1009" font-size="15" fill="#ffd087" font-weight="600" text-anchor="middle">408 / 500</text>
+<path d="M16 1032H484" stroke="#405777"/>
+<text x="16" y="1056" font-size="15" fill="#c4d6ee" font-weight="400" text-anchor="start">Full bar = 100%. Exact counts use reviewed text.</text>
+<text x="16" y="1080" font-size="15" fill="#c4d6ee" font-weight="400" text-anchor="start">Only letters and digits count. Case is ignored.</text>
+<text x="16" y="1104" font-size="15" fill="#c4d6ee" font-weight="400" text-anchor="start">¹ First three rows use 0.20 with Paddle retries.</text>
+<text x="16" y="1128" font-size="15" fill="#c4d6ee" font-weight="400" text-anchor="start">GLM and Qwen use 2× plus a 32 px border.</text>
+<text x="16" y="1152" font-size="15" fill="#c4d6ee" font-weight="400" text-anchor="start">PaddleOCR-VL keeps the original size.</text>
+<text x="16" y="1176" font-size="15" fill="#c4d6ee" font-weight="400" text-anchor="start">* Repeated text pushed errors above 100%.</text>
+</g>
+</svg>

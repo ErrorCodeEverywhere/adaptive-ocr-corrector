@@ -1,10 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/models-zh-CN-mobile.svg">
-  <img src="benchmarks/models-zh-CN.svg" width="100%" alt="50 段英文。各行依次为原生、固定放大两倍加白边、自动处理与复核的英数字符正确率。 100% · PP-OCRv5 83.639% / 99.879% / 99.865%. Windows OCR 98.339% / 98.581% / 98.966%. Tesseract.js 99.722% / 99.843% / 99.722%. PaddleOCR-VL-1.8 99.023% / 97.826% / 98.831%. GLM-OCR 99.993% / 99.979% / 100.000%. Qwen3-VL-2B 68.062% / 99.914% / 80.210%.  75% · PP-OCRv5 79.789% / 99.808% / 99.750%. Windows OCR 96.122% / 98.253% / 97.041%. Tesseract.js 96.863% / 99.850% / 96.863%. PaddleOCR-VL-1.8 99.587% / 98.660% / 99.130%. GLM-OCR 98.988% / 99.979% / 99.772%. Qwen3-VL-2B 54.060% / 99.872% / 71.541%.  50% · PP-OCRv5 70.008% / 99.572% / 99.587%. Windows OCR 1.454% / 59.564% / 94.054%. Tesseract.js 40.714% / 94.760% / 95.052%. PaddleOCR-VL-1.8 98.995% / 98.161% / 98.161%. GLM-OCR 0.000% / 99.936% / 99.936%. Qwen3-VL-2B 0.000% / 99.722% / 99.722%. Gemini Neon 仅测其中 4 段，三档分别为 100.000% / 100.000% / 100.000%">
+  <source media="(max-width: 600px)" srcset="benchmarks/vision-zh-CN-mobile.svg">
+  <img src="benchmarks/vision-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 三档字符错误总数（越少越好） · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033">
 </picture>
 
-[实验方法、七种方案的同图对照和限制](benchmarks/model-study.md) · 部分模型仅供实验，未集成到公开版。
+**从 0.20 的 PP-OCRv5 加重读，换到 0.21 的 GLM-OCR 加两倍放大和白边**，三档英数字符错误总数从 881 变为 116（−86.83%）。
+
+[实验方法与严格评分](benchmarks/vision.md) · [Gemini 小样本对照](benchmarks/model-study.md)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -13,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-也可以在 GitHub 仓库首页选择 **Code → Download ZIP**。本地预览请使用对应版本源码包。下载主分支后，解压并打开 `adaptive-ocr-corrector-main` 文件夹，确认里面有 `pyproject.toml`。根据使用方式，选择下面一种安装方法即可。
+**0.21.0a1 预览版** · 解压后打开含有 `pyproject.toml` 的目录。文字校对可直接试用。GLM 的图中成绩需要另行安装 llama.cpp 和两个模型文件。[视觉模型安装步骤](skills/ocr-context-corrector/references/vision.md#中文说明)。
 
 **Codex Agent Skill** — 把 `skills/ocr-context-corrector` 整个文件夹复制到你项目的 `.agents/skills/` 下。目录不存在时先创建。随附脚本需要带 SQLite 的 Python 3.9 或更新版本，无需另用 pip 安装。[查看其他安装位置](#agent-skill)。
 
@@ -47,7 +49,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.20.0a1 · 开发预览版**
+> **0.21.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -63,6 +65,24 @@ OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` �
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+基准为 0.20.0a1 的 PP-OCRv5 自动选图与局部重读。新模型需要手动选择。跨版本对比同时改变了模型和输入处理方式。在这批图片上，后续英文拼写复核没有进一步减少英数编辑。
+
+| 比例 | 模型 | 原生 | 增强后 | 较 0.20（百分点） | 编辑数 | 严格正确率 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 100% | GLM-OCR | 99.926% | 99.981% | +0.064 | 26 | 99.369% |
+| 100% | Qwen3-VL-2B | 76.890% | 99.911% | -0.006 | 125 | 99.628% |
+| 100% | PaddleOCR-VL-1.8 | 98.976% | 98.976% | -0.941 | 1,432 | 98.016% |
+| 75% | GLM-OCR | 98.959% | 99.986% | +0.158 | 19 | 99.391% |
+| 75% | Qwen3-VL-2B | 56.187% | 99.866% | +0.038 | 187 | 99.520% |
+| 75% | PaddleOCR-VL-1.8 | 99.425% | 99.425% | -0.403 | 804 | 98.703% |
+| 50% | GLM-OCR | 0.000% | 99.949% | +0.325 | 71 | 99.286% |
+| 50% | Qwen3-VL-2B | 0.000% | 99.660% | +0.036 | 475 | 99.089% |
+| 50% | PaddleOCR-VL-1.8 | 99.430% | 99.430% | -0.194 | 797 | 98.530% |
+
+严格口径保留大小写和标点，只去空白。这是英文段落回归测试，最初 50 段参与过配置选择。
+
+### 上一版 · 0.20.0a1
 
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/ocr-zh-CN-mobile.svg">
@@ -89,9 +109,28 @@ OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` �
 
 样本是从 Python 文档和英文书籍紧贴段落裁出的截图，边距会影响原生分数。选图规则曾用本批数据调整，属于回归测试。主指标忽略大小写、标点和空白。[方法和限制](benchmarks/README.md) · [早期固定输入测试](benchmarks/results.md)
 
+<details>
+<summary>早期实验 · 50 段与 Gemini 小样本</summary>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/models-zh-CN-mobile.svg">
+  <img src="benchmarks/models-zh-CN.svg" width="100%" alt="50 段英文。各行依次为原生、固定放大两倍加白边、自动处理与复核的英数字符正确率。 100% · PP-OCRv5 83.639% / 99.879% / 99.865%. Windows OCR 98.339% / 98.581% / 98.966%. Tesseract.js 99.722% / 99.843% / 99.722%. PaddleOCR-VL-1.8 99.023% / 97.826% / 98.831%. GLM-OCR 99.993% / 99.979% / 100.000%. Qwen3-VL-2B 68.062% / 99.914% / 80.210%.  75% · PP-OCRv5 79.789% / 99.808% / 99.750%. Windows OCR 96.122% / 98.253% / 97.041%. Tesseract.js 96.863% / 99.850% / 96.863%. PaddleOCR-VL-1.8 99.587% / 98.660% / 99.130%. GLM-OCR 98.988% / 99.979% / 99.772%. Qwen3-VL-2B 54.060% / 99.872% / 71.541%.  50% · PP-OCRv5 70.008% / 99.572% / 99.587%. Windows OCR 1.454% / 59.564% / 94.054%. Tesseract.js 40.714% / 94.760% / 95.052%. PaddleOCR-VL-1.8 98.995% / 98.161% / 98.161%. GLM-OCR 0.000% / 99.936% / 99.936%. Qwen3-VL-2B 0.000% / 99.722% / 99.722%. Gemini Neon 仅测其中 4 段，三档分别为 100.000% / 100.000% / 100.000%">
+</picture>
+
+[Method / 实验方法](benchmarks/model-study.md)
+
+</details>
 <!-- ocr-comparison:end -->
 
 ## 直接读取英文 PNG
+
+**0.21.0a1** 新增三个本地视觉模型入口。单段英文可选 GLM-OCR、Qwen3-VL-2B 或 PaddleOCR-VL-1.8。可复用已运行的本机服务，也可以让工具自动启动并关闭模型。只有主动选择时才启用，模型权重不随源码分发。[安装和示例](skills/ocr-context-corrector/references/vision.md#中文说明)
+
+已在本机 8080 端口启动 GLM-OCR 时，可运行以下命令。
+
+~~~sh
+adaptive-ocr-image page.png --engine glm-ocr --port 8080
+~~~
 
 **0.20.0a1** 支持 Windows OCR 和 Tesseract.js。两者默认独立运行，只有指定本地 `--reader` 才启用 Paddle 局部重读。以下示例需要 Windows 英语 OCR 语言包。[Tesseract.js 安装与 Python 示例](skills/ocr-context-corrector/references/image.md)
 

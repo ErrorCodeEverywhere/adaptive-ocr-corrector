@@ -155,13 +155,28 @@ class OCR:
     """Reuse one initialized local first-pass model and an optional line reader."""
 
     def __init__(self, engine, *, recognizer=None, mode="auto"):
-        if mode not in _MODES or not any(callable(getattr(engine, k, None)) for k in ("predict", "read_lines")):
+        if mode not in _MODES or not any(callable(getattr(engine, k, None)) for k in ("predict", "read_lines", "read_region")):
             raise ValueError("Use an initialized predictor and a supported image mode")
         if recognizer is not None and not callable(getattr(recognizer,"predict",None)):
             raise ValueError("Expected a line recognizer with predict()")
+        if callable(getattr(engine, "read_region", None)) and recognizer is not None:
+            raise ValueError("Region models do not provide line geometry for retries")
         self.engine=engine
         self.recognizer=recognizer
         self.mode=mode
+
+    @classmethod
+    def vision(cls, engine, *, port, api_key=None, mode="auto", timeout=120, max_tokens=384):
+        """Connect to an existing trusted local vision server for one English region."""
+        from .vision import LocalVision
+        return cls(LocalVision(engine, port, api_key, timeout, max_tokens), mode=mode)
+
+    @classmethod
+    def from_gguf(cls, engine, *, server, model_dir, mode="auto", timeout=120, max_tokens=384):
+        """Return a context manager that owns a local llama-server process."""
+        from .vision_server import managed_ocr
+        return managed_ocr(cls, engine, server=server, model_dir=model_dir, mode=mode,
+                           timeout=timeout, max_tokens=max_tokens)
 
     @classmethod
     def windows(cls, *, mode="auto", recognizer=None):
@@ -224,6 +239,11 @@ class OCR:
         if any(b[2]>w or b[3]>h for b in boxes):
             raise ValueError("Protected box exceeds the source frame")
         plan=plan_image(cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY).tobytes(),w,h,mode=chosen)
+        if callable(getattr(self.engine, "read_region", None)):
+            if boxes or kind not in ("auto", "text") or max_retries not in (None, 0):
+                raise ValueError("Vision OCR expects one text region. Redact before input. "
+                                 "Protected boxes and line retries require a layout engine.")
+            return self.engine.read_region(frame, plan)
         if chosen == "auto":
             backend = getattr(self.engine, "backend", None)
             # Padding alone perturbs Tesseract single-block segmentation.

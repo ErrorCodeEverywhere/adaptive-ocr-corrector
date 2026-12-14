@@ -2,6 +2,8 @@
 
 This preview reads one upright PNG region or one uint8 BGR array. It does not open URLs, process an entire PDF, install models or execute recognized text. The text-only library still uses the standard library.
 
+[Optional local vision models · 本地视觉模型（0.21.0a1）](vision.md)
+
 ## Windows OCR and Tesseract.js · 两种单引擎用法
 
 Install the Python image extras from the project folder. Choose one local engine. Windows needs Windows PowerShell 5.1 and the en-US OCR language pack. Tesseract.js needs Node.js, the installed npm package and local English data. Only load trusted packages. Installation can require a network connection. Recognition uses local files.
