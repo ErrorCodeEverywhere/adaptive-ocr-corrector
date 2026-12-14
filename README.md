@@ -7,6 +7,44 @@
 
 # Adaptive OCR Corrector
 
+## How to install
+
+**[Download ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
+
+You can also choose **Code → Download ZIP** on GitHub. Extract the archive and open `adaptive-ocr-corrector-main`, the folder containing `pyproject.toml`. Choose one option below.
+
+**Codex Agent Skill** — Copy the entire `skills/ocr-context-corrector` folder into `.agents/skills/` in your project. Create the parent folders if needed. The bundled scripts need Python 3.9+ with SQLite. No separate pip install is needed. See [other installation options](#agent-skill).
+
+> Use `$ocr-context-corrector` to review “The optional arqument is missing.”
+
+**Python library and CLI** — With Python 3.9+ and SQLite, open a terminal in the folder containing `pyproject.toml`. Expand your platform below to create a virtual environment, install the library and run the example.
+
+<details>
+<summary>Windows (PowerShell)</summary>
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\adaptive-ocr-english.exe examples/english-review.txt
+```
+
+</details>
+
+<details>
+<summary>macOS / Linux</summary>
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+.venv/bin/adaptive-ocr-english examples/english-review.txt
+```
+
+</details>
+
+The JSON output should suggest `argument` for `arqument`. Text review works without an OCR engine. To reread parts of an image, see [local OCR setup](skills/ocr-context-corrector/references/layout.md).
+
+---
+
 > **0.18.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
@@ -15,7 +53,7 @@
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[简体中文](README.zh-CN.md) · [Python quickstart](#python-quickstart) · [Agent Skill](#agent-skill) · [CLI](#command-line) · [OCR comparison](#ocr-comparison) · [Earlier benchmarks](#earlier-benchmarks)
+[简体中文](README.zh-CN.md) · [How to install](#how-to-install) · [Python quickstart](#python-quickstart) · [Agent Skill](#agent-skill) · [CLI](#command-line) · [OCR comparison](#ocr-comparison) · [Earlier benchmarks](#earlier-benchmarks)
 
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
@@ -293,11 +331,7 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. Open the unpacked 0.18.0a1 source directory and install in a fresh virtual environment.
-
-```sh
-python -m pip install .
-```
+After [installation](#how-to-install), run this example with the Python interpreter in the virtual environment.
 
 ```python
 from adaptive_ocr import Corrector

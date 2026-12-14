@@ -7,6 +7,44 @@
 
 # Adaptive OCR Corrector
 
+## 如何安装
+
+**[下载 ZIP 压缩包](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
+
+也可以在 GitHub 仓库首页选择 **Code → Download ZIP**。解压后打开 `adaptive-ocr-corrector-main` 文件夹，确认里面有 `pyproject.toml`。根据使用方式，选择下面一种安装方法即可。
+
+**Codex Agent Skill** — 把 `skills/ocr-context-corrector` 整个文件夹复制到你项目的 `.agents/skills/` 下。目录不存在时先创建。随附脚本需要带 SQLite 的 Python 3.9 或更新版本，无需另用 pip 安装。[查看其他安装位置](#agent-skill)。
+
+> 请用 `$ocr-context-corrector` 校对 “The optional arqument is missing.”
+
+**Python 库和命令行** — 准备好带 SQLite 的 Python 3.9 或更新版本，在 `pyproject.toml` 所在目录打开终端。展开对应系统的命令，依次创建虚拟环境、安装并运行示例。
+
+<details>
+<summary>Windows（PowerShell）</summary>
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\adaptive-ocr-english.exe examples/english-review.txt
+```
+
+</details>
+
+<details>
+<summary>macOS / Linux</summary>
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+.venv/bin/adaptive-ocr-english examples/english-review.txt
+```
+
+</details>
+
+在输出的 JSON 中看到 `arqument` → `argument` 的建议，就说明示例运行成功。校对已有文字无需安装 OCR 引擎。要从原图局部重读，请参阅[本地 OCR 配置](skills/ocr-context-corrector/references/layout.md)。
+
+---
+
 > **0.18.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
@@ -15,7 +53,7 @@
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[English](README.md) · [Python 快速上手](#python-快速上手) · [Agent Skill](#agent-skill) · [命令行](#命令行) · [OCR 效果对比](#ocr-效果对比) · [历史测试](#历史测试)
+[English](README.md) · [如何安装](#如何安装) · [Python 快速上手](#python-快速上手) · [Agent Skill](#agent-skill) · [命令行](#命令行) · [OCR 效果对比](#ocr-效果对比) · [历史测试](#历史测试)
 
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
@@ -293,11 +331,7 @@ for row in result.readings:
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.18.0a1 源码目录，建议在新的虚拟环境中安装。
-
-```sh
-python -m pip install .
-```
+完成[安装](#如何安装)后，用虚拟环境中的 Python 运行以下示例。
 
 ```python
 from adaptive_ocr import Corrector
