@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.15.0 · 开发预览版**
+> **0.16.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -13,6 +13,27 @@
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
 **Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
+
+## 先恢复阅读顺序，再校对文字
+
+OCR 有时读对了每个词，却把相邻两行的内容交错输出。对于单个横排文字区域，可以先按坐标分行，再从左到右拼接。只做这一步不需要原图或识别模型。
+
+```python
+from adaptive_ocr import OCRLine, review_layout
+
+block = review_layout([
+    OCRLine("Second line", (5, 32, 90, 43)),
+    OCRLine("part", (52, 8, 95, 19)),
+    OCRLine("First", (5, 7, 49, 18)),
+])
+assert block.raw == "Second line\npart\nFirst"
+assert block.ordered == "First part\nSecond line"
+assert block.order == ((2, 1), (0,))
+```
+
+如果保留了原图，还可以[检测漏行并局部重读](skills/ocr-context-corrector/references/layout.md)。可选的 PaddleOCR 接口使用本地行识别模型，每个区域默认最多重读三行。请对照原图核实结果，尤其是代码和标识符。
+
+**同图对照。** 在上一轮的 24 张半尺寸验证截图上，原生 PaddleOCR 有 1,398 处内容字符差异，0.15.0 有 1,385 处。沿用相同反馈，按坐标恢复行序后剩 697 处，局部补读后剩 203 处。进一步复核低置信度行后剩 188 处。收益主要来自代码截图。相同内容按 75% 尺寸渲染，五种方案都是 8 处。[查看测试方法](skills/ocr-context-corrector/references/layout.md#measurement)。
 
 ## 先复核哪些词？
 
@@ -38,7 +59,7 @@ with ProjectContext("docs", engine="paddle") as project:
 
 如果核实后发现原文正确，就把原词作为答案。无法确认时可以跳过。[主动复核指南](skills/ocr-context-corrector/references/active.md) 介绍了如何保存、撤回和隔离项目记录。
 
-**截图实测。** 三组共模拟复核 15 个词。在 24 张半尺寸新截图上，原生 PaddleOCR、0.14.0 和本预览版分别需要 1,398、1,393 和 1,385 次字符编辑，错误率分别为 20.28%、20.21% 和 20.10%。同一内容按 75% 尺寸截图，三组都只需 8 次编辑。[测试方法和限制](skills/ocr-context-corrector/references/active.md#screenshot-evaluation)。
+**0.15.0 的截图实测。** 三组共模拟复核 15 个词。在 24 张半尺寸新截图上，原生 PaddleOCR、0.14.0 和 0.15.0分别需要 1,398、1,393 和 1,385 次字符编辑，错误率分别为 20.28%、20.21% 和 20.10%。同一内容按 75% 尺寸截图，三组都只需 8 次编辑。[测试方法和限制](skills/ocr-context-corrector/references/active.md#screenshot-evaluation)。
 
 ## 从项目资料中提取词汇
 
@@ -141,7 +162,7 @@ for row in result.readings:
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.15.0 源码目录，建议在新的虚拟环境中安装。
+需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.16.0a1 源码目录，建议在新的虚拟环境中安装。
 
 ```sh
 python -m pip install .

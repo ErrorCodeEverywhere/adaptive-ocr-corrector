@@ -1,6 +1,6 @@
 # Adaptive OCR Corrector
 
-> **0.15.0 · Development preview**
+> **0.16.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -13,6 +13,27 @@
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
 **Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
+
+## Restore reading order before correcting words
+
+An OCR engine can return the right words in the wrong order. For one horizontal text block, group the boxes by row and sort the pieces from left to right. This step needs no image or model.
+
+```python
+from adaptive_ocr import OCRLine, review_layout
+
+block = review_layout([
+    OCRLine("Second line", (5, 32, 90, 43)),
+    OCRLine("part", (52, 8, 95, 19)),
+    OCRLine("First", (5, 7, 49, 18)),
+])
+assert block.raw == "Second line\npart\nFirst"
+assert block.ordered == "First part\nSecond line"
+assert block.order == ((2, 1), (0,))
+```
+
+If you have the source image, [check for missing lines](skills/ocr-context-corrector/references/layout.md). The optional PaddleOCR adapter can reread up to three cropped lines per block using a local recognition model. Keep the original image and verify the preview, especially for code.
+
+**Same-image comparison.** On 24 half-scale screenshots from the previous evaluation, PaddleOCR needed 1,398 content character edits. With the same feedback, 0.15.0 needed 1,385. Ordering the boxes brought that down to 697, then local retries to 203. The optional weak-line pass reduced it to 188. Most of the gain came from code layout. At 75% scale all five settings needed 8 edits. [How we measured this](skills/ocr-context-corrector/references/layout.md#measurement).
 
 ## Which words should I check first?
 
@@ -38,7 +59,7 @@ with ProjectContext("docs", engine="paddle") as project:
 
 Use the original word as the answer if it was correct. Leave uncertain items unanswered. The [active review guide](skills/ocr-context-corrector/references/active.md) covers storage, scope, CLI and limits.
 
-**Screenshot check.** We used 15 simulated checks across three batches. On 24 new half-scale screenshots, content character edits fell from 1,398 with PaddleOCR to 1,393 with 0.14.0 and 1,385 with this preview. The corresponding error rates were 20.28%, 20.21% and 20.10%. At 75% scale all three needed 8 edits. [Method and limitations](skills/ocr-context-corrector/references/active.md#screenshot-evaluation).
+**Earlier screenshot check (0.15.0).** We used 15 simulated checks across three batches. On 24 new half-scale screenshots, content character edits fell from 1,398 with PaddleOCR to 1,393 with 0.14.0 and 1,385 with 0.15.0. The corresponding error rates were 20.28%, 20.21% and 20.10%. At 75% scale all three needed 8 edits. [Method and limitations](skills/ocr-context-corrector/references/active.md#screenshot-evaluation).
 
 ## Learn vocabulary from a project
 
@@ -141,7 +162,7 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. Open the unpacked 0.15.0 source directory and install in a fresh virtual environment.
+Use Python 3.9+ with SQLite support. Open the unpacked 0.16.0a1 source directory and install in a fresh virtual environment.
 
 ```sh
 python -m pip install .
