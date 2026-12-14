@@ -1,0 +1,53 @@
+# Version policy · 版本编号
+
+[简体中文](#中文说明) · [English README](README.md) · [中文主页](README.zh-CN.md)
+
+## Development series
+
+**0.8.0 is a development preview.** The project is open for evaluation. Keep a human in the loop for uncertain readings. We are still testing the API, storage format and limits of automatic correction.
+
+The early numbers were development milestones. Some appeared in public commits and installable snapshots. The table provides labels for comparing the same artifacts across the documentation. Previous commits, package metadata and recorded measurements retain their original identifiers. The labels do not imply retroactive releases or new measurements.
+
+| Development label | Original identifier | Milestone | 主要变化 |
+| --- | --- | --- | --- |
+| 0.1.0 | 3.0.0 | Catalog matching | 目录匹配 |
+| 0.2.0 | 3.1.0 | Project feedback | 项目词库和纠错记录 |
+| 0.3.0 | 3.2.0 | Composite titles | 复合标题匹配 |
+| 0.4.0 | 4.0.0 | Python library and Agent Skill | 共享 Python 核心 |
+| 0.5.0 | 4.1.0 | Transfer across words | 跨词汇学习 |
+| 0.5.1 | 4.1.1 | Index reuse | 索引复用 |
+| 0.6.0 | 4.2.0 | Passage review | 整段校对与证据分级 |
+| 0.7.0 | 4.3.0 | Optional local vectors | 可选语义向量 |
+| **0.8.0** | **4.4.0** | Adaptive ranking | 自适应候选评分 |
+
+The earlier 2.1 instructions predate the executable benchmark. E5 denotes a runtime option, not a separate release.
+
+### Trying the new numbering
+
+Python orders 0.8.0 below 4.x. Use a fresh virtual environment and install from the 0.8.0 source directory with `python -m pip install .`. Verify the version with `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"`. An existing 4.x version constraint will not select 0.8.0. The Python import and skill name are unchanged. This numbering change does not migrate the learning database.
+
+### Proposed criteria for 1.0.0
+
+1. Specify the supported Python API, CLI options, JSON fields and status meanings. Publish a compatibility and deprecation policy.
+2. Verify existing databases can be opened, migrated or restored without losing confirmed feedback. Exercise rollback and cross-project isolation.
+3. Publish reproducible tests on new data in the supported domains and languages. Compare corrections and new errors against the previous and original baselines under default settings. Document the effect of accepting weaker suggestions separately.
+4. Have independent users try installation, correction and retraction. Resolve known release blockers and document failure cases.
+
+Before 1.0, increment the middle number for a feature milestone and the last number for fixes. Reaching a particular 0.x number does not trigger 1.0.
+
+## 中文说明
+
+**0.8.0 是开发预览版。** 适合试用、评估和人工辅助校对。接口、存储格式和自动纠错的适用范围仍在验证。公开仓库方便他人试用和反馈，1.0.0 表示维护者准备对已经说明的公共接口承担兼容性承诺。
+
+上表给旧里程碑增加了开发编号，便于查阅。原始提交、旧安装包和实测记录保留原编号，不补发历史版本。2.1 是更早的文字说明，未参加可执行版本对照。E5 是运行选项。0.8.0 与原 4.4.0 的纠错逻辑相同，不重复计算性能提升。
+
+Python 的版本排序把 0.8.0 排在 4.x 之前。已有 4.x 约束的环境不会把它当成新版。建议新建虚拟环境，进入 0.8.0 源码目录，运行 `python -m pip install .`。用 `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"` 检查版本。导入名、技能名和学习数据库格式保持不变。
+
+### 建议的 1.0.0 标准
+
+1. 明确支持的 Python 接口、命令行参数、JSON 字段和状态含义，写清兼容与弃用规则。
+2. 验证旧数据库升级、恢复、撤回和项目隔离，确保确认过的反馈不会丢失。
+3. 在声明支持的语言和场景上使用未参与开发的数据复测。分别报告默认模式与采纳弱建议时的改对、误改、耗时，以及相对上一版和最初基线的变化。
+4. 请独立用户完成安装、纠错和反馈撤回，解决已知的发布阻碍，公开仍可能出错的情况。
+
+开发期增加功能时递增中间一位，修复问题时递增最后一位。是否发布 1.0.0 取决于验证结果，不由版本序号自动决定。

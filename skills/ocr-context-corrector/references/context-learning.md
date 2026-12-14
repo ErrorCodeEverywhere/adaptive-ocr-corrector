@@ -61,7 +61,7 @@ Feedback must match the project, ID and raw reading already recorded. Use the sa
 
 In ordinary word mode, candidates come from exact readings, declared variants, one visual edit or verified history. The helper compares cues without case distinctions and uses boundaries for ASCII phrases. It ranks by distinct matching cues, then relevant confirmations. A single supported alternative returns `suggestion`. A supported original or an exact hit without contextual evidence returns `keep`. Conflicting meanings and unknown words return `review`. Protected fields return `protected`. Only a suggestion changes the proposed `value`. The original `raw` is always retained.
 
-## How word corrections transfer in 4.1
+## How word corrections transfer
 
 The ordinary word matcher rebuilds its evidence from the current project's vocabulary and confirmed records. Revisions and retractions take effect on the next request. An automatically learned shape cannot displace a known spelling. A deliberately configured variant or a directly confirmed correction can still distinguish real words, such as `FUN` and `FAN`, using local evidence.
 

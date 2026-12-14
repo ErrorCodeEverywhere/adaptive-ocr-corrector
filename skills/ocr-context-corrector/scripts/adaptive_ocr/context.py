@@ -8,6 +8,8 @@ import re
 import sqlite3
 import sys
 
+from .ranking import rank_unresolved
+from .semantic import LocalE5, rerank
 from .passage import confidence, review_text
 from .transfer import Transfer, cue_hits
 from .titles import TitleIndex, contains, confirmed_rules, distance, substitutions
@@ -217,13 +219,16 @@ SCHEMA = (
 )
 
 
-def _review_fields(db, data, project, save, report, state):
+def _review_fields(db, data, project, save, report, state, semantic, adaptive):
     """Build a fresh decision for each input, even on an index cache hit."""
     active, index, votes, transfer, title_index = state
     if "text" in data:
         def lookup(token, neighbors):
             row = decide({"id": "word", "raw": token, "context": neighbors},
                          index, votes, active, transfer)
+            if adaptive:
+                rank_unresolved(row, neighbors, active, transfer)
+            rerank(row, neighbors, semantic, active, index, transfer)
             if row["status"] == "suggestion" and is_protected(row["value"]):
                 row.update(value=token, status="review", basis="protected-target")
             return row
@@ -236,6 +241,11 @@ def _review_fields(db, data, project, save, report, state):
         row = decide(field, index, votes, active, transfer)
         if title_index is not None:
             title_index.review(row, context_text(field.get("context", "")))
+        else:
+            nearby = context_text(field.get("context", ""))
+            if adaptive:
+                rank_unresolved(row, nearby, active, transfer)
+            rerank(row, nearby, semantic, active, index, transfer)
         if row["status"] == "suggestion" and is_protected(row["value"]):
             row.update(value=row["raw"], status="review", basis="protected-target")
         row["confidence"] = confidence(row)
@@ -253,7 +263,9 @@ def _review_fields(db, data, project, save, report, state):
     return report
 
 
-def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, cache=None):
+def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, cache=None, semantic=None, adaptive=True):
+    if type(adaptive) is not bool:
+        raise ValueError("adaptive must be boolean")
     text_keys = {"text", "phrases", "protected_spans", "min_confidence"}
     check_keys(data, {"project_context", "anchors", "terms", "locales", "fields",
                       "feedback", "titles", "retract"} | text_keys)
@@ -292,7 +304,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
                 db.execute("INSERT OR IGNORE INTO profiles VALUES(?, '[]', '{}')", (project,))
             report = {"project": project, "scope": mode, "saved": save,
                       "confirmed": cache["confirmed"]}
-            return _review_fields(db, data, project, save, report, cache["state"])
+            return _review_fields(db, data, project, save, report, cache["state"], semantic, adaptive)
     if not project and exists:
         text = context_text(data.get("project_context", ""))
         matched = [name for name, words in db.execute("SELECT project, anchors FROM profiles")
@@ -363,7 +375,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     if signature is not None:
         cache.update(signature=signature, state=state, has_profile=profile is not None,
                      confirmed=len(history))
-        return _review_fields(db, data, project, save, report, state)
+        return _review_fields(db, data, project, save, report, state, semantic, adaptive)
     if title_index is not None:
         report["title_patterns"] = {
             "marker": title_index.marker,
@@ -395,10 +407,10 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
             report["pending"] = [dict(zip(("id", "raw", "proposed"), row)) for row in db.execute(
                 "SELECT id,raw,proposed FROM events WHERE project=? AND actual IS NULL", (project,))]
         return report
-    return _review_fields(db, data, project, save, report, state)
+    return _review_fields(db, data, project, save, report, state, semantic, adaptive)
 
 
-def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False):
+def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False, *, semantic=None, adaptive=True):
     path = Path(path)
     if save and isinstance(data, dict) and "text" in data:
         raise ValueError("Passages cannot be saved")
@@ -412,7 +424,7 @@ def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False):
         db = sqlite3.connect(":memory:")
     try:
         with db:
-            return process(db, data, project, save, inspect)
+            return process(db, data, project, save, inspect, semantic=semantic, adaptive=adaptive)
     finally:
         db.close()
 
@@ -426,6 +438,10 @@ def main():
     persistence.add_argument("--save", action="store_true", help="Store this project's terms and occurrences")
     persistence.add_argument("--auto", action="store_true", help="Use the local learning preference")
     parser.add_argument("--inspect", action="store_true", help="Show this project's vocabulary and history")
+    parser.add_argument("--semantic-model", type=Path, metavar="DIR",
+                        help="Optional verified local E5 folder for word and passage review")
+    parser.add_argument("--no-adaptive", action="store_true",
+                        help="Disable scoring of unresolved spellings for comparison with 0.7.0")
     args = parser.parse_args()
     try:
         if args.inspect:
@@ -445,9 +461,11 @@ def main():
                 config = json.loads(pref.read_text(encoding="utf-8-sig"))
                 check_keys(config, {"learning"})
                 save = config.get("learning") is True
-        result = run(data, args.db, args.project, save, args.inspect)
+        matcher = LocalE5(args.semantic_model) if args.semantic_model else None
+        result = run(data, args.db, args.project, save, args.inspect,
+                     semantic=matcher, adaptive=not args.no_adaptive)
         sys.stdout.buffer.write((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode())
-    except (OSError, ValueError, sqlite3.Error, RecursionError) as exc:
+    except (OSError, ValueError, sqlite3.Error, RuntimeError) as exc:
         parser.error(str(exc))
 
 

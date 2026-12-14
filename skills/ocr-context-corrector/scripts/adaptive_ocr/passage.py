@@ -18,7 +18,7 @@ def confidence(row):
     basis = row.get("basis")
     if basis == "confirmed":
         return "high"
-    if basis in {"shared-cues", "structure", "damaged-span", "alias"}:
+    if basis in {"adaptive", "semantic", "shared-cues", "structure", "damaged-span", "alias"}:
         return "low"
     for candidate in row["candidates"]:
         if candidate["word"] != row["value"]:
@@ -153,7 +153,7 @@ def review_text(data, lookup, transfer):
         # An explicit two-word spelling can preserve letters that a weaker
         # token-level rule would drop. Never override confirmed/known words.
         cuts = splits.get(raw.casefold())
-        inferred = row.get("basis") in {"project-pattern", "shared-cues", "learned-span", "visual"}
+        inferred = row.get("basis") in {"adaptive", "semantic", "project-pattern", "shared-cues", "learned-span", "visual"}
         unknown = row["status"] == "review" and not row["candidates"]
         if (cuts and (unknown or inferred) and raw.casefold() not in transfer.known
                 and raw.isalpha() and len(raw) == len(raw.casefold())):
@@ -163,7 +163,7 @@ def review_text(data, lookup, transfer):
         elif row["status"] == "suggestion":
             selected = next(c for c in row["candidates"] if c["word"] == row["value"])
             change = (row["value"], row["basis"], confidence(row),
-                      selected.get("shared", selected["matched"]))
+                      selected.get("ranking", selected.get("semantic", selected.get("shared", selected["matched"]))))
         elif unknown and not cuts and raw.casefold() not in transfer.known:
             change = join_proposal(text, tokens, pos - 1, transfer, splits)
             if change:

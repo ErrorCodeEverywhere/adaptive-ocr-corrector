@@ -48,6 +48,7 @@ class Transfer:
         self.known.update(actual.casefold() for _, actual, _ in history)
         self.explicit = {(word, v.casefold()) for word, entry in terms.items()
                          for v in entry.get("variants", ())}
+        self.deletions = None  # Lazily populated for one-edit competitor checks.
         self.term_forms = defaultdict(list)
         self.gaps = defaultdict(set)
         for word, spec in terms.items():

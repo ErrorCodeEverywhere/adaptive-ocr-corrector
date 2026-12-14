@@ -1,5 +1,9 @@
 # Adaptive OCR Corrector
 
+> **0.8.0 · Development preview**
+>
+> The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
+
 [![Tests](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml/badge.svg)](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -8,7 +12,7 @@
 
 An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? With the rule below, the nearby word `size` supports the correction. Without a cue, the original stays flagged for review.
 
-**Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The engine needs no external API or third-party runtime packages.
+**Adaptive OCR Corrector** reviews OCR text against project vocabulary and catalogs. The Python library, CLI and Agent Skill share one local engine. Keep the raw reading, inspect suggestions and withdraw mistaken feedback. The default engine needs no external API or third-party runtime packages.
 
 ## Try a real OCR error
 
@@ -27,11 +31,9 @@ The image above is the 144 DPI reference. Windows OCR produced `cen size` from t
 
 ## Python quickstart
 
-Use Python 3.9+ with SQLite support. In a virtual environment, install from the repository.
+Use Python 3.9+ with SQLite support. Open the unpacked 0.8.0 source directory and install in a fresh virtual environment.
 
 ```sh
-git clone https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector.git
-cd adaptive-ocr-corrector
 python -m pip install .
 ```
 
@@ -146,7 +148,39 @@ with Corrector("inventory") as ocr:
     assert ocr.correct("towd", context="cloth").status == "review"
 ```
 
-A transferred shape rule cannot override a known project spelling. The broader `project-pattern` fallback can rely on a nearby project word when the original cue is absent. Verify those suggestions carefully. See [evidence thresholds](skills/ocr-context-corrector/references/context-learning.md#how-word-corrections-transfer-in-41).
+A transferred shape rule cannot override a known project spelling. The broader `project-pattern` fallback can rely on a nearby project word when the original cue is absent. Verify those suggestions carefully. See [evidence thresholds](skills/ocr-context-corrector/references/context-learning.md#how-word-corrections-transfer).
+
+### Adaptive candidate ranking
+
+When direct evidence is missing, the library can rank existing candidates using spellings and feedback from the project. In this synthetic example, three different labels support the same error. Inspect the proposed word before accepting it.
+
+```python
+from adaptive_ocr import Corrector
+
+with Corrector("routes") as ocr:
+    ocr.add_term("tunnel", context=["passage"])
+    for raw, word in [("modd", "model"), ("travd", "travel"), ("levd", "level")]:
+        ocr.learn(raw, word, source="user", cues=["sign"])
+    result = ocr.correct("tunnd", context="mountain route")
+    assert (result.text, result.basis, result.confidence) == ("tunnel", "adaptive", "low")
+    assert result.candidates[0]["ranking"]["score"] == 7
+    assert ocr.correct_text("mountain route tunnd").text == "mountain route tunnd"
+```
+
+These suggestions are low confidence. The default passage threshold leaves them unapplied. For the previous behavior, use `Corrector("routes", adaptive=False)` or pass `--no-adaptive` on the command line. [Scoring rules and limitations](skills/ocr-context-corrector/references/ranking.md) explain when the matcher abstains.
+
+### Optional local vectors
+
+When the existing spelling rules leave more than one possibility, you can compare nearby text with the candidates' meanings. The [example](examples/semantic.json) gives `boet` two possible readings. With the pinned model, “sailing across a lake” suggested `boat` and “winter footwear” suggested `boot`.
+
+Follow the [local setup guide](skills/ocr-context-corrector/references/semantic.md) for the optional libraries and verified E5 files. Then run the comparison from the repository root.
+
+```sh
+adaptive-ocr examples/semantic.json --project demo --db local/semantic-demo.sqlite3
+adaptive-ocr examples/semantic.json --project demo --db local/semantic-demo.sqlite3 --semantic-model ../models/e5
+```
+
+The model is off by default. It only considers existing candidates. Its suggestions are low confidence and stay unapplied in the default passage mode.
 
 ## Agent Skill
 
@@ -193,22 +227,34 @@ Both tools print JSON. `adaptive-ocr` accepts a file or `-` for standard input. 
 
 ## Measured results
 
-### Version 4.2 on three new papers
+### Version 0.8.0 on eight new papers
 
-On 5,159 reference words at 72 DPI, raw OCR required 1,237 word edits. With the same vocabulary and feedback, field mode reduced that count to **1,148 in 4.1.1 and 1,145 in 4.2**. At 144 DPI both stayed at 75 edits.
+On 13,498 reference words at 72 DPI, 0.8.0 reduced word edits from 2,716 to 2,650 compared with 0.7.0 without vectors. Word error rate fell from **20.12% to 19.63%** when every field suggestion was accepted. Both versions required 142 edits at 144 DPI.
+
+The default passage output had the same error count in both versions because it defers low-confidence changes. See the [paired results and a false suggestion](examples/papers/README.md#adaptive-ranking).
+
+### Version 0.7.0 with and without vectors
+
+On eight additional papers (13,139 reference words), enabling vectors reduced 72 DPI word errors from 2,582 to 2,567 when we accepted all suggestions. Word error rate fell from **19.65% to 19.54%**. At 144 DPI both modes needed 120 word edits.
+
+Shuffled context reduced errors by almost as much on average. These results provide limited evidence that meaning alone drove the difference. See the [paired tests and controls](examples/papers/README.md#semantic-comparison) before enabling the model.
+
+### Version 0.6.0 on three new papers
+
+On 5,159 reference words at 72 DPI, raw OCR required 1,237 word edits. With the same vocabulary and feedback, field mode reduced that count to **1,148 in 0.5.1 and 1,145 in 0.6.0**. At 144 DPI both stayed at 75 edits.
 
 In the new passage mode, the default threshold left 1,168 edits. Including low evidence suggestions left 1,145. Inspect deferred suggestions before accepting them. [Checkpoints and limitations](examples/papers/README.md#passage-evaluation) explain why the modes differ.
 
-### Earlier 4.1 study
+### Earlier 0.5.0 study
 
-We froze the 4.1 matcher and evaluated six additional English papers. Each round added vocabulary and simulated feedback from one of twelve other papers. Each resolution covers the same 9,757 reference words.
+We froze the 0.5.0 matcher and evaluated six additional English papers. Each round added vocabulary and simulated feedback from one of twelve other papers. Each resolution covers the same 9,757 reference words.
 
-| Windows OCR | Initial word error rate | 4.0 after 12 rounds | 4.1 after 12 rounds |
+| Windows OCR | Initial word error rate | 0.4.0 after 12 rounds | 0.5.0 after 12 rounds |
 | --- | ---: | ---: | ---: |
 | 72 DPI | 19.57% | 19.53% | **18.48%** |
 | 144 DPI | 1.62% | 1.62% | 1.62% |
 
-At 72 DPI, version 4.1 reduced the count from 1,909 to 1,803 word edits. That is **106 fewer edits** and a 1.09 percentage point drop in word error rate. In 50 cases the exact error and correction had never appeared together in feedback. Clearer images showed no gain.
+At 72 DPI, version 0.5.0 reduced the count from 1,909 to 1,803 word edits. That is **106 fewer edits** and a 1.09 percentage point drop in word error rate. In 50 cases the exact error and correction had never appeared together in feedback. Clearer images showed no gain.
 
 [See the round-by-round results and controls](examples/papers/README.md#feedback-replay). The replay uses simulated labels and a fixed order. It cannot predict gains over months of use.
 

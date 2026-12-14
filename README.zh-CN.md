@@ -1,5 +1,9 @@
 # Adaptive OCR Corrector
 
+> **0.8.0 · 开发预览版**
+>
+> 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
+
 [![Tests](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml/badge.svg)](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -8,7 +12,7 @@
 
 OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` 吗？按下面的示例规则，附近有 `size` 时，程序会建议改为 `cell`。缺少线索时，它会保留原文，提示复核。
 
-**Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。纠错程序无需外部 API 或第三方运行时包。
+**Adaptive OCR Corrector** 根据项目词库和目录校对 OCR 文本。Python 库、命令行和 Agent Skill 共用同一套本地代码。你可以对照原文检查建议，也能撤回错误的反馈。默认纠错功能无需外部 API 或第三方运行时包。
 
 ## 从论文截图看一个真实误读
 
@@ -27,11 +31,9 @@ OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` �
 
 ## Python 快速上手
 
-需要带 SQLite 支持的 Python 3.9 或更新版本。建议在虚拟环境中从仓库源码安装。
+需要带 SQLite 支持的 Python 3.9 或更新版本。进入解压后的 0.8.0 源码目录，建议在新的虚拟环境中安装。
 
 ```sh
-git clone https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector.git
-cd adaptive-ocr-corrector
 python -m pip install .
 ```
 
@@ -146,7 +148,39 @@ with Corrector("inventory") as ocr:
     assert ocr.correct("towd", context="cloth").status == "review"
 ```
 
-自动推导的规则不会覆盖词库里已有的正确拼写。标为 `project-pattern` 的建议可能只找到了附近的其他项目词，原来的线索并未出现，尤其需要核对。详见[迁移规则](skills/ocr-context-corrector/references/context-learning.md#how-word-corrections-transfer-in-41)。
+自动推导的规则不会覆盖词库里已有的正确拼写。标为 `project-pattern` 的建议可能只找到了附近的其他项目词，原来的线索并未出现，尤其需要核对。详见[迁移规则](skills/ocr-context-corrector/references/context-learning.md#how-word-corrections-transfer)。
+
+### 自适应候选评分
+
+直接线索不足时，程序可以根据项目里的词形和已确认反馈给已有候选评分。下面的模拟案例中，三个不同的词支持相同的误读规律。采纳前请核实原文。
+
+```python
+from adaptive_ocr import Corrector
+
+with Corrector("routes") as ocr:
+    ocr.add_term("tunnel", context=["passage"])
+    for raw, word in [("modd", "model"), ("travd", "travel"), ("levd", "level")]:
+        ocr.learn(raw, word, source="user", cues=["sign"])
+    result = ocr.correct("tunnd", context="mountain route")
+    assert (result.text, result.basis, result.confidence) == ("tunnel", "adaptive", "low")
+    assert result.candidates[0]["ranking"]["score"] == 7
+    assert ocr.correct_text("mountain route tunnd").text == "mountain route tunnd"
+```
+
+这类建议的置信度为低，默认整段校对不会直接应用。要恢复旧版行为，可用 `Corrector("routes", adaptive=False)` 或命令行参数 `--no-adaptive`。详见[评分规则与局限](skills/ocr-context-corrector/references/ranking.md)。
+
+### 可选的本地语义向量
+
+原有规则难以判断词义时，可以让程序比较附近的词和已有候选的含义。[示例](examples/semantic.json)给 `boet` 设置了两种读法。使用指定模型时，“sailing across a lake”提示 `boat`，“winter footwear”提示 `boot`。
+
+按[本地配置说明](skills/ocr-context-corrector/references/semantic.md)准备可选依赖和经过校验的 E5 文件后，在仓库根目录运行以下对照。
+
+```sh
+adaptive-ocr examples/semantic.json --project demo --db local/semantic-demo.sqlite3
+adaptive-ocr examples/semantic.json --project demo --db local/semantic-demo.sqlite3 --semantic-model ../models/e5
+```
+
+模型默认关闭，只在已有候选中判断。向量建议归为低档，整段模式默认保留原文，等你核对。
 
 ## Agent Skill
 
@@ -193,22 +227,34 @@ adaptive-ocr-match examples/fields.json
 
 ## 实测效果
 
-### 4.2 版在三篇新论文上的表现
+### 0.8.0 版在八篇新论文上的表现
 
-测试集含 5,159 个参考词。72 DPI 原始 OCR 需要 1,237 次词级编辑。使用相同的词库和反馈，逐词模式下 **4.1.1 版剩 1,148 次，4.2 版剩 1,145 次**。144 DPI 下两版均为 75 次。
+独立测试共 13,498 个参考词。关闭向量并假设采纳全部逐词建议，72 DPI 下的词级编辑次数由 0.7.0 版的 2,716 次降到 0.8.0 版的 2,650 次，词错误率从 **20.12% 降至 19.63%**。144 DPI 下两版均需 142 次编辑。
+
+整段模式默认将低档建议留给人工复核，所以两版默认整段输出的错误数相同。详见[逐轮对照与误判示例](examples/papers/README.md#自适应评分对照)。
+
+### 0.7.0 版向量开关对照
+
+在另外八篇论文的 13,139 个参考词中，假设采纳所有逐词建议，开启向量后 72 DPI 的词级编辑次数从 2,582 减至 2,567，词错误率从 **19.65% 降至 19.54%**。144 DPI 下两组均需 120 次编辑。
+
+打乱上下文后的平均收益也接近这个结果，现有证据不足以说明改善主要来自语义理解。开启前可查看[逐轮对照与限制](examples/papers/README.md#语义向量对照)。
+
+### 0.6.0 版在三篇新论文上的表现
+
+测试集含 5,159 个参考词。72 DPI 原始 OCR 需要 1,237 次词级编辑。使用相同的词库和反馈，逐词模式下 **0.5.1 版剩 1,148 次，0.6.0 版剩 1,145 次**。144 DPI 下两版均为 75 次。
 
 新版整段模式默认保留较弱的建议供人工复核，剩 1,168 次。包含低档建议后剩 1,145 次。建议核对原图再采纳。[查看逐轮结果与限制](examples/papers/README.md#整段校对评估)。
 
-### 4.1 版的独立测试
+### 0.5.0 版的独立测试
 
-固定 4.1 版算法后，我们用六篇新的英文论文做了独立测试。每轮从另外十二篇论文中依次加入一篇的词汇和模拟反馈。两种分辨率都使用相同的 9,757 个参考词。
+固定 0.5.0 版算法后，我们用六篇新的英文论文做了独立测试。每轮从另外十二篇论文中依次加入一篇的词汇和模拟反馈。两种分辨率都使用相同的 9,757 个参考词。
 
-| Windows OCR 输入 | 初始词错误率 | 4.0 版十二轮后 | 4.1 版十二轮后 |
+| Windows OCR 输入 | 初始词错误率 | 0.4.0 版十二轮后 | 0.5.0 版十二轮后 |
 | --- | ---: | ---: | ---: |
 | 72 DPI | 19.57% | 19.53% | **18.48%** |
 | 144 DPI | 1.62% | 1.62% | 1.62% |
 
-低清图中，4.1 版把词级编辑次数从 1,909 降至 1,803，**减少 106 次**，词错误率降低 1.09 个百分点。其中 50 次对应的错词和正确词组合从未在反馈中出现过。高清图没有观察到改善。
+低清图中，0.5.0 版把词级编辑次数从 1,909 降至 1,803，**减少 106 次**，词错误率降低 1.09 个百分点。其中 50 次对应的错词和正确词组合从未在反馈中出现过。高清图没有观察到改善。
 
 [逐轮结果与分组对照](examples/papers/README.md#多轮回放)采用固定顺序和模拟反馈，不能据此推算实际使用几个月后的效果。
 

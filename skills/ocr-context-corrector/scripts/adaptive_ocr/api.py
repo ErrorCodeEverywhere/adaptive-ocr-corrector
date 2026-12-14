@@ -39,8 +39,13 @@ def _strings(values, label):
 class Corrector:
     """Use as a context manager. Omit db_path for a private in-memory database."""
 
-    def __init__(self, project: str, db_path: Optional[Union[str, Path]] = None):
+    def __init__(self, project: str, db_path: Optional[Union[str, Path]] = None, *, semantic=None,
+                 adaptive: bool = True):
         self._project = slug(project)
+        if type(adaptive) is not bool:
+            raise ValueError("adaptive must be boolean")
+        self._adaptive = adaptive
+        self._semantic = semantic
         path = ":memory:"
         if db_path is not None and str(db_path) != ":memory:":
             location = Path(db_path).expanduser()
@@ -70,7 +75,8 @@ class Corrector:
             self._cache.clear()
         with self._db:
             return process(self._db, data, self._project, save, inspect,
-                           allow_new=allow_new, cache=self._cache)
+                           allow_new=allow_new, cache=self._cache,
+                           semantic=self._semantic, adaptive=self._adaptive)
 
     def add_term(self, word: str, *, context: Iterable[str], variants: Iterable[str] = (),
                  exclude: Iterable[str] = (), aliases: Iterable[str] = ()) -> None:

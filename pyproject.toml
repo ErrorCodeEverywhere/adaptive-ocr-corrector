@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adaptive-ocr-corrector"
-version = "4.2.0"
+version = "0.8.0"
 description = "Review OCR text with local vocabulary, catalog matching and verified corrections."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -13,6 +13,9 @@ license-files = ["LICENSE"]
 authors = [{name = "ErrorCodeEverywhere"}]
 keywords = ["ocr", "postcorrection", "agent-skills", "text-recognition"]
 dependencies = []
+
+[project.optional-dependencies]
+semantic = ["numpy>=1.24", "onnxruntime>=1.17", "tokenizers>=0.20"]
 
 [project.urls]
 Repository = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector"

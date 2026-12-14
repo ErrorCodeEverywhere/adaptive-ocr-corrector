@@ -1,0 +1,26 @@
+{
+  "terms": {
+    "tunnel": {
+      "cues": [
+        "passage"
+      ]
+    }
+  },
+  "fields": [
+    {
+      "id": "line1",
+      "raw": "modd",
+      "context": "sign"
+    },
+    {
+      "id": "line2",
+      "raw": "travd",
+      "context": "sign"
+    },
+    {
+      "id": "line3",
+      "raw": "levd",
+      "context": "sign"
+    }
+  ]
+}
