@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1006" viewBox="0 0 1000 1006" role="img" aria-labelledby="title desc">
-<title id="title">English OCR accuracy · 0.21.0a1</title><desc id="desc">500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. Lower edit totals are better. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 Total edits · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033</desc>
+<title id="title">English OCR accuracy · 0.21.0a1</title><desc id="desc">500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 Overall accuracy (higher is better) · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.972% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.277%</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142d46"/><stop offset="1" stop-color="#0d182b"/></linearGradient></defs>
 <rect width="1000" height="1006" rx="18" fill="url(#bg)"/>
 <g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
 <text x="30" y="36" font-size="27" fill="#f8fbff" font-weight="700" text-anchor="start">English OCR accuracy</text>
 <text x="970" y="35" font-size="17" fill="#ffd087" font-weight="600" text-anchor="end">v0.21.0a1 PREVIEW</text>
 <text x="30" y="63" font-size="18" fill="#c4d6ee" font-weight="400" text-anchor="start">500 passages · 139,858 letters and digits per scale</text>
-<text x="30" y="91" font-size="18" fill="#ffd087" font-weight="600" text-anchor="start">Total character errors vs 0.20 · lower is better</text>
+<text x="30" y="91" font-size="18" fill="#ffd087" font-weight="600" text-anchor="start">Overall accuracy · higher is better · vs 0.20 (pp)</text>
 <rect x="30.0" y="103" width="226.0" height="68" rx="8" fill="#203950"/>
 <text x="42.0" y="126" font-size="16" fill="#66CDFF" font-weight="700" text-anchor="start">0.20 · PP-OCRv5</text>
-<text x="42.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">881</text>
+<text x="42.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">99.790%</text>
 <text x="244.0" y="155" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="end">baseline</text>
 <rect x="268.0" y="103" width="226.0" height="68" rx="8" fill="#203950"/>
 <text x="280.0" y="126" font-size="16" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR</text>
-<text x="280.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">116</text>
-<text x="482.0" y="155" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">−86.83%</text>
+<text x="280.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">99.972%</text>
+<text x="482.0" y="155" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">+0.182</text>
 <rect x="506.0" y="103" width="226.0" height="68" rx="8" fill="#203950"/>
 <text x="518.0" y="126" font-size="16" fill="#FF93C5" font-weight="700" text-anchor="start">Qwen3-VL-2B</text>
-<text x="518.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">787</text>
-<text x="720.0" y="155" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">−10.67%</text>
+<text x="518.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">99.812%</text>
+<text x="720.0" y="155" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">+0.022</text>
 <rect x="744.0" y="103" width="226.0" height="68" rx="8" fill="#203950"/>
 <text x="756.0" y="126" font-size="16" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL-1.8</text>
-<text x="756.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">3,033</text>
-<text x="958.0" y="155" font-size="16" fill="#ffb49d" font-weight="700" text-anchor="end">+244.27%</text>
+<text x="756.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">99.277%</text>
+<text x="958.0" y="155" font-size="16" fill="#ffb49d" font-weight="700" text-anchor="end">−0.513</text>
 <text x="30" y="212" font-size="16" fill="#c4d6ee" font-weight="600" text-anchor="start">Engine</text>
 <text x="773" y="212" font-size="16" fill="#c4d6ee" font-weight="600" text-anchor="middle">Δ vs raw (pp)</text>
 <text x="326.5" y="212" font-size="18" fill="#c4d6ee" font-weight="700" text-anchor="middle">Raw</text>

@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="1208" viewBox="0 0 500 1208" role="img" aria-labelledby="title desc">
-<title id="title">英文 OCR 正确率 · 0.22.0a1</title><desc id="desc">500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 三档字符错误总数（越少越好） · 0.20 PP-OCRv5 881 · GLM-OCR 113 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 615</desc>
+<title id="title">英文 OCR 正确率 · 0.22.0a1</title><desc id="desc">500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 三档综合正确率（越高越好） · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.973% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.853%</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142d46"/><stop offset="1" stop-color="#0d182b"/></linearGradient></defs>
 <rect width="500" height="1208" rx="18" fill="url(#bg)"/>
 <g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
 <text x="16" y="36" font-size="23" fill="#f8fbff" font-weight="700" text-anchor="start">英文 OCR 正确率</text>
 <text x="484" y="35" font-size="15" fill="#ffd087" font-weight="600" text-anchor="end">v0.22.0a1 预览版</text>
 <text x="16" y="63" font-size="16" fill="#c4d6ee" font-weight="400" text-anchor="start">同一批 500 段英文 · 每档 139,858 个英数字符</text>
-<text x="16" y="91" font-size="16" fill="#ffd087" font-weight="600" text-anchor="start">三档字符错误总数（越少越好）· 较 0.20 的变化</text>
+<text x="16" y="91" font-size="16" fill="#ffd087" font-weight="600" text-anchor="start">三档综合正确率（越高越好）· 较 0.20 的变化（百分点）</text>
 <rect x="16.0" y="103" width="230.0" height="68" rx="8" fill="#203950"/>
 <text x="28.0" y="126" font-size="16" fill="#66CDFF" font-weight="700" text-anchor="start">0.20 · PP-OCRv5</text>
-<text x="28.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">881</text>
+<text x="28.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">99.790%</text>
 <text x="234.0" y="155" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="end">基准</text>
 <rect x="254.0" y="103" width="230.0" height="68" rx="8" fill="#203950"/>
 <text x="266.0" y="126" font-size="16" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR · 准确模式</text>
-<text x="266.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">113</text>
-<text x="472.0" y="155" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">−87.17%</text>
+<text x="266.0" y="156" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">99.973%</text>
+<text x="472.0" y="155" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">+0.183</text>
 <rect x="16.0" y="179" width="230.0" height="68" rx="8" fill="#203950"/>
 <text x="28.0" y="202" font-size="16" fill="#FF93C5" font-weight="700" text-anchor="start">Qwen3-VL-2B</text>
-<text x="28.0" y="232" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">787</text>
-<text x="234.0" y="231" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">−10.67%</text>
+<text x="28.0" y="232" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">99.812%</text>
+<text x="234.0" y="231" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">+0.022</text>
 <rect x="254.0" y="179" width="230.0" height="68" rx="8" fill="#203950"/>
 <text x="266.0" y="202" font-size="16" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL-1.8</text>
-<text x="266.0" y="232" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">615</text>
-<text x="472.0" y="231" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">−30.19%</text>
+<text x="266.0" y="232" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">99.853%</text>
+<text x="472.0" y="231" font-size="16" fill="#62edce" font-weight="700" text-anchor="end">+0.063</text>
 <text x="16" y="288" font-size="16" fill="#c4d6ee" font-weight="600" text-anchor="start">识别引擎</text>
 <text x="219.0" y="288" font-size="16" fill="#c4d6ee" font-weight="700" text-anchor="middle">原生</text>
 <text x="330.0" y="288" font-size="16" fill="#62edce" font-weight="700" text-anchor="middle">增强后¹</text>

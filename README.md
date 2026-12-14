@@ -1,10 +1,10 @@
 <!-- ocr-chart:start -->
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/engines-en-mobile.svg">
-  <img src="benchmarks/engines-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. Lower edit totals are better. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 Total edits · 0.20 PP-OCRv5 881 · GLM-OCR 113 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 615">
+  <img src="benchmarks/engines-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 Overall accuracy (higher is better) · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.973% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.853%">
 </picture>
 
-**GLM-OCR with Accurate checks** · Total alphanumeric errors vs GLM alone in 0.21 dropped from 116 to 113. The percentages at the top use PP-OCRv5 in 0.20 as the baseline.
+**Overall GLM-OCR accuracy** · 99.972% with GLM alone in 0.21 → 99.973% with Accurate checks in 0.22. The chart shows percentage-point changes from PP-OCRv5 in 0.20.
 
 [Routing modes](benchmarks/routing.md) · [Methods and strict scores](benchmarks/vision.md) · [Separate Gemini subset](benchmarks/model-study.md)
 <!-- ocr-chart:end -->
@@ -89,10 +89,10 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/vision-en-mobile.svg">
-  <img src="benchmarks/vision-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. Lower edit totals are better. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 Total edits · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033">
+  <img src="benchmarks/vision-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 Overall accuracy (higher is better) · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.972% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.277%">
 </picture>
 
-**GLM-OCR with 2× enlargement and padding** vs PP-OCRv5 with retries in 0.20 · 881 → 116 alphanumeric edits across three scales (−86.83%).
+**Overall accuracy** · PP-OCRv5 in 0.20 99.790% → GLM-OCR in 0.21 99.972%.
 
 The baseline is PP-OCRv5 with automatic preprocessing and line retries in 0.20.0a1. Choose a new vision profile explicitly. This comparison changes both model and input processing. English spelling review did not further reduce the edit counts on these images.
 

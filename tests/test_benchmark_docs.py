@@ -35,13 +35,14 @@ class ComparisonTests(unittest.TestCase):
         data = json.loads((ROOT/"benchmarks/vision-500.json").read_text("utf8"))
         old = json.loads((ROOT/"benchmarks/three-scales.json").read_text("utf8"))
         scores = lib["summarize"](data, old)
-        self.assertEqual(lib["totals"](scores),
-                         {"paddle":881, "glm":116, "qwen":787, "vl":3033})
-        self.assertEqual(lib["edit_change"](116,881,False),"−86.83%")
-        self.assertEqual(lib["edit_change"](3033,881,True),"+244.27%")
-        self.assertEqual(lib["edit_change"](0,0,False),"—")
-        self.assertIn("−86.83%",lib["headline"](scores, False))
-        self.assertIn("+244.27%",lib["svg"](scores,data["version"],False,True))
+        rates = lib["overall"](scores)
+        for key,edits in {"paddle":881, "glm":116, "qwen":787, "vl":3033}.items():
+            self.assertAlmostEqual(rates[key], 1-edits/419574)
+        self.assertEqual(lib["point_change"](rates["glm"], rates["paddle"]),"+0.182")
+        self.assertEqual(lib["point_change"](rates["vl"], rates["paddle"]),"−0.513")
+        self.assertEqual(lib["point_change"](1,1),"0.000")
+        self.assertIn("99.972%",lib["headline"](scores, False))
+        self.assertIn("−0.513",lib["svg"](scores,data["version"],False,True))
         for mobile in (True,False):
             svg = ET.fromstring(lib["svg"](scores,data["version"],True,mobile))
             bars = {b.get("id"):float(b.get("width")) for b in svg.iter()
@@ -140,7 +141,13 @@ class ComparisonTests(unittest.TestCase):
                     self.assertEqual(t.get("fill"),palette[key], (path.name,t.text))
             if path.name.startswith("engines-"):
                 labels = {t.text for t in texts}
-                self.assertTrue({"113", "615", "787", "881"} <= labels)
+                self.assertTrue({"99.973%", "99.853%", "99.812%", "99.790%",
+                                 "+0.183", "+0.063", "+0.022"} <= labels)
+                self.assertTrue(any("越高越好" in v or "higher is better" in v for v in labels))
+            if path.name.startswith(("engines-", "vision-", "routing-")):
+                self.assertNotRegex(path.read_text("utf8"), r"越少越好|lower is better|总错误数|total edits")
+            if path.name.startswith("routing-"):
+                self.assertIn("99.972% → 99.973%", {t.text for t in texts})
 
     def test_top_picture_points_to_the_generated_files(self):
         for zh, filename in ((False,'README.md'),(True,'README.zh-CN.md')):

@@ -1,10 +1,10 @@
 <!-- ocr-chart:start -->
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/engines-zh-CN-mobile.svg">
-  <img src="benchmarks/engines-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 三档字符错误总数（越少越好） · 0.20 PP-OCRv5 881 · GLM-OCR 113 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 615">
+  <img src="benchmarks/engines-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 三档综合正确率（越高越好） · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.973% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.853%">
 </picture>
 
-**GLM-OCR 准确模式** · 相比 0.21 的 GLM 单独识别，三档英数错误总数从 116 降至 113。图顶百分比以 0.20 的 PP-OCRv5 为基准。
+**GLM-OCR 英数综合正确率** · 0.21 单独识别 99.972% → 0.22 准确模式 99.973%。图顶的百分点变化以 0.20 的 PP-OCRv5 为基准。
 
 [三种复核模式](benchmarks/routing.md) · [实验方法与严格评分](benchmarks/vision.md) · [Gemini 小样本对照](benchmarks/model-study.md)
 <!-- ocr-chart:end -->
@@ -89,10 +89,10 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/vision-zh-CN-mobile.svg">
-  <img src="benchmarks/vision-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 三档字符错误总数（越少越好） · 0.20 PP-OCRv5 881 · GLM-OCR 116 · Qwen3-VL-2B 787 · PaddleOCR-VL-1.8 3,033">
+  <img src="benchmarks/vision-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.981% / 485 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 98.976% / 413 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.425% / 442 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.949% / 455 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.430% / 408 三档综合正确率（越高越好） · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.972% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.277%">
 </picture>
 
-**从 0.20 的 PP-OCRv5 加重读，换到 0.21 的 GLM-OCR 加两倍放大和白边**，三档英数字符错误总数从 881 变为 116（−86.83%）。
+**英数综合正确率** · 0.20 PP-OCRv5 99.790% → 0.21 GLM-OCR 99.972%。
 
 基准为 0.20.0a1 的 PP-OCRv5 自动选图与局部重读。新模型需要手动选择。跨版本对比同时改变了模型和输入处理方式。在这批图片上，后续英文拼写复核没有进一步减少英数编辑。
 

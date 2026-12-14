@@ -8,9 +8,9 @@
 
 ## How to read the chart · 如何看图
 
-The top row counts character edits across all 1,500 screenshots. Its percentages measure relative changes in the number of edits from the 0.20 baseline. Below, each pair of bars compares one engine before and after processing. The desktop chart gives that difference in percentage points. The last column counts reviewed paragraphs with no letter or digit errors.
+The cards show overall accuracy on 419,574 reference letters and digits across 1,500 screenshots. Higher is better. Changes are percentage points relative to PP-OCRv5 in 0.20, calculated before rounding. Below, each pair of bars compares one engine before and after processing. The desktop chart gives that difference in percentage points. The last column counts reviewed paragraphs with no letter or digit errors.
 
-图顶的总数是三档共 1,500 张截图的字符编辑距离之和。百分比表示相对 0.20 基准的错误数变化。下方每对长条比较同一引擎处理前后的正确率，桌面图还列出两者相差的百分点。末列统计增强后英数字符全部正确的段落数。
+图顶显示三档综合正确率，越高越好。分母为 1,500 张截图中的 419,574 个参考英数字符。右侧数字是相对 0.20 的 PP-OCRv5 提升或下降的百分点，按未舍入的正确率计算。下方每对长条比较同一引擎处理前后的正确率，桌面图还列出两者相差的百分点。末列统计增强后英数字符全部正确的段落数。
 
 | Configuration / 方案 | Character edits / 英数错误数 | Exact / 英数全对 | Strict accuracy / 严格正确率 |
 | --- | ---: | ---: | ---: |

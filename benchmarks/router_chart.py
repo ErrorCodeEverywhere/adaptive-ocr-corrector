@@ -88,9 +88,13 @@ def graphic(stats, version, zh, mobile):
         before=sum(block[key]["before"] for block in stats.values())
         after=sum(block[key]["edits"] for block in stats.values())
         out.append(f'<rect x="{x}" y="74" width="{width/2-pad-4}" height="58" rx="9" fill="#203b54"/>')
-        name=tr("GLM + Accurate · total edits","GLM 准确模式 · 总错误数") if not i else tr("PaddleOCR-VL · total edits","PaddleOCR-VL · 总错误数")
+        total = sum(block[key]["total"] for block in stats.values())
+        old_rate = max(0, 1-before/total)
+        new_rate = max(0, 1-after/total)
+        name = tr("GLM + Accurate", "GLM 准确模式") if not i else "PaddleOCR-VL"
+        name += tr(" · accuracy", " · 综合正确率")
         label(x+11,95,name,15 if mobile else 17,COLORS["vl" if i else "glm"],700)
-        label(x+11,121,f"{before:,} → {after:,}",20,mint,700)
+        label(x+11,121,f"{old_rate:.3%} → {new_rate:.3%}",18 if mobile else 20,mint,700)
     label(pad,top-11,tr("Profile","方案"),16,muted,700)
     for x,t,c in ((x1+span/2,"0.21",purple),(x2+span/2,"0.22",mint),
                   (x3,tr("Exact","全对"),gold),(x4,tr("Check","复核"),muted)):

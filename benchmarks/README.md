@@ -4,9 +4,9 @@
 
 ## Top chart · 首页对比图
 
-The 0.22 chart shows the same 500 English paragraphs at each size. GLM-OCR uses Accurate checks with three other readers available. PaddleOCR-VL includes the new formatting preview. Qwen and the three traditional engines retain their previous measurements. The four totals compare character edits with PP-OCRv5 in 0.20. See [routing results](routing.md) for the change from 0.21.
+The 0.22 chart shows the same 500 English paragraphs at each size. GLM-OCR uses Accurate checks with three other readers available. PaddleOCR-VL includes the new formatting preview. Qwen and the three traditional engines retain their previous measurements. The four cards show overall character accuracy and its change in percentage points from PP-OCRv5 in 0.20. See [routing results](routing.md) for the change from 0.21.
 
-首页图每档均为同一批 500 段英文。GLM-OCR 使用准确模式，另有三个可用的复核引擎。PaddleOCR-VL 包含新版排版清理。Qwen 与三种传统引擎沿用先前结果。顶部错误总数以 0.20 的 PP-OCRv5 为基准。[查看相对 0.21 的变化](routing.md)。
+首页图每档均为同一批 500 段英文。GLM-OCR 使用准确模式，另有三个可用的复核引擎。PaddleOCR-VL 包含新版排版清理。Qwen 与三种传统引擎沿用先前结果。顶部展示综合正确率及其相对 0.20 的 PP-OCRv5 的百分点变化。[查看相对 0.21 的变化](routing.md)。
 
 The same engine keeps its label color across sizes, languages and layouts. Bar colors identify processing stages. Edit chart-colors.json and run python benchmarks/render.py to refresh both layouts.
 

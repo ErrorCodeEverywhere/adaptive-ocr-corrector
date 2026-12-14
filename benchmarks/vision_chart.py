@@ -59,35 +59,35 @@ def summarize(data, old):
                 raw = [x[old["fields"].index("raw")] for x in readings]
                 current = [x[old["fields"].index("hybrid")] for x in readings]
             out[s][key] = dict(raw=max(0,1-sum(raw)/n), final=max(0,1-sum(current)/n),
-                               edits=sum(current), exact=current.count(0), overflow=sum(raw)>n)
+                               total=n, edits=sum(current), exact=current.count(0), overflow=sum(raw)>n)
     return out
 
 
-def totals(scores):
-    return {key:sum(scores[scale][key]["edits"] for scale,_ in SCALES)
-            for key in ("paddle", *NEW)}
+def overall(scores):
+    """Pool the reference counts before rounding or applying the accuracy floor."""
+    result = {}
+    for key in ("paddle", *NEW):
+        rows = [scores[scale][key] for scale,_ in SCALES]
+        result[key] = max(0, 1 - sum(x["edits"] for x in rows) / sum(x["total"] for x in rows))
+    return result
 
 
-def edit_change(edits, baseline, zh):
-    if not baseline:
-        return "—"
-    if edits == baseline:
-        return "持平" if zh else "No change"
-    return f"{(edits-baseline)/baseline:+.2%}".replace("-", "−")
+def point_change(score, baseline):
+    return f"{100*(score-baseline):+.3f}".replace("-", "−") if score != baseline else "0.000"
 
 
 def alt(scores, zh):
     desc = ("500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。"
-            if zh else "500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. Lower edit totals are better.")
+            if zh else "500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts.")
     for s,_ in SCALES:
         desc += f" {s}%"
         for k,name in {**OLD, **NEW}.items():
             v = scores[s][k]
             desc += f" · {name} {v['raw']:.3%} / {v['final']:.3%} / {v['exact']}"
-    counts = totals(scores)
-    desc += " 三档字符错误总数（越少越好）" if zh else " Total edits"
+    rates = overall(scores)
+    desc += " 三档综合正确率（越高越好）" if zh else " Overall accuracy (higher is better)"
     for k,name in {"paddle":"0.20 PP-OCRv5",**NEW}.items():
-        desc += f" · {name} {counts[k]:,}"
+        desc += f" · {name} {rates[k]:.3%}"
     return desc
 
 
@@ -132,12 +132,10 @@ def svg(scores, version, zh, mobile, *, routed=False):
     text(w-pad,35,"v"+version+" "+tr("PREVIEW","预览版"),15 if mobile else 17,gold,600,"end")
     text(pad,63,tr("500 passages · 139,858 letters and digits per scale",
                    "同一批 500 段英文 · 每档 139,858 个英数字符"),16 if mobile else 18,pale)
-    # Counts span the same three scales. Changes here are relative edit counts,
-    # while the main bars below always use a 0–100% character accuracy scale.
-    counts = totals(scores)
-    baseline = counts["paddle"]
-    text(pad,91,tr("Total character errors vs 0.20 · lower is better",
-                   "三档字符错误总数（越少越好）· 较 0.20 的变化"),16 if mobile else 18,gold,600)
+    rates = overall(scores)
+    baseline = rates["paddle"]
+    text(pad,91,tr("Overall accuracy · higher is better · vs 0.20 (pp)",
+                   "三档综合正确率（越高越好）· 较 0.20 的变化（百分点）"),16 if mobile else 18,gold,600)
     names = {"paddle":"0.20 · PP-OCRv5","glm":"GLM-OCR",
              "qwen":"Qwen3-VL-2B","vl":"PaddleOCR-VL-1.8"}
     if routed:
@@ -148,12 +146,12 @@ def svg(scores, version, zh, mobile, *, routed=False):
     for idx,(key,name) in enumerate(names.items()):
         x = pad + (idx%ncols)*(width + gap)
         y = 103 + (idx//ncols)*76
-        edits = counts[key]
-        color = mint if edits < baseline else ("#ffb49d" if edits > baseline else pale)
-        label = tr("baseline","基准") if not idx else edit_change(edits,baseline,zh)
+        score = rates[key]
+        color = mint if score > baseline else ("#ffb49d" if score < baseline else pale)
+        label = tr("baseline","基准") if not idx else point_change(score,baseline)
         s.append(f'<rect x="{x}" y="{y}" width="{width}" height="68" rx="8" fill="#203950"/>')
         text(x+12,y+23,name,16,COLORS[key],700)
-        text(x+12,y+53,f"{edits:,}",23,"#ffffff",700)
+        text(x+12,y+53,f"{score:.3%}",23,"#ffffff",700)
         text(x+width-12,y+52,label,16,color,700,"end")
     text(pad,top-12,tr("Engine","识别引擎"),16,pale,600)
     if not mobile:
@@ -226,19 +224,19 @@ def headline(scores,zh,*,routed=False,prior=None):
     tag = "zh-CN" if zh else "en"
     link = ("[实验方法与严格评分](benchmarks/vision.md) · [Gemini 小样本对照](benchmarks/model-study.md)"
             if zh else "[Methods and strict scores](benchmarks/vision.md) · [Separate Gemini subset](benchmarks/model-study.md)")
-    counts = totals(scores)
-    before,after = counts["paddle"],counts["glm"]
-    effect = (f"**从 0.20 的 PP-OCRv5 加重读，换到 0.21 的 GLM-OCR 加两倍放大和白边**，"
-              f"三档英数字符错误总数从 {before:,} 变为 {after:,}（{edit_change(after,before,zh)}）。"
-              if zh else f"**GLM-OCR with 2× enlargement and padding** vs PP-OCRv5 with retries in 0.20 · "
-              f"{before:,} → {after:,} alphanumeric edits across three scales ({edit_change(after,before,zh)}).")
+    rates = overall(scores)
     prefix = "engines" if routed else "vision"
+    before = overall(prior)["glm"] if routed else rates["paddle"]
+    after = rates["glm"]
     if routed:
-        effect = ("**GLM-OCR 准确模式** · 相比 0.21 的 GLM 单独识别，三档英数错误总数从 "
-                  if zh else "**GLM-OCR with Accurate checks** · Total alphanumeric errors vs GLM alone in 0.21 dropped from ")
-        previous = totals(prior)["glm"]
-        effect += (f"{previous:,} 降至 {after:,}。图顶百分比以 0.20 的 PP-OCRv5 为基准。" if zh else
-                   f"{previous:,} to {after:,}. The percentages at the top use PP-OCRv5 in 0.20 as the baseline.")
+        effect = (f"**GLM-OCR 英数综合正确率** · 0.21 单独识别 {before:.3%} → 0.22 准确模式 {after:.3%}。"
+                  "图顶的百分点变化以 0.20 的 PP-OCRv5 为基准。" if zh else
+                  f"**Overall GLM-OCR accuracy** · {before:.3%} with GLM alone in 0.21 → {after:.3%} with Accurate checks in 0.22. "
+                  "The chart shows percentage-point changes from PP-OCRv5 in 0.20.")
+    else:
+        effect = (f"**英数综合正确率** · 0.20 PP-OCRv5 {before:.3%} → 0.21 GLM-OCR {after:.3%}。"
+                  if zh else f"**Overall accuracy** · PP-OCRv5 in 0.20 {before:.3%} → GLM-OCR in 0.21 {after:.3%}.")
+    if routed:
         link = ("[三种复核模式](benchmarks/routing.md) · " if zh else "[Routing modes](benchmarks/routing.md) · ") + link
     return "\n".join(["<!-- ocr-chart:start -->", "<picture>",
         f'  <source media="(max-width: 600px)" srcset="benchmarks/{prefix}-{tag}-mobile.svg">',
