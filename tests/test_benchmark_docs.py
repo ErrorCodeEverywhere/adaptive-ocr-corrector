@@ -15,7 +15,7 @@ class ComparisonTests(unittest.TestCase):
 
     def test_unpaired_data_rejected(self):
         data = json.loads((ROOT/'benchmarks/english.json').read_text('utf8'))
-        for field in ['prose-normal','prose-resized','code-small']:
+        for field in ['prose-normal','prose-medium','prose-resized','code-small']:
             sample = copy.deepcopy(data)
             sample['groups'][field].popitem()
             with self.assertRaises(ValueError):
@@ -31,19 +31,20 @@ class ComparisonTests(unittest.TestCase):
     def test_bars_have_one_linear_scale(self):
         from xml.etree import ElementTree as ET
         data = json.loads((ROOT/'benchmarks/english.json').read_text('utf8'))
-        size, n, runs = MODULE['summarize'](data)['prose-small']
+        groups = MODULE["summarize"](data)
         for zh in (False, True):
             for mobile in (False, True):
                 svg = ET.fromstring(MODULE['chart_svg'](data, zh, mobile))
                 bars = {el.attrib['id']:el for el in svg.iter()
                         if el.tag.endswith('}rect') and 'id' in el.attrib}
-                self.assertEqual(len(bars), 9)
-                self.assertEqual(len({b.get('x') for b in bars.values()}), 1)
-                for key, row in runs.items():
-                    for field in MODULE['SERIES']:
-                        mark = bars[key+'-'+field]
-                        self.assertAlmostEqual(float(mark.get('width'))/(304 if mobile else 335),
-                                               max(0, 1 - row[field]/n), places=6)
+                self.assertEqual(len(bars), 27)
+                for group, *_ in MODULE["SIZES"]:
+                    _,n,runs = groups[group]
+                    for key,row in runs.items():
+                        for field in MODULE["SERIES"]:
+                            mark = bars[f"{group}-{key}-{field}"]
+                            self.assertAlmostEqual(float(mark.get("width"))/(86 if mobile else 214),
+                                                   max(0,1-row[field]/n),places=6)
                 self.assertFalse(any(el.tag.endswith('}script') for el in svg.iter()))
 
     def test_chart_reacts_to_new_counts_and_regressions(self):
@@ -52,13 +53,9 @@ class ComparisonTests(unittest.TestCase):
             values = image['engines']['paddle']
             values['empty'] = 0
             values['edits'][2:4] = [1,2]
-        _, n, _ = MODULE['summarize'](data)['prose-small']
-        change = 100 * len(data['groups']['prose-small']) / n
-        self.assertIn(f"−{change:.2f} pp", MODULE['chart_svg'](data,False))
-        for image in data['groups']['prose-small'].values():
-            image['engines']['paddle']['edits'][2:4] = [0,0]
-        self.assertIn('No change', MODULE['chart_svg'](data,False))
-        self.assertIn('持平', MODULE['chart_svg'](data,True,True))
+        _, n, runs = MODULE["summarize"](data)["prose-small"]
+        self.assertIn(f"{1-runs['paddle']['current_retry']/n:.2%}",MODULE["chart_svg"](data,False))
+        self.assertIn("−",MODULE["gain"](1,2,100,True))
 
     def test_top_picture_points_to_the_generated_files(self):
         for zh, filename in ((False,'README.md'),(True,'README.zh-CN.md')):
@@ -94,9 +91,9 @@ class ComparisonTests(unittest.TestCase):
             svg = ET.fromstring(MODULE['chart_svg'](data,True,mobile))
             bars = {e.get('id'): float(e.get('width')) for e in svg.iter()
                     if e.tag.endswith('}rect') and e.get('id')}
-            self.assertEqual(bars['paddle-raw'],0)
-            self.assertEqual(bars['paddle-old_retry'],0)
-            self.assertEqual(bars['paddle-current_retry'],304 if mobile else 335)
+            self.assertEqual(bars['prose-small-paddle-raw'],0)
+            self.assertEqual(bars['prose-small-paddle-old_retry'],0)
+            self.assertEqual(bars['prose-small-paddle-current_retry'],86 if mobile else 214)
 
 
 if __name__ == '__main__':

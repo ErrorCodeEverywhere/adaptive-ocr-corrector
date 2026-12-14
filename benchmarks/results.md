@@ -10,14 +10,6 @@ R = Skill + Paddle retries · Skill 加 Paddle 重读。M = optional English mod
 Strict counts keep punctuation and case, ignoring whitespace. The last column counts line recognition calls.
 严格口径保留标点和大小写，忽略空白。最后一列为 R 的实际重读行数。
 
-## prose-small · 20 images · 6,852 characters
-
-| Engine | Raw | Skill | Skill + M | R | R + M | Strict (raw / Skill / R) | Reads |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Windows OCR | 6,645 | 6,645 | 6,645 | 384 | 384 | 6,924 / 6,924 / 435 | 85 |
-| Tesseract.js | 3,453 | 3,453 | 3,452 | 3,314 | 3,313 | 3,667 / 3,667 / 3,525 | 4 |
-| PaddleOCR | 1,897 | 1,896 | 1,895 | 36 | **35** | 1,996 / 1,995 / 75 | 25 |
-
 ## prose-normal · 20 images · 6,852 characters
 
 | Engine | Raw | Skill | Skill + M | R | R + M | Strict (raw / Skill / R) | Reads |
@@ -25,6 +17,22 @@ Strict counts keep punctuation and case, ignoring whitespace. The last column co
 | Windows OCR | 19 | 19 | 19 | 19 | 19 | 56 / 56 / 56 | 1 |
 | Tesseract.js | 17 | 17 | 17 | 17 | 17 | 35 / 35 / 35 | 0 |
 | PaddleOCR | **8** | **8** | **8** | **8** | **8** | 31 / 31 / 31 | 0 |
+
+## prose-medium · 20 images · 6,852 characters
+
+| Engine | Raw | Skill | Skill + M | R | R + M | Strict (raw / Skill / R) | Reads |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Windows OCR | 102 | 100 | 100 | 46 | 46 | 155 / 153 / 97 | 4 |
+| Tesseract.js | 35 | 35 | 35 | 35 | 35 | 71 / 71 / 71 | 0 |
+| PaddleOCR | 917 | 917 | 917 | **9** | **9** | 953 / 953 / 30 | 12 |
+
+## prose-small · 20 images · 6,852 characters
+
+| Engine | Raw | Skill | Skill + M | R | R + M | Strict (raw / Skill / R) | Reads |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Windows OCR | 6,645 | 6,645 | 6,645 | 384 | 384 | 6,924 / 6,924 / 435 | 85 |
+| Tesseract.js | 3,453 | 3,453 | 3,452 | 3,314 | 3,313 | 3,667 / 3,667 / 3,525 | 4 |
+| PaddleOCR | 1,897 | 1,896 | 1,895 | 36 | **35** | 1,996 / 1,995 / 75 | 25 |
 
 ## prose-resized · 20 images · 6,852 characters
 

@@ -4,9 +4,9 @@
 
 ## Reading the chart · 如何读图
 
-The first figure in each README uses the same half-scale passages and edit counts as the table. The three bars in each group show raw OCR, the previous release and the current release. A full bar represents 100% character accuracy. Higher is better. Both releases include the Skill and Paddle line retries. The headline highlights PaddleOCR, with the change from the previous version in percentage points. The table compares the current version with raw OCR instead. It excludes enlargement and the optional language model. Exact values and alternative setups are listed below the figure.
+The figure uses the same 20 English passages at three Chrome device scale factors. At 1.00, 0.75 and 0.50 the median height of visible ink per line was about 16, 12 and 8 pixels. We measured consecutive rows with at least two dark pixels (grayscale below 177) and took the median per image and then across images. These are crop dimensions and text heights, not monitor resolutions or PDF DPI. The 50% group is a small-text stress test. A full bar means 100% character accuracy. Both versions include the Skill and local Paddle line retries. Neither uses the optional language model or prior enlargement. The small excerpts are rendered from the same [Python documentation](https://docs.python.org/3.13/tutorial/classes.html), © Python Software Foundation, under the [PSF license](https://docs.python.org/3.13/license.html).
 
-两份 README 的第一张图和表格使用同一组半尺寸英文正文数据。每组三根条形依次展示原生 OCR、上一版和当前版，均从 0% 起算，满格代表 100% 字符正确率。两版都使用 Skill 和 Paddle 局部重读。顶部显示 PaddleOCR 相对上一版的正确率变化，表格则以原生 OCR 为基准。变化均用百分点表示。未预先放大图片，也未使用可选英文模型。下方表格另列其他配置。
+三档采用同一批 20 段英文，Chrome 设备渲染比例分别为 100%、75% 和 50%。每行至少两个像素的灰度低于 177 时算作有笔画的像素行，对连续行的高度先取图内中位数，再对各图取中位数，分别约 16、12、8 像素。这些数值是段落截图的文字高度，不能换算成显示器分辨率或 PDF DPI。50% 是小字压力测试。满格表示正确率 100%。新旧两版均有 Skill 和 Paddle 局部重读，未预先放大或启用可选英文模型。
 
 ## What the columns measure
 
@@ -17,7 +17,7 @@ The three engines read identical PNGs. Each engine's first-pass text and boxes w
 3. **Paddle retries** adds the same local Paddle English line recognizer to each first pass. Windows and Tesseract.js become hybrid pipelines. The number of calls depends on the gaps found in each reading. Enabling retries does not guarantee that a call will be made or accepted. See [page review](../skills/ocr-context-corrector/references/page.md).
 4. **English model** enables the [optional masked model](../skills/ocr-context-corrector/references/english.md) on the same pre-correction text, up to eight positions per region. The detailed table includes variants with and without retries. The model does not run on blocks identified as code.
 
-We scored 20 English passages and 12 Python snippets, each rendered at 50% and 100% in Chrome. The same passage at two sizes is one source. Visible text from the Python 3.13 [tutorial](https://docs.python.org/3.13/tutorial/inputoutput.html) and [HOWTO pages](https://docs.python.org/3.13/howto/enum.html) supplied the reference. These technical pages share styles. They do not represent photos, arbitrary languages or all Windows installations.
+We scored 20 English passages and 12 Python snippets, rendered at 50% and 100% in Chrome, plus a 75% render of each prose passage. The same passage at several sizes is one source. Visible text from the Python 3.13 [tutorial](https://docs.python.org/3.13/tutorial/inputoutput.html) and [HOWTO pages](https://docs.python.org/3.13/howto/enum.html) supplied the reference. These technical pages share styles. They do not represent photos, arbitrary languages or all Windows installations.
 
 The separate enlargement experiment takes the **50% PNGs** for prose, doubles both dimensions by bicubic interpolation and adds 32 white pixels on every side before any engine sees the image. It never substitutes the 100% render. This follow-up used the same passages. Its improvement is attributable to the input treatment when the raw and reviewed scores tie.
 
@@ -38,7 +38,7 @@ Each winning preset minimizes total edits on the entire group. We never pick the
 
 ## 中文说明
 
-三种引擎使用相同的 PNG，参考答案取自 Python 3.13 官方教程和 HOWTO 页面的可见文字。20 段正文和 12 段代码各渲染两种尺寸，共 64 张图。另将 20 张半尺寸正文图双三次插值放大两倍，四周加 32 像素白边，单独评分。这个操作没有使用高清原图。
+三种引擎使用相同的 PNG，参考答案取自 Python 3.13 官方教程和 HOWTO 页面的可见文字。20 段正文和 12 段代码各渲染两种尺寸，另补测正文 75% 尺寸，共 84 张图。另将 20 张半尺寸正文图双三次插值放大两倍，四周加 32 像素白边，单独评分。这个操作没有使用高清原图。
 
 - **原生 OCR** 保留首次读图结果。Windows 使用 en-US，Tesseract.js 6.0.1 使用英文 LSTM 单块模式，PaddleOCR 使用 PP-OCRv5 移动版检测模型和英文行模型。Windows 没有提供置信度，不人为补分。整张未识别出文字也计入漏字。
 - **仅加 Skill** 使用原框、图片几何信息和本地校对逻辑，不再调用 OCR。测试不使用人工确认记录，也不让智能体另外改字。

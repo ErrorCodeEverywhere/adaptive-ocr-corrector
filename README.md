@@ -1,7 +1,7 @@
 <!-- ocr-chart:start -->
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/ocr-en-mobile.svg">
-  <img src="benchmarks/ocr-en.svg" width="100%" alt="20 half-scale English screenshots, 6,852 characters. PaddleOCR + Skill + local retries achieved 99.47% character accuracy. 98.07% → 99.47% from 0.17.0a1 to 0.18.0a1. Character accuracy for raw OCR, previous and current versions in order · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%">
+  <img src="benchmarks/ocr-en.svg" width="100%" alt="Same 20 English passages, 6,852 characters. Raw, prior and current accuracy. Both versions use Paddle line retries. Original 100% (16 px) · Windows OCR 99.72% / 99.72% / 99.72% · Tesseract.js 99.75% / 99.75% / 99.75% · PaddleOCR 99.88% / 99.88% / 99.88% Medium 75% (12 px) · Windows OCR 98.51% / 99.30% / 99.33% · Tesseract.js 99.49% / 99.49% / 99.49% · PaddleOCR 86.62% / 99.87% / 99.87% Tiny text stress test 50% (8 px) · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%">
 </picture>
 <!-- ocr-chart:end -->
 
@@ -24,7 +24,37 @@ An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? 
 <!-- ocr-comparison:start -->
 ## OCR comparison
 
-**0.18.0a1** · 20 half-scale English passages · 6,852 reference characters. Higher character accuracy is better.
+**0.18.0a1** · The same 20 passages from the Python 3.13 docs at three render scales. Each group has 6,852 reference letters and digits. Higher is better.
+
+| Render | Approx. ink height | Crop width × height (px) | Same line at each scale |
+| --- | ---: | --- | --- |
+| 100% · Original | 16 px | 762–802 × 104–185 | ![100%](benchmarks/sample-100.png) |
+| 75% · Medium | 12 px | 572–602 × 78–139 | ![75%](benchmarks/sample-75.png) |
+| 50% · Tiny text stress test | 8 px | 381–401 × 52–93 | ![50%](benchmarks/sample-50.png) |
+
+Source snippets from the [Python tutorial](https://docs.python.org/3.13/tutorial/classes.html), © Python Software Foundation. [License](https://docs.python.org/3.13/license.html). Display size depends on your screen.
+
+### 100% · Original
+
+| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Gain¹ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows OCR | 99.72% | 99.72% | 99.72% | 99.72% | No change |
+| Tesseract.js | 99.75% | 99.75% | 99.75% | 99.75% | No change |
+| PaddleOCR | 99.88% | 99.88% | 99.88% | 99.88% | No change |
+
+Best on this group — **PaddleOCR alone** (**99.88%** accuracy, 8 edits in 6,852 characters, tied for best).
+
+### 75% · Medium
+
+| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Gain¹ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows OCR | 98.51% | 98.54% | 99.33% | 99.33% | +0.82 pp |
+| Tesseract.js | 99.49% | 99.49% | 99.49% | 99.49% | No change |
+| PaddleOCR | 86.62% | 86.62% | 99.87% | 99.87% | +13.25 pp |
+
+Best on this group — **PaddleOCR + Skill + Paddle retries** (**99.87%** accuracy, 9 edits in 6,852 characters, tied for best).
+
+### 50% · Tiny text stress test
 
 | First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Gain¹ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -32,11 +62,13 @@ An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? 
 | Tesseract.js | 49.61% | 49.61% | 51.63% | 51.65% | +2.03 pp |
 | PaddleOCR | 72.31% | 72.33% | 99.47% | 99.49% | +27.16 pp |
 
-¹ Each step adds to the last. Gain compares Skill + Paddle retries with raw OCR in percentage points (pp), before the optional model. Windows and Tesseract.js use a second engine for those retries.
+Best on this group — **PaddleOCR + Skill + Paddle retries + English model** (**99.49%** accuracy, 35 edits in 6,852 characters).
 
-- Best on the half-scale images — **PaddleOCR + Skill + Paddle retries + English model** (**99.49%** accuracy, 35 edits in 6,852 characters).
-- Best on the original 100% render — **PaddleOCR alone** (**99.88%** accuracy, 8 edits in 6,852 characters, tied for best).
-- Best after enlarging the same images 2× with 32 px of white padding — **PaddleOCR alone** (**99.69%** accuracy, 21 edits in 6,852 characters, tied for best).
+¹ Each step adds to the last. Gain compares Skill + Paddle retries with raw OCR, in percentage points. The optional model is excluded. Windows and Tesseract.js use a second engine for retries.
+
+**Why the drop at 50%?** Windows returned only 211 letters and digits for 6,852 reference characters, including two empty readings. This tiny-text stress test does not represent normal desktop use.
+
+Best after enlarging the 50% inputs 2× with 32 px of white padding — **PaddleOCR alone** (**99.69%** accuracy, 21 edits in 6,852 characters, tied for best).
 
 The benchmark runs the Python pipeline shared by the Skill and library, with no manual fixes or prior feedback. [Method and update guide](benchmarks/README.md).
 
@@ -46,12 +78,15 @@ Counts are character edits. Both versions can call the same Paddle line model. B
 
 | Input | Engine | Raw | Skill only | 0.17.0a1 + retries | 0.18.0a1 + retries | Better / worse |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Prose 50% (20) | Windows OCR | 6,645 | 6,645 | 2,173 | 384 | 20 / 0 |
-| Prose 50% (20) | Tesseract.js | 3,453 | 3,453 | 3,314 | 3,314 | 4 / 0 |
-| Prose 50% (20) | PaddleOCR | 1,897 | 1,896 | 132 | 36 | 14 / 0 |
 | Prose 100% (20) | Windows OCR | 19 | 19 | 19 | 19 | 0 / 0 |
 | Prose 100% (20) | Tesseract.js | 17 | 17 | 17 | 17 | 0 / 0 |
 | Prose 100% (20) | PaddleOCR | 8 | 8 | 8 | 8 | 0 / 0 |
+| Prose 75% (20) | Windows OCR | 102 | 100 | 48 | 46 | 4 / 0 |
+| Prose 75% (20) | Tesseract.js | 35 | 35 | 35 | 35 | 0 / 0 |
+| Prose 75% (20) | PaddleOCR | 917 | 917 | 9 | 9 | 8 / 0 |
+| Prose 50% (20) | Windows OCR | 6,645 | 6,645 | 2,173 | 384 | 20 / 0 |
+| Prose 50% (20) | Tesseract.js | 3,453 | 3,453 | 3,314 | 3,314 | 4 / 0 |
+| Prose 50% (20) | PaddleOCR | 1,897 | 1,896 | 132 | 36 | 14 / 0 |
 | Prose 50% enlarged (20) | Windows OCR | 2,054 | 2,054 | 1,802 | 1,802 | 7 / 0 |
 | Prose 50% enlarged (20) | Tesseract.js | 129 | 128 | 129 | 128 | 1 / 0 |
 | Prose 50% enlarged (20) | PaddleOCR | 21 | 21 | 21 | 21 | 0 / 0 |

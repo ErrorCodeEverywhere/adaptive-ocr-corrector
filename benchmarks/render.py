@@ -10,7 +10,7 @@ START = "<!-- ocr-comparison:start -->"
 END = "<!-- ocr-comparison:end -->"
 ENGINES = {"windows":"Windows OCR", "tess":"Tesseract.js", "paddle":"PaddleOCR"}
 FIELDS = ["raw","current_only","old_retry","current_retry","model_only","model_retry"]
-GROUPS = ["prose-small","prose-normal","prose-resized","code-small","code-normal"]
+GROUPS = ["prose-normal","prose-medium","prose-small","prose-resized","code-small","code-normal"]
 
 
 def require(ok, reason):
@@ -74,133 +74,105 @@ CHART_END = "<!-- ocr-chart:end -->"
 SERIES = ("raw", "old_retry", "current_retry")
 
 
+SIZES = (
+    ("prose-normal", "100%", 16, "762–802 × 104–185", "Original", "原尺寸"),
+    ("prose-medium", "75%", 12, "572–602 × 78–139", "Medium", "中等尺寸"),
+    ("prose-small", "50%", 8, "381–401 × 52–93", "Tiny text stress test", "小字压力测试"),
+)
+
+
 def chart_copy(data, zh):
-    count, n, rows = summarize(data)["prose-small"]
-    previous, current = data["previous"], data["version"]
-    for version in (previous, current):
-        require(re.fullmatch(r"[0-9][a-zA-Z0-9.+-]{0,16}", version), "Invalid chart version")
-    focus = rows["paddle"]
-    before, after = (focus[k] for k in SERIES[1:])
-    rate = f"{accuracy(after,n):.2%}"
-    label = "PaddleOCR + Skill + " + ("局部重读" if zh else "local retries")
-    delta = gain(before, after, n, zh)
-    shift = f"{accuracy(before,n):.2%} → {rate}"
-    description = (
-        f"半尺寸英文正文，{count} 张图，{n:,} 个字符。{label}的字符正确率为 {rate}。"
-        f"从 {previous} 到 {current}，{shift}。原生、上版和本版的正确率依次为"
-        if zh else
-        f"{count} half-scale English screenshots, {n:,} characters. {label} achieved {rate} "
-        f"character accuracy. {shift} from {previous} to {current}. "
-        "Character accuracy for raw OCR, previous and current versions in order"
-    )
-    for key, name in ENGINES.items():
-        description += " · " + name + " " + " / ".join(f"{accuracy(rows[key][k],n):.2%}" for k in SERIES)
-    return count, n, rows, rate, label, shift, delta, description
+    groups = summarize(data)
+    n, total, _ = groups["prose-normal"]
+    desc = (f"同一组 {n} 段英文，{total:,} 个参考字符。原生、上版、本版正确率。两版均启用 Paddle 局部重读。"
+            if zh else f"Same {n} English passages, {total:,} characters. Raw, prior and current accuracy. Both versions use Paddle line retries.")
+    for group, scale, height, _, en, cn in SIZES:
+        desc += f" {cn if zh else en} {scale} ({height} px)"
+        for key, label in ENGINES.items():
+            row = groups[group][2][key]
+            desc += " · " + label + " " + " / ".join(f"{accuracy(row[k],total):.2%}" for k in SERIES)
+    return desc
 
 
 def chart_svg(data, zh, mobile=False):
-    count, n, rows, rate, label, shift, delta, description = chart_copy(data, zh)
+    groups = summarize(data)
+    count, total, _ = groups["prose-normal"]
     old, new = data["previous"], data["version"]
-    model_rate = f"{accuracy(rows['paddle']['model_retry'],n):.2%}"
-    def tr(en, cn):
-        return cn if zh else en
+    for version in (old, new):
+        require(re.fullmatch(r"[0-9][a-zA-Z0-9.+-]{0,16}", version), "Invalid chart version")
 
-    w, h = (456, 626) if mobile else (960, 506)
-    pad = 22 if mobile else 36
-    white, muted, line = "#f6f9ff", "#b6c7da", "#33465e"
-    raw, prior, accent = "#a8bbd0", "#aaa3ff", "#53e3c2"
-    colors = (raw, prior, accent)
-    title = tr("English OCR benchmark", "英文 OCR 实测")
-    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="title desc">',
-           f'<title id="title">{title} · {new}</title>', f'<desc id="desc">{escape(description)}</desc>',
+    def tr(a, b):
+        return b if zh else a
+
+    width, height = (460, 792) if mobile else (960, 668)
+    pad = 19 if mobile else 32
+    white, muted, line = "#f6f9ff", "#c0cfe0", "#334861"
+    colors = ("#b3c6db", "#b5afff", "#56e6c4")
+    title = tr("English OCR by text size", "英文 OCR 正确率 · 三档对照")
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="title desc">',
+           f'<title id="title">{title} · {new}</title>', f'<desc id="desc">{escape(chart_copy(data,zh))}</desc>',
            '<defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#132941"/>'
-           '<stop offset=".58" stop-color="#101e33"/><stop offset="1" stop-color="#10192d"/></linearGradient></defs>',
-           f'<rect width="{w}" height="{h}" rx="18" fill="url(#ink)"/>',
+           '<stop offset="1" stop-color="#10192d"/></linearGradient></defs>',
+           f'<rect width="{width}" height="{height}" rx="18" fill="url(#ink)"/>',
            '<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">']
+
     def text(x, y, value, size=18, color=white, weight=400, anchor="start"):
         svg.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
                    f'text-anchor="{anchor}" fill="{color}">{escape(value)}</text>')
-    def rule(x, y, x2, y2, color=line):
-        svg.append(f'<path d="M{x} {y}L{x2} {y2}" stroke="{color}" fill="none"/>')
-    def key(x, y, color, value, size):
-        svg.append(f'<rect x="{x}" y="{y-10}" width="11" height="11" rx="2" fill="{color}"/>')
-        text(x+17, y, value, size, color, 700)
-    svg.append(f'<g transform="translate({pad} 20)" fill="none" stroke="{accent}" stroke-width="2.2" stroke-linecap="round">'
-               '<path d="M1 7V1H7 M17 1H23V7 M23 17V23H17 M7 23H1V17 M5 12H19"/></g>')
-    text(pad+35, 39, title, 20 if mobile else 23, white, 700)
-    sample = tr(f"{count} half-scale screenshots · {n:,} characters",
-                f"{count} 张半尺寸截图 · {n:,} 个参考字符")
-    if mobile:
-        text(w-pad,38,"v"+new,16,accent,700,"end")
-        text(pad,68,sample,16,muted)
-        text(pad,102,label,20,white,700)
-        text(pad,158,rate,49 if len(rate)<7 else 37,accent,700)
-        text(pad,181,tr("Character accuracy","字符正确率"),16,muted)
-        rule(224,120,224,183)
-        text(240,147,delta,23 if zh else 28,accent if rows["paddle"]["current_retry"]<=rows["paddle"]["old_retry"] else "#ffb295",700)
-        text(240,174,shift,18,white)
-        rule(pad,201,w-pad,201)
-        text(pad,232,tr("Accuracy · higher is better","字符正确率 · 越高越好"),18,white,700)
-        legend=(22,149,293)
-        ly=262
-        origin, width = 22, 304
-    else:
-        text(w-pad,39,sample,18,muted,400,"end")
-        text(pad,125,rate,61 if len(rate)<7 else 53,accent,700)
-        text(282,92,label,23,white,700)
-        text(282,124,tr(f"Character accuracy in v{new}",f"v{new} 的字符正确率"),18,muted)
-        rule(666,69,666,132)
-        text(696,96,delta,29 if zh else 34,accent if rows["paddle"]["current_retry"]<=rows["paddle"]["old_retry"] else "#ffb295",700)
-        text(696,126,shift,20,white)
-        rule(pad,159,w-pad,159)
-        text(pad,194,tr("First pass","首次识别"),16,muted,700)
-        text(212,194,tr("Character accuracy · higher is better","字符正确率 · 越高越好"),16,muted,700)
-        legend=(587,695,821)
-        ly=194
-        origin, width = 212, 335
-    for x, color, value in zip(legend,colors,(tr("Raw OCR","原生 OCR"),"v"+old,"v"+new)):
-        key(x,ly,color,value,15 if mobile else 16)
 
-    # The full track always represents 100%, independent of the other scores.
-    for i, engine in enumerate(("paddle","windows","tess")):
-        row = rows[engine]
-        top = (300+i*89) if mobile else (216+i*74)
-        center = top+(18 if mobile else 23)
-        if mobile:
-            text(pad,top-8,ENGINES[engine],17,white,700)
-        else:
-            text(pad,center+7,ENGINES[engine],21,white,700)
-        for j,(field,color) in enumerate(zip(SERIES,colors)):
-            y=top+j*(16 if mobile else 17)
-            height=10 if mobile else 12
-            length = width * accuracy(row[field], n)
-            svg.append(f'<rect x="{origin}" y="{y}" width="{width}" height="{height}" fill="#24364d" rx="2"/>')
-            svg.append(f'<rect id="{engine}-{field}" x="{origin}" y="{y}" width="{length:.4f}" '
-                       f'height="{height}" fill="{color}" rx="{min(2,length/2):.4f}"/>')
-            x = w-pad if mobile else (674,799,924)[j]
-            text(x, y+10 if mobile else center+7, f"{accuracy(row[field],n):.2%}",
-                 16 if mobile else 21, color, 700 if j==2 else 500,"end")
-        if not mobile and i<2:
-            rule(pad,top+59,w-pad,top+59,"#273c53")
+    def rule(y):
+        svg.append(f'<path d="M{pad} {y}H{width-pad}" stroke="{line}" fill="none"/>')
+
+    text(pad,39,title,22 if mobile else 27,white,700)
+    sample = tr(f"Same {count} passages · {total:,} characters",f"同一组 {count} 段正文 · {total:,} 个参考字符")
+    text(pad if mobile else width-pad,66 if mobile else 38,sample,16 if mobile else 18,
+         muted,400,"start" if mobile else "end")
+    text(pad,102 if mobile else 80,tr("Engine","首次识别"),16,muted,700)
+    origins = (143,248,353) if mobile else (221,466,711)
+    span = 86 if mobile else 214
+    for i, name in enumerate((tr("Raw OCR","原生 OCR"),"v"+old,"v"+new)):
+        text(origins[i]+span/2,102 if mobile else 80,name,15 if mobile else 18,colors[i],700,"middle")
+    for idx,(group, scale, px, size, en, cn) in enumerate(SIZES):
+        top = (118+idx*194) if mobile else (96+idx*160)
+        rule(top)
+        label = f"{scale}   {cn if zh else en}"
+        text(pad,top+27,label,18 if mobile else 20,"#ffcb87" if idx==2 else white,700)
+        dims = tr(f"~{px} px text",f"文字约 {px} px")
+        text(width-pad,top+27, dims if mobile else f"{dims}     ·     {size} px",
+             15 if mobile else 17,muted,500,"end")
+        for row_idx,engine in enumerate(("paddle","windows","tess")):
+            row = groups[group][2][engine]
+            y = top + (60+row_idx*50 if mobile else 55+row_idx*38)
+            text(pad,y+6,ENGINES[engine],16 if mobile else 18,white,600)
+            for col,field in enumerate(SERIES):
+                value = accuracy(row[field],total)
+                x = origins[col]
+                text(x+span/2,y,f"{value:.2%}",17 if mobile else 18,colors[col],700,"middle")
+                length = span*value
+                svg.append(f'<rect x="{x}" y="{y+6}" width="{span}" height="8" rx="2" fill="#35465e"/>')
+                svg.append(f'<rect id="{group}-{engine}-{field}" x="{x}" y="{y+6}" width="{length:.6f}" '
+                           f'height="8" rx="{min(2,length/2):.4f}" fill="{colors[col]}"/>')
     if mobile:
-        rule(pad,546,w-pad,546)
-        text(pad,569,tr("Both versions use the Skill and Paddle retries.","两版均使用 Skill 和 Paddle 局部重读。"),15,muted)
-        text(pad,591,tr("Only letters and digits count. Case is ignored.","只统计英文字母和数字，忽略大小写。"),15,muted)
-        text(pad,613,tr(f"With the optional model, accuracy is {model_rate}.",
-                        f"PaddleOCR 再加可选英文模型后为 {model_rate}。"),15,white)
+        rule(700)
+        text(pad,724,tr("Full bar = 100% accuracy on letters and digits.","满格代表 100% 正确率，只计英文字母和数字。"),15,white)
+        text(pad,747,tr("Both versions use the Skill and Paddle retries.","两版均使用 Skill 和 Paddle 局部重读。"),15,muted)
+        text(pad,770,tr("Windows and Tesseract.js use a second engine.","Windows 和 Tesseract.js 重读时引入第二个引擎。"),15,muted)
     else:
-        rule(pad,430,w-pad,430)
-        text(pad,460,tr("Both versions use the Skill and Paddle retries. Scores count letters and digits, ignoring case.",
-                        "两版均使用 Skill 和 Paddle 局部重读。只统计英文字母和数字，忽略大小写。"),17,muted)
-        text(pad,485,tr(f"With the optional English model, PaddleOCR + Skill with retries reaches {model_rate} character accuracy.",
-                        f"PaddleOCR 再加可选英文模型后，字符正确率为 {model_rate}。"),16,white)
+        rule(576)
+        text(pad,603,tr("Full bar = 100% character accuracy. Only letters and digits count. Case is ignored.",
+                        "满格代表 100% 字符正确率。只计英文字母和数字，忽略大小写。"),17,white)
+        text(pad,628,tr("Both versions use the Skill and local Paddle retries. Windows and Tesseract.js use a second engine.",
+                        "两版均使用 Skill 和 Paddle 局部重读。Windows 和 Tesseract.js 在重读时引入第二个引擎。"),17,muted)
+        text(pad,651,tr("No prior enlargement or optional language model. Text height is estimated from visible ink.",
+                        "未预先放大，未启用可选英文模型。文字高度按可见笔画估算，尺寸为段落截图的宽高范围。"),16,muted)
     return "\n".join(svg+["</g>","</svg>",""])
+
 
 
 def chart_block(data, zh):
     lang="zh-CN" if zh else "en"
     base=f"benchmarks/ocr-{lang}"
-    alt=escape(chart_copy(data,zh)[-1],quote=True)
+    alt=escape(chart_copy(data,zh),quote=True)
     return "\n".join([CHART_START, "<picture>",
         f'  <source media="(max-width: 600px)" srcset="{base}-mobile.svg">',
         f'  <img src="{base}.svg" width="100%" alt="{alt}">',
@@ -228,21 +200,32 @@ def render(data, zh):
 
     count,n,runs=results["prose-small"]
     lines=[START,tr("## OCR comparison","## OCR 效果对比"),"",
-           tr(f"**{version}** · {count} half-scale English passages · {n:,} reference characters. Higher character accuracy is better.",
-              f"**{version}** · {count} 张半尺寸英文正文截图 · {n:,} 个参考字符。字符正确率越高越好。"),"",
-           tr("| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Gain¹ |",
-              "| 首次识别 | 原生 OCR | 仅加 Skill | 再加 Paddle 重读 | 再加英文模型 | 正确率变化¹ |"),
-           "| --- | ---: | ---: | ---: | ---: | ---: |"]
-    for e,label in ENGINES.items():
-        r=runs[e]
-        cells=[f"{accuracy(r[k],n):.2%}" for k in ("raw","current_only","current_retry","model_retry")]
-        lines.append("| "+" | ".join([label,*cells,gain(r["raw"],r["current_retry"],n,zh)])+" |")
-    lines.extend(["",tr("¹ Each step adds to the last. Gain compares Skill + Paddle retries with raw OCR in percentage points (pp), before the optional model. Windows and Tesseract.js use a second engine for those retries.",
-                        "¹ 从左到右逐步加功能。表中变化为「Skill + Paddle 重读」相对原生 OCR 的正确率变化，不含可选英文模型。Windows 和 Tesseract.js 的重读列都引入了第二个引擎。"),"",
-                  tr("- Best on the half-scale images — ","- **直接读半尺寸图**，本组最佳为 ")+winner("prose-small")+tr(".","。"),
-                  tr("- Best on the original 100% render — ","- **原尺寸截图**，本组最佳为 ")+winner("prose-normal")+tr(".","。"),
-                  tr("- Best after enlarging the same images 2× with 32 px of white padding — ",
-                     "- **同一批小图先放大 2 倍，四周加 32 像素白边**，本组最佳为 ")+winner("prose-resized")+tr(".","。"),"",
+           tr(f"**{version}** · The same {count} passages from the Python 3.13 docs at three render scales. Each group has {n:,} reference letters and digits. Higher is better.",
+              f"**{version}** · Python 3.13 官方文档的同一批 {count} 段英文正文，分别渲染三档尺寸。每组 {n:,} 个参考字符，只计字母和数字。正确率越高越好。"),"",
+           tr("| Render | Approx. ink height | Crop width × height (px) | Same line at each scale |",
+              "| 渲染比例 | 笔画高度约 | 截图宽 × 高（像素） | 同一行文字的实测大小 |"),
+           "| --- | ---: | --- | --- |"]
+    for group,scale,px,size,en,cn in SIZES:
+        lines.append(f"| {scale} · {tr(en,cn)} | {px} px | {size} | ![{scale}](benchmarks/sample-{scale[:-1]}.png) |")
+    lines.extend(["",tr("Source snippets from the [Python tutorial](https://docs.python.org/3.13/tutorial/classes.html), © Python Software Foundation. [License](https://docs.python.org/3.13/license.html). Display size depends on your screen.",
+                        "截图节选自 [Python 教程](https://docs.python.org/3.13/tutorial/classes.html)的英文原文，© Python Software Foundation。[许可说明](https://docs.python.org/3.13/license.html)。实际显示大小取决于屏幕。"),""])
+    for group,scale,px,size,en,cn in SIZES:
+        count,n,runs=results[group]
+        lines.extend([f"### {scale} · {tr(en,cn)}", "",
+            tr("| First pass | Raw OCR | + Skill only | + Paddle retries | + English model | Gain¹ |",
+               "| 首次识别 | 原生 OCR | 仅加 Skill | 再加 Paddle 重读 | 再加英文模型 | 正确率变化¹ |"),
+            "| --- | ---: | ---: | ---: | ---: | ---: |"])
+        for e,label in ENGINES.items():
+            r=runs[e]
+            cells=[f"{accuracy(r[k],n):.2%}" for k in ("raw","current_only","current_retry","model_retry")]
+            lines.append("| "+" | ".join([label,*cells,gain(r["raw"],r["current_retry"],n,zh)])+" |")
+        lines.extend(["",tr("Best on this group — ","本组最佳为 ")+winner(group)+tr(".","。"),""])
+    lines.extend([tr("¹ Each step adds to the last. Gain compares Skill + Paddle retries with raw OCR, in percentage points. The optional model is excluded. Windows and Tesseract.js use a second engine for retries.",
+                     "¹ 变化按未舍入的正确率计算，比较加 Paddle 重读后与原生 OCR 的差值，不含可选模型。Windows 和 Tesseract.js 在重读时引入了第二个引擎。"),"",
+                  tr("**Why the drop at 50%?** Windows returned only 211 letters and digits for 6,852 reference characters, including two empty readings. This tiny-text stress test does not represent normal desktop use.",
+                     "**为什么 50% 时 Windows 只有 3.02%？** 6,852 个参考字符中，原生引擎总共只输出了 211 个字母和数字，两张图完全没有输出。这是小字漏读压力测试，不能代表正常桌面表现。"),"",
+                  tr("Best after enlarging the 50% inputs 2× with 32 px of white padding — ",
+                     "把同一批 50% 小图放大两倍并加 32 像素白边后，最佳为 ")+winner("prose-resized")+tr(".","。"),"",
                   tr("The benchmark runs the Python pipeline shared by the Skill and library, with no manual fixes or prior feedback. [Method and update guide](benchmarks/README.md).",
                      "实测运行 Skill 与 Python 库共用的校对流程，不加人工改字或历史反馈。[测试方法与更新说明](benchmarks/README.md)。"),"",
                   "<details><summary>"+tr("Original size, enlarged images, code and previous version",
@@ -252,7 +235,7 @@ def render(data, zh):
                   tr(f"| Input | Engine | Raw | Skill only | {prev} + retries | {version} + retries | Better / worse |",
                      f"| 输入 | 引擎 | 原生 | 仅加 Skill | {prev} 加重读 | {version} 加重读 | 改善 / 退化 |"),
                   "| --- | --- | ---: | ---: | ---: | ---: | ---: |"])
-    labels=[tr("Prose 50%","正文 50%"),tr("Prose 100%","正文 100%"),tr("Prose 50% enlarged","正文 50% 再放大"),
+    labels=[tr("Prose 100%","正文 100%"),tr("Prose 75%","正文 75%"),tr("Prose 50%","正文 50%"),tr("Prose 50% enlarged","正文 50% 再放大"),
             tr("Code 50%","代码 50%"),tr("Code 100%","代码 100%")]
     for k,label in zip(GROUPS,labels):
         size,_,variants=results[k]
