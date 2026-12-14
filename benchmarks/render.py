@@ -179,6 +179,164 @@ def chart_block(data, zh):
         "</picture>", CHART_END])
 
 
+# The model study and the release regression set have different denominators.
+STUDY_SIZES = (("100","14–16"), ("75","12"), ("50","6–8"))
+STUDY_ENGINES = (
+    ("paddle", "PP-OCRv5", "hybrid"),
+    ("windows", "Windows OCR", "hybrid"),
+    ("tess", "Tesseract.js", "hybrid"),
+    ("vl", "PaddleOCR-VL-1.8", "text"),
+    ("glm", "GLM-OCR", "text"),
+    ("qwen", "Qwen3-VL-2B", "text"),
+)
+
+
+def validate_study(data):
+    keys = {k+"_"+m for k, _, last in STUDY_ENGINES for m in ("raw","zoom",last)}
+    keys.update(("paddle_hybrid_joint", "glm_auto_joint"))
+    for group, size, n, strict in (("local50",50,14027,14783), ("shared4",4,1173,1237)):
+        if group == "shared4":
+            keys.add("gemini")
+        scales = data["groups"][group]
+        require(set(scales) == {s for s,_ in STUDY_SIZES}, "Missing model study scale")
+        for block in scales.values():
+            require((block["images"],block["letters_digits"],block["nonspace"]) ==
+                    (size,n,strict), "Mixed model study cohorts")
+            require(set(block["runs"]) == keys, "Unexpected model study configuration")
+            for row in block["runs"].values():
+                require(all(type(row[k]) is int and row[k] >= 0 for k in
+                            ("edits","edits_strict","exact","exact_strict","capped")),
+                        "Invalid model study counts")
+                require(row["capped"] <= size and row["exact_strict"] <= row["exact"] <= size,
+                        "Invalid image count")
+                for suffix in ("","_strict"):
+                    require((row["edits"+suffix] == 0) == (row["exact"+suffix] == size),
+                            "Exact count conflicts with edit distance")
+
+
+def study_value(block, mode):
+    return accuracy(block["runs"][mode]["edits"],block["letters_digits"])
+
+
+def study_alt(data, zh):
+    local, shared = (data["groups"][k] for k in ("local50","shared4"))
+    desc = ("50 段英文。各行依次为原生、固定放大两倍加白边、自动处理与复核的英数字符正确率。"
+            if zh else "50 English passages. Alphanumeric accuracy for raw, fixed 2× plus padding and automatic review.")
+    for s,_ in STUDY_SIZES:
+        desc += f" {s}% · "
+        for k,name,last in STUDY_ENGINES:
+            scores = [study_value(local[s],k+"_"+m) for m in ("raw","zoom",last)]
+            desc += name+" "+" / ".join(f"{v:.3%}" for v in scores)+". "
+    desc += ("Gemini Neon 仅测其中 4 段，三档分别为 " if zh else "Gemini Neon on 4 passages only, by scale: ")
+    return desc+" / ".join(f"{study_value(shared[s],'gemini'):.3%}" for s,_ in STUDY_SIZES)
+
+
+def model_svg(data, zh, mobile):
+    """Keep every accuracy track linear, including very short or saturated bars."""
+    def tr(en, cn):
+        return cn if zh else en
+    w = 496 if mobile else 1000
+    pad = 16 if mobile else 30
+    step = 237 if mobile else 209
+    top = 117 if mobile else 109
+    dy = 32 if mobile else 28
+    bottom = top+step*3
+    h = bottom+(248 if mobile else 190)
+    x0 = 168 if mobile else 248
+    gap = 12 if mobile else 28
+    bar = (w-pad-x0-2*gap)/3
+    colors = ("#b9cde4","#b9b2ff","#5ce5c5")
+    muted = "#c4d3e5"
+    gold = "#ffd391"
+    title = tr("English OCR accuracy","英文 OCR 正确率")
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="title desc">',
+           f'<title id="title">{title}</title><desc id="desc">{escape(study_alt(data,zh))}</desc>',
+           '<defs><linearGradient id="bg" x2="0.9" y2="1"><stop stop-color="#142c45"/><stop offset="1" stop-color="#0d182b"/></linearGradient></defs>',
+           f'<rect width="{w}" height="{h}" rx="18" fill="url(#bg)"/>',
+           '<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">']
+
+    def txt(x,y,s,size=16,color="#f8fbff",weight=400,align="start"):
+        svg.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{align}">{escape(s)}</text>')
+
+    def rule(y):
+        svg.append(f'<path d="M{pad} {y}H{w-pad}" stroke="#385069"/>')
+
+    txt(pad,37,title,23 if mobile else 28,weight=700)
+    txt(w-pad,35,tr("EXPERIMENT","独立实验"),14 if mobile else 16,gold,700,"end")
+    txt(pad,63,tr("50 passages · 14,027 letters and digits per scale","同一批 50 段英文 · 每档 14,027 个英数字符"),16 if mobile else 18,muted)
+    if not mobile:
+        txt(w-pad,63,data["date"],16,muted,400,"end")
+    heads = (tr("Raw OCR","原生"),tr("Fixed 2×","固定 2×"),tr("Auto¹","自动复核¹"))
+    txt(pad,top-12,tr("Local engine","本地引擎"),16,muted,700)
+    for col, head in enumerate(heads):
+        txt(x0+col*(bar+gap)+bar/2,top-12,head,16 if mobile else 18,colors[col],700,"middle")
+    for idx,(s,px) in enumerate(STUDY_SIZES):
+        y = top + idx*step
+        rule(y)
+        label = (tr("Original","原尺寸"),tr("Medium","中等尺寸"),tr("Tiny text","小字压力测试"))[idx]
+        txt(pad,y+24,f"{s}%   {label}",18 if mobile else 19,gold if idx==2 else "#ffffff",700)
+        txt(w-pad,y+24,tr(f"Text ~{px} px",f"字高约 {px} px"),16,muted,400,"end")
+        block=data["groups"]["local50"][s]
+        for row,(k,name,last) in enumerate(STUDY_ENGINES):
+            line=y+48+row*dy
+            txt(pad,line+4,name,15 if mobile else 17,weight=600)
+            for col,mode in enumerate(("raw","zoom",last)):
+                key=k+"_"+mode
+                v=study_value(block,key)
+                x=x0+col*(bar+gap)
+                star="*" if block["runs"][key]["edits"]>block["letters_digits"] else ""
+                txt(x+bar/2,line,f"{v:.3%}"+star,16 if mobile else 17,colors[col],700,"middle")
+                svg.append(f'<rect x="{x}" y="{line+4}" width="{bar}" height="6" rx="2" fill="#364a62"/>')
+                svg.append(f'<rect id="s{s}-{key}" x="{x}" y="{line+4}" width="{v*bar:.6f}" height="6" rx="2" fill="{colors[col]}"/>')
+    # The cloud subset has its own visual boundary and explicit denominator.
+    svg.append(f'<rect x="{pad-6}" y="{bottom}" width="{w-2*pad+12}" height="{88 if mobile else 76}" rx="10" fill="#203751"/>')
+    txt(pad+6,bottom+25,tr("Gemini Neon · web","Gemini Neon · 网页版"),17,weight=700)
+    txt(w-pad-6,bottom+25,tr("4 passages only","仅测其中 4 段"),16,gold,700,"end")
+    for i,(s,_) in enumerate(STUDY_SIZES):
+        v=study_value(data["groups"]["shared4"][s],"gemini")
+        x=pad+(w-2*pad)*(i+.5)/3
+        if mobile:
+            txt(x,bottom+49,s+"%",14,muted,500,"middle")
+            txt(x,bottom+72,f"{v:.3%}",17,colors[2],700,"middle")
+        else:
+            txt(x,bottom+56,f"{s}%   ·   {v:.3%}",18,colors[2],700,"middle")
+    if mobile:
+        lines=tr(["Full bar = 100% · letters and digits, case ignored.",
+                  "Fixed 2× adds a 32 px white border on all sides.",
+                  "¹ Preview auto mode includes Paddle line retries",
+                  "for the first three rows. The others use text review.",
+                  "* Repeated text pushed error above 100%.",
+                  "Gemini used a smaller sample. See study notes."],
+                 ["满格为 100%。只计英数字符，忽略大小写。",
+                  "固定 2× 放大后，四周各加 32 像素白边。",
+                  "¹ 预览版自动复核允许前三行使用 Paddle 局部重读。",
+                  "后三行使用自动选图和文字校对，不重读。",
+                  "* 重复输出使错误率超过 100%，正确率显示为 0%。",
+                  "Gemini 仅测 4 段，不能与其余 50 段直接排名。"])
+    else:
+        lines=tr(["Full bar = 100% accuracy on letters and digits, ignoring case. Fixed 2× includes a 32 px white border.",
+                  "¹ Auto uses preview image selection. The first three rows allow Paddle line retries. The last three use text review.",
+                  "* Repeated output pushed error above 100%. The chart floors accuracy at zero.",
+                  "Gemini used a smaller sample. This experiment includes models outside the published package."],
+                 ["满格为 100% 正确率。只计英数字符，忽略大小写。固定 2× 放大后四周各加 32 像素白边。",
+                  "¹ 预览版自动选图后，前三行允许使用 Paddle 局部重读，后三行只做文字校对。",
+                  "* 重复输出使错误率超过 100%，正确率按 0% 显示。",
+                  "Gemini 仅测 4 段，不能与其余 50 段直接排名。部分实验模型尚未接入公开版。"])
+    for i,line in enumerate(lines):
+        txt(pad,bottom+(114 if mobile else 103)+i*23,line,15 if mobile else 16,muted)
+    return "\n".join(svg+["</g>","</svg>",""])
+
+
+def model_block(data, zh):
+    base = "benchmarks/models-"+("zh-CN" if zh else "en")
+    link = ("[实验方法、七种方案的同图对照和限制](benchmarks/model-study.md) · 部分模型仅供实验，未集成到公开版。"
+            if zh else "[Methods, matched results and limitations](benchmarks/model-study.md) · Some models are experimental and not bundled with the release.")
+    return "\n".join([CHART_START, "<picture>",
+        f'  <source media="(max-width: 600px)" srcset="{base}-mobile.svg">',
+        f'  <img src="{base}.svg" width="100%" alt="{escape(study_alt(data,zh),quote=True)}">',
+        "</picture>", "", link, CHART_END])
+
+
 def render(data, zh):
     results=summarize(data)
     version,prev=data["version"],data["previous"]
@@ -199,7 +357,10 @@ def render(data, zh):
                                                           f"（正确率 **{accuracy(best,n):.2%}**，{n:,} 个字符中有 {best:,} 处编辑差异{suffix}）")
 
     count,n,runs=results["prose-small"]
+    release_chart = chart_block(data,zh).splitlines()[1:-1]
     lines=[START,tr("## OCR comparison","## OCR 效果对比"),"",
+           tr("### Release regression test · 20 passages","### 公开版回归测试 · 20 段正文"),"",
+           *release_chart,"",
            tr(f"**{version}** · The same {count} passages from the Python 3.13 docs at three render scales. Each group has {n:,} reference letters and digits. Higher is better.",
               f"**{version}** · Python 3.13 官方文档的同一批 {count} 段英文正文，分别渲染三档尺寸。每组 {n:,} 个参考字符，只计字母和数字。正确率越高越好。"),"",
            tr("| Render | Approx. ink height | Crop width × height (px) | Same line at each scale |",
@@ -271,22 +432,40 @@ def details(data):
     return "\n".join(lines)+"\n"
 
 
+def shared_table(study):
+    rows=["| Raw / 原图 | 100% | 75% | 50% |", "| --- | ---: | ---: | ---: |"]
+    engines=[(key+"_raw",label) for key,label,_ in STUDY_ENGINES]
+    for key,label in engines+[("gemini","Gemini Neon")]:
+        values=[study["groups"]["shared4"][s]["runs"][key] for s,_ in STUDY_SIZES]
+        cells=[f"{v['edits']} / {v['edits_strict']}" for v in values]
+        rows.append("| "+" | ".join([label,*cells])+" |")
+    return "\n".join(rows)
+
+
 def update(check=False):
     data=json.loads((ROOT/"benchmarks/english.json").read_text("utf8"))
+    study=json.loads((ROOT/"benchmarks/model-study.json").read_text("utf8"))
+    validate_study(study)
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
     require(match and match.group(1)==data["version"], "Refresh the measurements for this version")
-    changes={ROOT/"benchmarks/results.md":details(data)}
+    notes=ROOT/"benchmarks/model-study.md"
+    head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
+    _,end=tail.split("<!-- shared:end -->")
+    changes={ROOT/"benchmarks/results.md":details(data),
+             notes:head+"<!-- shared:start -->\n\n"+shared_table(study)+"\n\n<!-- shared:end -->"+end}
     for file,zh in [("README.md",False),("README.zh-CN.md",True)]:
         path=ROOT/file
         text=path.read_text("utf8")
         require(text.startswith(CHART_START) and text.count(CHART_START)==text.count(CHART_END)==1,
                 "The chart must be the first README block")
-        text=chart_block(data,zh)+text[text.index(CHART_END)+len(CHART_END):]
+        text=model_block(study,zh)+text[text.index(CHART_END)+len(CHART_END):]
         for mobile in (False, True):
             tag = "zh-CN" if zh else "en"
             filename = f"ocr-{tag}" + ("-mobile" if mobile else "") + ".svg"
             changes[ROOT/"benchmarks"/filename] = chart_svg(data,zh,mobile)
+            study_name = filename.replace("ocr-", "models-")
+            changes[ROOT/"benchmarks"/study_name] = model_svg(study, zh, mobile)
         require(text.count(START)==text.count(END)==1 and text.index(START)<text.index(END),
                 "Benchmark markers missing or duplicated")
         changes[path]=text[:text.index(START)]+render(data,zh)+text[text.index(END)+len(END):]

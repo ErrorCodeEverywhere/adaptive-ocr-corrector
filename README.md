@@ -1,8 +1,10 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/ocr-en-mobile.svg">
-  <img src="benchmarks/ocr-en.svg" width="100%" alt="Same 20 English passages, 6,852 characters. Raw, prior and current accuracy. Both versions use Paddle line retries. Original 100% (16 px) · Windows OCR 99.72% / 99.72% / 99.72% · Tesseract.js 99.75% / 99.75% / 99.75% · PaddleOCR 99.88% / 99.88% / 99.88% Medium 75% (12 px) · Windows OCR 98.51% / 99.30% / 99.33% · Tesseract.js 99.49% / 99.49% / 99.49% · PaddleOCR 86.62% / 99.87% / 99.87% Tiny text stress test 50% (8 px) · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%">
+  <source media="(max-width: 600px)" srcset="benchmarks/models-en-mobile.svg">
+  <img src="benchmarks/models-en.svg" width="100%" alt="50 English passages. Alphanumeric accuracy for raw, fixed 2× plus padding and automatic review. 100% · PP-OCRv5 83.639% / 99.879% / 99.865%. Windows OCR 98.339% / 98.581% / 98.966%. Tesseract.js 99.722% / 99.843% / 99.722%. PaddleOCR-VL-1.8 99.023% / 97.826% / 98.831%. GLM-OCR 99.993% / 99.979% / 100.000%. Qwen3-VL-2B 68.062% / 99.914% / 80.210%.  75% · PP-OCRv5 79.789% / 99.808% / 99.750%. Windows OCR 96.122% / 98.253% / 97.041%. Tesseract.js 96.863% / 99.850% / 96.863%. PaddleOCR-VL-1.8 99.587% / 98.660% / 99.130%. GLM-OCR 98.988% / 99.979% / 99.772%. Qwen3-VL-2B 54.060% / 99.872% / 71.541%.  50% · PP-OCRv5 70.008% / 99.572% / 99.587%. Windows OCR 1.454% / 59.564% / 94.054%. Tesseract.js 40.714% / 94.760% / 95.052%. PaddleOCR-VL-1.8 98.995% / 98.161% / 98.161%. GLM-OCR 0.000% / 99.936% / 99.936%. Qwen3-VL-2B 0.000% / 99.722% / 99.722%. Gemini Neon on 4 passages only, by scale: 100.000% / 100.000% / 100.000%">
 </picture>
+
+[Methods, matched results and limitations](benchmarks/model-study.md) · Some models are experimental and not bundled with the release.
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -61,6 +63,13 @@ An OCR engine read `cell size` as `cen size`. Should every `cen` become `cell`? 
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### Release regression test · 20 passages
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/ocr-en-mobile.svg">
+  <img src="benchmarks/ocr-en.svg" width="100%" alt="Same 20 English passages, 6,852 characters. Raw, prior and current accuracy. Both versions use Paddle line retries. Original 100% (16 px) · Windows OCR 99.72% / 99.72% / 99.72% · Tesseract.js 99.75% / 99.75% / 99.75% · PaddleOCR 99.88% / 99.88% / 99.88% Medium 75% (12 px) · Windows OCR 98.51% / 99.30% / 99.33% · Tesseract.js 99.49% / 99.49% / 99.49% · PaddleOCR 86.62% / 99.87% / 99.87% Tiny text stress test 50% (8 px) · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%">
+</picture>
 
 **0.18.0a1** · The same 20 passages from the Python 3.13 docs at three render scales. Each group has 6,852 reference letters and digits. Higher is better.
 

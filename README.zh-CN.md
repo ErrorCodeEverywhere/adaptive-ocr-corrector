@@ -1,8 +1,10 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/ocr-zh-CN-mobile.svg">
-  <img src="benchmarks/ocr-zh-CN.svg" width="100%" alt="同一组 20 段英文，6,852 个参考字符。原生、上版、本版正确率。两版均启用 Paddle 局部重读。 原尺寸 100% (16 px) · Windows OCR 99.72% / 99.72% / 99.72% · Tesseract.js 99.75% / 99.75% / 99.75% · PaddleOCR 99.88% / 99.88% / 99.88% 中等尺寸 75% (12 px) · Windows OCR 98.51% / 99.30% / 99.33% · Tesseract.js 99.49% / 99.49% / 99.49% · PaddleOCR 86.62% / 99.87% / 99.87% 小字压力测试 50% (8 px) · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%">
+  <source media="(max-width: 600px)" srcset="benchmarks/models-zh-CN-mobile.svg">
+  <img src="benchmarks/models-zh-CN.svg" width="100%" alt="50 段英文。各行依次为原生、固定放大两倍加白边、自动处理与复核的英数字符正确率。 100% · PP-OCRv5 83.639% / 99.879% / 99.865%. Windows OCR 98.339% / 98.581% / 98.966%. Tesseract.js 99.722% / 99.843% / 99.722%. PaddleOCR-VL-1.8 99.023% / 97.826% / 98.831%. GLM-OCR 99.993% / 99.979% / 100.000%. Qwen3-VL-2B 68.062% / 99.914% / 80.210%.  75% · PP-OCRv5 79.789% / 99.808% / 99.750%. Windows OCR 96.122% / 98.253% / 97.041%. Tesseract.js 96.863% / 99.850% / 96.863%. PaddleOCR-VL-1.8 99.587% / 98.660% / 99.130%. GLM-OCR 98.988% / 99.979% / 99.772%. Qwen3-VL-2B 54.060% / 99.872% / 71.541%.  50% · PP-OCRv5 70.008% / 99.572% / 99.587%. Windows OCR 1.454% / 59.564% / 94.054%. Tesseract.js 40.714% / 94.760% / 95.052%. PaddleOCR-VL-1.8 98.995% / 98.161% / 98.161%. GLM-OCR 0.000% / 99.936% / 99.936%. Qwen3-VL-2B 0.000% / 99.722% / 99.722%. Gemini Neon 仅测其中 4 段，三档分别为 100.000% / 100.000% / 100.000%">
 </picture>
+
+[实验方法、七种方案的同图对照和限制](benchmarks/model-study.md) · 部分模型仅供实验，未集成到公开版。
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -61,6 +63,13 @@ OCR 把 `cell size` 读成了 `cen size`。要把所有 `cen` 都换成 `cell` �
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 公开版回归测试 · 20 段正文
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/ocr-zh-CN-mobile.svg">
+  <img src="benchmarks/ocr-zh-CN.svg" width="100%" alt="同一组 20 段英文，6,852 个参考字符。原生、上版、本版正确率。两版均启用 Paddle 局部重读。 原尺寸 100% (16 px) · Windows OCR 99.72% / 99.72% / 99.72% · Tesseract.js 99.75% / 99.75% / 99.75% · PaddleOCR 99.88% / 99.88% / 99.88% 中等尺寸 75% (12 px) · Windows OCR 98.51% / 99.30% / 99.33% · Tesseract.js 99.49% / 99.49% / 99.49% · PaddleOCR 86.62% / 99.87% / 99.87% 小字压力测试 50% (8 px) · Windows OCR 3.02% / 68.29% / 94.40% · Tesseract.js 49.61% / 51.63% / 51.63% · PaddleOCR 72.31% / 98.07% / 99.47%">
+</picture>
 
 **0.18.0a1** · Python 3.13 官方文档的同一批 20 段英文正文，分别渲染三档尺寸。每组 6,852 个参考字符，只计字母和数字。正确率越高越好。
 

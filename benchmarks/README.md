@@ -2,7 +2,15 @@
 
 [English README](../README.md#ocr-comparison) · [中文主页](../README.zh-CN.md#ocr-效果对比) · [All configurations / 完整数据](results.md) · [Per-image counts / 逐图计数](english.json)
 
-## Reading the chart · 如何读图
+## README headline · 首页实验图
+
+[Six local engines and a separate Gemini subset · 六种本地引擎与 Gemini 小样本](model-study.md)
+
+The headline chart uses aggregate counts from `model-study.json`. Keep the 50-passage and 4-passage groups separate. The release test below uses `english.json` and stays linked to the package version. Run `python benchmarks/render.py` to regenerate both sets of charts.
+
+首页实验图使用 `model-study.json` 汇总数据，50 段与 4 段需分开计分。下面的公开版回归图使用 `english.json`，与软件版本对应。上述生成命令会更新两组图表。
+
+## Release comparison · 公开版对比图
 
 The figure uses the same 20 English passages at three Chrome device scale factors. At 1.00, 0.75 and 0.50 the median height of visible ink per line was about 16, 12 and 8 pixels. We measured consecutive rows with at least two dark pixels (grayscale below 177) and took the median per image and then across images. These are crop dimensions and text heights, not monitor resolutions or PDF DPI. The 50% group is a small-text stress test. A full bar means 100% character accuracy. Both versions include the Skill and local Paddle line retries. Neither uses the optional language model or prior enlargement. The small excerpts are rendered from the same [Python documentation](https://docs.python.org/3.13/tutorial/classes.html), © Python Software Foundation, under the [PSF license](https://docs.python.org/3.13/license.html).
 
@@ -33,7 +41,7 @@ Each winning preset minimizes total edits on the entire group. We never pick the
 
 1. Freeze the source images and independent references. Run all three engines on the same inputs. Keep original, resized, code and prose groups separate. Score the previous and current versions with the same retry model. Record empty images, improvements and regressions. Keep private text, screenshots, weights and databases outside the repository.
 2. Update `english.json` with measured results. Its `fields` array defines the order in each `edits` and `strict` array. Each image stores a SHA-256 digest, reference length and one record per engine. `reads` counts current local retries, and `empty` indicates empty first-pass output. Change the corpus ID if the inputs change. Preserve the previous measurements in version control. Do not relabel old numbers as current results.
-3. Run `python benchmarks/render.py` from the repository root, then `python benchmarks/render.py --check`. The existing test workflow checks both README sections, the four SVG files, detailed tables, release version and paired group coverage. It does not download models or rerun OCR. The included counts reproduce the tables, not the initial recognition runs.
+3. Run `python benchmarks/render.py` from the repository root, then `python benchmarks/render.py --check`. The existing test workflow checks both README sections, the eight SVG files, detailed tables, release version and paired group coverage. It does not download models or rerun OCR. The included counts reproduce the tables, not the initial recognition runs.
 4. Review the interpretation and exceptions in both languages. Update any version-specific claims and list any settings that could not be tested.
 
 ## 中文说明
@@ -49,4 +57,4 @@ Each winning preset minimizes total edits on the entire group. We never pick the
 
 **0.18.0a1 的限制。** Windows 在两张低清正文和四张低清代码图上没有输出。低清正文仅加 Skill 仍有 6,645 次编辑，调用 Paddle 重读 85 行后才降到 384 次。Tesseract.js 只触发 4 次重读。原尺寸 Paddle 代码的主指标持平，但保留标点和大小写后从 21 次增至 22 次。样本均为技术文档，不代表其他应用的日常表现。
 
-**每次更新**都要用固定输入重新测量，记录上一版和当前版，更新 `english.json` 后执行 `python benchmarks/render.py`，再用 `python benchmarks/render.py --check` 检查。脚本同步生成置顶图、手机用图、双语表格和明细，不会运行 OCR。图表必须保留在两份 README 的最上方。公开数据只含逐图统计和摘要，不包含原文、截图、模型或个人数据库。测评范围变动时要注明，历史结果保留原版本号。
+**每次更新**都要用固定输入重新测量，记录上一版和当前版，更新公开版数据 `english.json` 后执行 `python benchmarks/render.py`，再用 `python benchmarks/render.py --check` 检查。脚本同步生成置顶图、手机用图、双语表格和明细，不会运行 OCR。两份 README 顶部保留独立实验图，公开版对比图放在效果对比章节。公开数据只含逐图统计和摘要，不包含原文、截图、模型或个人数据库。测评范围变动时要注明，历史结果保留原版本号。

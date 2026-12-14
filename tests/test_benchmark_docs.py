@@ -63,9 +63,31 @@ class ComparisonTests(unittest.TestCase):
             tag = 'zh-CN' if zh else 'en'
             self.assertTrue(text.startswith(MODULE['CHART_START']))
             first = text.split(MODULE['CHART_END'],1)[0]
-            self.assertIn('srcset="benchmarks/ocr-'+tag+'-mobile.svg"',first)
-            self.assertIn('src="benchmarks/ocr-'+tag+'.svg"',first)
+            self.assertIn('srcset="benchmarks/models-'+tag+'-mobile.svg"',first)
+            self.assertIn('src="benchmarks/models-'+tag+'.svg"',first)
             self.assertIn('alt="',first)
+            self.assertIn('benchmarks/model-study.md', first)
+            self.assertIn('src="benchmarks/ocr-'+tag+'.svg"', text.split(MODULE["START"])[1])
+
+    def test_model_study_scales_and_denominators(self):
+        from xml.etree import ElementTree as ET
+        study = json.loads((ROOT/'benchmarks/model-study.json').read_text('utf8'))
+        MODULE['validate_study'](study)
+        for mobile in (False,True):
+            svg = ET.fromstring(MODULE["model_svg"](study,True,mobile))
+            bars = {e.get("id"):float(e.get("width")) for e in svg.iter()
+                    if e.tag.endswith("}rect") and e.get("id")}
+            self.assertEqual(len(bars),54)
+            for size,block in study['groups']['local50'].items():
+                for key,_,last in MODULE["STUDY_ENGINES"]:
+                    for stage in ("raw","zoom",last):
+                        mode = key+"_"+stage
+                        expected = max(0,1-block["runs"][mode]["edits"]/block["letters_digits"])
+                        self.assertAlmostEqual(bars[f"s{size}-{mode}"]/(96 if mobile else 222),expected,places=6)
+        self.assertIn("4 passages only",MODULE["model_svg"](study,False,True))
+        study["groups"]["shared4"]["50"]["images"]=50
+        with self.assertRaises(ValueError):
+            MODULE['validate_study'](study)
 
     def test_bounded_accuracy_and_percentage_points(self):
         accuracy = MODULE['accuracy']
