@@ -548,6 +548,8 @@ def update(check=False):
     holdout = runpy.run_path(str(ROOT/"benchmarks/independent.py"))
     trial = json.loads((ROOT/"benchmarks/independent.json").read_text("utf8"))
     scores24 = holdout["aggregate"](trial)
+    study29 = runpy.run_path(str(ROOT/"benchmarks/field29.py"))
+    field = study29["validate"](json.loads((ROOT/"benchmarks/field29.json").read_bytes()))
     study28 = runpy.run_path(str(ROOT/"benchmarks/queue28.py"))
     budget = study28["validate"](json.loads((ROOT/"benchmarks/queue28.json").read_bytes()))
     study27 = runpy.run_path(str(ROOT/"benchmarks/precision27.py"))
@@ -558,7 +560,7 @@ def update(check=False):
     replay = study25["validate"](json.loads((ROOT/"benchmarks/learning.json").read_text("utf8")))
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
-    require(match and match.group(1)==budget["version"], "Refresh the measurements for this version")
+    require(match and match.group(1)==field["version"], "Refresh the measurements for this version")
     notes=ROOT/"benchmarks/model-study.md"
     head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
     _,end=tail.split("<!-- shared:end -->")
@@ -576,7 +578,7 @@ def update(check=False):
         header = header.replace(CHART_END, "\n"+note+"\n"+CHART_END)
         past_header = header.splitlines()[1:-1]
         earlier=holdout["header"](trial,scores24,zh).splitlines()[1:-1]
-        text=study28["header"](budget,zh)+text[text.index(CHART_END)+len(CHART_END):]
+        text=study29["header"](field,zh)+text[text.index(CHART_END)+len(CHART_END):]
         for mobile in (False, True):
             tag = "zh-CN" if zh else "en"
             filename = f"ocr-{tag}" + ("-mobile" if mobile else "") + ".svg"
@@ -586,6 +588,7 @@ def update(check=False):
             changes[ROOT/"benchmarks"/filename.replace("ocr-", "transfer26-")]=study26["chart"](panels,zh,mobile)
             changes[ROOT/"benchmarks"/filename.replace("ocr-", "precision27-")]=study27["chart"](risk,zh,mobile)
             changes[ROOT/"benchmarks"/filename.replace("ocr-", "queue28-")]=study28["chart"](budget,zh,mobile)
+            changes[ROOT/"benchmarks"/filename.replace("ocr-", "field29-")]=study29["chart"](field,zh,mobile)
             learning_name=filename.replace("ocr-", "learning-")
             changes[ROOT/"benchmarks"/learning_name]=study25["chart"](replay,zh,mobile)
             trial_name = filename.replace("ocr-", "independent-")
@@ -606,7 +609,7 @@ def update(check=False):
         modes = routing["block"](routing_scores,zh).splitlines()[1:-1]
         subtitle = "0.22 · 复核模式与格式清理" if zh else "0.22 · Routing and formatting"
         history = "0.23 · 旧回归集" if zh else "0.23 · Earlier regression set"
-        intro = "\n".join([heading,"",study28["summary"](budget,zh),"",*study27["header"](risk,zh).splitlines()[1:-1],"",study27["summary"](risk,zh),"",*study26["header"](panels,zh).splitlines()[1:-1],"",study26["summary"](panels,zh),"",*study25["header"](replay,zh).splitlines()[1:-1],"",study25["summary"](replay,zh),"",*earlier,"",holdout["table"](scores24,zh).split("\n",1)[1],"","### "+history,"",*past_header,"",checklist, "", "### "+subtitle, "", *modes, "", "### "+title, "", *previous, body])
+        intro = "\n".join([heading,"",study29["summary"](field,zh),"",*study28["header"](budget,zh).splitlines()[1:-1],"",study28["summary"](budget,zh),"",*study27["header"](risk,zh).splitlines()[1:-1],"",study27["summary"](risk,zh),"",*study26["header"](panels,zh).splitlines()[1:-1],"",study26["summary"](panels,zh),"",*study25["header"](replay,zh).splitlines()[1:-1],"",study25["summary"](replay,zh),"",*earlier,"",holdout["table"](scores24,zh).split("\n",1)[1],"","### "+history,"",*past_header,"",checklist, "", "### "+subtitle, "", *modes, "", "### "+title, "", *previous, body])
         label = "早期实验 · 50 段与 Gemini 小样本" if zh else "Pilot · 50 passages and a separate Gemini subset"
         archive = model_block(study,zh).splitlines()[1:-3]
         section = "\n".join([START,intro,*prior,"<details>",f"<summary>{label}</summary>","",

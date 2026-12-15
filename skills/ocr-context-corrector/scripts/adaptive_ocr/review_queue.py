@@ -110,3 +110,30 @@ def rank_conflicts(model, records, *, limit=10):
         items.append(ReviewItem(uid, model.project, model.engine, name, c["start"], c["end"],
                                 raw, target, cues, occurrences[word], docs, strength, tuple(reasons)))
     return tuple(sorted(items, key=lambda r: (-r.priority, r.record_id, r.start, r.end))[:limit])
+
+
+def plan_reviews(model, records, *, limit=10):
+    """Fill a single review budget with conflicts, then other spelling questions.
+
+    The second pass supplies cold-start candidates. Its scores are not
+    comparable with conflict priorities. Keep the two lists in their own order.
+    """
+    from dataclasses import replace
+
+    if type(limit) is not int or limit < 0:
+        raise ValueError("limit must be a nonnegative integer")
+    batch = tuple(records)
+    strict = model.rank_conflicts(batch, limit=limit)
+    items = [replace(item, reasons=("precision",) + item.reasons) for item in strict]
+    if len(items) == limit:
+        return tuple(items)
+    # The fallback groups spellings, so at most one group per strict
+    # spelling can be redundant. Avoid double-counting an ambiguous group.
+    blocked = {item.raw.casefold() for item in strict}
+    for item in model.select_reviews(batch, limit=limit):
+        if item.raw.casefold() in blocked:
+            continue
+        items.append(replace(item, reasons=("discovery",) + item.reasons))
+        if len(items) == limit:
+            break
+    return tuple(items)

@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/queue28-en-mobile.svg">
-  <img src="benchmarks/queue28-en.svg" width="100%" alt="Useful proposals per review budget · 2.83 / 3.57 / 8.53">
+  <source media="(max-width: 600px)" srcset="benchmarks/field29-en-mobile.svg">
+  <img src="benchmarks/field29-en.svg" width="100%" alt="Native, padded 2×, 0.28 cold, 0.29 after review · GLM-OCR 94.099% / 99.890% / 99.890% / 99.890% · Tesseract.js 74.488% / 96.688% / 96.698% / 96.698%">
 </picture>
 
-With one size per panel, the first 20 checks found 8.53 useful suggestions on average, up from 2.13 in input order. Ranking leaves OCR text unchanged. Pooled batches repeat the same content at three sizes.
+Feedback did not improve automatic accuracy on new pages. Tesseract.js flagged six occurrences of one recurring error for a person to verify.
 
-[Method and limits](benchmarks/queue28.md) · [OCR accuracy](#ocr-comparison)
+[Study design](benchmarks/field29.md) · [Earlier comparisons](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@ With one size per panel, the first 20 checks found 8.53 useful suggestions on av
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.28.0a1** · Try the [ranked review queue](skills/ocr-context-corrector/references/queue.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.29.0a1** · Try the [combined review list](skills/ocr-context-corrector/references/plan.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.28.0a1 · Development preview**
+> **0.29.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -81,6 +81,32 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.29 · Feedback across pages
+
+| Engine | Size | Native | Padded 2× | 0.28 cold | 0.29 after review |
+|---|---|---:|---:|---:|---:|
+| GLM-OCR | 100% | 98.957% | 99.865% | 99.865% | 99.865% |
+| GLM-OCR | 75% | 98.079% | 99.865% | 99.865% | 99.865% |
+| GLM-OCR | 50% | 85.262% | 99.940% | 99.940% | 99.940% |
+| GLM-OCR | All | 94.099% | 99.890% | 99.890% | 99.890% |
+| Tesseract.js | 100% | 98.154% | 98.327% | 98.327% | 98.327% |
+| Tesseract.js | 75% | 90.192% | 98.387% | 98.394% | 98.394% |
+| Tesseract.js | 50% | 35.119% | 93.351% | 93.374% | 93.374% |
+| Tesseract.js | All | 74.488% | 96.688% | 96.698% | 96.698% |
+
+Both final columns use padded 2× inputs, project review and general cleanup. The simulated review budget was 20 per engine. GLM-OCR supplied 16 candidates. Versions tied at matched budgets. Each size contains 13,326 alphanumeric characters.
+
+[Method / 实验方法](benchmarks/field29.md) · [Python / Skill](skills/ocr-context-corrector/references/plan.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/queue28-en-mobile.svg">
+  <img src="benchmarks/queue28-en.svg" width="100%" alt="Useful proposals per review budget · 2.83 / 3.57 / 8.53">
+</picture>
+
+With one size per panel, the first 20 checks found 8.53 useful suggestions on average, up from 2.13 in input order. Ranking leaves OCR text unchanged. Pooled batches repeat the same content at three sizes.
+
+[Method and limits](benchmarks/queue28.md) · [OCR accuracy](#ocr-comparison)
 
 ### 0.28 · Review order
 

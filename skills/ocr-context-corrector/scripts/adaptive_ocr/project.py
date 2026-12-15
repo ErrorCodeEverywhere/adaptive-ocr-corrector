@@ -372,6 +372,11 @@ class ProjectContext:
         from .review_queue import rank_conflicts
         return rank_conflicts(self, records, limit=limit)
 
+    def plan_reviews(self, records, *, limit=10):
+        """Check precision conflicts first, then fill open slots from active review."""
+        from .review_queue import plan_reviews
+        return plan_reviews(self, records, limit=limit)
+
     def confirm(self, item, actual, *, source):
         """Confirm a review item, including a verified decision to keep the raw word."""
         from .active import confirm

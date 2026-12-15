@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/queue28-zh-CN-mobile.svg">
-  <img src="benchmarks/queue28-zh-CN.svg" width="100%" alt="复核收益 · 2.83 / 3.57 / 8.53">
+  <source media="(max-width: 600px)" srcset="benchmarks/field29-zh-CN-mobile.svg">
+  <img src="benchmarks/field29-zh-CN.svg" width="100%" alt="原生、放大加边、0.28 未学习、0.29 复核后 · GLM-OCR 94.099% / 99.890% / 99.890% / 99.890% · Tesseract.js 74.488% / 96.688% / 96.698% / 96.698%">
 </picture>
 
-每张面板只选一个尺寸时，检查前 20 条平均能找到 8.53 处可修正的拼写，原顺序为 2.13 处。排序不会自动改字。三档合并时，同一内容会重复出现。
+学习后，两款引擎在新页面上的自动正确率均未提高。Tesseract.js 在 6 个新位置提示了同一种错拼。建议仍需核对原图。
 
-[排序方法和限制](benchmarks/queue28.md) · [英数正确率](#ocr-效果对比)
+[条件与限制](benchmarks/field29.md) · [历次正确率](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.28.0a1** · 可选用[复核排序](skills/ocr-context-corrector/references/queue.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.29.0a1** · 可选用[合并复核列表](skills/ocr-context-corrector/references/plan.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.28.0a1 · 开发预览版**
+> **0.29.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -81,6 +81,32 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.29 · 跨页面验证
+
+| 引擎 | 尺寸 | 原生 | 放大加边 | 0.28 未学习 | 0.29 复核后 |
+|---|---|---:|---:|---:|---:|
+| GLM-OCR | 100% | 98.957% | 99.865% | 99.865% | 99.865% |
+| GLM-OCR | 75% | 98.079% | 99.865% | 99.865% | 99.865% |
+| GLM-OCR | 50% | 85.262% | 99.940% | 99.940% | 99.940% |
+| GLM-OCR | 合计 | 94.099% | 99.890% | 99.890% | 99.890% |
+| Tesseract.js | 100% | 98.154% | 98.327% | 98.327% | 98.327% |
+| Tesseract.js | 75% | 90.192% | 98.387% | 98.394% | 98.394% |
+| Tesseract.js | 50% | 35.119% | 93.351% | 93.374% | 93.374% |
+| Tesseract.js | 合计 | 74.488% | 96.688% | 96.698% | 96.698% |
+
+后两列在放大加边后执行项目复核及通用清理。每款最多模拟检查 20 条，GLM-OCR 只有 16 条候选。两版在相同预算下输出一致。每档 13,326 个英数参考字符。
+
+[Method / 实验方法](benchmarks/field29.md) · [Python / Skill](skills/ocr-context-corrector/references/plan.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/queue28-zh-CN-mobile.svg">
+  <img src="benchmarks/queue28-zh-CN.svg" width="100%" alt="复核收益 · 2.83 / 3.57 / 8.53">
+</picture>
+
+每张面板只选一个尺寸时，检查前 20 条平均能找到 8.53 处可修正的拼写，原顺序为 2.13 处。排序不会自动改字。三档合并时，同一内容会重复出现。
+
+[排序方法和限制](benchmarks/queue28.md) · [英数正确率](#ocr-效果对比)
 
 ### 0.28 · 复核顺序
 

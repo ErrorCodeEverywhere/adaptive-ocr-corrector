@@ -15,7 +15,10 @@ def main():
     parser.add_argument("--project", required=True)
     parser.add_argument("--engine")
     parser.add_argument("--limit", type=int, default=10)
-    parser.add_argument("--conflicts", action="store_true",
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--plan", action="store_true",
+                           help="Prioritize conflicts and fill spare slots with other spelling questions")
+    selection.add_argument("--conflicts", action="store_true",
                         help="Rank individual English precision-mode conflicts")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--root", type=Path, help="Trusted project directory for an in-memory queue")
@@ -56,6 +59,8 @@ def main():
                 result = {"retracted": args.retract}
             else:
                 select = model.rank_conflicts if args.conflicts else model.select_reviews
+                if args.plan:
+                    select = model.plan_reviews
                 items = select(records, limit=args.limit)
                 if args.confirm is None:
                     result = [asdict(r) for r in items]
