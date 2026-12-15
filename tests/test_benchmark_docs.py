@@ -167,10 +167,12 @@ class ComparisonTests(unittest.TestCase):
             tag = 'zh-CN' if zh else 'en'
             self.assertTrue(text.startswith(MODULE['CHART_START']))
             first = text.split(MODULE['CHART_END'],1)[0]
-            self.assertIn('srcset="benchmarks/precision27-'+tag+'-mobile.svg"',first)
-            self.assertIn('src="benchmarks/precision27-'+tag+'.svg"',first)
+            self.assertIn('srcset="benchmarks/queue28-'+tag+'-mobile.svg"',first)
+            self.assertIn('src="benchmarks/queue28-'+tag+'.svg"',first)
             self.assertIn('alt="',first)
-            self.assertIn('benchmarks/precision27.md', first)
+            self.assertIn('benchmarks/queue28.md', first)
+            self.assertIn('benchmarks/precision27.md', text)
+            self.assertIn('src="benchmarks/precision27-'+tag+'.svg"', text.split(MODULE["START"])[1])
             self.assertIn('benchmarks/transfer26.md', text)
             self.assertIn('src="benchmarks/transfer26-'+tag+'.svg"', text.split(MODULE["START"])[1])
             self.assertIn('benchmarks/learning.md', text)

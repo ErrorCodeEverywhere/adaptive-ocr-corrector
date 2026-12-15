@@ -6,6 +6,10 @@
 
 Read the [study design](precision27.md) before updating [distances](precision27.json). Keep the direct and resized baselines separate. Verify both READMEs with `python benchmarks/render.py --check`. 同时核对改对、误改和待核候选数。旧版对照使用同一批识别文本。
 
+## 0.28 · Review budgets / 复核预算
+
+[Ranking study](queue28.md) · [Measured counts](queue28.json). Refresh the ranked, random and input-order counts together. Use the separate one-size control to quantify the effect of repeated images. 将复核收益与自动识别正确率分开报告，并保留每张图只选一档的对照。
+
 ## 0.23 · Review requests / 复核分级
 
 [Decision counts, strict scoring and timing / 分级统计、严格口径与速度](review.md)

@@ -367,6 +367,11 @@ class ProjectContext:
         from .active import select_reviews
         return select_reviews(self, records, limit=limit)
 
+    def rank_conflicts(self, records, *, limit=10):
+        """Prioritize English precision-mode conflicts. No feedback is saved."""
+        from .review_queue import rank_conflicts
+        return rank_conflicts(self, records, limit=limit)
+
     def confirm(self, item, actual, *, source):
         """Confirm a review item, including a verified decision to keep the raw word."""
         from .active import confirm

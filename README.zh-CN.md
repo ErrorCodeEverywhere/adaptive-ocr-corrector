@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/precision27-zh-CN-mobile.svg">
-  <img src="benchmarks/precision27-zh-CN.svg" width="100%" alt="原生、放大加边、0.26、0.27 严格模式 · GLM-OCR 88.965% / 99.857% / 99.776% / 99.857% · Tesseract.js 73.115% / 98.349% / 98.324% / 98.385%">
+  <source media="(max-width: 600px)" srcset="benchmarks/queue28-zh-CN-mobile.svg">
+  <img src="benchmarks/queue28-zh-CN.svg" width="100%" alt="复核收益 · 2.83 / 3.57 / 8.53">
 </picture>
 
-在这批合成图上，严格模式避免了旧模式的 78 处误改，也放弃了 12 处正确修改。与放大加边相比，GLM-OCR 持平，Tesseract.js 仅在 50% 小字上有提升。
+每张面板只选一个尺寸时，检查前 20 条平均能找到 8.53 处可修正的拼写，原顺序为 2.13 处。排序不会自动改字。三档合并时，同一内容会重复出现。
 
-[实验方法](benchmarks/precision27.md) · [历次正确率对比](#ocr-效果对比)
+[排序方法和限制](benchmarks/queue28.md) · [英数正确率](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.27.0a1** · 核对项目名称时，可选择启用[严格模式](skills/ocr-context-corrector/references/precision.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.28.0a1** · 可选用[复核排序](skills/ocr-context-corrector/references/queue.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.27.0a1 · 开发预览版**
+> **0.28.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -81,6 +81,34 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.28 · 复核顺序
+
+每张新面板随机选一档，按尺寸均分，重复 30 次。表中为两款引擎合计复核固定条数时，能完整改对的平均词位数。
+
+| 检查条数 | 原顺序 | 随机期望 | 新排序 |
+|---:|---:|---:|---:|
+| 5 | 0.33 | 0.42 | 2.83 |
+| 10 | 0.33 | 0.84 | 3.57 |
+| 20 | 2.13 | 1.69 | 8.53 |
+
+| 新面板 | 放大加边 | 0.27 严格 | 0.28 排序后，确认前 |
+|---|---:|---:|---:|
+| GLM-OCR | 99.872% | 99.872% | 99.872% |
+| Tesseract.js | 97.536% | 97.599% | 97.599% |
+
+新面板只测了放大加边输入，每款引擎三档共 60,273 个英数字符。原图对照见下方旧测试。
+
+[Method / 实验方法](benchmarks/queue28.md) · [Python / Skill](skills/ocr-context-corrector/references/queue.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/precision27-zh-CN-mobile.svg">
+  <img src="benchmarks/precision27-zh-CN.svg" width="100%" alt="原生、放大加边、0.26、0.27 严格模式 · GLM-OCR 88.965% / 99.857% / 99.776% / 99.857% · Tesseract.js 73.115% / 98.349% / 98.324% / 98.385%">
+</picture>
+
+在这批合成图上，严格模式避免了旧模式的 78 处误改，也放弃了 12 处正确修改。与放大加边相比，GLM-OCR 持平，Tesseract.js 仅在 50% 小字上有提升。
+
+[实验方法](benchmarks/precision27.md) · [历次正确率对比](#ocr-效果对比)
 
 ### 0.27 · 同名冲突与误改
 

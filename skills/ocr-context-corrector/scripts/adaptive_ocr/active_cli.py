@@ -15,6 +15,8 @@ def main():
     parser.add_argument("--project", required=True)
     parser.add_argument("--engine")
     parser.add_argument("--limit", type=int, default=10)
+    parser.add_argument("--conflicts", action="store_true",
+                        help="Rank individual English precision-mode conflicts")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--root", type=Path, help="Trusted project directory for an in-memory queue")
     group.add_argument("--db", type=Path, help="Explicit local feedback database")
@@ -53,7 +55,8 @@ def main():
                 model.retract(args.retract)
                 result = {"retracted": args.retract}
             else:
-                items = model.select_reviews(records, limit=args.limit)
+                select = model.rank_conflicts if args.conflicts else model.select_reviews
+                items = select(records, limit=args.limit)
                 if args.confirm is None:
                     result = [asdict(r) for r in items]
                 else:

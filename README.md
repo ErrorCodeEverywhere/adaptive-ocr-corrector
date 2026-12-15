@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/precision27-en-mobile.svg">
-  <img src="benchmarks/precision27-en.svg" width="100%" alt="Native, 2× padded, 0.26, 0.27 precision · GLM-OCR 88.965% / 99.857% / 99.776% / 99.857% · Tesseract.js 73.115% / 98.349% / 98.324% / 98.385%">
+  <source media="(max-width: 600px)" srcset="benchmarks/queue28-en-mobile.svg">
+  <img src="benchmarks/queue28-en.svg" width="100%" alt="Useful proposals per review budget · 2.83 / 3.57 / 8.53">
 </picture>
 
-On this synthetic set, precision mode prevented 78 false changes and withheld 12 useful ones. It tied enlarged GLM-OCR and improved on enlarged Tesseract.js only at half size.
+With one size per panel, the first 20 checks found 8.53 useful suggestions on average, up from 2.13 in input order. Ranking leaves OCR text unchanged. Pooled batches repeat the same content at three sizes.
 
-[Study design](benchmarks/precision27.md) · [Earlier comparisons](#ocr-comparison)
+[Method and limits](benchmarks/queue28.md) · [OCR accuracy](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@ On this synthetic set, precision mode prevented 78 false changes and withheld 12
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.27.0a1** · For names in a catalog, try [optional precision mode](skills/ocr-context-corrector/references/precision.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.28.0a1** · Try the [ranked review queue](skills/ocr-context-corrector/references/queue.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.27.0a1 · Development preview**
+> **0.28.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -81,6 +81,34 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.28 · Review order
+
+Each of 30 draws selects one size per new panel, equally split across sizes. Counts are mean exact fixes available for a shared budget across two engines.
+
+| Checks | Input order | Random expectation | Ranked |
+|---:|---:|---:|---:|
+| 5 | 0.33 | 0.42 | 2.83 |
+| 10 | 0.33 | 0.84 | 3.57 |
+| 20 | 2.13 | 1.69 | 8.53 |
+
+| New panels | Padded 2× | 0.27 precision | 0.28 before confirmation |
+|---|---:|---:|---:|
+| GLM-OCR | 99.872% | 99.872% | 99.872% |
+| Tesseract.js | 97.536% | 97.599% | 97.599% |
+
+The new trial used only enlarged, padded images, with 60,273 alphanumeric characters per engine. The earlier study below includes native OCR.
+
+[Method / 实验方法](benchmarks/queue28.md) · [Python / Skill](skills/ocr-context-corrector/references/queue.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/precision27-en-mobile.svg">
+  <img src="benchmarks/precision27-en.svg" width="100%" alt="Native, 2× padded, 0.26, 0.27 precision · GLM-OCR 88.965% / 99.857% / 99.776% / 99.857% · Tesseract.js 73.115% / 98.349% / 98.324% / 98.385%">
+</picture>
+
+On this synthetic set, precision mode prevented 78 false changes and withheld 12 useful ones. It tied enlarged GLM-OCR and improved on enlarged Tesseract.js only at half size.
+
+[Study design](benchmarks/precision27.md) · [Earlier comparisons](#ocr-comparison)
 
 ### 0.27 · Name collisions and false edits
 

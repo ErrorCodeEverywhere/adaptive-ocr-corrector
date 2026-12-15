@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" font-family="Arial, Microsoft YaHei, sans-serif">
+<rect width="100%" height="100%" rx="16" fill="#102237"/>
+<text x="18" y="32" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="start">0.28 · Which words to review first?</text>
+<text x="18" y="58" font-size="15" fill="#73EDD2" font-weight="700" text-anchor="start">Useful suggestions found · higher is better</text>
+<text x="18" y="82" font-size="14" fill="#D2E2F4" font-weight="400" text-anchor="start">Same review budget, two ways to order the list</text>
+<text x="436.0" y="116" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">Top 5</text>
+<text x="636.0" y="116" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">Top 10</text>
+<text x="836.0" y="116" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">Top 20</text>
+<path d="M16 129 H944" stroke="#455972"/>
+<text x="18" y="170" font-size="14" fill="#F9FCFF" font-weight="700" text-anchor="start">New · one size per panel, 30 draws</text>
+<text x="248" y="153" font-size="14" fill="#BBCCE0" font-weight="700" text-anchor="start">Input order</text>
+<text x="436.0" y="153" font-size="15" fill="#BBCCE0" font-weight="700" text-anchor="middle">0.33</text>
+<rect x="356.0" y="159" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="356.0" y="159" width="10.5600" height="5" rx="2" fill="#BBCCE0"/>
+<text x="636.0" y="153" font-size="15" fill="#BBCCE0" font-weight="700" text-anchor="middle">0.33</text>
+<rect x="556.0" y="159" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="556.0" y="159" width="5.2800" height="5" rx="2" fill="#BBCCE0"/>
+<text x="836.0" y="153" font-size="15" fill="#BBCCE0" font-weight="700" text-anchor="middle">2.13</text>
+<rect x="756.0" y="159" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="756.0" y="159" width="17.0400" height="5" rx="2" fill="#BBCCE0"/>
+<text x="248" y="184" font-size="14" fill="#69E5C1" font-weight="700" text-anchor="start">Ranked</text>
+<text x="436.0" y="184" font-size="15" fill="#69E5C1" font-weight="700" text-anchor="middle">2.83</text>
+<rect x="356.0" y="190" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="356.0" y="190" width="90.5600" height="5" rx="2" fill="#69E5C1"/>
+<text x="636.0" y="184" font-size="15" fill="#69E5C1" font-weight="700" text-anchor="middle">3.57</text>
+<rect x="556.0" y="190" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="556.0" y="190" width="57.1200" height="5" rx="2" fill="#69E5C1"/>
+<text x="836.0" y="184" font-size="15" fill="#69E5C1" font-weight="700" text-anchor="middle">8.53</text>
+<rect x="756.0" y="190" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="756.0" y="190" width="68.2400" height="5" rx="2" fill="#69E5C1"/>
+<path d="M16 205 H944" stroke="#455972"/>
+<text x="18" y="246" font-size="14" fill="#F9FCFF" font-weight="700" text-anchor="start">New · all sizes, 476 candidates</text>
+<text x="248" y="229" font-size="14" fill="#BBCCE0" font-weight="700" text-anchor="start">Input order</text>
+<text x="436.0" y="229" font-size="15" fill="#BBCCE0" font-weight="700" text-anchor="middle">0</text>
+<rect x="356.0" y="235" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="356.0" y="235" width="0.0000" height="5" rx="2" fill="#BBCCE0"/>
+<text x="636.0" y="229" font-size="15" fill="#BBCCE0" font-weight="700" text-anchor="middle">0</text>
+<rect x="556.0" y="235" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="556.0" y="235" width="0.0000" height="5" rx="2" fill="#BBCCE0"/>
+<text x="836.0" y="229" font-size="15" fill="#BBCCE0" font-weight="700" text-anchor="middle">0</text>
+<rect x="756.0" y="235" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="756.0" y="235" width="0.0000" height="5" rx="2" fill="#BBCCE0"/>
+<text x="248" y="260" font-size="14" fill="#69E5C1" font-weight="700" text-anchor="start">Ranked</text>
+<text x="436.0" y="260" font-size="15" fill="#69E5C1" font-weight="700" text-anchor="middle">5</text>
+<rect x="356.0" y="266" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="356.0" y="266" width="160.0000" height="5" rx="2" fill="#69E5C1"/>
+<text x="636.0" y="260" font-size="15" fill="#69E5C1" font-weight="700" text-anchor="middle">10</text>
+<rect x="556.0" y="266" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="556.0" y="266" width="160.0000" height="5" rx="2" fill="#69E5C1"/>
+<text x="836.0" y="260" font-size="15" fill="#69E5C1" font-weight="700" text-anchor="middle">18</text>
+<rect x="756.0" y="266" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="756.0" y="266" width="144.0000" height="5" rx="2" fill="#69E5C1"/>
+<path d="M16 281 H944" stroke="#455972"/>
+<text x="18" y="322" font-size="14" fill="#F9FCFF" font-weight="700" text-anchor="start">Prior · all sizes, 486 candidates</text>
+<text x="248" y="305" font-size="14" fill="#BBCCE0" font-weight="700" text-anchor="start">Input order</text>
+<text x="436.0" y="305" font-size="15" fill="#BBCCE0" font-weight="700" text-anchor="middle">0</text>
+<rect x="356.0" y="311" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="356.0" y="311" width="0.0000" height="5" rx="2" fill="#BBCCE0"/>
+<text x="636.0" y="305" font-size="15" fill="#BBCCE0" font-weight="700" text-anchor="middle">0</text>
+<rect x="556.0" y="311" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="556.0" y="311" width="0.0000" height="5" rx="2" fill="#BBCCE0"/>
+<text x="836.0" y="305" font-size="15" fill="#BBCCE0" font-weight="700" text-anchor="middle">0</text>
+<rect x="756.0" y="311" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="756.0" y="311" width="0.0000" height="5" rx="2" fill="#BBCCE0"/>
+<text x="248" y="336" font-size="14" fill="#69E5C1" font-weight="700" text-anchor="start">Ranked</text>
+<text x="436.0" y="336" font-size="15" fill="#69E5C1" font-weight="700" text-anchor="middle">5</text>
+<rect x="356.0" y="342" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="356.0" y="342" width="160.0000" height="5" rx="2" fill="#69E5C1"/>
+<text x="636.0" y="336" font-size="15" fill="#69E5C1" font-weight="700" text-anchor="middle">10</text>
+<rect x="556.0" y="342" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="556.0" y="342" width="160.0000" height="5" rx="2" fill="#69E5C1"/>
+<text x="836.0" y="336" font-size="15" fill="#69E5C1" font-weight="700" text-anchor="middle">18</text>
+<rect x="756.0" y="342" width="160.0000" height="5" rx="2" fill="#354B64"/>
+<rect x="756.0" y="342" width="144.0000" height="5" rx="2" fill="#69E5C1"/>
+<text x="18" y="379" font-size="13" fill="#D2E2F4" font-weight="400" text-anchor="start">Full bar = every check helps · synthetic English</text>
+</svg>
