@@ -1,0 +1,165 @@
+"""Read small English documents in visual regions before per-crop OCR."""
+from dataclasses import dataclass
+from typing import Optional
+
+from .image import _frame
+from .router import RoutedResult
+
+
+@dataclass(frozen=True)
+class PageRegion:
+    box: tuple
+    separator: str
+    result: Optional[RoutedResult]
+    error: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class MixedPage:
+    size: tuple
+    regions: tuple
+    raw: str
+    text: str
+    warnings: tuple
+    review_required: bool
+
+
+def _runs(projection, gap):
+    """Merge adjacent ink runs separated by less than gap pixels."""
+    import numpy as np
+    positions = np.flatnonzero(projection)
+    if not len(positions):
+        return []
+    ends = np.flatnonzero(np.diff(positions) > gap)
+    if len(ends)>1024:
+        return [(int(positions[0]),int(positions[-1])+1)]
+    return [(int(part[0]),int(part[-1])+1) for part in np.split(positions, ends+1)]
+
+
+def _letter_height(mask):
+    """Use connected components, ignoring rules and isolated dust."""
+    import cv2
+    import numpy as np
+    h,w=mask.shape
+    factor=min(1.0, 1400/max(h,w))
+    sample=mask.astype("uint8")
+    if factor<1:
+        sample=cv2.resize(sample,(max(1,round(w*factor)),max(1,round(h*factor))),
+                          interpolation=cv2.INTER_NEAREST)
+    stats=cv2.connectedComponentsWithStats(sample,connectivity=8)[2][1:]
+    widths,heights,areas=stats[:,2],stats[:,3],stats[:,4]
+    valid=(heights>=4)&(heights<=96)&(widths<=heights*2)&(areas>=6)
+    return max(4,min(100,round(float(np.median(heights[valid]))/factor))) if valid.any() else 10
+
+
+def _parts(frame, limit):
+    import cv2
+    import numpy as np
+    gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
+    h,w=gray.shape
+    dark=np.median(gray)<128
+    mask=gray>82 if dark else gray<218
+    if not mask.any():
+        return [],("no-visible-ink",)
+    em=_letter_height(mask)
+    blocks=[]
+    warnings=[]
+    ygap=max(5,round(1.35*em))
+    xgap=max(8,round(1.85*em))
+
+    def emit(l,t,r,b,sep):
+        region=mask[t:b,l:r]
+        xs=np.flatnonzero(region.any(axis=0))
+        ys=np.flatnonzero(region.any(axis=1))
+        if not len(xs) or not len(ys):
+            return
+        # Source coordinates, with a narrow halo that never crosses a cut.
+        pad=max(1,min(3,round(em*.15)))
+        x0=max(l,l+int(xs[0])-pad)
+        y0=max(t,t+int(ys[0])-pad)
+        x1=min(r,l+int(xs[-1])+1+pad)
+        y1=min(b,t+int(ys[-1])+1+pad)
+        blocks.append(((x0,y0,x1,y1),sep))
+
+    def walk(l,t,r,b,sep,depth):
+        if len(blocks)>limit:
+            return
+        local=mask[t:b,l:r]
+        yy=_runs(local.any(axis=1),ygap)
+        if not yy:
+            return
+        xx=_runs(local.any(axis=0),xgap)
+        height=yy[-1][1]-yy[0][0]
+        width=xx[-1][1]-xx[0][0]
+        # Separate true side-by-side columns before following paragraph gaps.
+        # A full-width heading that bridges the gutter is peeled off first.
+        wide=_runs(local.any(axis=0),max(xgap,round(.055*width)))
+        if depth<5 and len(wide)==2 and height>5*em and min(v-u for u,v in wide)>.24*width:
+            cuts=[0,(wide[0][1]+wide[1][0])//2,r-l]
+            strips=[local[:,x:u] for x,u in zip(cuts,cuts[1:])]
+            occupied=[np.flatnonzero(s.any(axis=1)) for s in strips]
+            overlap=min(a[-1] for a in occupied)-max(a[0] for a in occupied)
+            if overlap>=3*em and any(sum(s.any(axis=1))>3*em for s in strips):
+                for i,(x,u) in enumerate(zip(cuts,cuts[1:])):
+                    walk(l+x,t,l+u,b,sep if not i else "\n\n",depth+1)
+                return
+        if depth<5 and len(yy)>1:
+            cuts=[0]+[(a[1]+z[0])//2 for a,z in zip(yy,yy[1:])]+[b-t]
+            for i,(y,v) in enumerate(zip(cuts,cuts[1:])):
+                walk(l,t+y,r,t+v,sep if not i else "\n\n",depth+1)
+                if len(blocks)>limit:
+                    return
+            return
+        # A wrapped first label with shorter adjacent cells is easy to
+        # interleave. Only split when the other cells start on the same line.
+        if 2<=len(xx)<=6 and height>=2*em and depth<5:
+            lines=[_runs(local[:,x:u].any(axis=1),max(2,em//6)) for x,u in xx]
+            starts=[v[0][0] for v in lines]
+            if (max(starts)-min(starts)<=em and any(len(v)>1 for v in lines[:-1])
+                    and any(len(v)==1 for v in lines)):
+                cuts=[0]+[(a[1]+z[0])//2 for a,z in zip(xx,xx[1:])]+[r-l]
+                for i,(x,u) in enumerate(zip(cuts,cuts[1:])):
+                    emit(l+x,t,l+u,b,sep if not i else "\t")
+                warnings.append("inferred-cell-order")
+                return
+        emit(l,t,r,b,sep)
+
+    walk(0,0,w,h,"",0)
+    if len(blocks)>limit:
+        return [((0,0,w,h),"")],("region-budget",)
+    if len(blocks)==1:
+        return [((0,0,w,h),"")],("single-region",)
+    return blocks,tuple(dict.fromkeys(warnings))
+
+
+def read_page(router,source,*,max_regions=16,protected_boxes=()):
+    """Read a page in order, retaining partial failures and all original boxes."""
+    if router._closed:
+        raise RuntimeError("Router already closed")
+    if type(max_regions) is not int or not 1<=max_regions<=64:
+        raise ValueError("Use a region limit between 1 and 64")
+    if tuple(protected_boxes):
+        raise ValueError("Redact sensitive information before page recognition")
+    frame=_frame(source)
+    h,w=frame.shape[:2]
+    boxes,notes=_parts(frame,max_regions)
+    warnings=list(notes)
+    regions=[]
+    raw=[];text=[]
+    for box,separator in boxes:
+        x,y,u,v=box
+        try:
+            result=router.read(frame[y:v,x:u].copy(),strategy="adaptive")
+        except (RuntimeError, OSError, ImportError) as exc:
+            regions.append(PageRegion(box,separator,None,type(exc).__name__))
+            warnings.append("region-failed")
+            continue
+        regions.append(PageRegion(box,separator,result))
+        raw.append(separator+result.raw.strip())
+        text.append(separator+result.text.strip())
+        if result.review_required:
+            warnings.append("check-region")
+    if boxes and not any(r.result is not None for r in regions):
+        raise RuntimeError("No page region could be read")
+    return MixedPage((w,h),tuple(regions),"".join(raw).strip(),"".join(text).strip(),
+                     tuple(dict.fromkeys(warnings)),bool(warnings))

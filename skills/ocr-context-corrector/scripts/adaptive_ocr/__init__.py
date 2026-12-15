@@ -20,11 +20,13 @@ from .engine import tesseract_confidence
 from .context import run
 from .semantic import LocalE5
 
-__version__ = "0.35.0a1"
+__version__ = "0.36.0a1"
 from .table import TableCell, TableResult
 
 from .values import ValueCheck, audit_value, quantity_spans
 
 from .cross import ValueComparison, compare_values
 
-__all__ = ["ValueComparison", "compare_values", "ValueCheck", "audit_value", "quantity_spans", "TableCell", "TableResult", "OCRRouter", "RoutedResult", "VisionResult", "OCR", "ImagePlan", "ImageResult", "plan_image", "EnglishResult", "Finding", "review_english", "PythonResult", "review_python", "PageResult", "review_page", "review_paddle_page", "OCRLine", "RetryRequest", "RetryDecision", "LayoutResult", "ink_bands", "review_layout", "paddle_lines", "review_paddle", "ReviewItem", "ProjectContext", "ProjectEdit", "ProjectResult", "review_joint", "recognize_joint", "JointResult", "EngineText", "ChineseBert", "segment_chinese", "review_document", "DocumentResult", "tesseract_confidence", "LocalE5", "Corrector", "Result", "TextResult", "match_fields", "run", "__version__"]
+from .mixed_page import MixedPage, PageRegion
+
+__all__ = ["MixedPage", "PageRegion", "ValueComparison", "compare_values", "ValueCheck", "audit_value", "quantity_spans", "TableCell", "TableResult", "OCRRouter", "RoutedResult", "VisionResult", "OCR", "ImagePlan", "ImageResult", "plan_image", "EnglishResult", "Finding", "review_english", "PythonResult", "review_python", "PageResult", "review_page", "review_paddle_page", "OCRLine", "RetryRequest", "RetryDecision", "LayoutResult", "ink_bands", "review_layout", "paddle_lines", "review_paddle", "ReviewItem", "ProjectContext", "ProjectEdit", "ProjectResult", "review_joint", "recognize_joint", "JointResult", "EngineText", "ChineseBert", "segment_chinese", "review_document", "DocumentResult", "tesseract_confidence", "LocalE5", "Corrector", "Result", "TextResult", "match_fields", "run", "__version__"]

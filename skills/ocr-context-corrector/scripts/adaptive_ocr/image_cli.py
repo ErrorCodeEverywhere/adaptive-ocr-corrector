@@ -97,6 +97,9 @@ def main():
     parser.add_argument("--kind", choices=("auto", "columns", "table", "text", "code", "value"), default="auto")
     parser.add_argument("--cross-check", action="store_true",
                         help="With --value, use GLM-OCR and Tesseract.js. --engine chooses the primary")
+    parser.add_argument("--page", action="store_true",
+                        help="Split a mixed page and use adaptive routing for each region")
+    parser.add_argument("--max-regions", type=int, help="Maximum page regions (1 to 64, default 16)")
     parser.add_argument("--value", action="store_true",
                         help="Check one numeric field against alternate local OCR views")
     parser.add_argument("--decimals", type=int, choices=range(19), help="Expected decimal places for --value")
@@ -115,6 +118,13 @@ def main():
             parser.error("Use --local-dir instead of --server, --model-dir or --port")
         args.server, args.model_dir = local_paths(args.local_dir)
     args.engine = args.engine or ("auto" if args.local_dir else "paddle")
+    if args.max_regions is not None and (not args.page or not 1<=args.max_regions<=64):
+        parser.error("--max-regions requires --page and an integer from 1 to 64")
+    if args.page:
+        if (args.engine!="auto" or args.strategy not in (None,"adaptive") or args.kind!="auto"
+                or args.value or args.cells or args.text or args.strict_review or args.doctor):
+            parser.error("--page requires --engine auto, adaptive routing and JSON output")
+        args.strategy="adaptive"
     if args.kind=="value" and (args.engine!="auto" or args.strategy!="adaptive"):
         parser.error("--kind value needs --engine auto --strategy adaptive. For one explicit reader use --value.")
     if args.cross_check and (not args.value or args.engine not in ("tesseract-js","glm-ocr") or
@@ -162,7 +172,9 @@ def main():
                 reader = stack.enter_context(_reader(args, parser))
             batch = len(args.image)>1
             for index, path in enumerate(args.image):
-                if args.value:
+                if args.page:
+                    result = reader.read_page(path,max_regions=args.max_regions or 16)
+                elif args.value:
                     limit = 2 if args.max_retries is None else args.max_retries
                     options = dict(expected_unit=args.unit, max_retries=limit,
                                    decimal_places=args.decimals, decimal_mark=args.decimal_mark or ".")

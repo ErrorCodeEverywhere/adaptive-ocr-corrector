@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/auto35-en-mobile.svg">
-  <img src="benchmarks/auto35-en.svg" width="100%" alt="English prose · characters 99.962% / English tables · characters 99.693% / Numbers &amp; symbols · exact fields 97.07%">
+  <source media="(max-width: 600px)" srcset="benchmarks/mixed36-en-mobile.svg">
+  <img src="benchmarks/mixed36-en.svg" width="100%" alt="Whole vs segmented alphanumeric accuracy · 99.810% → 99.913%">
 </picture>
 
-Adaptive routing matched the highest fixed-engine score on each of these three sets. It selected GLM-OCR and Qwen. Local table review depends on detecting column structure.
+Segmentation helped on two-column layouts. Two real document crops regressed. Single-crop defaults are unchanged. Verify measurements against the source.
 
-[Scores by size and timing](#ocr-comparison) · [Method and limits](benchmarks/auto35.md)
+[Method and limits](benchmarks/mixed36.md) · [Scores by size and task](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@ Adaptive routing matched the highest fixed-engine score on each of these three s
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.35.0a1** · Try [adaptive routing](skills/ocr-context-corrector/references/adaptive.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.36.0a1** · Try [mixed-page OCR](skills/ocr-context-corrector/references/mixed-page.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.35.0a1 · Development preview**
+> **0.36.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -81,6 +81,60 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.36 · Mixed pages
+
+Native and 2× are direct controls. Both review paths have the same readers available. The headline ignores case, whitespace and punctuation.
+
+| Size | Whole | Split | Better | Worse |
+|---|---:|---:|---:|---:|
+| 100% | 99.950% | 99.740% | 1 | 2 |
+| 75% | 99.876% | 100.000% | 2 | 0 |
+| 50% | 99.604% | 100.000% | 4 | 0 |
+| All | 99.810% | 99.913% | 7 | 2 |
+
+<details><summary>Six fixed readers by size</summary>
+
+| Size | Reader | Native | 2× only | Whole | Split |
+|---|---|---:|---:|---:|---:|
+| 100% | GLM-OCR | 99.926% | 99.913% | 97.536% | 99.690% |
+| 100% | Tesseract.js | 84.883% | 84.920% | 84.871% | 89.662% |
+| 100% | PaddleOCR-VL-1.8 | 94.664% | 95.704% | 96.620% | 98.007% |
+| 100% | PP-OCRv5 | 89.006% | 88.672% | 88.783% | 97.351% |
+| 100% | Windows OCR | 82.555% | 83.199% | 83.199% | 87.495% |
+| 100% | Qwen3-VL-2B | 98.378% | 98.217% | 99.047% | 100.000% |
+| 75% | GLM-OCR | 94.354% | 99.963% | 99.876% | 99.950% |
+| 75% | Tesseract.js | 82.246% | 84.747% | 84.115% | 89.352% |
+| 75% | PaddleOCR-VL-1.8 | 96.261% | 96.397% | 95.072% | 97.685% |
+| 75% | PP-OCRv5 | 89.068% | 89.154% | 89.142% | 97.276% |
+| 75% | Windows OCR | 83.249% | 83.793% | 83.781% | 87.656% |
+| 75% | Qwen3-VL-2B | 57.707% | 100.000% | 100.000% | 100.000% |
+| 50% | GLM-OCR | 85.353% | 99.678% | 99.604% | 99.950% |
+| 50% | Tesseract.js | 49.239% | 82.394% | 81.231% | 83.212% |
+| 50% | PaddleOCR-VL-1.8 | 94.763% | 95.258% | 92.460% | 97.747% |
+| 50% | PP-OCRv5 | 85.688% | 88.758% | 88.758% | 96.855% |
+| 50% | Windows OCR | 27.882% | 71.970% | 71.475% | 73.406% |
+| 50% | Qwen3-VL-2B | 88.052% | 99.629% | 99.740% | 99.814% |
+| All | GLM-OCR | 93.211% | 99.851% | 99.005% | 99.864% |
+| All | Tesseract.js | 72.122% | 84.020% | 83.406% | 87.409% |
+| All | PaddleOCR-VL-1.8 | 95.229% | 95.786% | 94.718% | 97.813% |
+| All | PP-OCRv5 | 87.920% | 88.861% | 88.894% | 97.161% |
+| All | Windows OCR | 64.562% | 79.654% | 79.485% | 82.853% |
+| All | Qwen3-VL-2B | 81.379% | 99.282% | 99.596% | 99.938% |
+
+</details>
+
+[Method and limits](benchmarks/mixed36.md) · [Usage](skills/ocr-context-corrector/references/mixed-page.md)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/auto35-en-mobile.svg">
+  <img src="benchmarks/auto35-en.svg" width="100%" alt="English prose · characters 99.962% / English tables · characters 99.693% / Numbers &amp; symbols · exact fields 97.07%">
+</picture>
+
+Adaptive routing matched the highest fixed-engine score on each of these three sets. It selected GLM-OCR and Qwen. Local table review depends on detecting column structure.
+
+[Scores by size and timing](#ocr-comparison) · [Method and limits](benchmarks/auto35.md)
 
 ### 0.35 · Adaptive vs fixed engines
 

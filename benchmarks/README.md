@@ -6,6 +6,10 @@
 
 Read the [study design](precision27.md) before updating [distances](precision27.json). Keep the direct and resized baselines separate. Verify both READMEs with `python benchmarks/render.py --check`. 同时核对改对、误改和待核候选数。旧版对照使用同一批识别文本。
 
+## 0.36 · Mixed pages / 混合页面
+
+[Protocol and limits](mixed36.md) · [Aggregate counts](mixed36.json). Compare the same page pixels and reader set. Report paired losses and separate real documents from authored layouts. 同图对照，保留退步和数值间距问题，分开报告真实文档和自制页面。
+
 ## 0.35 · Adaptive routing / 自动选引擎
 
 [Procedure and limitations](auto35.md) · [Aggregate data](auto35.json). Keep the class label and filename outside the decision function. Report warm timing separately from replay scores. 逐图路由只传像素，按三种任务分别列分母和固定引擎对照。

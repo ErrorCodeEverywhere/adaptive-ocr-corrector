@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/auto35-zh-CN-mobile.svg">
-  <img src="benchmarks/auto35-zh-CN.svg" width="100%" alt="英文正文 · 逐字符 99.962% / 英文表格 · 逐字符 99.693% / 数值与符号 · 整个字段 97.07%">
+  <source media="(max-width: 600px)" srcset="benchmarks/mixed36-zh-CN-mobile.svg">
+  <img src="benchmarks/mixed36-zh-CN.svg" width="100%" alt="整页与分区的英数正确率 · 99.810% → 99.913%">
 </picture>
 
-在同一批截图上，自动模式的三组总分都与该组最高的固定引擎持平。实际选择了 GLM-OCR 和 Qwen。表格只在识别出列结构时才进入局部复核。
+分区改善了双栏阅读顺序，但真实文档子集出现两次退步。普通单区域仍沿用原流程。涉及数值和单位时，请核对原图。
 
-[各档与速度](#ocr-效果对比) · [路由方法与局限](benchmarks/auto35.md)
+[测试方法](benchmarks/mixed36.md) · [按尺寸与场景查看](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.35.0a1** · 试用[自动选引擎](skills/ocr-context-corrector/references/adaptive.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.36.0a1** · 试用[混合页面分区](skills/ocr-context-corrector/references/mixed-page.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.35.0a1 · 开发预览版**
+> **0.36.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -81,6 +81,60 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.36 · 混合页面
+
+原图和仅放大两列直接识别。后两列用同一组本地模型，分别整图处理或分区处理。主指标忽略大小写、空格和标点。
+
+| 尺寸 | 自动整页 | 自动分区 | 改善图 | 退步图 |
+|---|---:|---:|---:|---:|
+| 100% | 99.950% | 99.740% | 1 | 2 |
+| 75% | 99.876% | 100.000% | 2 | 0 |
+| 50% | 99.604% | 100.000% | 4 | 0 |
+| 合计 | 99.810% | 99.913% | 7 | 2 |
+
+<details><summary>六款固定引擎分档对比</summary>
+
+| 尺寸 | 引擎 | 原图 | 仅放大 | 整页 | 分区 |
+|---|---|---:|---:|---:|---:|
+| 100% | GLM-OCR | 99.926% | 99.913% | 97.536% | 99.690% |
+| 100% | Tesseract.js | 84.883% | 84.920% | 84.871% | 89.662% |
+| 100% | PaddleOCR-VL-1.8 | 94.664% | 95.704% | 96.620% | 98.007% |
+| 100% | PP-OCRv5 | 89.006% | 88.672% | 88.783% | 97.351% |
+| 100% | Windows OCR | 82.555% | 83.199% | 83.199% | 87.495% |
+| 100% | Qwen3-VL-2B | 98.378% | 98.217% | 99.047% | 100.000% |
+| 75% | GLM-OCR | 94.354% | 99.963% | 99.876% | 99.950% |
+| 75% | Tesseract.js | 82.246% | 84.747% | 84.115% | 89.352% |
+| 75% | PaddleOCR-VL-1.8 | 96.261% | 96.397% | 95.072% | 97.685% |
+| 75% | PP-OCRv5 | 89.068% | 89.154% | 89.142% | 97.276% |
+| 75% | Windows OCR | 83.249% | 83.793% | 83.781% | 87.656% |
+| 75% | Qwen3-VL-2B | 57.707% | 100.000% | 100.000% | 100.000% |
+| 50% | GLM-OCR | 85.353% | 99.678% | 99.604% | 99.950% |
+| 50% | Tesseract.js | 49.239% | 82.394% | 81.231% | 83.212% |
+| 50% | PaddleOCR-VL-1.8 | 94.763% | 95.258% | 92.460% | 97.747% |
+| 50% | PP-OCRv5 | 85.688% | 88.758% | 88.758% | 96.855% |
+| 50% | Windows OCR | 27.882% | 71.970% | 71.475% | 73.406% |
+| 50% | Qwen3-VL-2B | 88.052% | 99.629% | 99.740% | 99.814% |
+| 合计 | GLM-OCR | 93.211% | 99.851% | 99.005% | 99.864% |
+| 合计 | Tesseract.js | 72.122% | 84.020% | 83.406% | 87.409% |
+| 合计 | PaddleOCR-VL-1.8 | 95.229% | 95.786% | 94.718% | 97.813% |
+| 合计 | PP-OCRv5 | 87.920% | 88.861% | 88.894% | 97.161% |
+| 合计 | Windows OCR | 64.562% | 79.654% | 79.485% | 82.853% |
+| 合计 | Qwen3-VL-2B | 81.379% | 99.282% | 99.596% | 99.938% |
+
+</details>
+
+[方法与局限](benchmarks/mixed36.md) · [使用说明](skills/ocr-context-corrector/references/mixed-page.md)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/auto35-zh-CN-mobile.svg">
+  <img src="benchmarks/auto35-zh-CN.svg" width="100%" alt="英文正文 · 逐字符 99.962% / 英文表格 · 逐字符 99.693% / 数值与符号 · 整个字段 97.07%">
+</picture>
+
+在同一批截图上，自动模式的三组总分都与该组最高的固定引擎持平。实际选择了 GLM-OCR 和 Qwen。表格只在识别出列结构时才进入局部复核。
+
+[各档与速度](#ocr-效果对比) · [路由方法与局限](benchmarks/auto35.md)
 
 ### 0.35 · 自动选择与固定引擎
 

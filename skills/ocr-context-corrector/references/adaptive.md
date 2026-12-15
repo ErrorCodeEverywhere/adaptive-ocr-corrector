@@ -1,6 +1,6 @@
 # Choose an OCR engine for one crop
 
-Use `adaptive` for a cropped English passage, table, short label or numeric field. Split mixed pages into regions first. The router only considers the readers you supply. It loads local factories on demand and reuses them while the context stays open. It does not download models or inspect available GPU memory.
+Use `adaptive` for a cropped English passage, table, short label or numeric field. For a mixed document, see [page segmentation](mixed-page.md). The router only considers the readers you supply. It loads local factories on demand and reuses them while the context stays open. It does not download models or inspect available GPU memory.
 
 ## Quick start
 
@@ -57,4 +57,4 @@ The original balanced strategy remains the default. This option selects an engin
 
 裁好一个区域后，使用 `--engine auto --strategy adaptive`。程序优先让 GLM-OCR 读正文和表格，紧凑的单行先交给 Qwen。如果读数像数值，才额外复核两次。没有配置某个引擎时，会从可用引擎中选择。资源有限时可以只指定 PP-OCRv5 的本地模型目录。
 
-返回结果中的 `primary` 表示选用的引擎，`reason` 表示路径。遇到弱列间距提示或数字字段，请对照原图。明确知道类型时，可用 `--kind` 指定。混合页面请先分区。默认流程保持不变。
+返回结果中的 `primary` 表示选用的引擎，`reason` 表示路径。遇到弱列间距提示或数字字段，请对照原图。明确知道类型时，可用 `--kind` 指定。混合页面可使用[分区识别](mixed-page.md)。默认流程保持不变。
