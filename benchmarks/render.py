@@ -545,9 +545,18 @@ def update(check=False):
     validate_study(study)
     review = json.loads((ROOT/"benchmarks/review-500.json").read_text("utf8"))
     notices = routing["review_counts"](review,routed)
+    holdout = runpy.run_path(str(ROOT/"benchmarks/independent.py"))
+    trial = json.loads((ROOT/"benchmarks/independent.json").read_text("utf8"))
+    scores24 = holdout["aggregate"](trial)
+    study27 = runpy.run_path(str(ROOT/"benchmarks/precision27.py"))
+    risk = study27["validate"](json.loads((ROOT/"benchmarks/precision27.json").read_bytes()))
+    study26 = runpy.run_path(str(ROOT/"benchmarks/transfer26.py"))
+    panels = study26["validate"](json.loads((ROOT/"benchmarks/transfer26.json").read_bytes()))
+    study25 = runpy.run_path(str(ROOT/"benchmarks/learning.py"))
+    replay = study25["validate"](json.loads((ROOT/"benchmarks/learning.json").read_text("utf8")))
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
-    require(match and match.group(1)==review["version"], "Refresh the measurements for this version")
+    require(match and match.group(1)==risk["version"], "Refresh the measurements for this version")
     notes=ROOT/"benchmarks/model-study.md"
     head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
     _,end=tail.split("<!-- shared:end -->")
@@ -563,13 +572,21 @@ def update(check=False):
                 f"{notices['accurate'][0]} 张降至 {notices['accurate'][1]} 张。"
                 if zh else f"**0.23.0a1** · Same readings as 0.22. Accurate flagged {notices['accurate'][1]} images instead of {notices['accurate'][0]} for manual review.")
         header = header.replace(CHART_END, "\n"+note+"\n"+CHART_END)
-        text=header+text[text.index(CHART_END)+len(CHART_END):]
+        past_header = header.splitlines()[1:-1]
+        earlier=holdout["header"](trial,scores24,zh).splitlines()[1:-1]
+        text=study27["header"](risk,zh)+text[text.index(CHART_END)+len(CHART_END):]
         for mobile in (False, True):
             tag = "zh-CN" if zh else "en"
             filename = f"ocr-{tag}" + ("-mobile" if mobile else "") + ".svg"
             changes[ROOT/"benchmarks"/filename] = chart_svg(paired,zh,mobile)
             study_name = filename.replace("ocr-", "models-")
             changes[ROOT/"benchmarks"/study_name] = model_svg(study, zh, mobile)
+            changes[ROOT/"benchmarks"/filename.replace("ocr-", "transfer26-")]=study26["chart"](panels,zh,mobile)
+            changes[ROOT/"benchmarks"/filename.replace("ocr-", "precision27-")]=study27["chart"](risk,zh,mobile)
+            learning_name=filename.replace("ocr-", "learning-")
+            changes[ROOT/"benchmarks"/learning_name]=study25["chart"](replay,zh,mobile)
+            trial_name = filename.replace("ocr-", "independent-")
+            changes[ROOT/"benchmarks"/trial_name] = holdout["svg"](trial,scores24,zh,mobile)
             featured = filename.replace("ocr-", "engines-")
             changes[ROOT/"benchmarks"/featured] = vision["svg"](combined,review["version"],zh,mobile,routed=True)
             router_name = filename.replace("ocr-", "routing-")
@@ -585,7 +602,8 @@ def update(check=False):
         checklist = routing["review_table"](notices,zh)
         modes = routing["block"](routing_scores,zh).splitlines()[1:-1]
         subtitle = "0.22 · 复核模式与格式清理" if zh else "0.22 · Routing and formatting"
-        intro = "\n".join([heading, "", checklist, "", "### "+subtitle, "", *modes, "", "### "+title, "", *previous, body])
+        history = "0.23 · 旧回归集" if zh else "0.23 · Earlier regression set"
+        intro = "\n".join([heading,"",study27["summary"](risk,zh),"",*study26["header"](panels,zh).splitlines()[1:-1],"",study26["summary"](panels,zh),"",*study25["header"](replay,zh).splitlines()[1:-1],"",study25["summary"](replay,zh),"",*earlier,"",holdout["table"](scores24,zh).split("\n",1)[1],"","### "+history,"",*past_header,"",checklist, "", "### "+subtitle, "", *modes, "", "### "+title, "", *previous, body])
         label = "早期实验 · 50 段与 Gemini 小样本" if zh else "Pilot · 50 passages and a separate Gemini subset"
         archive = model_block(study,zh).splitlines()[1:-3]
         section = "\n".join([START,intro,*prior,"<details>",f"<summary>{label}</summary>","",

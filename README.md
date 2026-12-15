@@ -1,14 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/engines-en-mobile.svg">
-  <img src="benchmarks/engines-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 Overall accuracy (higher is better) · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.973% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.853%">
+  <source media="(max-width: 600px)" srcset="benchmarks/precision27-en-mobile.svg">
+  <img src="benchmarks/precision27-en.svg" width="100%" alt="Native, 2× padded, 0.26, 0.27 precision · GLM-OCR 88.965% / 99.857% / 99.776% / 99.857% · Tesseract.js 73.115% / 98.349% / 98.324% / 98.385%">
 </picture>
 
-**Overall GLM-OCR accuracy** · 99.972% with GLM alone in 0.21 → 99.973% with Accurate checks in 0.22. The chart shows percentage-point changes from PP-OCRv5 in 0.20.
+On this synthetic set, precision mode prevented 78 false changes and withheld 12 useful ones. It tied enlarged GLM-OCR and improved on enlarged Tesseract.js only at half size.
 
-[Routing modes](benchmarks/routing.md) · [Methods and strict scores](benchmarks/vision.md) · [Separate Gemini subset](benchmarks/model-study.md)
-
-**0.23.0a1** · Same readings as 0.22. Accurate flagged 538 images instead of 578 for manual review.
+[Study design](benchmarks/precision27.md) · [Earlier comparisons](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -17,7 +15,7 @@
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.23.0a1 preview** · Extract the ZIP and open the folder containing pyproject.toml. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.27.0a1** · For names in a catalog, try [optional precision mode](skills/ocr-context-corrector/references/precision.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -57,7 +55,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.23.0a1 · Development preview**
+> **0.27.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -83,6 +81,103 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.27 · Name collisions and false edits
+
+| Engine | Size | Native | 2× padded | 0.26 | 0.27 precision |
+|---|---|---:|---:|---:|---:|
+| GLM-OCR | 100% | 99.838% | 99.987% | 99.895% | 99.987% |
+| GLM-OCR | 75% | 98.887% | 99.987% | 99.895% | 99.987% |
+| GLM-OCR | 50% | 68.170% | 99.597% | 99.540% | 99.597% |
+| GLM-OCR | All | 88.965% | 99.857% | 99.776% | 99.857% |
+| Tesseract.js | 100% | 99.877% | 99.956% | 99.873% | 99.956% |
+| Tesseract.js | 75% | 98.369% | 99.790% | 99.706% | 99.790% |
+| Tesseract.js | 50% | 21.099% | 95.301% | 95.393% | 95.410% |
+| Tesseract.js | All | 73.115% | 98.349% | 98.324% | 98.385% |
+
+Each size contains 22,812 letters and digits. Both versions use the same padded 2× readings and simulated corrections. Scores cover project review alone. Older charts use different samples. Compare versions within a table.
+
+[Method / 实验方法](benchmarks/precision27.md) · [Python / Skill](skills/ocr-context-corrector/references/precision.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/transfer26-en-mobile.svg">
+  <img src="benchmarks/transfer26-en.svg" width="100%" alt="2× OCR, 0.25, 0.26 and 0.26 with 24 extra keeps · GLM-OCR 99.910% / 99.586% / 99.765% / 99.919% · Tesseract.js 96.035% / 95.971% / 96.005% / 96.138%">
+</picture>
+
+With corrections alone, 0.26 beat 0.25 on these confusable names but trailed 2× OCR overall. Simulated keep feedback put both engines slightly ahead overall. Both lost accuracy at full size.
+
+[Study design](benchmarks/transfer26.md) · [Native and enlarged readings](#ocr-comparison)
+
+### 0.26 · New and confusable names
+
+| Engine | Size | Native | 2× padded | 0.25 | Context only | 0.26 transfer | +24 keeps |
+|---|---|---:|---:|---:|---:|---:|---:|
+| GLM-OCR | 100% | 99.878% | 99.996% | 99.664% | 99.839% | 99.830% | 99.987% |
+| GLM-OCR | 75% | 98.875% | 99.983% | 99.651% | 99.826% | 99.821% | 99.978% |
+| GLM-OCR | 50% | 69.732% | 99.751% | 99.442% | 99.608% | 99.642% | 99.791% |
+| GLM-OCR | All | 89.495% | 99.910% | 99.586% | 99.757% | 99.765% | 99.919% |
+| Tesseract.js | 100% | 99.690% | 99.926% | 99.560% | 99.730% | 99.730% | 99.900% |
+| Tesseract.js | 75% | 95.845% | 97.907% | 97.772% | 97.711% | 97.750% | 97.920% |
+| Tesseract.js | 50% | 16.141% | 90.273% | 90.582% | 90.329% | 90.534% | 90.595% |
+| Tesseract.js | All | 70.559% | 96.035% | 95.971% | 95.923% | 96.005% | 96.138% |
+
+Each size has 22,935 letters and digits. Learning columns use enlarged, padded OCR and score the project stage alone. Neither engine improved on unseen names outside the catalog.
+
+[Method / 实验方法](benchmarks/transfer26.md) · [Python / Skill](skills/ocr-context-corrector/references/contextual.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/learning-en-mobile.svg">
+  <img src="benchmarks/learning-en.svg" width="100%" alt="Alphanumeric accuracy for the input, legacy learning and guarded learning. natural GLM-OCR 99.997% / 99.969% / 99.997% natural Tesseract.js 99.473% / 99.458% / 99.475% cards GLM-OCR 99.941% / 99.694% / 99.957% cards Tesseract.js 90.243% / 90.757% / 90.502% check GLM-OCR 99.862% / 96.872% / 99.822% check Tesseract.js 89.207% / 87.334% / 89.353%">
+</picture>
+
+[Feedback study and limits](benchmarks/learning.md) · [Six-engine comparison](#ocr-comparison)
+
+### 0.25 · Feedback replay
+
+| Source | Engine | Labels | Raw | 2× + pad | Glossary | Feedback | Combined | Guarded |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prose | GLM-OCR | 61 | 96.4517% | 99.9972% | 99.9915% | 99.9602% | 99.9687% | 99.9972% |
+| Prose | Tesseract.js | 500 | 93.0768% | 99.4734% | 99.4715% | 99.4601% | 99.4582% | 99.4752% |
+| Names | GLM-OCR | 500 | 87.6651% | 99.9405% | 99.3566% | 99.9581% | 99.6945% | 99.9567% |
+| Names | Tesseract.js | 500 | 72.3576% | 90.2429% | 90.4565% | 90.4997% | 90.7566% | 90.5025% |
+
+All but Raw use the same resized image. The last four add text processing. The guard is opt-in. [Read the method and challenge results](benchmarks/learning.md).
+
+### 0.24 · Earlier independent comparison
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/independent-en-mobile.svg">
+  <img src="benchmarks/independent-en.svg" width="100%" alt="500 passages per scale. Alphanumeric accuracy on original, 2×, 2× with border and automatic review. 100% · PP-OCRv5 99.934% / 99.934% / 99.935% / 99.934% · Windows OCR 99.007% / 99.769% / 99.765% / 99.790% · Tesseract.js 99.968% / 99.975% / 99.974% / 99.968% · GLM-OCR 99.964% / 99.960% / 99.962% / 99.962% · Qwen3-VL-2B 97.753% / 99.959% / 99.975% / 99.975% · PaddleOCR-VL-1.8 99.934% / 99.938% / 99.586% / 99.960% · Accurate 99.962% 75% · PP-OCRv5 93.951% / 99.923% / 99.917% / 99.909% · Windows OCR 94.346% / 98.579% / 99.416% / 98.589% · Tesseract.js 99.653% / 99.949% / 99.951% / 99.717% · GLM-OCR 99.928% / 99.965% / 99.964% / 99.964% · Qwen3-VL-2B 88.011% / 99.968% / 99.968% / 99.968% · PaddleOCR-VL-1.8 99.950% / 99.927% / 99.937% / 99.975% · Accurate 99.964% 50% · PP-OCRv5 92.746% / 99.818% / 99.818% / 99.807% · Windows OCR 20.629% / 90.192% / 91.366% / 82.874% · Tesseract.js 79.873% / 98.818% / 98.587% / 99.210% · GLM-OCR 91.115% / 99.957% / 99.967% / 99.967% · Qwen3-VL-2B 50.898% / 98.632% / 99.920% / 99.920% · PaddleOCR-VL-1.8 99.693% / 99.799% / 99.907% / 99.693% · Accurate 99.967%">
+</picture>
+
+**On this test, GLM-OCR with 2× enlargement and a 32 px border matched Accurate on all 1,500 images.** Against 2× enlargement alone, the difference was +0.0036 percentage points, or 11 fewer alphanumeric edits.
+
+[New sources, scoring and limits](benchmarks/independent.md) · [Comparison by size](#ocr-comparison)
+
+
+We compared the same GLM-OCR weights with and without resizing. Accurate adds English review and cross-checking. The two automatic profiles are separate from a simple 2× resize.
+
+| Scale | GLM raw | 2× only | 2× + pad | Balanced | Accurate | vs raw (pp) | vs 2× (pp) | vs 2× + pad (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 100% | 99.964% | 99.960% | 99.962% | 99.962% | 99.962% | −0.003 | +0.002 | +0.000 |
+| 75% | 99.928% | 99.965% | 99.964% | 99.964% | 99.964% | +0.036 | −0.002 | +0.000 |
+| 50% | 91.115% | 99.957% | 99.967% | 99.967% | 99.967% | +8.853 | +0.011 | +0.000 |
+| Overall | 97.002% | 99.961% | 99.964% | 99.964% | 99.964% | +2.962 | +0.004 | +0.000 |
+
+Changes are in percentage points, computed before rounding. [Counts and methods](benchmarks/independent.md).
+
+### 0.23 · Earlier regression set
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/engines-en-mobile.svg">
+  <img src="benchmarks/engines-en.svg" width="100%" alt="500 passages. Raw and reviewed alphanumeric accuracy, followed by exact passage counts. 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 Overall accuracy (higher is better) · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.973% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.853%">
+</picture>
+
+**Overall GLM-OCR accuracy** · 99.972% with GLM alone in 0.21 → 99.973% with Accurate checks in 0.22. The chart shows percentage-point changes from PP-OCRv5 in 0.20.
+
+[Routing modes](benchmarks/routing.md) · [Methods and strict scores](benchmarks/vision.md) · [Separate Gemini subset](benchmarks/model-study.md)
+
+**0.23.0a1** · Same readings as 0.22. Accurate flagged 538 images instead of 578 for manual review.
 
 ### 0.23 · Review requests and advisories
 
@@ -282,6 +377,8 @@ Use the original word as the answer if it was correct. Leave uncertain items una
 **Earlier screenshot check (0.15.0).** We used 15 simulated checks across three batches. On 24 new half-scale screenshots, content character edits fell from 1,398 with PaddleOCR to 1,393 with 0.14.0 and 1,385 with 0.15.0. The corresponding error rates were 20.28%, 20.21% and 20.10%. At 75% scale all three needed 8 edits. [Method and limitations](skills/ocr-context-corrector/references/active.md#screenshot-evaluation).
 
 ## Learn vocabulary from a project
+
+Use `guarded=True` to keep uncertain English project edits in conflicts for review. The default behavior is unchanged. A confirmed error in one document may be a legitimate name in another. [Usage and limits](skills/ocr-context-corrector/references/guarded.md)
 
 Start with an existing catalog or glossary. The example below uses a fictional place name. A nearby field label helps disambiguate the spelling. The library reports the supporting file and the original offset.
 

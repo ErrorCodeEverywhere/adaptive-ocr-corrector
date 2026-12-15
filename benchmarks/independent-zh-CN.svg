@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1076" width="1040" height="1076" role="img" aria-labelledby="title desc">
+<title id="title">英文 OCR · 新来源验证</title><desc id="desc">每档 500 段，依次为原图、只放大 2 倍、放大加边、自动处理的英数正确率。 100% · PP-OCRv5 99.934% / 99.934% / 99.935% / 99.934% · Windows OCR 99.007% / 99.769% / 99.765% / 99.790% · Tesseract.js 99.968% / 99.975% / 99.974% / 99.968% · GLM-OCR 99.964% / 99.960% / 99.962% / 99.962% · Qwen3-VL-2B 97.753% / 99.959% / 99.975% / 99.975% · PaddleOCR-VL-1.8 99.934% / 99.938% / 99.586% / 99.960% · Accurate 99.962% 75% · PP-OCRv5 93.951% / 99.923% / 99.917% / 99.909% · Windows OCR 94.346% / 98.579% / 99.416% / 98.589% · Tesseract.js 99.653% / 99.949% / 99.951% / 99.717% · GLM-OCR 99.928% / 99.965% / 99.964% / 99.964% · Qwen3-VL-2B 88.011% / 99.968% / 99.968% / 99.968% · PaddleOCR-VL-1.8 99.950% / 99.927% / 99.937% / 99.975% · Accurate 99.964% 50% · PP-OCRv5 92.746% / 99.818% / 99.818% / 99.807% · Windows OCR 20.629% / 90.192% / 91.366% / 82.874% · Tesseract.js 79.873% / 98.818% / 98.587% / 99.210% · GLM-OCR 91.115% / 99.957% / 99.967% / 99.967% · Qwen3-VL-2B 50.898% / 98.632% / 99.920% / 99.920% · PaddleOCR-VL-1.8 99.693% / 99.799% / 99.907% / 99.693% · Accurate 99.967%</desc>
+<defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#132d47"/><stop offset="1" stop-color="#0c172a"/></linearGradient></defs>
+<rect width="1040" height="1076" rx="20" fill="url(#ink)"/>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="30" y="36" font-size="28" fill="#f5f9ff" font-weight="700" text-anchor="start">英文 OCR · 新来源验证</text>
+<text x="1010" y="35" font-size="18" fill="#ffce89" font-weight="700" text-anchor="end">0.24.0a1</text>
+<text x="30" y="62" font-size="18" fill="#c7d8eb" font-weight="400" text-anchor="start">同一批 500 段英文 · 每档 101,371 个英数字符</text>
+<text x="30" y="91" font-size="18" fill="#ffce89" font-weight="700" text-anchor="start">三档综合正确率（越高越好）</text>
+<rect x="30.0" y="103" width="230.0" height="63" rx="10" fill="#203950"/>
+<text x="145.0" y="126" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="middle">GLM 原生</text>
+<text x="145.0" y="153" font-size="23" fill="#f5f9ff" font-weight="700" text-anchor="middle">97.002%</text>
+<rect x="280.0" y="103" width="230.0" height="63" rx="10" fill="#203950"/>
+<text x="395.0" y="126" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="middle">GLM 放大</text>
+<text x="395.0" y="153" font-size="23" fill="#f5f9ff" font-weight="700" text-anchor="middle">99.961%</text>
+<rect x="530.0" y="103" width="230.0" height="63" rx="10" fill="#203950"/>
+<text x="645.0" y="126" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="middle">GLM 放大加边</text>
+<text x="645.0" y="153" font-size="23" fill="#f5f9ff" font-weight="700" text-anchor="middle">99.964%</text>
+<rect x="780.0" y="103" width="230.0" height="63" rx="10" fill="#203950"/>
+<text x="895.0" y="126" font-size="17" fill="#ffce89" font-weight="700" text-anchor="middle">准确模式</text>
+<text x="895.0" y="153" font-size="23" fill="#f5f9ff" font-weight="700" text-anchor="middle">99.964%</text>
+<text x="30" y="193" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="start">引擎</text>
+<text x="330.5" y="193" font-size="18" fill="#c7d8eb" font-weight="700" text-anchor="middle">原生</text>
+<text x="527.5" y="193" font-size="18" fill="#b6acff" font-weight="700" text-anchor="middle">只放大 2×</text>
+<text x="724.5" y="193" font-size="18" fill="#7fd0ff" font-weight="700" text-anchor="middle">放大加边</text>
+<text x="921.5" y="193" font-size="18" fill="#62edd1" font-weight="700" text-anchor="middle">自动处理¹</text>
+<path d="M30 204H1010" stroke="#3a536c"/>
+<text x="30" y="227" font-size="19" fill="#f5f9ff" font-weight="700" text-anchor="start">100%  原尺寸</text>
+<text x="1010" y="227" font-size="16" fill="#c7d8eb" font-weight="400" text-anchor="end">字高约 14–18 px</text>
+<text x="30" y="256" font-size="17" fill="#66CDFF" font-weight="700" text-anchor="start">PP-OCRv5</text>
+<text x="330.5" y="252" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">99.934%</text>
+<rect x="242.0" y="257" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-pp-native" x="242.0" y="257" width="176.883014" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="252" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.934%</text>
+<rect x="439.0" y="257" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-pp-zoom" x="439.0" y="257" width="176.883014" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="252" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.935%</text>
+<rect x="636.0" y="257" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-pp-border" x="636.0" y="257" width="176.884760" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="252" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.934%</text>
+<rect x="833.0" y="257" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-pp-auto" x="833.0" y="257" width="176.883014" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="286" font-size="17" fill="#FFAA70" font-weight="700" text-anchor="start">Windows OCR</text>
+<text x="330.5" y="282" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">99.007%</text>
+<rect x="242.0" y="287" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-windows-native" x="242.0" y="287" width="175.241716" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="282" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.769%</text>
+<rect x="439.0" y="287" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-windows-zoom" x="439.0" y="287" width="176.591422" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="282" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.765%</text>
+<rect x="636.0" y="287" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-windows-border" x="636.0" y="287" width="176.584437" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="282" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.790%</text>
+<rect x="833.0" y="287" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-windows-auto" x="833.0" y="287" width="176.628089" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="316" font-size="17" fill="#C5A4FF" font-weight="700" text-anchor="start">Tesseract.js</text>
+<text x="330.5" y="312" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">99.968%</text>
+<rect x="242.0" y="317" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-tess-native" x="242.0" y="317" width="176.944126" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="312" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.975%</text>
+<rect x="439.0" y="317" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-tess-zoom" x="439.0" y="317" width="176.956348" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="312" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.974%</text>
+<rect x="636.0" y="317" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-tess-border" x="636.0" y="317" width="176.954602" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="312" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.968%</text>
+<rect x="833.0" y="317" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-tess-auto" x="833.0" y="317" width="176.944126" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="346" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR</text>
+<text x="330.5" y="342" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">99.964%</text>
+<rect x="242.0" y="347" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-glm-native" x="242.0" y="347" width="176.937142" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="342" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.960%</text>
+<rect x="439.0" y="347" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-glm-zoom" x="439.0" y="347" width="176.928411" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="342" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.962%</text>
+<rect x="636.0" y="347" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-glm-border" x="636.0" y="347" width="176.931904" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="342" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.962%</text>
+<rect x="833.0" y="347" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-glm-auto" x="833.0" y="347" width="176.931904" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="376" font-size="17" fill="#FF93C5" font-weight="700" text-anchor="start">Qwen3-VL-2B</text>
+<text x="330.5" y="372" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">97.753%</text>
+<rect x="242.0" y="377" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-qwen-native" x="242.0" y="377" width="173.022472" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="372" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.959%</text>
+<rect x="439.0" y="377" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-qwen-zoom" x="439.0" y="377" width="176.926665" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="372" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.975%</text>
+<rect x="636.0" y="377" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-qwen-border" x="636.0" y="377" width="176.956348" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="372" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.975%</text>
+<rect x="833.0" y="377" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-qwen-auto" x="833.0" y="377" width="176.956348" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="406" font-size="17" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="330.5" y="402" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">99.934%</text>
+<rect x="242.0" y="407" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-vl-native" x="242.0" y="407" width="176.883014" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="402" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.938%</text>
+<rect x="439.0" y="407" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-vl-zoom" x="439.0" y="407" width="176.889998" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="402" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.586%</text>
+<rect x="636.0" y="407" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-vl-border" x="636.0" y="407" width="176.266654" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="402" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.960%</text>
+<rect x="833.0" y="407" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s100-vl-auto" x="833.0" y="407" width="176.928411" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="435" font-size="16" fill="#ffce89" font-weight="700" text-anchor="start">准确模式</text>
+<text x="242" y="435" font-size="17" fill="#ffce89" font-weight="700" text-anchor="start">99.962%</text>
+<text x="1010" y="435" font-size="16" fill="#f5f9ff" font-weight="500" text-anchor="end">较 GLM 只放大 +0.002 个百分点</text>
+<path d="M30 446H1010" stroke="#3a536c"/>
+<text x="30" y="469" font-size="19" fill="#f5f9ff" font-weight="700" text-anchor="start">75%  中等尺寸</text>
+<text x="1010" y="469" font-size="16" fill="#c7d8eb" font-weight="400" text-anchor="end">字高约 9–14 px</text>
+<text x="30" y="498" font-size="17" fill="#66CDFF" font-weight="700" text-anchor="start">PP-OCRv5</text>
+<text x="330.5" y="494" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">93.951%</text>
+<rect x="242.0" y="499" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-pp-native" x="242.0" y="499" width="166.293151" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="494" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.923%</text>
+<rect x="439.0" y="499" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-pp-zoom" x="439.0" y="499" width="176.863807" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="494" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.917%</text>
+<rect x="636.0" y="499" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-pp-border" x="636.0" y="499" width="176.853331" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="494" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.909%</text>
+<rect x="833.0" y="499" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-pp-auto" x="833.0" y="499" width="176.839362" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="528" font-size="17" fill="#FFAA70" font-weight="700" text-anchor="start">Windows OCR</text>
+<text x="330.5" y="524" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">94.346%</text>
+<rect x="242.0" y="529" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-windows-native" x="242.0" y="529" width="166.991575" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="524" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">98.579%</text>
+<rect x="439.0" y="529" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-windows-zoom" x="439.0" y="529" width="174.485671" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="524" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.416%</text>
+<rect x="636.0" y="529" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-windows-border" x="636.0" y="529" width="175.966332" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="524" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">98.589%</text>
+<rect x="833.0" y="529" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-windows-auto" x="833.0" y="529" width="174.503132" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="558" font-size="17" fill="#C5A4FF" font-weight="700" text-anchor="start">Tesseract.js</text>
+<text x="330.5" y="554" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">99.653%</text>
+<rect x="242.0" y="559" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-tess-native" x="242.0" y="559" width="176.385386" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="554" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.949%</text>
+<rect x="439.0" y="559" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-tess-zoom" x="439.0" y="559" width="176.909205" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="554" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.951%</text>
+<rect x="636.0" y="559" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-tess-border" x="636.0" y="559" width="176.912697" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="554" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.717%</text>
+<rect x="833.0" y="559" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-tess-auto" x="833.0" y="559" width="176.498880" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="588" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR</text>
+<text x="330.5" y="584" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">99.928%</text>
+<rect x="242.0" y="589" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-glm-native" x="242.0" y="589" width="176.872538" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="584" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.965%</text>
+<rect x="439.0" y="589" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-glm-zoom" x="439.0" y="589" width="176.938888" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="584" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.964%</text>
+<rect x="636.0" y="589" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-glm-border" x="636.0" y="589" width="176.935396" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="584" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.964%</text>
+<rect x="833.0" y="589" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-glm-auto" x="833.0" y="589" width="176.935396" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="618" font-size="17" fill="#FF93C5" font-weight="700" text-anchor="start">Qwen3-VL-2B</text>
+<text x="330.5" y="614" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">88.011%</text>
+<rect x="242.0" y="619" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-qwen-native" x="242.0" y="619" width="155.780115" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="614" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.968%</text>
+<rect x="439.0" y="619" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-qwen-zoom" x="439.0" y="619" width="176.944126" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="614" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.968%</text>
+<rect x="636.0" y="619" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-qwen-border" x="636.0" y="619" width="176.944126" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="614" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.968%</text>
+<rect x="833.0" y="619" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-qwen-auto" x="833.0" y="619" width="176.944126" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="648" font-size="17" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="330.5" y="644" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">99.950%</text>
+<rect x="242.0" y="649" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-vl-native" x="242.0" y="649" width="176.910951" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="644" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.927%</text>
+<rect x="439.0" y="649" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-vl-zoom" x="439.0" y="649" width="176.870791" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="644" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.937%</text>
+<rect x="636.0" y="649" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-vl-border" x="636.0" y="649" width="176.888252" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="644" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.975%</text>
+<rect x="833.0" y="649" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s75-vl-auto" x="833.0" y="649" width="176.956348" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="677" font-size="16" fill="#ffce89" font-weight="700" text-anchor="start">准确模式</text>
+<text x="242" y="677" font-size="17" fill="#ffce89" font-weight="700" text-anchor="start">99.964%</text>
+<text x="1010" y="677" font-size="16" fill="#f5f9ff" font-weight="500" text-anchor="end">较 GLM 只放大 −0.002 个百分点</text>
+<path d="M30 688H1010" stroke="#3a536c"/>
+<text x="30" y="711" font-size="19" fill="#ffce89" font-weight="700" text-anchor="start">50%  小字压力测试</text>
+<text x="1010" y="711" font-size="16" fill="#c7d8eb" font-weight="400" text-anchor="end">字高约 7–9 px</text>
+<text x="30" y="740" font-size="17" fill="#66CDFF" font-weight="700" text-anchor="start">PP-OCRv5</text>
+<text x="330.5" y="736" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">92.746%</text>
+<rect x="242.0" y="741" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-pp-native" x="242.0" y="741" width="164.161210" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="736" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.818%</text>
+<rect x="439.0" y="741" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-pp-zoom" x="439.0" y="741" width="176.678725" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="736" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.818%</text>
+<rect x="636.0" y="741" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-pp-border" x="636.0" y="741" width="176.678725" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="736" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.807%</text>
+<rect x="833.0" y="741" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-pp-auto" x="833.0" y="741" width="176.657772" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="770" font-size="17" fill="#FFAA70" font-weight="700" text-anchor="start">Windows OCR</text>
+<text x="330.5" y="766" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">20.629%</text>
+<rect x="242.0" y="771" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-windows-native" x="242.0" y="771" width="36.513638" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="766" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">90.192%</text>
+<rect x="439.0" y="771" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-windows-zoom" x="439.0" y="771" width="159.640657" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="766" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">91.366%</text>
+<rect x="636.0" y="771" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-windows-border" x="636.0" y="771" width="161.718470" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="766" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">82.874%</text>
+<rect x="833.0" y="771" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-windows-auto" x="833.0" y="771" width="146.686626" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="800" font-size="17" fill="#C5A4FF" font-weight="700" text-anchor="start">Tesseract.js</text>
+<text x="330.5" y="796" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">79.873%</text>
+<rect x="242.0" y="801" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-tess-native" x="242.0" y="801" width="141.375107" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="796" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">98.818%</text>
+<rect x="439.0" y="801" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-tess-zoom" x="439.0" y="801" width="174.908218" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="796" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">98.587%</text>
+<rect x="636.0" y="801" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-tess-border" x="636.0" y="801" width="174.499640" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="796" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.210%</text>
+<rect x="833.0" y="801" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-tess-auto" x="833.0" y="801" width="175.601405" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="830" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR</text>
+<text x="330.5" y="826" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">91.115%</text>
+<rect x="242.0" y="831" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-glm-native" x="242.0" y="831" width="161.273224" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="826" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.957%</text>
+<rect x="439.0" y="831" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-glm-zoom" x="439.0" y="831" width="176.923173" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="826" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.967%</text>
+<rect x="636.0" y="831" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-glm-border" x="636.0" y="831" width="176.942380" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="826" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.967%</text>
+<rect x="833.0" y="831" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-glm-auto" x="833.0" y="831" width="176.942380" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="860" font-size="17" fill="#FF93C5" font-weight="700" text-anchor="start">Qwen3-VL-2B</text>
+<text x="330.5" y="856" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">50.898%</text>
+<rect x="242.0" y="861" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-qwen-native" x="242.0" y="861" width="90.089789" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="856" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">98.632%</text>
+<rect x="439.0" y="861" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-qwen-zoom" x="439.0" y="861" width="174.578213" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="856" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.920%</text>
+<rect x="636.0" y="861" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-qwen-border" x="636.0" y="861" width="176.858569" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="856" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.920%</text>
+<rect x="833.0" y="861" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-qwen-auto" x="833.0" y="861" width="176.858569" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="890" font-size="17" fill="#FFE571" font-weight="700" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="330.5" y="886" font-size="17" fill="#c7d8eb" font-weight="700" text-anchor="middle">99.693%</text>
+<rect x="242.0" y="891" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-vl-native" x="242.0" y="891" width="176.456975" height="6" rx="2" fill="#c7d8eb"/>
+<text x="527.5" y="886" font-size="17" fill="#b6acff" font-weight="700" text-anchor="middle">99.799%</text>
+<rect x="439.0" y="891" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-vl-zoom" x="439.0" y="891" width="176.643803" height="6" rx="2" fill="#b6acff"/>
+<text x="724.5" y="886" font-size="17" fill="#7fd0ff" font-weight="700" text-anchor="middle">99.907%</text>
+<rect x="636.0" y="891" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-vl-border" x="636.0" y="891" width="176.835870" height="6" rx="2" fill="#7fd0ff"/>
+<text x="921.5" y="886" font-size="17" fill="#62edd1" font-weight="700" text-anchor="middle">99.693%</text>
+<rect x="833.0" y="891" width="177.0" height="6" rx="2" fill="#364b64"/>
+<rect id="s50-vl-auto" x="833.0" y="891" width="176.456975" height="6" rx="2" fill="#62edd1"/>
+<text x="30" y="919" font-size="16" fill="#ffce89" font-weight="700" text-anchor="start">准确模式</text>
+<text x="242" y="919" font-size="17" fill="#ffce89" font-weight="700" text-anchor="start">99.967%</text>
+<text x="1010" y="919" font-size="16" fill="#f5f9ff" font-weight="500" text-anchor="end">较 GLM 只放大 +0.011 个百分点</text>
+<path d="M30 930H1010" stroke="#3a536c"/>
+<text x="30" y="956" font-size="16" fill="#c7d8eb" font-weight="400" text-anchor="start">满格为 100%，只计英数字符，忽略大小写。放大将宽高各增至两倍，白边为每侧 32 像素。</text>
+<text x="30" y="984" font-size="16" fill="#c7d8eb" font-weight="400" text-anchor="start">¹ 前三行可使用 Paddle 局部重读。GLM、Qwen 放大加边，VL 保留原尺寸再复核。</text>
+<text x="30" y="1012" font-size="16" fill="#c7d8eb" font-weight="400" text-anchor="start">准确模式调用多个引擎交叉检查。使用冻结的 0.23 识别逻辑。界面文字来自公开文案的重新渲染。</text>
+<text x="30" y="1040" font-size="16" fill="#c7d8eb" font-weight="400" text-anchor="start">保留重复输出和生成截断等异常结果。</text>
+</g>
+</svg>

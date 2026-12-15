@@ -2,11 +2,37 @@
 
 [English README](../README.md#ocr-comparison) · [中文主页](../README.zh-CN.md#ocr-效果对比) · [All configurations / 完整数据](results.md) · [Per-image counts / 逐图计数](english.json)
 
+## 0.27 · Precision / 严格模式
+
+Read the [study design](precision27.md) before updating [distances](precision27.json). Keep the direct and resized baselines separate. Verify both READMEs with `python benchmarks/render.py --check`. 同时核对改对、误改和待核候选数。旧版对照使用同一批识别文本。
+
 ## 0.23 · Review requests / 复核分级
 
 [Decision counts, strict scoring and timing / 分级统计、严格口径与速度](review.md)
 
-## Top chart · 首页对比图
+## 0.26 · English name transfer / 英文名称迁移
+
+For each engine, record native and padded OCR distances and all four project variants in [transfer26.json](transfer26.json). Check per-size denominators and totals with `python benchmarks/render.py --check`. Keep the 24 extra simulated confirmations separate from the equal-budget results. [Study design](transfer26.md).
+
+请逐档核对字符数和各模式的编辑距离。额外提供保留反馈的结果需要单列。未复测的引擎保留历史版本和数据集标签。
+
+## 0.25 · Feedback replay / 反馈回放
+
+[Study design, controls and limitations / 计划、分组与限制](learning.md)
+
+The headline reads learning.json. The earlier independent comparison retains its own cohort and scores. Run python benchmarks/render.py and python benchmarks/render.py --check to regenerate and verify all chart sets.
+
+首图使用学习实验的汇总计数。前一版独立验证沿用原有样本和计分，两个实验不可直接比较版本增益。
+
+## Independent evaluation · 新来源评测
+
+[0.24 methods and limits · 试验设计与局限](independent.md)
+
+Run python benchmarks/render.py to rebuild the chart from independent.json and python benchmarks/render.py --check to validate it. Only counts and image hashes are included. The remaining sections describe the earlier test sets.
+
+运行上述命令可复建并核对对比图。公开数据只含计数和图片哈希。下方保留旧测试集及其方法。
+
+## 0.22–0.23 · Archived chart / 旧版对比图
 
 The 0.22 chart shows the same 500 English paragraphs at each size. GLM-OCR uses Accurate checks with three other readers available. PaddleOCR-VL includes the new formatting preview. Qwen and the three traditional engines retain their previous measurements. The four cards show overall character accuracy and its change in percentage points from PP-OCRv5 in 0.20. See [routing results](routing.md) for the change from 0.21.
 

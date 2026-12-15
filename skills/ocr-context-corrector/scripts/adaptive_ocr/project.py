@@ -106,6 +106,9 @@ def _shape(raw, target, learned):
 
 class _Terms:
     def __init__(self, sources, history):
+        self._source_terms = sources
+        self._feedback = history["feedback"]
+        self._evidence = None
         self.cues=defaultdict(set)
         self.files=defaultdict(set)
         self.spellings=defaultdict(set)
@@ -141,6 +144,12 @@ class _Terms:
                 self.edges[word[-3:]].add(term)
         self.english=lexicon()
         self.multi=any(" " in w or "-" in w for w in self.cues)
+
+    def evidence(self):
+        if self._evidence is None:
+            from .evidence import ContextEvidence
+            self._evidence = ContextEvidence(self._source_terms, self._feedback)
+        return self._evidence
 
     def get(self,raw,left,right):
         word=compact(raw)
@@ -245,6 +254,32 @@ class _Terms:
         return ("edit",target,basis,hints,tuple(sorted(self.files[target])))
 
 
+def _guard_reason(edit, index):
+    """Restrict automatic Latin edits without discarding possible alternatives."""
+    raw, target = edit.raw, edit.text
+    if not (raw.isascii() and target.isascii()):
+        return None
+    word, form = compact(raw), compact(target)
+    # Repeated corrections are evidence about a particular context, not
+    # permission to normalize every occurrence of another valid spelling.
+    if word == form:
+        return "case-or-boundary"
+    if word in index.english or raw.isupper() or any(c.isupper() for c in raw[1:]):
+        return "valid-word-or-identifier"
+    if changes_meaning(word, form):
+        return "meaning-change"
+    if not (raw.isalpha() and target.isalpha()):
+        return "multiword"
+    if edit.basis in ("confirmed", "verified-repeat"):
+        return None
+    # A partial glossary cannot establish that an unknown name is wrong.
+    if form not in index.english:
+        return "unconfirmed-name"
+    if edit.basis == "project-context" and _cost(word, form) != 1:
+        return "weak-context"
+    return None
+
+
 class ProjectContext:
     """Share imported spellings within a project, keep engine feedback independent."""
     def __init__(self, project, db_path=None, *, engine=None):
@@ -296,6 +331,12 @@ class ProjectContext:
         self._index=None
         return key
 
+    def keep(self, raw, *, cues, source):
+        """Record an explicitly verified English spelling in a specific context."""
+        if not isinstance(raw, str) or not re.fullmatch("[A-Za-z]{3,40}",raw):
+            raise ValueError("Keep one unprotected English word of 3 to 40 letters")
+        return self.learn(raw,raw,cues=cues,source=source)
+
     def retract(self,occurrence_id):
         self._engine.retract(occurrence_id)
         self._index=None
@@ -331,30 +372,50 @@ class ProjectContext:
         from .active import confirm
         return confirm(self, item, actual, source=source)
 
-    def review(self,text,*,protected_spans=(),active_transfer=False,**options):
+    def review(self,text,*,protected_spans=(),active_transfer=False,guarded=False,contextual=False,
+               precision=False,**options):
         """Return edits and preview without writing any OCR readings."""
         if not isinstance(text,str):
             raise ValueError("Project review requires text")
         if type(active_transfer) is not bool:
             raise ValueError("active_transfer must be boolean")
+        if type(guarded) is not bool:
+            raise ValueError("guarded must be boolean")
+        if type(precision) is not bool or type(contextual) is not bool:
+            raise ValueError("precision and contextual must be boolean")
+        contextual = contextual or precision
+        if guarded and contextual:
+            raise ValueError("guarded cannot be combined with contextual or precision")
         if active_transfer:
             from .active import transfer
         index=self._snapshot()
         explicit=list(protected_spans)
         private=_clean_spans(text,explicit)
+        if precision:
+            from .precision import check_local
         proposals=[];conflicts=[];locks=[]
         for base,part in _segments(text,private):
             for start,end in _windows(part,index.han):
                 raw=part[start:end]
-                choice=index.get(raw,part[max(0,start-70):start],part[end:end+70])
-                if not choice and active_transfer and (index.votes or index.learned):
-                    choice=transfer(index,raw)
+                left, right = part[max(0,start-70):start], part[end:end+70]
+                if contextual and _LATIN.fullmatch(raw):
+                    evidence = index.evidence()
+                    choice = evidence.decide(raw, left, right, active_transfer)
+                    if precision:
+                        choice = check_local(choice, evidence, raw, left, right)
+                else:
+                    choice=index.get(raw,left,right)
+                    if not choice and active_transfer and (index.votes or index.learned):
+                        choice=transfer(index,raw)
                 if not choice:continue
                 a,b=base+start,base+end
                 if choice[0]=='keep':
                     locks.append((a,b))
                 elif choice[0]=='conflict':
-                    conflicts.append(dict(start=a,end=b,raw=raw,candidates=choice[1]))
+                    conflict = dict(start=a,end=b,raw=raw,candidates=choice[1])
+                    if len(choice)>2:
+                        conflict["reason"]=choice[2]
+                    conflicts.append(conflict)
                     locks.append((a,b))
                 else:
                     _,target,reason,hints,files=choice
@@ -367,6 +428,15 @@ class ProjectContext:
                 conflicts.append(dict(start=edit.start,end=edit.end,raw=edit.raw,candidates=(edit.text,)))
                 locks.append((edit.start,edit.end))
                 continue
+            if guarded or (contextual and not _LATIN.fullmatch(edit.raw)):
+                reason = _guard_reason(edit, index)
+                if reason:
+                    # Lock the original so downstream spelling review cannot
+                    # reapply a suggestion that this stage has withheld.
+                    conflicts.append(dict(start=edit.start, end=edit.end, raw=edit.raw,
+                                          candidates=(edit.text,), reason=reason))
+                    locks.append((edit.start, edit.end))
+                    continue
             selected.append(edit)
         selected.sort(key=lambda e:e.start)
         shifted=[]

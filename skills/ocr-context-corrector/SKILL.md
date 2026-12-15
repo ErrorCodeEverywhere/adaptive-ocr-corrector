@@ -3,12 +3,20 @@ name: ocr-context-corrector
 description: Correct OCR in scans, screenshots and game interfaces using local context, project vocabulary, composite titles and confirmed feedback (OCR 纠错、词库学习、截图校对). Use for mixed scripts, visual confusions, catalog checks or feedback on a prior OCR reading. Skip ordinary copyediting.
 license: MIT
 metadata:
-  version: "0.23.0a1"
+  version: "0.27.0a1"
 ---
 
 # OCR Context Corrector
 
+When false changes to English names are costly, offer [precision mode](references/precision.md). Keep the raw text, show withheld suggestions for review and never treat a repeated correction as proof of identity.
+
+For English names with confirmed project feedback, see [contextual review](references/contextual.md). Use this optional mode for suggestions only. Check each change against the image. A confirmed spelling can also protect the original in its local context.
+
 Keep what was read separate from what the evidence supports. Use the host's vision or OCR tools when available. With text alone, mention the missing image when the requested format permits. If there is no usable input, ask for the image or OCR text.
+
+## Feedback and ambiguous names
+
+For English project vocabulary, use the [guarded review option](references/guarded.md) if the user wants to reduce speculative replacements. Keep original text and show withheld alternatives. The flag affects project review only. Never infer verification from a model output or store feedback without an explicit source. Keep similarly spelled project names distinct unless the user confirms the match.
 
 ## Start with an English PNG
 

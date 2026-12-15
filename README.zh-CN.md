@@ -1,14 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/engines-zh-CN-mobile.svg">
-  <img src="benchmarks/engines-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 三档综合正确率（越高越好） · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.973% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.853%">
+  <source media="(max-width: 600px)" srcset="benchmarks/precision27-zh-CN-mobile.svg">
+  <img src="benchmarks/precision27-zh-CN.svg" width="100%" alt="原生、放大加边、0.26、0.27 严格模式 · GLM-OCR 88.965% / 99.857% / 99.776% / 99.857% · Tesseract.js 73.115% / 98.349% / 98.324% / 98.385%">
 </picture>
 
-**GLM-OCR 英数综合正确率** · 0.21 单独识别 99.972% → 0.22 准确模式 99.973%。图顶的百分点变化以 0.20 的 PP-OCRv5 为基准。
+在这批合成图上，严格模式避免了旧模式的 78 处误改，也放弃了 12 处正确修改。与放大加边相比，GLM-OCR 持平，Tesseract.js 仅在 50% 小字上有提升。
 
-[三种复核模式](benchmarks/routing.md) · [实验方法与严格评分](benchmarks/vision.md) · [Gemini 小样本对照](benchmarks/model-study.md)
-
-**0.23.0a1** · 识别文本与 0.22 相同，准确模式需要人工检查的图片从 578 张降至 538 张。
+[实验方法](benchmarks/precision27.md) · [历次正确率对比](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -17,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.23.0a1 预览版** · 解压上方 ZIP，打开包含 pyproject.toml 的目录。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.27.0a1** · 核对项目名称时，可选择启用[严格模式](skills/ocr-context-corrector/references/precision.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -57,7 +55,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.23.0a1 · 开发预览版**
+> **0.27.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -83,6 +81,103 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.27 · 同名冲突与误改
+
+| 引擎 | 尺寸 | 原生 | 放大加边 | 0.26 | 0.27 严格 |
+|---|---|---:|---:|---:|---:|
+| GLM-OCR | 100% | 99.838% | 99.987% | 99.895% | 99.987% |
+| GLM-OCR | 75% | 98.887% | 99.987% | 99.895% | 99.987% |
+| GLM-OCR | 50% | 68.170% | 99.597% | 99.540% | 99.597% |
+| GLM-OCR | 合计 | 88.965% | 99.857% | 99.776% | 99.857% |
+| Tesseract.js | 100% | 99.877% | 99.956% | 99.873% | 99.956% |
+| Tesseract.js | 75% | 98.369% | 99.790% | 99.706% | 99.790% |
+| Tesseract.js | 50% | 21.099% | 95.301% | 95.393% | 95.410% |
+| Tesseract.js | 合计 | 73.115% | 98.349% | 98.324% | 98.385% |
+
+每档 22,812 个英数字符。两个版本都使用放大加边后的文字和同一批模拟纠错记录。结果只计项目校对层。旧版图表使用其他样本，请在同一张表内比较。
+
+[Method / 实验方法](benchmarks/precision27.md) · [Python / Skill](skills/ocr-context-corrector/references/precision.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/transfer26-zh-CN-mobile.svg">
+  <img src="benchmarks/transfer26-zh-CN.svg" width="100%" alt="放大基线、0.25、0.26、额外 24 条保留记录 · GLM-OCR 99.910% / 99.586% / 99.765% / 99.919% · Tesseract.js 96.035% / 95.971% / 96.005% / 96.138%">
+</picture>
+
+仅用纠错记录时，0.26 在这组易混名称上超过 0.25，仍落后于直接放大。加入模拟保留反馈后，总正确率略高于放大基线，原尺寸两款均退步。
+
+[实验条件](benchmarks/transfer26.md) · [原生与放大对照](#ocr-效果对比)
+
+### 0.26 · 新名称与相似名称
+
+| 引擎 | 尺寸 | 原生 | 放大加边 | 0.25 | 仅上下文 | 0.26 迁移 | 另加 24 条保留 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| GLM-OCR | 100% | 99.878% | 99.996% | 99.664% | 99.839% | 99.830% | 99.987% |
+| GLM-OCR | 75% | 98.875% | 99.983% | 99.651% | 99.826% | 99.821% | 99.978% |
+| GLM-OCR | 50% | 69.732% | 99.751% | 99.442% | 99.608% | 99.642% | 99.791% |
+| GLM-OCR | 合计 | 89.495% | 99.910% | 99.586% | 99.757% | 99.765% | 99.919% |
+| Tesseract.js | 100% | 99.690% | 99.926% | 99.560% | 99.730% | 99.730% | 99.900% |
+| Tesseract.js | 75% | 95.845% | 97.907% | 97.772% | 97.711% | 97.750% | 97.920% |
+| Tesseract.js | 50% | 16.141% | 90.273% | 90.582% | 90.329% | 90.534% | 90.595% |
+| Tesseract.js | 合计 | 70.559% | 96.035% | 95.971% | 95.923% | 96.005% | 96.138% |
+
+每档 22,935 个英数字符。所有学习列均从放大加边的输出开始，仅计项目层。两款引擎在词库外新词上都没有改进。
+
+[Method / 实验方法](benchmarks/transfer26.md) · [Python / Skill](skills/ocr-context-corrector/references/contextual.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/learning-zh-CN-mobile.svg">
+  <img src="benchmarks/learning-zh-CN.svg" width="100%" alt="输入、原学习策略、保守策略的英数正确率。 natural GLM-OCR 99.997% / 99.969% / 99.997% natural Tesseract.js 99.473% / 99.458% / 99.475% cards GLM-OCR 99.941% / 99.694% / 99.957% cards Tesseract.js 90.243% / 90.757% / 90.502% check GLM-OCR 99.862% / 96.872% / 99.822% check Tesseract.js 89.207% / 87.334% / 89.353%">
+</picture>
+
+[反馈实验设计与限制](benchmarks/learning.md) · [六种 OCR 原生与放大对比](#ocr-效果对比)
+
+### 0.25 · 反馈回放
+
+| 来源 | 引擎 | 反馈数 | 原生 | 放大加边 | 静态词库 | 仅反馈 | 组合学习 | 保守策略 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 文档 | GLM-OCR | 61 | 96.4517% | 99.9972% | 99.9915% | 99.9602% | 99.9687% | 99.9972% |
+| 文档 | Tesseract.js | 500 | 93.0768% | 99.4734% | 99.4715% | 99.4601% | 99.4582% | 99.4752% |
+| 名称 | GLM-OCR | 500 | 87.6651% | 99.9405% | 99.3566% | 99.9581% | 99.6945% | 99.9567% |
+| 名称 | Tesseract.js | 500 | 72.3576% | 90.2429% | 90.4565% | 90.4997% | 90.7566% | 90.5025% |
+
+除原生列外，各列使用相同的放大加边图片。后四列再做文字处理。保守策略需主动启用。[实验方法和相似名称挑战结果](benchmarks/learning.md)。
+
+### 0.24 · 早期独立对比
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/independent-zh-CN-mobile.svg">
+  <img src="benchmarks/independent-zh-CN.svg" width="100%" alt="每档 500 段，依次为原图、只放大 2 倍、放大加边、自动处理的英数正确率。 100% · PP-OCRv5 99.934% / 99.934% / 99.935% / 99.934% · Windows OCR 99.007% / 99.769% / 99.765% / 99.790% · Tesseract.js 99.968% / 99.975% / 99.974% / 99.968% · GLM-OCR 99.964% / 99.960% / 99.962% / 99.962% · Qwen3-VL-2B 97.753% / 99.959% / 99.975% / 99.975% · PaddleOCR-VL-1.8 99.934% / 99.938% / 99.586% / 99.960% · Accurate 99.962% 75% · PP-OCRv5 93.951% / 99.923% / 99.917% / 99.909% · Windows OCR 94.346% / 98.579% / 99.416% / 98.589% · Tesseract.js 99.653% / 99.949% / 99.951% / 99.717% · GLM-OCR 99.928% / 99.965% / 99.964% / 99.964% · Qwen3-VL-2B 88.011% / 99.968% / 99.968% / 99.968% · PaddleOCR-VL-1.8 99.950% / 99.927% / 99.937% / 99.975% · Accurate 99.964% 50% · PP-OCRv5 92.746% / 99.818% / 99.818% / 99.807% · Windows OCR 20.629% / 90.192% / 91.366% / 82.874% · Tesseract.js 79.873% / 98.818% / 98.587% / 99.210% · GLM-OCR 91.115% / 99.957% / 99.967% / 99.967% · Qwen3-VL-2B 50.898% / 98.632% / 99.920% / 99.920% · PaddleOCR-VL-1.8 99.693% / 99.799% / 99.907% / 99.693% · Accurate 99.967%">
+</picture>
+
+**本次 1,500 张图上，GLM-OCR 放大两倍并加 32 像素白边，与准确模式的输出逐张相同。** 相比只放大，准确模式少了 11 次英数编辑，综合正确率提高 0.0036 个百分点。
+
+[新来源、计分与限制](benchmarks/independent.md) · [分档对比](#ocr-效果对比)
+
+
+各组使用同一份 GLM-OCR 权重。准确模式在放大加边后加入英文复核和多引擎交叉检查。均衡模式按条件追加核对。
+
+| 比例 | GLM 原生 | 只放大 | 放大加边 | 均衡模式 | 准确模式 | 较原生（百分点） | 较放大（百分点） | 较放大加边（百分点） |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 100% | 99.964% | 99.960% | 99.962% | 99.962% | 99.962% | −0.003 | +0.002 | +0.000 |
+| 75% | 99.928% | 99.965% | 99.964% | 99.964% | 99.964% | +0.036 | −0.002 | +0.000 |
+| 50% | 91.115% | 99.957% | 99.967% | 99.967% | 99.967% | +8.853 | +0.011 | +0.000 |
+| 合计 | 97.002% | 99.961% | 99.964% | 99.964% | 99.964% | +2.962 | +0.004 | +0.000 |
+
+变化以百分点计，使用未舍入分数。[计数和测试方法](benchmarks/independent.md)。
+
+### 0.23 · 旧回归集
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/engines-zh-CN-mobile.svg">
+  <img src="benchmarks/engines-zh-CN.svg" width="100%" alt="500 段英文。原生及增强后的英数字符正确率，末列为英数全对段数。 100% · PP-OCRv5 83.751% / 99.917% / 424 · Windows OCR 98.200% / 98.701% / 188 · Tesseract.js 99.704% / 99.713% / 285 · GLM-OCR 99.926% / 99.982% / 486 · Qwen3-VL-2B 76.890% / 99.911% / 449 · PaddleOCR-VL-1.8 98.976% / 99.878% / 467 75% · PP-OCRv5 77.834% / 99.828% / 345 · Windows OCR 96.824% / 97.337% / 60 · Tesseract.js 97.857% / 97.876% / 87 · GLM-OCR 98.959% / 99.986% / 486 · Qwen3-VL-2B 56.187% / 99.866% / 436 · PaddleOCR-VL-1.8 99.425% / 99.881% / 464 50% · PP-OCRv5 67.780% / 99.625% / 250 · Windows OCR 1.455% / 95.454% / 55 · Tesseract.js 40.129% / 95.192% / 14 · GLM-OCR 0.000% / 99.951% / 457 · Qwen3-VL-2B 0.000% / 99.660% / 357 · PaddleOCR-VL-1.8 99.430% / 99.802% / 420 三档综合正确率（越高越好） · 0.20 PP-OCRv5 99.790% · GLM-OCR 99.973% · Qwen3-VL-2B 99.812% · PaddleOCR-VL-1.8 99.853%">
+</picture>
+
+**GLM-OCR 英数综合正确率** · 0.21 单独识别 99.972% → 0.22 准确模式 99.973%。图顶的百分点变化以 0.20 的 PP-OCRv5 为基准。
+
+[三种复核模式](benchmarks/routing.md) · [实验方法与严格评分](benchmarks/vision.md) · [Gemini 小样本对照](benchmarks/model-study.md)
+
+**0.23.0a1** · 识别文本与 0.22 相同，准确模式需要人工检查的图片从 578 张降至 538 张。
 
 ### 0.23 · 人工复核与普通提示
 
@@ -282,6 +377,8 @@ with ProjectContext("docs", engine="paddle") as project:
 **0.15.0 的截图实测。** 三组共模拟复核 15 个词。在 24 张半尺寸新截图上，原生 PaddleOCR、0.14.0 和 0.15.0分别需要 1,398、1,393 和 1,385 次字符编辑，错误率分别为 20.28%、20.21% 和 20.10%。同一内容按 75% 尺寸截图，三组都只需 8 次编辑。[测试方法和限制](skills/ocr-context-corrector/references/active.md#screenshot-evaluation)。
 
 ## 从项目资料中提取词汇
+
+本版为英文项目词库增加了可选的 `guarded=True`。它会把高风险候选留在 conflicts 中，供人工复核。默认行为不变。已确认的错词也可能是另一个合法名称，请始终核对原文。[用法及限制](skills/ocr-context-corrector/references/guarded.md)
 
 可直接使用现有目录和术语表。示例中的虚构地名只在附近有对应的类别提示时才给出修改建议，结果保留来源文件和原始位置。
 
