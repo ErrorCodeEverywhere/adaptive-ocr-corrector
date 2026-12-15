@@ -94,6 +94,8 @@ def main():
     parser.add_argument("--language-file", type=Path, help="Local eng.traineddata.gz")
     parser.add_argument("--mode", choices=_MODES, default="auto")
     parser.add_argument("--kind", choices=("auto", "columns", "table", "text", "code"), default="auto")
+    parser.add_argument("--cells", action="store_true",
+                        help="Read a ruled table crop with one explicit local engine and bounded cell retries")
     parser.add_argument("--max-retries", type=int)
     parser.add_argument("--text", action="store_true", help="Print the preview only")
     args = parser.parse_args()
@@ -103,6 +105,9 @@ def main():
             parser.error("Use --local-dir instead of --server, --model-dir or --port")
         args.server, args.model_dir = local_paths(args.local_dir)
     args.engine = args.engine or ("auto" if args.local_dir else "paddle")
+    if args.cells and (args.engine=="auto" or args.mode!="auto" or args.kind not in ("auto","table")
+                       or args.doctor or args.text or (args.max_retries is not None and args.max_retries>64)):
+        parser.error("--cells uses JSON, one explicit engine, automatic mode and at most 64 retries")
     if args.doctor:
         if args.image or args.port is not None:
             parser.error("--doctor checks packages and files only. Omit images and --port.")
@@ -125,7 +130,10 @@ def main():
         with _reader(args, parser) as reader:
             batch = len(args.image)>1
             for index, path in enumerate(args.image):
-                if args.engine == "auto":
+                if args.cells:
+                    limit = 16 if args.max_retries is None else args.max_retries
+                    result = reader.read_table(path, max_retries=limit)
+                elif args.engine == "auto":
                     result = reader.read(path, kind=args.kind, strict_review=args.strict_review)
                 else:
                     result = reader.read(path, kind=args.kind, max_retries=args.max_retries)

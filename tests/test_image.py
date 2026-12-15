@@ -190,5 +190,142 @@ class AdapterTests(unittest.TestCase):
         self.assertGreater(reader.calls,0)
 
 
+class TableMatchingTests(unittest.TestCase):
+    def test_unique_missing_cells_only(self):
+        from adaptive_ocr.table import _omitted
+        self.assertEqual(_omitted("left right", ["left","middle","right"]),(1,))
+        self.assertEqual(_omitted("one", ["one","two","three"]),(1,2))
+        self.assertIsNone(_omitted("twice", ["twice","twice"]))
+        self.assertIsNone(_omitted("a 110", ["a","10","label"]))
+        self.assertIsNone(_omitted("wrong field", ["right field","more"]))
+
+    def test_wrapped_word_requires_complete_agreement(self):
+        from adaptive_ocr.table import TableCell, _restore_wrap
+        parts = ["first","start next","a value"]
+        grid = [((0,i),None,None,n) for i,n in enumerate([1,2,1])]
+        cells = [TableCell(0,i,(0,0,10,10),v,True) for i,v in enumerate(parts)]
+        self.assertEqual(_restore_wrap("first start a value next",cells,grid),
+                         "first start next a value")
+        self.assertIsNone(_restore_wrap("first start a different value next",cells,grid))
+        self.assertIsNone(_restore_wrap("first start a value next next",cells,grid))
+
+
+@unittest.skipUnless(all(find_spec(x) for x in ("cv2","PIL","numpy")), "Optional image dependencies")
+class TableImageTests(unittest.TestCase):
+    def setUp(self):
+        import numpy as np
+        self.frame=np.full((60,240,3),255,np.uint8)
+        self.frame[:,[0,79,159,239]]=0
+        self.frame[[0,59],:]=0
+        for start in [10,94,176]:
+            self.frame[9:17,start:start+20]=0
+        self.frame[34:42,10:31]=0
+
+    def reader(self,*responses):
+        from types import SimpleNamespace
+        queue=iter(responses)
+        self.calls=[]
+        class Backend:
+            def read_region(_,frame,plan):
+                self.calls.append((frame.shape,plan.selected))
+                response=next(queue)
+                if isinstance(response,Exception):
+                    raise response
+                raw,status=response if isinstance(response,tuple) else (response,"stop")
+                return SimpleNamespace(raw=raw,plan=plan,finish_reason=status,
+                                       warnings=(),review_required=not raw)
+        return OCR(Backend())
+
+    def test_recovery_verifies_new_cells(self):
+        reader=self.reader("A B","A\nB","C","D","C","D")
+        result=reader.read_table(self.frame)
+        self.assertEqual((result.raw,result.text),("A B","A B\tC\tD"))
+        self.assertEqual((result.retries,result.decision),(5,"recovered"))
+        self.assertEqual([c.verified for c in result.cells],[False,True,True])
+        self.assertEqual(result.cells[1].box,(80,1,159,59))
+        self.assertTrue(result.review_required)
+        self.assertEqual(self.calls[-1][1],"direct")
+
+    def test_matching_reading_keeps_format(self):
+        text="A  B\nC D"
+        result=self.reader(text,"A B","C","D").read_table(self.frame)
+        self.assertEqual((result.raw,result.text,result.decision),(text,text,"unchanged"))
+
+    def test_visual_line_order(self):
+        result=self.reader("A C D B","A\nB","C","D").read_table(self.frame)
+        self.assertEqual(result.text,"A B\tC\tD")
+        self.assertIn(result.decision,("row-order","wrap-order"))
+
+    def test_missing_middle_and_empty_slot(self):
+        result=self.reader("A B D","A B","C","D","C").read_table(self.frame)
+        self.assertEqual(result.text,"A B\tC\tD")
+        self.frame[9:17,94:114]=255
+        result=self.reader("A B","A B","D","D").read_table(self.frame)
+        self.assertEqual(result.text,"A B\t\tD")
+        self.assertFalse(result.cells[1].occupied)
+
+    def test_uncertain_content_is_never_substituted(self):
+        for attempts,decision in [
+                (["A B","C","D","G"],"unconfirmed"),
+                (["A B","", "D"],"inconclusive"),
+                (["A B",("C","length")],"inconclusive"),
+                (["A B",RuntimeError("backend offline")],"retry-failed"),
+                (["A X","C","D"],"disagreement")]:
+            r=self.reader("A B",*attempts).read_table(self.frame)
+            self.assertEqual(r.text,r.raw)
+            self.assertTrue(r.review_required)
+            self.assertEqual(r.decision,decision)
+
+    def test_retry_budget(self):
+        for limit,calls in [(0,0),(2,0),(3,3),(4,3)]:
+            r=self.reader("A B","A B","C","D").read_table(self.frame,max_retries=limit)
+            self.assertEqual((r.text,r.retries),("A B",calls))
+
+    def test_validation_before_ocr(self):
+        reader=self.reader()
+        for limit in (True,-1,65,1.1,None):
+            self.assertRaises(ValueError,reader.read_table,self.frame,max_retries=limit)
+        self.assertRaises(ValueError,reader.read_table,self.frame,protected_boxes=[(0,0,10,10)])
+        self.assertEqual(self.calls,[])
+
+    def test_skip_unstructured_and_truncated(self):
+        r=self.reader("unstructured").read_table(self.frame[4:20,2:74])
+        self.assertEqual(r.decision,"no-grid")
+        r=self.reader(("cut","length")).read_table(self.frame)
+        self.assertEqual((r.text,r.decision),("cut","incomplete-input"))
+
+    def test_no_recovery_with_inferred_columns(self):
+        import numpy as np
+        im=np.full((44,380,3),255,np.uint8)
+        for start in [8,150,300]:
+            im[6:17,start:start+50]=0
+        im[24:36,150:196]=0
+        r=self.reader("A","A","B C","D").read_table(im)
+        self.assertEqual((r.text,r.decision),("A","unruled-disagreement"))
+
+    def test_multirow_order(self):
+        import numpy as np
+        frame=np.vstack([self.frame,self.frame])
+        r=self.reader("A B C D E F","A B","C","D","E","F","G","G").read_table(frame)
+        self.assertEqual(r.text,"A B\tC\tD\nE\tF\tG")
+
+    def test_table_cli(self):
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        from io import TextIOWrapper,BytesIO
+        import json
+        from PIL import Image
+        from adaptive_ocr import image_cli
+        with tempfile.TemporaryDirectory() as tmp:
+            png=Path(tmp)/"grid.png"
+            Image.fromarray(self.frame).save(png)
+            reader=self.reader("A B","A B","C","D","C","D")
+            buffer=TextIOWrapper(BytesIO(),encoding="utf8")
+            with patch.object(image_cli,"_reader",return_value=reader),redirect_stdout(buffer),patch.object(
+                    sys,"argv",["adaptive-ocr-image",str(png),"--engine","glm-ocr","--cells"]):
+                image_cli.main()
+            self.assertEqual(json.loads(buffer.buffer.getvalue())["decision"],"recovered")
+
+
 if __name__=="__main__":
     unittest.main()

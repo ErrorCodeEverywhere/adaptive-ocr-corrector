@@ -223,6 +223,11 @@ class OCR:
             model_name=name,model_dir=str(recognition_dir),**opts)
         return cls(engine,recognizer=reader,mode=mode)
 
+    def read_table(self, source, *, max_retries=16, protected_boxes=()):
+        """Read a tightly cropped ruled table. Inspect raw, text and cells separately."""
+        from .table import read_table
+        return read_table(self, source, max_retries=max_retries, protected_boxes=protected_boxes)
+
     def read(self, source, *, mode=None, kind="auto", max_retries=None,
              protected_boxes=()):
         """Run one full-image pass. Retry boxes in the result use working pixels."""

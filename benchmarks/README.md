@@ -6,6 +6,10 @@
 
 Read the [study design](precision27.md) before updating [distances](precision27.json). Keep the direct and resized baselines separate. Verify both READMEs with `python benchmarks/render.py --check`. 同时核对改对、误改和待核候选数。旧版对照使用同一批识别文本。
 
+## 0.30 · Table retries / 表格重读
+
+[Study design](cells30.md) · [Held-out results](cells30.json). Keep development, held-out and synthetic rows separate. Always report added calls, timing and damaged readings alongside gains. 保留原图和放大基线，单列退步、局部重读次数与计时。
+
 ## 0.29 · Feedback across pages / 跨页面验证
 
 [Study design](field29.md) · [Aggregate distances](field29.json). Separate the benefits of resizing, automatic cleanup and human verification. 分开报告放大、通用清理和反馈的收益，不把待核建议计入自动正确率。

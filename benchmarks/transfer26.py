@@ -27,7 +27,7 @@ def rate(row, key):
     return f"{1 - row[key] / row['n']:.3%}"
 
 
-def chart(data, zh, mobile, *, precision=False, field=False):
+def chart(data, zh, mobile, *, precision=False, field=False, cells=False):
     w, h = (420, 866) if mobile else (960, 598)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="Arial, Microsoft YaHei, sans-serif">',
            '<rect width="100%" height="100%" rx="16" fill="#102237"/>']
@@ -40,8 +40,15 @@ def chart(data, zh, mobile, *, precision=False, field=False):
         title = "0.27 · 英文名称的误改风险" if zh else "0.27 · English name collisions"
     if field:
         title = "0.29 · 英文界面与文档" if zh else "0.29 · English apps and documents"
+    if cells:
+        title = "0.30 · 英文表格局部重读" if zh else "0.30 · Local table retries"
     t(18, 32, title, 21, "#FFFFFF", 700)
-    if field:
+    if cells:
+        t(18,56,"91 行留出样本 × 3 档 · 英数正确率越高越好" if zh else "91 held-out rows × 3 sizes · higher is better",14)
+        t(18,79,"0.29 放大 2 倍加白边 · 0.30 另加局部重读" if zh else "0.29 padded 2× · 0.30 adds local OCR retries",14)
+        t(18,101,"每档 7,138 个英数字符 · 提升按百分点计算" if zh else "7,138 characters per size · gain in percentage points",14,"#FFD485")
+        headings = ["原生","0.29 放大","0.30 表格","提升"] if zh else ["Native","0.29 (2×)","0.30 cells","Gain (pp)"]
+    elif field:
         t(18,56,"127 个测试区域 × 3 档 · 英数正确率越高越好" if zh else "127 held-out crops × 3 sizes · higher is better",14)
         t(18,79,"放大 2 倍加边 · 后两列另加项目复核和通用清理" if zh else "2× padded · last two columns include text review",14)
         t(18,101,"模拟复核最多 20 条 · 无新增自动纠错收益" if zh else "Up to 20 checks · no automatic gain from feedback",14,"#FFD485")
@@ -52,7 +59,7 @@ def chart(data, zh, mobile, *, precision=False, field=False):
         t(18,79,"原图与 2 倍放大加边 · 每档 22,812 个英数字符" if zh else "Native vs padded 2× · 22,812 characters per size",14)
         t(18,101,"两版均使用放大图和 500 条纠错记录" if zh else "Both versions use 2× OCR and 500 corrections",14,"#FFD485")
         headings = ["原生", "放大加边", "0.26", "0.27 严格"] if zh else ["Native", "2× OCR", "0.26", "0.27 strict"]
-    elif not field:
+    elif not (field or cells):
         t(18, 79, "放大 2 倍并加边 · 每个引擎 500 条纠错记录" if zh else "2× with padding · 500 corrections per engine", 14)
         t(18, 101, "最后一列额外提供 24 条保留原文的记录" if zh else "Last column adds 24 verified spelling examples", 14, "#FFD485")
         headings = ["放大基线", "0.25", "0.26", "+24 保留"] if zh else ["2× OCR", "0.25", "0.26", "+24 keeps"]
@@ -69,6 +76,10 @@ def chart(data, zh, mobile, *, precision=False, field=False):
             t(18, top+(20 if mobile else 29), label, 14, "#FFFFFF", 700)
             t(71, top+(20 if mobile else 29), name, 14, COLORS[e], 700)
             modes = "NBTF" if field else ("NBTP" if precision else "BGTK")
+            if cells:
+                modes = "NBC"
+                gain = 100*(row["B"]-row["C"])/row["n"]
+                t(start+span*3.5,top+(47 if mobile else 22),f"{gain:+.3f}",15,"#FFD485",700,"middle")
             best = min(row[m] for m in modes)
             for j, key in enumerate(modes):
                 x, y = start+span*(j+.5), top+(47 if mobile else 22)

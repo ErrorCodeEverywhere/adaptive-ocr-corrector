@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/field29-zh-CN-mobile.svg">
-  <img src="benchmarks/field29-zh-CN.svg" width="100%" alt="原生、放大加边、0.28 未学习、0.29 复核后 · GLM-OCR 94.099% / 99.890% / 99.890% / 99.890% · Tesseract.js 74.488% / 96.688% / 96.698% / 96.698%">
+  <source media="(max-width: 600px)" srcset="benchmarks/cells30-zh-CN-mobile.svg">
+  <img src="benchmarks/cells30-zh-CN.svg" width="100%" alt="原生、放大加边、表格重读 · GLM-OCR 97.053% / 99.234% / 99.706% · Tesseract.js 84.963% / 92.822% / 93.808%">
 </picture>
 
-学习后，两款引擎在新页面上的自动正确率均未提高。Tesseract.js 在 6 个新位置提示了同一种错拼。建议仍需核对原图。
+新留出的 91 行中，GLM-OCR 有 5 行受益，Tesseract.js 有 10 行受益。部分行与开发样本来自同一页面。表格模式需手动开启，建议核对每处变化。
 
-[条件与限制](benchmarks/field29.md) · [历次正确率](#ocr-效果对比)
+[方法和耗时](benchmarks/cells30.md) · [历次正确率](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.29.0a1** · 可选用[合并复核列表](skills/ocr-context-corrector/references/plan.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.30.0a1** · 可选用[表格局部重读](skills/ocr-context-corrector/references/cells.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.29.0a1 · 开发预览版**
+> **0.30.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -81,6 +81,32 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.30 · 表格局部重读
+
+| 引擎 | 尺寸 | 原生 | 0.29 放大加边 | 0.30 表格模式 | 提升（百分点） |
+|---|---|---:|---:|---:|---:|
+| GLM-OCR | 100% | 99.047% | 99.384% | 99.706% | +0.322 |
+| GLM-OCR | 75% | 98.571% | 99.468% | 99.720% | +0.252 |
+| GLM-OCR | 50% | 93.542% | 98.851% | 99.692% | +0.841 |
+| GLM-OCR | 合计 | 97.053% | 99.234% | 99.706% | +0.472 |
+| Tesseract.js | 100% | 94.382% | 93.864% | 94.746% | +0.883 |
+| Tesseract.js | 75% | 94.088% | 93.584% | 95.209% | +1.625 |
+| Tesseract.js | 50% | 66.419% | 91.020% | 91.468% | +0.448 |
+| Tesseract.js | 合计 | 84.963% | 92.822% | 93.808% | +0.985 |
+
+每档 7,138 个英数字符。比较同一份放大读数和局部重读预览，不含后续通用清理。37 张原尺寸样本的总耗时分别变为 1.98 倍和 1.49 倍。
+
+[Method / 方法](benchmarks/cells30.md) · [Python / Skill](skills/ocr-context-corrector/references/cells.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/field29-zh-CN-mobile.svg">
+  <img src="benchmarks/field29-zh-CN.svg" width="100%" alt="原生、放大加边、0.28 未学习、0.29 复核后 · GLM-OCR 94.099% / 99.890% / 99.890% / 99.890% · Tesseract.js 74.488% / 96.688% / 96.698% / 96.698%">
+</picture>
+
+学习后，两款引擎在新页面上的自动正确率均未提高。Tesseract.js 在 6 个新位置提示了同一种错拼。建议仍需核对原图。
+
+[条件与限制](benchmarks/field29.md) · [历次正确率](#ocr-效果对比)
 
 ### 0.29 · 跨页面验证
 

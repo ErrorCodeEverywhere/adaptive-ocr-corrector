@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/field29-en-mobile.svg">
-  <img src="benchmarks/field29-en.svg" width="100%" alt="Native, padded 2×, 0.28 cold, 0.29 after review · GLM-OCR 94.099% / 99.890% / 99.890% / 99.890% · Tesseract.js 74.488% / 96.688% / 96.698% / 96.698%">
+  <source media="(max-width: 600px)" srcset="benchmarks/cells30-en-mobile.svg">
+  <img src="benchmarks/cells30-en.svg" width="100%" alt="Native OCR, padded 2×, cell retries · GLM-OCR 97.053% / 99.234% / 99.706% · Tesseract.js 84.963% / 92.822% / 93.808%">
 </picture>
 
-Feedback did not improve automatic accuracy on new pages. Tesseract.js flagged six occurrences of one recurring error for a person to verify.
+Of 91 held-out rows, 5 benefited with GLM-OCR and 10 with Tesseract.js. Some rows share pages with development examples. Cell retries are optional. Verify each changed preview.
 
-[Study design](benchmarks/field29.md) · [Earlier comparisons](#ocr-comparison)
+[Method and timing](benchmarks/cells30.md) · [Earlier comparisons](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@ Feedback did not improve automatic accuracy on new pages. Tesseract.js flagged s
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.29.0a1** · Try the [combined review list](skills/ocr-context-corrector/references/plan.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.30.0a1** · Try [cell retries](skills/ocr-context-corrector/references/cells.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.29.0a1 · Development preview**
+> **0.30.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -81,6 +81,32 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.30 · Local table retries
+
+| Engine | Size | Native | 0.29 padded 2× | 0.30 cells | Gain (pp) |
+|---|---|---:|---:|---:|---:|
+| GLM-OCR | 100% | 99.047% | 99.384% | 99.706% | +0.322 |
+| GLM-OCR | 75% | 98.571% | 99.468% | 99.720% | +0.252 |
+| GLM-OCR | 50% | 93.542% | 98.851% | 99.692% | +0.841 |
+| GLM-OCR | All | 97.053% | 99.234% | 99.706% | +0.472 |
+| Tesseract.js | 100% | 94.382% | 93.864% | 94.746% | +0.883 |
+| Tesseract.js | 75% | 94.088% | 93.584% | 95.209% | +1.625 |
+| Tesseract.js | 50% | 66.419% | 91.020% | 91.468% | +0.448 |
+| Tesseract.js | All | 84.963% | 92.822% | 93.808% | +0.985 |
+
+Each size contains 7,138 alphanumeric characters. Both versions share the enlarged reading. Scores exclude later cleanup. On 37 full-size crops, elapsed time rose to 1.98× and 1.49× respectively.
+
+[Method / 方法](benchmarks/cells30.md) · [Python / Skill](skills/ocr-context-corrector/references/cells.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/field29-en-mobile.svg">
+  <img src="benchmarks/field29-en.svg" width="100%" alt="Native, padded 2×, 0.28 cold, 0.29 after review · GLM-OCR 94.099% / 99.890% / 99.890% / 99.890% · Tesseract.js 74.488% / 96.688% / 96.698% / 96.698%">
+</picture>
+
+Feedback did not improve automatic accuracy on new pages. Tesseract.js flagged six occurrences of one recurring error for a person to verify.
+
+[Study design](benchmarks/field29.md) · [Earlier comparisons](#ocr-comparison)
 
 ### 0.29 · Feedback across pages
 
