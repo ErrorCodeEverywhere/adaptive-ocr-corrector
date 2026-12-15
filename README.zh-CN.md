@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/select37-zh-CN-mobile.svg">
-  <img src="benchmarks/select37-zh-CN.svg" width="100%" alt="留出组整页、分区、按需处理 · 93.609% / 94.408% / 97.870%">
+  <source media="(max-width: 600px)" srcset="benchmarks/order38-zh-CN-mobile.svg">
+  <img src="benchmarks/order38-zh-CN.svg" width="100%" alt="含符号正确率 · 0.37 94.83% → 0.38 99.36%">
 </picture>
 
-按需模式优先分开明显的左右栏。其他页面通常先读整图。需要逐区明细时可保留完整分区。结果随引擎和版式变化。
+0.38 先找跨栏标题下的分隔，再按栏读取。表格预览保留原始读数。重要数值仍需对照原图。 综合组 96 张图，首轮为 99.22%，完善公式预览后复测为 99.36%。另测 48 张表格，两版均为 99.79%。
 
-[方法与限制](benchmarks/select37.md) · [各档结果](#ocr-效果对比)
+[测试方法与局限](benchmarks/order38.md) · [历次对比](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.37.0a1** · 试用[按需分区](skills/ocr-context-corrector/references/mixed-page.md#按需分区)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.38.0a1** · 试用[跨栏排序和表格符号预览](skills/ocr-context-corrector/references/mixed-page.md#按需分区)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -81,6 +81,30 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.38 · 跨栏顺序与表格符号
+
+主指标仅忽略空白。英数指标沿用旧版规则。新组有 12 页双栏、8 页表格、4 页保留字面符号的示例和 8 页 Git 手册摘录。
+
+| 读取方式 | 含符号 | 仅英数 | 含符号错误数 | 调用 | 总秒数 |
+|---|---:|---:|---:|---:|---:|
+| GLM-OCR 原图 | 93.797% | 94.999% | 1188 | 96 | 16.58 |
+| Qwen3-VL 原图 | 85.161% | 90.589% | 2842 | 96 | 31.46 |
+| 0.35 整图 | 93.578% | 95.501% | 1230 | 96 | 28.16 |
+| 0.37 按需 | 94.831% | 96.800% | 990 | 208 | 31.98 |
+| 0.38 按需 | 99.358% | 99.900% | 123 | 280 | 34.34 |
+
+[Method / 方法](benchmarks/order38.md) · [Python / Skill](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/select37-zh-CN-mobile.svg">
+  <img src="benchmarks/select37-zh-CN.svg" width="100%" alt="留出组整页、分区、按需处理 · 93.609% / 94.408% / 97.870%">
+</picture>
+
+按需模式优先分开明显的左右栏。其他页面通常先读整图。需要逐区明细时可保留完整分区。结果随引擎和版式变化。
+
+[方法与限制](benchmarks/select37.md) · [各档结果](#ocr-效果对比)
 
 ### 0.37 · 按需页面分区
 

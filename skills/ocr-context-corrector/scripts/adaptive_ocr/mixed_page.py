@@ -4,6 +4,7 @@ from typing import Optional
 
 from .image import _frame, _LIMIT
 from .router import RoutedResult
+from .table_preview import page_preview
 
 
 @dataclass(frozen=True)
@@ -52,6 +53,38 @@ def _letter_height(mask):
     widths,heights,areas=stats[:,2],stats[:,3],stats[:,4]
     valid=(heights>=4)&(heights<=96)&(widths<=heights*2)&(areas>=6)
     return max(4,min(100,round(float(np.median(heights[valid]))/factor))) if valid.any() else 10
+
+
+def _body_columns(mask, em):
+    """Find a gutter that starts below a single spanning heading.
+
+    Return the heading cut and the column cut together. Splitting all row
+    gaps first would interleave the last line of one column with the other.
+    """
+    import numpy as np
+    rows = _runs(mask.any(axis=1), max(2, em // 4))
+    if len(rows) < 3:
+        return None
+    (_, bottom), (start, _) = rows[:2]
+    if start - bottom < max(4, em) or bottom - rows[0][0] > 4 * em:
+        return None
+    body = mask[start:]
+    xs = np.flatnonzero(body.any(axis=0))
+    width = int(xs[-1] - xs[0] + 1)
+    # Reject a pair of words, a single indented paragraph and a thin margin.
+    strips = _runs(body.any(axis=0), max(5, round(1.1 * em), round(.02 * width)))
+    if len(strips) != 2 or min(b-a for a, b in strips) < .26 * width:
+        return None
+    (_, left), (right, _) = strips
+    cut = (left + right) // 2
+    if not mask[:bottom, left:right].any():
+        return None  # No spanning title. The normal column detector can decide.
+    bands = [_runs(side.any(axis=1), max(2, em // 4))
+             for side in (body[:, :cut], body[:, cut:])]
+    if (min(map(len, bands)) < 3 or abs(bands[0][0][0] - bands[1][0][0]) > em
+            or min(lines[-1][1] for lines in bands) < 5 * em):
+        return None
+    return (bottom + start) // 2, cut, right - left < max(1.85 * em, .055 * width)
 
 
 def _parts(frame, limit, *, signals=None):
@@ -136,7 +169,15 @@ def _parts(frame, limit, *, signals=None):
                 return
         emit(l,t,r,b,sep)
 
-    walk(0,0,w,h,"",0)
+    heading = _body_columns(mask, em) if signals is not None else None
+    if heading:
+        top, cut, narrow = heading
+        signals.add("narrow-columns" if narrow else "parallel-columns")
+        emit(0, 0, w, top, "")
+        walk(0, top, cut, h, "\n\n", 1)
+        walk(cut, top, w, h, "\n\n", 1)
+    else:
+        walk(0,0,w,h,"",0)
     if len(blocks)>limit:
         return [((0,0,w,h),"")],("region-budget",)
     if len(blocks)==1:
@@ -192,7 +233,9 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
                     if first_pass.review_required:
                         warnings.append("check-region")
                     region=PageRegion((0,0,w,h),"",first_pass)
-                    return MixedPage((w,h),(region,),first_pass.raw.strip(),first_pass.text.strip(),
+                    preview, flags = page_preview(frame, first_pass.text)
+                    warnings.extend(flags)
+                    return MixedPage((w,h),(region,),first_pass.raw.strip(),preview.strip(),
                                      tuple(dict.fromkeys(warnings)),bool(warnings),"whole")
                 warnings.append("whole-incomplete")
                 decision="split-fallback"
@@ -208,7 +251,11 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
             continue
         regions.append(PageRegion(box,separator,result))
         raw.append(separator+result.raw.strip())
-        text.append(separator+result.text.strip())
+        preview = result.text
+        if smart:
+            preview, flags = page_preview(frame[y:v,x:u], preview)
+            warnings.extend(flags)
+        text.append(separator+preview.strip())
         if result.review_required:
             warnings.append("check-region")
     if boxes and not any(r.result is not None for r in regions):

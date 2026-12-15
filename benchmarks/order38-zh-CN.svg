@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 566" font-family="Arial, Microsoft YaHei, sans-serif">
+<rect width="100%" height="100%" rx="16" fill="#102237"/>
+<text x="16" y="34" font-size="21" fill="white" font-weight="700" text-anchor="start">0.38 · 英文页面正确率</text>
+<text x="16" y="60" font-size="15" fill="#CBDEEF" font-weight="400" text-anchor="start">32 个新页面 · 三档共 96 张图</text>
+<text x="16" y="83" font-size="14" fill="#CBDEEF" font-weight="400" text-anchor="start">保留大小写和标点符号，仅忽略空白</text>
+<path d="M16 99 H924" stroke="#405976"/>
+<text x="299.25" y="124" font-size="14" fill="#D1E3FA" font-weight="700" text-anchor="middle">100%</text>
+<text x="477.75" y="124" font-size="14" fill="#D1E3FA" font-weight="700" text-anchor="middle">75%</text>
+<text x="656.25" y="124" font-size="14" fill="#D1E3FA" font-weight="700" text-anchor="middle">50%</text>
+<text x="834.75" y="124" font-size="14" fill="#D1E3FA" font-weight="700" text-anchor="middle">合计</text>
+<text x="16" y="154" font-size="15" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR 原图</text>
+<text x="299.25" y="153" font-size="15" fill="white" font-weight="700" text-anchor="middle">94.99%</text>
+<rect x="222.495" y="161" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="222.495" y="161" width="145.8153" height="6" rx="3" fill="#A9ED76"/>
+<text x="477.75" y="153" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.98%</text>
+<rect x="400.995" y="161" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="400.995" y="161" width="144.2763" height="6" rx="3" fill="#A9ED76"/>
+<text x="656.25" y="153" font-size="15" fill="white" font-weight="700" text-anchor="middle">92.42%</text>
+<rect x="579.495" y="161" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="579.495" y="161" width="141.8717" height="6" rx="3" fill="#A9ED76"/>
+<text x="834.75" y="153" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.80%</text>
+<rect x="757.995" y="161" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="757.995" y="161" width="143.9878" height="6" rx="3" fill="#A9ED76"/>
+<text x="16" y="197" font-size="15" fill="#FF93C5" font-weight="700" text-anchor="start">Qwen3-VL 原图</text>
+<text x="299.25" y="196" font-size="15" fill="white" font-weight="700" text-anchor="middle">89.05%</text>
+<rect x="222.495" y="204" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="222.495" y="204" width="136.7018" height="6" rx="3" fill="#FF93C5"/>
+<text x="477.75" y="196" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.73%</text>
+<rect x="400.995" y="204" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="400.995" y="204" width="143.8916" height="6" rx="3" fill="#FF93C5"/>
+<text x="656.25" y="196" font-size="15" fill="white" font-weight="700" text-anchor="middle">72.70%</text>
+<rect x="579.495" y="204" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="579.495" y="204" width="111.5977" height="6" rx="3" fill="#FF93C5"/>
+<text x="834.75" y="196" font-size="15" fill="white" font-weight="700" text-anchor="middle">85.16%</text>
+<rect x="757.995" y="204" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="757.995" y="204" width="130.7304" height="6" rx="3" fill="#FF93C5"/>
+<text x="16" y="240" font-size="15" fill="#91CCFA" font-weight="700" text-anchor="start">0.35 整图</text>
+<text x="299.25" y="239" font-size="15" fill="white" font-weight="700" text-anchor="middle">91.40%</text>
+<rect x="222.495" y="247" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="222.495" y="247" width="140.3087" height="6" rx="3" fill="#91CCFA"/>
+<text x="477.75" y="239" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.77%</text>
+<rect x="400.995" y="247" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="400.995" y="247" width="143.9397" height="6" rx="3" fill="#91CCFA"/>
+<text x="656.25" y="239" font-size="15" fill="white" font-weight="700" text-anchor="middle">95.57%</text>
+<rect x="579.495" y="247" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="579.495" y="247" width="146.7050" height="6" rx="3" fill="#91CCFA"/>
+<text x="834.75" y="239" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.58%</text>
+<rect x="757.995" y="247" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="757.995" y="247" width="143.6511" height="6" rx="3" fill="#91CCFA"/>
+<text x="16" y="283" font-size="15" fill="#FFBD75" font-weight="700" text-anchor="start">0.37 按需</text>
+<text x="299.25" y="282" font-size="15" fill="white" font-weight="700" text-anchor="middle">92.61%</text>
+<rect x="222.495" y="290" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="222.495" y="290" width="142.1603" height="6" rx="3" fill="#FFBD75"/>
+<text x="477.75" y="282" font-size="15" fill="white" font-weight="700" text-anchor="middle">95.50%</text>
+<rect x="400.995" y="290" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="400.995" y="290" width="146.6088" height="6" rx="3" fill="#FFBD75"/>
+<text x="656.25" y="282" font-size="15" fill="white" font-weight="700" text-anchor="middle">96.38%</text>
+<rect x="579.495" y="290" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="579.495" y="290" width="147.9554" height="6" rx="3" fill="#FFBD75"/>
+<text x="834.75" y="282" font-size="15" fill="white" font-weight="700" text-anchor="middle">94.83%</text>
+<rect x="757.995" y="290" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="757.995" y="290" width="145.5748" height="6" rx="3" fill="#FFBD75"/>
+<text x="16" y="326" font-size="15" fill="#61E5C3" font-weight="700" text-anchor="start">0.38 按需</text>
+<text x="299.25" y="325" font-size="15" fill="white" font-weight="700" text-anchor="middle">99.19%</text>
+<rect x="222.495" y="333" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="222.495" y="333" width="152.2596" height="6" rx="3" fill="#61E5C3"/>
+<text x="477.75" y="325" font-size="15" fill="white" font-weight="700" text-anchor="middle">99.51%</text>
+<rect x="400.995" y="333" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="400.995" y="333" width="152.7646" height="6" rx="3" fill="#61E5C3"/>
+<text x="656.25" y="325" font-size="15" fill="white" font-weight="700" text-anchor="middle">99.37%</text>
+<rect x="579.495" y="333" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="579.495" y="333" width="152.5482" height="6" rx="3" fill="#61E5C3"/>
+<text x="834.75" y="325" font-size="15" fill="white" font-weight="700" text-anchor="middle">99.36%</text>
+<rect x="757.995" y="333" width="153.5100" height="6" rx="3" fill="#39516B"/>
+<rect x="757.995" y="333" width="152.5241" height="6" rx="3" fill="#61E5C3"/>
+<path d="M16 369 H924" stroke="#405976"/>
+<text x="16" y="398" font-size="16" fill="white" font-weight="700" text-anchor="start">按需分区 · 同图对比</text>
+<text x="16" y="427" font-size="14" fill="#CBDEEF" font-weight="400" text-anchor="start">字符错误总数</text>
+<text x="924" y="427" font-size="15" fill="#7DEED1" font-weight="700" text-anchor="end">990 → 123</text>
+<text x="16" y="453" font-size="14" fill="#CBDEEF" font-weight="400" text-anchor="start">左栏末项先于右栏</text>
+<text x="924" y="453" font-size="15" fill="#7DEED1" font-weight="700" text-anchor="end">15/36 → 36/36</text>
+<text x="16" y="479" font-size="14" fill="#CBDEEF" font-weight="400" text-anchor="start">两版复测总用时</text>
+<text x="924" y="479" font-size="15" fill="#7DEED1" font-weight="700" text-anchor="end">31.98 s → 34.34 s</text>
+<path d="M16 496 H924" stroke="#405976"/>
+<text x="16" y="522" font-size="13" fill="#CBDEEF" font-weight="400" text-anchor="start">满条 100% · 三种尺寸复用同一批页面</text>
+<text x="16" y="547" font-size="13" fill="#CBDEEF" font-weight="400" text-anchor="start">三个版本均可调用 GLM-OCR 与 Qwen3-VL-2B</text>
+</svg>

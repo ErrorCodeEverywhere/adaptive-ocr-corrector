@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/select37-en-mobile.svg">
-  <img src="benchmarks/select37-en.svg" width="100%" alt="Held-out whole, split and selective readings · 93.609% / 94.408% / 97.870%">
+  <source media="(max-width: 600px)" srcset="benchmarks/order38-en-mobile.svg">
+  <img src="benchmarks/order38-en.svg" width="100%" alt="Symbol-inclusive accuracy · 0.37 94.83% → 0.38 99.36%">
 </picture>
 
-Smart mode looks for parallel columns and usually reads other pages as one image. Use full segmentation for region details. Results vary by engine and layout.
+0.38 looks below spanning headings for a column break and preserves raw readings behind table previews. Verify critical numbers against the image. On 96 images, the first run scored 99.22% and the rerun with improved formula handling scored 99.36%. Both versions scored 99.79% on 48 additional table images.
 
-[Methods and limits](benchmarks/select37.md) · [Results by size](#ocr-comparison)
+[Methods and limitations](benchmarks/order38.md) · [Past comparisons](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@ Smart mode looks for parallel columns and usually reads other pages as one image
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.37.0a1** · Try [selective page splitting](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.38.0a1** · Try [column ordering and symbol previews](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -81,6 +81,30 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.38 · Column order and table symbols
+
+The primary score ignores whitespace only. The earlier alphanumeric score appears separately. The new set has 12 two-column pages, eight tables, four literal examples and eight Git manual excerpts.
+
+| Reading | With symbols | Alphanumeric | Edits incl. symbols | Calls | Seconds |
+|---|---:|---:|---:|---:|---:|
+| GLM-OCR direct | 93.797% | 94.999% | 1188 | 96 | 16.58 |
+| Qwen3-VL direct | 85.161% | 90.589% | 2842 | 96 | 31.46 |
+| 0.35 whole | 93.578% | 95.501% | 1230 | 96 | 28.16 |
+| 0.37 smart | 94.831% | 96.800% | 990 | 208 | 31.98 |
+| 0.38 smart | 99.358% | 99.900% | 123 | 280 | 34.34 |
+
+[Method / 方法](benchmarks/order38.md) · [Python / Skill](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/select37-en-mobile.svg">
+  <img src="benchmarks/select37-en.svg" width="100%" alt="Held-out whole, split and selective readings · 93.609% / 94.408% / 97.870%">
+</picture>
+
+Smart mode looks for parallel columns and usually reads other pages as one image. Use full segmentation for region details. Results vary by engine and layout.
+
+[Methods and limits](benchmarks/select37.md) · [Results by size](#ocr-comparison)
 
 ### 0.37 · Selective page splitting
 

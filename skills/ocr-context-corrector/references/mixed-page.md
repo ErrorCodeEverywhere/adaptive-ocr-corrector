@@ -71,3 +71,24 @@ Check `decision`, `warnings` and each region. A prior incomplete reading is avai
 使用 `--engine auto --page --smart` 或 `router.read_page("page.png", smart=True)`。左右两栏之间有足够空白、且纵向重叠时，直接分区。普通上下排列先整图读取。整图结果为空、截断或读取失败时，可以回退到分区。原来的 `--page` 仍会按完整流程分区。
 
 查看 `decision` 可以了解最终策略。若发生回退，`first_pass` 会保留已有的首轮结果。窄栏和密集表格仍可能误判。需要区域明细时，请沿用完整分区。
+
+### Spanning headings and symbol previews in 0.38
+
+Use the same `--engine auto --page --smart` or `router.read_page(path, smart=True)` entry point. A single title may cross a persistent gutter below it. When both text blocks start together and have enough lines, the reader finishes the left block before starting the right one. A short sidebar, several heading lines or a spanning footer can still confuse this test. Inspect `regions` in order.
+
+The smart page preview may turn a Markdown table into tab-separated cells when borders in the image support the row and column counts. It may also render a small set of complete math expressions in ruled tables. Two separate rows must provide evidence. Readers can still mistake literal source for generated markup. No formula is executed.
+
+| Page warning | How to review it |
+|---|---|
+| `table-format-preview` | Compare the plain cells with the raw delimiters. |
+| `math-cell-preview` | Check the relationship signs, units and powers in the image. |
+| `check-table-markup`, `check-math-markup` | Layout evidence was insufficient. Inspect the retained syntax. |
+| `check-numeric-dash` | A number begins with a dash. Check its intended meaning and glyph. |
+
+`page.raw` retains the joined original readings. Inspect `region.result.raw` and `region.result.text` for individual regions before page formatting. A tab in the preview carries no guarantee of cell alignment. The default `read_page()` path does not apply these formatting rules.
+
+### 0.38 的跨栏顺序和符号预览
+
+仍使用 `--page --smart`。检测到单行标题下方存在连续栏间空白、两侧文字起点接近且有足够行数时，先读完整个左栏。多行标题、跨栏页脚和短侧栏仍可能干扰判断。
+
+表格线与行列数相符时，程序可以把 Markdown 表格转成制表符分隔的预览。至少两行有明确的公式写法时，才尝试还原少数单位、指数和关系符。出现 `table-format-preview` 或 `math-cell-preview` 时，请把 `page.text` 与 `page.raw` 和原图核对。遇到疑似负号会标记 `check-numeric-dash`，保留原字符。默认的 `read_page()` 不启用这些规则。
