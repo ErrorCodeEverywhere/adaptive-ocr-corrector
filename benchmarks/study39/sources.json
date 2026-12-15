@@ -1,0 +1,90 @@
+{
+ "austen.txt": {
+  "sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+  "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+ },
+ "constants.html": {
+  "sha256": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67",
+  "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+ },
+ "http.html": {
+  "sha256": "d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+  "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+ },
+ "paper-1007.pdf": {
+  "sha256": "536a22e54e93b6f410c63753410dc2976d3e2a4f018df5b808e01d741af8f481",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.01007.pdf"
+ },
+ "paper-1064.pdf": {
+  "sha256": "637458ae30173322753ab66304adc55cc3139c6cf7b179c6dc20c2e3802d3935",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.01064.pdf"
+ },
+ "paper-1286.pdf": {
+  "sha256": "2fc47bcc379a13c189e4ab1ffab4066e9000e06888cab5ac3b143ae6b9199f2b",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.01286.pdf"
+ },
+ "paper-1417.pdf": {
+  "sha256": "1771eaeff18bd4964a8c9cb1530093b89165383995f5f34aa5cc0a6bf41f9046",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.01417.pdf"
+ },
+ "paper-1666.pdf": {
+  "sha256": "254378415a17dff0092ad15a0652e4f4d44c6541ab9b284a85c56c07e3079b8a",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.01666.pdf"
+ },
+ "paper-1886.pdf": {
+  "sha256": "f4599f99de53078221d88bbef85de67b0f211e7c6b6fe64c7925a4e1d1454b63",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.01886.pdf"
+ },
+ "paper-2071.pdf": {
+  "sha256": "64ffd0edc93e3fd3f69a197c5c2dbac9b37ed96ec6ea64dfd63e25630d44be14",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.02071.pdf"
+ },
+ "paper-2174.pdf": {
+  "sha256": "4dcb94b991e2b0ade2fc3694ffbdfd689e7ab869841d728f7e80efb6ded0251e",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.02174.pdf"
+ },
+ "paper-3021.pdf": {
+  "sha256": "163e1f3a1c502b0cc9005144811a69e03104cf009b75b028cba6dd6b725fef0e",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.03021.pdf"
+ },
+ "paper-3283.pdf": {
+  "sha256": "9e7e4c0295fa0fc1a55494c7696bca506b42a16a759a2903102eb2cd92c61540",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.03283.pdf"
+ },
+ "paper-3901.pdf": {
+  "sha256": "98669b20a46d59981a5918d8d5f5ff76d24be1c2c3bff1c8a1efb052ab5dbd9f",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.03901.pdf"
+ },
+ "paper-4278.pdf": {
+  "sha256": "338051ef0152c901d45959c0c8805377a43bc820ed5e953f1e3e5acd21e67dc2",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.04278.pdf"
+ },
+ "paper-4621.pdf": {
+  "sha256": "5f61f36af988372bab69f08a7d33cddfb46d1a0b3c1a1bf5398a121ac175dc77",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.04621.pdf"
+ },
+ "paper-4838.pdf": {
+  "sha256": "ef86b73deac21c7818e3d28b226cee239d88ce8659f12eafbad2d10ecfcccc97",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.04838.pdf"
+ },
+ "paper-5174.pdf": {
+  "sha256": "b197fad39696282aac996b47ea3c150a00928a3b318649843555aa63b7e5497a",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.05174.pdf"
+ },
+ "paper-5253.pdf": {
+  "sha256": "cfcc2c9e58892c62e9b9ff438579985798778fb9f3902e66db07fc92d25a909d",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.05253.pdf"
+ },
+ "paper-749.pdf": {
+  "sha256": "293fa9cb0f3bd2fa058cac9e22f8c384915b37105505bf16332f0f737f75df7a",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.00749.pdf"
+ },
+ "paper-861.pdf": {
+  "sha256": "f6119914907035ade40bc369f5bcb5ae33da64689f1bd35ff032c86d844143d2",
+  "url": "https://joss.theoj.org/papers/10.21105/joss.00861.pdf"
+ },
+ "r.html": {
+  "sha256": "e49123c8dff249ccd261416b1365b3b732f1ca48c41997975314c9b5cadf00ed",
+  "url": "https://cran.r-project.org/doc/manuals/r-release/R-intro.html"
+ }
+}

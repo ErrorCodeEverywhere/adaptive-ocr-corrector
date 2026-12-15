@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/order38-zh-CN-mobile.svg">
-  <img src="benchmarks/order38-zh-CN.svg" width="100%" alt="含符号正确率 · 0.37 94.83% → 0.38 99.36%">
+  <source media="(max-width: 600px)" srcset="benchmarks/validation39-zh-CN-mobile.svg">
+  <img src="benchmarks/validation39-zh-CN.svg" width="100%" alt="英文含符号正确率 · 0.37 94.33% → 0.38 94.43%">
 </picture>
 
-0.38 先找跨栏标题下的分隔，再按栏读取。表格预览保留原始读数。重要数值仍需对照原图。 综合组 96 张图，首轮为 99.22%，完善公式预览后复测为 99.36%。另测 48 张表格，两版均为 99.79%。
+0.39 沿用 0.38 识别逻辑。300 个论文和技术文档区域来自原始页面，另有 200 个重新排版的双栏和表格区域。多出的 HTML 标签计入错误。
 
-[测试方法与局限](benchmarks/order38.md) · [历次对比](#ocr-效果对比)
+[分项、速度与限制](benchmarks/validation39.md) · [历史对比](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.38.0a1** · 试用[跨栏排序和表格符号预览](skills/ocr-context-corrector/references/mixed-page.md#按需分区)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.39.0a1** · 试用[跨栏排序和表格符号预览](skills/ocr-context-corrector/references/mixed-page.md#按需分区)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -81,6 +81,30 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.39 · 冻结版本的独立验证
+
+同批 500 个英文区域，各测三个尺寸。按参考字符数加权。计时另取预先抽定的 150 张图，轮换顺序，不复用模型输出。
+
+| 读取方式 | 含符号 | 仅英数 | 全对图片 / 1,500 | 中位毫秒 | P95 毫秒 |
+|---|---:|---:|---:|---:|---:|
+| GLM-OCR 原图 | 85.264% | 90.534% | 588 | 166.3 | 407.6 |
+| Qwen3-VL-2B 原图 | 76.626% | 77.959% | 215 | 328.3 | 636.6 |
+| GLM 放大加边 | 92.035% | 95.970% | 984 | 250.4 | 490.9 |
+| 0.37 按需 | 94.329% | 97.286% | 885 | 262.2 | 673.9 |
+| 0.38 按需 | 94.428% | 97.403% | 883 | 266.7 | 669.1 |
+
+[Methods / 方法](benchmarks/validation39.md) · [Counts / 计数](benchmarks/validation39.json)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/order38-zh-CN-mobile.svg">
+  <img src="benchmarks/order38-zh-CN.svg" width="100%" alt="含符号正确率 · 0.37 94.83% → 0.38 99.36%">
+</picture>
+
+0.38 先找跨栏标题下的分隔，再按栏读取。表格预览保留原始读数。重要数值仍需对照原图。 综合组 96 张图，首轮为 99.22%，完善公式预览后复测为 99.36%。另测 48 张表格，两版均为 99.79%。
+
+[测试方法与局限](benchmarks/order38.md) · [历次对比](#ocr-效果对比)
 
 ### 0.38 · 跨栏顺序与表格符号
 

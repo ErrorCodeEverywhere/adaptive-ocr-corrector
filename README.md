@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/order38-en-mobile.svg">
-  <img src="benchmarks/order38-en.svg" width="100%" alt="Symbol-inclusive accuracy · 0.37 94.83% → 0.38 99.36%">
+  <source media="(max-width: 600px)" srcset="benchmarks/validation39-en-mobile.svg">
+  <img src="benchmarks/validation39-en.svg" width="100%" alt="English accuracy including symbols · 0.37 94.33% → 0.38 94.43%">
 </picture>
 
-0.38 looks below spanning headings for a column break and preserves raw readings behind table previews. Verify critical numbers against the image. On 96 images, the first run scored 99.22% and the rerun with improved formula handling scored 99.36%. Both versions scored 99.79% on 48 additional table images.
+0.39 tests the unchanged 0.38 reader on 300 original PDF and web crops and 200 newly typeset layouts. Extra HTML tags count as errors.
 
-[Methods and limitations](benchmarks/order38.md) · [Past comparisons](#ocr-comparison)
+[Breakdown, speed and limitations](benchmarks/validation39.md) · [Earlier results](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.38.0a1** · Try [column ordering and symbol previews](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.39.0a1** · Try [column ordering and symbol previews](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -81,6 +81,30 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.39 · Frozen-reader evaluation
+
+Each of the 500 English regions appears at three sizes. Character counts weight the scores. Timings use 150 prespecified images with rotating execution order and no reused calls.
+
+| Reader | With symbols | Alphanumeric | Exact / 1,500 | Median ms | P95 ms |
+|---|---:|---:|---:|---:|---:|
+| GLM-OCR direct | 85.264% | 90.534% | 588 | 166.3 | 407.6 |
+| Qwen3-VL-2B direct | 76.626% | 77.959% | 215 | 328.3 | 636.6 |
+| GLM 2× + border | 92.035% | 95.970% | 984 | 250.4 | 490.9 |
+| 0.37 smart | 94.329% | 97.286% | 885 | 262.2 | 673.9 |
+| 0.38 smart | 94.428% | 97.403% | 883 | 266.7 | 669.1 |
+
+[Methods / 方法](benchmarks/validation39.md) · [Counts / 计数](benchmarks/validation39.json)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/order38-en-mobile.svg">
+  <img src="benchmarks/order38-en.svg" width="100%" alt="Symbol-inclusive accuracy · 0.37 94.83% → 0.38 99.36%">
+</picture>
+
+0.38 looks below spanning headings for a column break and preserves raw readings behind table previews. Verify critical numbers against the image. On 96 images, the first run scored 99.22% and the rerun with improved formula handling scored 99.36%. Both versions scored 99.79% on 48 additional table images.
+
+[Methods and limitations](benchmarks/order38.md) · [Past comparisons](#ocr-comparison)
 
 ### 0.38 · Column order and table symbols
 
