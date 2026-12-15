@@ -108,7 +108,7 @@ def main():
     parser.add_argument("--cells", action="store_true",
                         help="Read a ruled table crop with one explicit local engine and bounded cell retries")
     parser.add_argument("--smart", action="store_true",
-                        help="With --cells, skip likely redundant cell reads")
+                        help="With --page or --cells, skip likely redundant region reads")
     parser.add_argument("--max-retries", type=int)
     parser.add_argument("--text", action="store_true", help="Print the preview only")
     args = parser.parse_args()
@@ -137,8 +137,8 @@ def main():
     if args.value and (args.cells or args.engine=="auto" or args.mode!="auto" or args.kind!="auto"
                        or args.doctor or args.text or (args.max_retries is not None and args.max_retries>2)):
         parser.error("--value uses JSON, one explicit engine and at most 2 retries, without --cells")
-    if args.smart and not args.cells:
-        parser.error("--smart requires --cells")
+    if args.smart and not (args.cells or args.page):
+        parser.error("--smart requires --cells or --page")
     if args.cells and (args.engine=="auto" or args.mode!="auto" or args.kind not in ("auto","table")
                        or args.doctor or args.text or (args.max_retries is not None and args.max_retries>64)):
         parser.error("--cells uses JSON, one explicit engine, automatic mode and at most 64 retries")
@@ -173,7 +173,7 @@ def main():
             batch = len(args.image)>1
             for index, path in enumerate(args.image):
                 if args.page:
-                    result = reader.read_page(path,max_regions=args.max_regions or 16)
+                    result = reader.read_page(path,max_regions=args.max_regions or 16,smart=args.smart)
                 elif args.value:
                     limit = 2 if args.max_retries is None else args.max_retries
                     options = dict(expected_unit=args.unit, max_retries=limit,

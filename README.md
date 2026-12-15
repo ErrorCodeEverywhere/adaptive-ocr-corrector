@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/mixed36-en-mobile.svg">
-  <img src="benchmarks/mixed36-en.svg" width="100%" alt="Whole vs segmented alphanumeric accuracy · 99.810% → 99.913%">
+  <source media="(max-width: 600px)" srcset="benchmarks/select37-en-mobile.svg">
+  <img src="benchmarks/select37-en.svg" width="100%" alt="Held-out whole, split and selective readings · 93.609% / 94.408% / 97.870%">
 </picture>
 
-Segmentation helped on two-column layouts. Two real document crops regressed. Single-crop defaults are unchanged. Verify measurements against the source.
+Smart mode looks for parallel columns and usually reads other pages as one image. Use full segmentation for region details. Results vary by engine and layout.
 
-[Method and limits](benchmarks/mixed36.md) · [Scores by size and task](#ocr-comparison)
+[Methods and limits](benchmarks/select37.md) · [Results by size](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@ Segmentation helped on two-column layouts. Two real document crops regressed. Si
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.36.0a1** · Try [mixed-page OCR](skills/ocr-context-corrector/references/mixed-page.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.37.0a1** · Try [selective page splitting](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.36.0a1 · Development preview**
+> **0.37.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -81,6 +81,44 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.37 · Selective page splitting
+
+Two local models were available to each policy. Execution order rotated across images, with one warm run per policy and image. Each cohort has its own denominator.
+
+| Set | Images | Whole | Split | Smart | Split → smart time |
+|---|---:|---:|---:|---:|---:|
+| Held out | 48 | 93.609% | 94.408% | 97.870% | 16.56 s → 16.62 s |
+| Tuning | 81 | 95.906% | 97.579% | 99.983% | 40.67 s → 33.40 s |
+| Regression | 99 | 99.810% | 99.913% | 100.000% | 66.02 s → 52.68 s |
+
+<details><summary>Compare sizes</summary>
+
+| Set | Size | Whole | Split | Smart | Images split by smart mode |
+|---|---:|---:|---:|---:|---:|
+| Held out | 100% | 92.696% | 94.237% | 97.261% | 7 |
+| Held out | 75% | 92.696% | 94.522% | 97.261% | 6 |
+| Held out | 50% | 95.435% | 94.465% | 99.087% | 6 |
+| Tuning | 100% | 96.261% | 96.344% | 99.983% | 12 |
+| Tuning | 75% | 95.197% | 98.321% | 99.983% | 12 |
+| Tuning | 50% | 96.261% | 98.072% | 99.983% | 12 |
+| Regression | 100% | 99.950% | 99.740% | 100.000% | 8 |
+| Regression | 75% | 99.876% | 100.000% | 100.000% | 8 |
+| Regression | 50% | 99.604% | 100.000% | 100.000% | 8 |
+
+</details>
+
+[Method / 方法](benchmarks/select37.md) · [Python / Skill](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/mixed36-en-mobile.svg">
+  <img src="benchmarks/mixed36-en.svg" width="100%" alt="Whole vs segmented alphanumeric accuracy · 99.810% → 99.913%">
+</picture>
+
+Segmentation helped on two-column layouts. Two real document crops regressed. Single-crop defaults are unchanged. Verify measurements against the source.
+
+[Method and limits](benchmarks/mixed36.md) · [Scores by size and task](#ocr-comparison)
 
 ### 0.36 · Mixed pages
 

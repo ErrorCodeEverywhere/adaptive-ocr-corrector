@@ -343,10 +343,10 @@ class OCRRouter:
         router._overlap = overlap
         return router
 
-    def read_page(self, source, *, max_regions=16, protected_boxes=()):
+    def read_page(self, source, *, max_regions=16, protected_boxes=(), smart=False):
         """Segment a mixed page and use adaptive routing for each crop."""
         from .mixed_page import read_page
-        return read_page(self, source, max_regions=max_regions, protected_boxes=protected_boxes)
+        return read_page(self, source, max_regions=max_regions, protected_boxes=protected_boxes, smart=smart)
 
     def read(self, source, *, kind="auto", strategy=None, protected_boxes=(), strict_review=False):
         """Use strict_review to require manual inspection even on minor differences."""

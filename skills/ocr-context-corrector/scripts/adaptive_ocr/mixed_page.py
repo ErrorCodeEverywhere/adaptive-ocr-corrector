@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from typing import Optional
 
-from .image import _frame
+from .image import _frame, _LIMIT
 from .router import RoutedResult
 
 
@@ -22,6 +22,8 @@ class MixedPage:
     text: str
     warnings: tuple
     review_required: bool
+    decision: str = "regions"
+    first_pass: Optional[RoutedResult] = None
 
 
 def _runs(projection, gap):
@@ -52,7 +54,7 @@ def _letter_height(mask):
     return max(4,min(100,round(float(np.median(heights[valid]))/factor))) if valid.any() else 10
 
 
-def _parts(frame, limit):
+def _parts(frame, limit, *, signals=None):
     import cv2
     import numpy as np
     gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
@@ -94,12 +96,22 @@ def _parts(frame, limit):
         # Separate true side-by-side columns before following paragraph gaps.
         # A full-width heading that bridges the gutter is peeled off first.
         wide=_runs(local.any(axis=0),max(xgap,round(.055*width)))
+        # Some documents use a gutter closer to one glyph height. Require
+        # two broad, tall strips to avoid treating adjacent words as columns.
+        narrow=False
+        if signals is not None and depth<5 and len(wide)==1 and height>=9*em:
+            pair=_runs(local.any(axis=0),max(6,round(1.25*em),round(.025*width)))
+            if len(pair)==2 and min(v-u for u,v in pair)>.30*width:
+                wide=pair
+                narrow=True
         if depth<5 and len(wide)==2 and height>5*em and min(v-u for u,v in wide)>.24*width:
             cuts=[0,(wide[0][1]+wide[1][0])//2,r-l]
             strips=[local[:,x:u] for x,u in zip(cuts,cuts[1:])]
             occupied=[np.flatnonzero(s.any(axis=1)) for s in strips]
             overlap=min(a[-1] for a in occupied)-max(a[0] for a in occupied)
             if overlap>=3*em and any(sum(s.any(axis=1))>3*em for s in strips):
+                if signals is not None:
+                    signals.add("narrow-columns" if narrow else "parallel-columns")
                 for i,(x,u) in enumerate(zip(cuts,cuts[1:])):
                     walk(l+x,t,l+u,b,sep if not i else "\n\n",depth+1)
                 return
@@ -132,18 +144,58 @@ def _parts(frame, limit):
     return blocks,tuple(dict.fromkeys(warnings))
 
 
-def read_page(router,source,*,max_regions=16,protected_boxes=()):
+def _incomplete(result):
+    # Repeated words can be legitimate in tables. A repetition advisory alone
+    # should not force a second reading or discard an otherwise useful result.
+    return (not result.text.strip() or
+            any(w in result.warnings for w in ("output-truncated", "unexpected-stop")))
+
+
+def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
     """Read a page in order, retaining partial failures and all original boxes."""
     if router._closed:
         raise RuntimeError("Router already closed")
+    if type(smart) is not bool:
+        raise ValueError("smart must be a boolean")
     if type(max_regions) is not int or not 1<=max_regions<=64:
         raise ValueError("Use a region limit between 1 and 64")
     if tuple(protected_boxes):
         raise ValueError("Redact sensitive information before page recognition")
     frame=_frame(source)
     h,w=frame.shape[:2]
-    boxes,notes=_parts(frame,max_regions)
+    signals=set()
+    boxes,notes=_parts(frame,max_regions,signals=signals if smart else None)
     warnings=list(notes)
+    decision="regions"
+    first_pass=None
+    if not boxes:
+        decision="empty"
+    elif len(boxes)==1:
+        decision="region-budget" if "region-budget" in notes else "single"
+    elif smart:
+        if "parallel-columns" in signals:
+            decision="split-columns"
+        elif "narrow-columns" in signals:
+            decision="split-narrow"
+        elif (2*w+64)*(2*h+64)>_LIMIT:
+            decision="split-large"
+        else:
+            # Reuse this single pass directly. Do not run all the crops merely
+            # to compare them with a complete page. Mark unresolved order cues.
+            try:
+                first_pass=router.read(frame,strategy="adaptive")
+            except (RuntimeError, OSError, ImportError):
+                warnings.append("whole-failed")
+                decision="split-fallback"
+            else:
+                if not _incomplete(first_pass):
+                    if first_pass.review_required:
+                        warnings.append("check-region")
+                    region=PageRegion((0,0,w,h),"",first_pass)
+                    return MixedPage((w,h),(region,),first_pass.raw.strip(),first_pass.text.strip(),
+                                     tuple(dict.fromkeys(warnings)),bool(warnings),"whole")
+                warnings.append("whole-incomplete")
+                decision="split-fallback"
     regions=[]
     raw=[];text=[]
     for box,separator in boxes:
@@ -160,6 +212,9 @@ def read_page(router,source,*,max_regions=16,protected_boxes=()):
         if result.review_required:
             warnings.append("check-region")
     if boxes and not any(r.result is not None for r in regions):
-        raise RuntimeError("No page region could be read")
+        if first_pass is None:
+            raise RuntimeError("No page region could be read")
+        return MixedPage((w,h),tuple(regions),first_pass.raw.strip(),first_pass.text.strip(),
+                         tuple(dict.fromkeys(warnings)),True,"failed-regions",first_pass)
     return MixedPage((w,h),tuple(regions),"".join(raw).strip(),"".join(text).strip(),
-                     tuple(dict.fromkeys(warnings)),bool(warnings))
+                     tuple(dict.fromkeys(warnings)),bool(warnings),decision,first_pass)

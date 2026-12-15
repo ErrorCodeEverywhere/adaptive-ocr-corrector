@@ -155,3 +155,122 @@ class PageTests(unittest.TestCase):
             page=json.loads(buf.buffer.getvalue())
             self.assertEqual(page["text"],"all")
             self.assertEqual(page["regions"][0]["box"],[0,0,440,155])
+
+    def test_smart_stacked_preserves_one_whole_reading(self):
+        reader=Reader("full page")
+        with OCRRouter({"glm-ocr":reader}) as router:
+            result=router.read_page(self.im,smart=True)
+        self.assertEqual(result.decision,"whole")
+        self.assertEqual(result.text,"full page")
+        self.assertEqual(result.regions[0].box,(0,0,440,155))
+        self.assertEqual(len(reader.calls),1)
+
+    def test_smart_columns_do_not_spend_a_whole_pass(self):
+        self.im[:]=255
+        for x in (12,250):
+            for y in (10,28,46,99,117):
+                self.line(x,y,164)
+        reader=Reader("A","B","C","D")
+        with OCRRouter({"glm-ocr":reader}) as router:
+            result=router.read_page(self.im,smart=True)
+        self.assertEqual(result.decision,"split-columns")
+        self.assertEqual(result.text,"A\n\nB\n\nC\n\nD")
+        self.assertIsNone(result.first_pass)
+        self.assertEqual(len(reader.calls),4)
+
+    def test_empty_whole_reading_falls_back_to_regions(self):
+        reader=Reader("","top","middle","end")
+        with OCRRouter({"glm-ocr":reader}) as router:
+            result=router.read_page(self.im,smart=True)
+        self.assertEqual(result.decision,"split-fallback")
+        self.assertEqual(result.first_pass.raw,"")
+        self.assertIn("whole-incomplete",result.warnings)
+        self.assertEqual(result.text,"top\n\nmiddle\n\nend")
+        self.assertTrue(result.review_required)
+
+    def test_failed_whole_pass_still_reports_failure(self):
+        reader=Reader(OSError("whole"),"top","middle","end")
+        with OCRRouter({"glm-ocr":reader}) as router:
+            result=router.read_page(self.im,smart=True)
+        self.assertEqual(result.decision,"split-fallback")
+        self.assertIn("whole-failed",result.warnings)
+        self.assertIsNone(result.first_pass)
+        self.assertTrue(result.review_required)
+
+    def test_partial_reading_survives_failed_recovery(self):
+        class Unreliable:
+            first=True
+            def read(self,frame,*,mode):
+                if not self.first:
+                    raise OSError("offline")
+                self.first=False
+                return ImageResult("partial","partial",None,(),None,True,("output-truncated",))
+        with OCRRouter({"glm-ocr":Unreliable()}) as router:
+            result=router.read_page(self.im,smart=True)
+        self.assertEqual(result.decision,"failed-regions")
+        self.assertEqual(result.text,"partial")
+        self.assertIn("region-failed",result.warnings)
+        self.assertTrue(all(r.error for r in result.regions))
+
+    def test_smart_no_retries_for_legitimate_repetition_warning(self):
+        class Repetition:
+            def read(self,frame,*,mode):
+                return ImageResult("yes yes yes","yes yes yes",None,(),None,True,("repeated-output",))
+        with OCRRouter({"glm-ocr":Repetition()}) as router:
+            result=router.read_page(self.im,smart=True)
+        self.assertEqual(result.decision,"whole")
+        self.assertTrue(result.review_required)
+        self.assertIn("repeated-output",result.regions[0].result.warnings)
+
+    def test_smart_respects_limits_and_protection(self):
+        reader=Reader("whole")
+        with OCRRouter({"glm-ocr":reader}) as router:
+            for bad in (0,None,1,"smart"):
+                self.assertRaises(ValueError,router.read_page,self.im,smart=bad)
+            self.assertRaises(ValueError,router.read_page,self.im,smart=True,protected_boxes=[(1,2,3,4)])
+            result=router.read_page(self.im,smart=True,max_regions=1)
+        self.assertEqual(result.decision,"region-budget")
+        self.assertEqual(len(reader.calls),1)
+        self.assertTrue(result.review_required)
+
+    def test_blank_smart_page(self):
+        with OCRRouter({"glm-ocr":Reader()}) as router:
+            result=router.read_page(self.np.full_like(self.im,255),smart=True)
+        self.assertEqual(result.decision,"empty")
+        self.assertFalse(result.regions)
+
+    def test_smart_cli_json(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'smart.png'
+            Image.fromarray(self.im).save(path)
+            args=["image",str(path),"--engine","auto","--page","--smart","--server","local","--model-dir","local"]
+            buf=io.TextIOWrapper(io.BytesIO(),encoding='utf8')
+            router=OCRRouter({"glm-ocr":Reader("whole")})
+            with patch.object(sys,'argv',args),patch.object(OCRRouter,'from_local',return_value=router), \
+                 contextlib.redirect_stdout(buf):
+                image_cli.main()
+            result=json.loads(buf.buffer.getvalue())
+            self.assertEqual(result["decision"],"whole")
+            self.assertEqual(result["regions"][0]["box"],[0,0,440,155])
+
+    def test_dense_parallel_columns_only_in_selective_mode(self):
+        self.im=self.np.full((180,650,3),255,self.np.uint8)
+        for x in (10,335):
+            for y in (10,30,50,70,110,130,150):
+                self.line(x,y,296)
+        with OCRRouter({"glm-ocr":Reader("left one","left two","right one","right two")}) as router:
+            result=router.read_page(self.im,smart=True)
+        self.assertEqual(result.decision,"split-narrow")
+        self.assertGreater(result.regions[2].box[0],result.regions[1].box[0])
+        self.assertEqual(result.text,"left one\n\nleft two\n\nright one\n\nright two")
+
+    def test_short_row_is_not_two_columns(self):
+        self.im[:]=255
+        self.line(15,9,180)
+        self.line(221,9,185)
+        self.line(15,48,393)
+        with OCRRouter({"glm-ocr":Reader("whole")}) as router:
+            result=router.read_page(self.im,smart=True)
+        self.assertEqual(result.decision,"whole")
+        self.assertEqual(result.text,"whole")

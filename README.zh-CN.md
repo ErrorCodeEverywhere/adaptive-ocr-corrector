@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/mixed36-zh-CN-mobile.svg">
-  <img src="benchmarks/mixed36-zh-CN.svg" width="100%" alt="整页与分区的英数正确率 · 99.810% → 99.913%">
+  <source media="(max-width: 600px)" srcset="benchmarks/select37-zh-CN-mobile.svg">
+  <img src="benchmarks/select37-zh-CN.svg" width="100%" alt="留出组整页、分区、按需处理 · 93.609% / 94.408% / 97.870%">
 </picture>
 
-分区改善了双栏阅读顺序，但真实文档子集出现两次退步。普通单区域仍沿用原流程。涉及数值和单位时，请核对原图。
+按需模式优先分开明显的左右栏。其他页面通常先读整图。需要逐区明细时可保留完整分区。结果随引擎和版式变化。
 
-[测试方法](benchmarks/mixed36.md) · [按尺寸与场景查看](#ocr-效果对比)
+[方法与限制](benchmarks/select37.md) · [各档结果](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.36.0a1** · 试用[混合页面分区](skills/ocr-context-corrector/references/mixed-page.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.37.0a1** · 试用[按需分区](skills/ocr-context-corrector/references/mixed-page.md#按需分区)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.36.0a1 · 开发预览版**
+> **0.37.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -81,6 +81,44 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.37 · 按需页面分区
+
+同一对本地模型按三种方式处理同一张图。计时轮换执行顺序，每张图每种配置运行一次。不同组的内容与分母不同。
+
+| 组别 | 图片 | 整页 | 完整分区 | 按需 | 完整 → 按需耗时 |
+|---|---:|---:|---:|---:|---:|
+| 留出组 | 48 | 93.609% | 94.408% | 97.870% | 16.56 s → 16.62 s |
+| 调整组 | 81 | 95.906% | 97.579% | 99.983% | 40.67 s → 33.40 s |
+| 回归组 | 99 | 99.810% | 99.913% | 100.000% | 66.02 s → 52.68 s |
+
+<details><summary>按尺寸比较</summary>
+
+| 组别 | 尺寸 | 整页 | 完整分区 | 按需 | 按需切分图数 |
+|---|---:|---:|---:|---:|---:|
+| 留出组 | 100% | 92.696% | 94.237% | 97.261% | 7 |
+| 留出组 | 75% | 92.696% | 94.522% | 97.261% | 6 |
+| 留出组 | 50% | 95.435% | 94.465% | 99.087% | 6 |
+| 调整组 | 100% | 96.261% | 96.344% | 99.983% | 12 |
+| 调整组 | 75% | 95.197% | 98.321% | 99.983% | 12 |
+| 调整组 | 50% | 96.261% | 98.072% | 99.983% | 12 |
+| 回归组 | 100% | 99.950% | 99.740% | 100.000% | 8 |
+| 回归组 | 75% | 99.876% | 100.000% | 100.000% | 8 |
+| 回归组 | 50% | 99.604% | 100.000% | 100.000% | 8 |
+
+</details>
+
+[Method / 方法](benchmarks/select37.md) · [Python / Skill](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/mixed36-zh-CN-mobile.svg">
+  <img src="benchmarks/mixed36-zh-CN.svg" width="100%" alt="整页与分区的英数正确率 · 99.810% → 99.913%">
+</picture>
+
+分区改善了双栏阅读顺序，但真实文档子集出现两次退步。普通单区域仍沿用原流程。涉及数值和单位时，请核对原图。
+
+[测试方法](benchmarks/mixed36.md) · [按尺寸与场景查看](#ocr-效果对比)
 
 ### 0.36 · 混合页面
 

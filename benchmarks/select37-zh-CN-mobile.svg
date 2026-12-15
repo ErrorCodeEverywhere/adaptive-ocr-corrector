@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 942" font-family="Arial, Microsoft YaHei, sans-serif">
+<rect width="100%" height="100%" rx="16" fill="#102237"/>
+<text x="16" y="32" font-size="21" font-weight="700" fill="white" text-anchor="start">0.37 · 按需页面分区</text>
+<text x="16" y="57" font-size="14" font-weight="400" fill="#CCDEEF" text-anchor="start">英数逐字符正确率 · 原尺寸、75%、50% 合计</text>
+<text x="16" y="80" font-size="14" font-weight="400" fill="#CCDEEF" text-anchor="start">自动选择 · GLM-OCR + Qwen</text>
+<path d="M16 94 H404" stroke="#39526A"/>
+<text x="76.5" y="120" font-size="14" font-weight="700" fill="#D3E4F8" text-anchor="middle">0.35 整页</text>
+<text x="209.5" y="120" font-size="14" font-weight="700" fill="#D3E4F8" text-anchor="middle">0.36 分区</text>
+<text x="342.5" y="120" font-size="14" font-weight="700" fill="#83F1D5" text-anchor="middle">0.37 按需</text>
+<text x="17" y="148" font-size="14" font-weight="700" fill="#93CFF8" text-anchor="start">留出组 · 48 张</text>
+<text x="76.5" y="171" font-size="15" font-weight="700" fill="white" text-anchor="middle">93.609%</text>
+<rect x="20.64" y="178" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="20.64" y="178" width="104.58012" height="5" rx="2" fill="#93CFF8"/>
+<text x="209.5" y="171" font-size="15" font-weight="700" fill="white" text-anchor="middle">94.408%</text>
+<rect x="153.64" y="178" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="153.64" y="178" width="105.47260" height="5" rx="2" fill="#93CFF8"/>
+<text x="342.5" y="171" font-size="15" font-weight="700" fill="#75F0CE" text-anchor="middle">97.870%</text>
+<rect x="286.64" y="178" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="286.64" y="178" width="109.34004" height="5" rx="2" fill="#93CFF8"/>
+<text x="17" y="211" font-size="14" font-weight="700" fill="#93CFF8" text-anchor="start">调整组 · 81 张</text>
+<text x="76.5" y="234" font-size="15" font-weight="700" fill="white" text-anchor="middle">95.906%</text>
+<rect x="20.64" y="241" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="20.64" y="241" width="107.14623" height="5" rx="2" fill="#93CFF8"/>
+<text x="209.5" y="234" font-size="15" font-weight="700" fill="white" text-anchor="middle">97.579%</text>
+<rect x="153.64" y="241" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="153.64" y="241" width="109.01535" height="5" rx="2" fill="#93CFF8"/>
+<text x="342.5" y="234" font-size="15" font-weight="700" fill="#75F0CE" text-anchor="middle">99.983%</text>
+<rect x="286.64" y="241" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="286.64" y="241" width="111.70143" height="5" rx="2" fill="#93CFF8"/>
+<text x="17" y="274" font-size="14" font-weight="700" fill="#93CFF8" text-anchor="start">回归组 · 99 张</text>
+<text x="76.5" y="297" font-size="15" font-weight="700" fill="white" text-anchor="middle">99.810%</text>
+<rect x="20.64" y="304" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="20.64" y="304" width="111.50791" height="5" rx="2" fill="#93CFF8"/>
+<text x="209.5" y="297" font-size="15" font-weight="700" fill="white" text-anchor="middle">99.913%</text>
+<rect x="153.64" y="304" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="153.64" y="304" width="111.62318" height="5" rx="2" fill="#93CFF8"/>
+<text x="342.5" y="297" font-size="15" font-weight="700" fill="#75F0CE" text-anchor="middle">100.000%</text>
+<rect x="286.64" y="304" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="286.64" y="304" width="111.72000" height="5" rx="2" fill="#93CFF8"/>
+<path d="M16 322 H404" stroke="#39526A"/>
+<text x="17" y="349" font-size="16" font-weight="700" fill="white" text-anchor="start">固定引擎 · 原回归组 99 张</text>
+<text x="76.5" y="376" font-size="14" font-weight="700" fill="#D3E4F8" text-anchor="middle">0.35 整页</text>
+<text x="209.5" y="376" font-size="14" font-weight="700" fill="#D3E4F8" text-anchor="middle">0.36 分区</text>
+<text x="342.5" y="376" font-size="14" font-weight="700" fill="#83F1D5" text-anchor="middle">0.37 按需</text>
+<text x="17" y="402" font-size="14" font-weight="700" fill="#A9ED76" text-anchor="start">GLM-OCR</text>
+<text x="76.5" y="425" font-size="15" font-weight="700" fill="white" text-anchor="middle">99.005%</text>
+<rect x="20.64" y="432" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="20.64" y="432" width="110.60884" height="5" rx="2" fill="#A9ED76"/>
+<text x="209.5" y="425" font-size="15" font-weight="700" fill="white" text-anchor="middle">99.864%</text>
+<rect x="153.64" y="432" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="153.64" y="432" width="111.56785" height="5" rx="2" fill="#A9ED76"/>
+<text x="342.5" y="425" font-size="15" font-weight="700" fill="#75F0CE" text-anchor="middle">99.983%</text>
+<rect x="286.64" y="432" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="286.64" y="432" width="111.70156" height="5" rx="2" fill="#A9ED76"/>
+<text x="17" y="465" font-size="14" font-weight="700" fill="#C5A4FF" text-anchor="start">Tesseract.js</text>
+<text x="76.5" y="488" font-size="15" font-weight="700" fill="white" text-anchor="middle">83.406%</text>
+<rect x="20.64" y="495" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="20.64" y="495" width="93.18069" height="5" rx="2" fill="#C5A4FF"/>
+<text x="209.5" y="488" font-size="15" font-weight="700" fill="white" text-anchor="middle">87.409%</text>
+<rect x="153.64" y="495" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="153.64" y="495" width="97.65299" height="5" rx="2" fill="#C5A4FF"/>
+<text x="342.5" y="488" font-size="15" font-weight="700" fill="#75F0CE" text-anchor="middle">88.977%</text>
+<rect x="286.64" y="495" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="286.64" y="495" width="99.40503" height="5" rx="2" fill="#C5A4FF"/>
+<text x="17" y="528" font-size="14" font-weight="700" fill="#FFE571" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="76.5" y="551" font-size="15" font-weight="700" fill="white" text-anchor="middle">94.718%</text>
+<rect x="20.64" y="558" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="20.64" y="558" width="105.81840" height="5" rx="2" fill="#FFE571"/>
+<text x="209.5" y="551" font-size="15" font-weight="700" fill="white" text-anchor="middle">97.813%</text>
+<rect x="153.64" y="558" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="153.64" y="558" width="109.27637" height="5" rx="2" fill="#FFE571"/>
+<text x="342.5" y="551" font-size="15" font-weight="700" fill="#75F0CE" text-anchor="middle">97.086%</text>
+<rect x="286.64" y="558" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="286.64" y="558" width="108.46490" height="5" rx="2" fill="#FFE571"/>
+<text x="17" y="591" font-size="14" font-weight="700" fill="#66CDFF" text-anchor="start">PP-OCRv5</text>
+<text x="76.5" y="614" font-size="15" font-weight="700" fill="white" text-anchor="middle">88.894%</text>
+<rect x="20.64" y="621" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="20.64" y="621" width="99.31281" height="5" rx="2" fill="#66CDFF"/>
+<text x="209.5" y="614" font-size="15" font-weight="700" fill="white" text-anchor="middle">97.161%</text>
+<rect x="153.64" y="621" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="153.64" y="621" width="108.54789" height="5" rx="2" fill="#66CDFF"/>
+<text x="342.5" y="614" font-size="15" font-weight="700" fill="#75F0CE" text-anchor="middle">96.979%</text>
+<rect x="286.64" y="621" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="286.64" y="621" width="108.34502" height="5" rx="2" fill="#66CDFF"/>
+<text x="17" y="654" font-size="14" font-weight="700" fill="#FFAA70" text-anchor="start">Windows OCR</text>
+<text x="76.5" y="677" font-size="15" font-weight="700" fill="white" text-anchor="middle">79.485%</text>
+<rect x="20.64" y="684" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="20.64" y="684" width="88.80059" height="5" rx="2" fill="#FFAA70"/>
+<text x="209.5" y="677" font-size="15" font-weight="700" fill="white" text-anchor="middle">82.853%</text>
+<rect x="153.64" y="684" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="153.64" y="684" width="92.56286" height="5" rx="2" fill="#FFAA70"/>
+<text x="342.5" y="677" font-size="15" font-weight="700" fill="#75F0CE" text-anchor="middle">79.530%</text>
+<rect x="286.64" y="684" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="286.64" y="684" width="88.85131" height="5" rx="2" fill="#FFAA70"/>
+<text x="17" y="717" font-size="14" font-weight="700" fill="#FF93C5" text-anchor="start">Qwen3-VL-2B</text>
+<text x="76.5" y="740" font-size="15" font-weight="700" fill="white" text-anchor="middle">99.596%</text>
+<rect x="20.64" y="747" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="20.64" y="747" width="111.26816" height="5" rx="2" fill="#FF93C5"/>
+<text x="209.5" y="740" font-size="15" font-weight="700" fill="white" text-anchor="middle">99.938%</text>
+<rect x="153.64" y="747" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="153.64" y="747" width="111.65084" height="5" rx="2" fill="#FF93C5"/>
+<text x="342.5" y="740" font-size="15" font-weight="700" fill="#75F0CE" text-anchor="middle">99.913%</text>
+<rect x="286.64" y="747" width="111.72000" height="5" rx="2" fill="#405976"/>
+<rect x="286.64" y="747" width="111.62318" height="5" rx="2" fill="#FF93C5"/>
+<path d="M16 825 H404" stroke="#39526A"/>
+<text x="17" y="851" font-size="15" font-weight="700" fill="white" text-anchor="start">留出组 · 48 张图的自动模式总用时</text>
+<text x="17" y="877" font-size="16" font-weight="700" fill="#FFD58C" text-anchor="start">12.52 s  →  16.56 s  →  16.62 s</text>
+<text x="17" y="902" font-size="13" font-weight="400" fill="#CCDEEF" text-anchor="start">满条 100% · 忽略空格、符号和大小写</text>
+<text x="17" y="924" font-size="13" font-weight="400" fill="#CCDEEF" text-anchor="start">同一页的三种尺寸共享内容。</text>
+</svg>

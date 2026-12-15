@@ -6,6 +6,10 @@
 
 Read the [study design](precision27.md) before updating [distances](precision27.json). Keep the direct and resized baselines separate. Verify both READMEs with `python benchmarks/render.py --check`. 同时核对改对、误改和待核候选数。旧版对照使用同一批识别文本。
 
+## 0.37 · Selective page splitting / 按需页面分区
+
+[Protocol and limitations](select37.md) · [Paired results](select37.json). Report development and additional pages separately. Preserve both alphanumeric and symbol-sensitive scores alongside timing. 旧组与新组分开计分，同时保留退步和符号差异。
+
 ## 0.36 · Mixed pages / 混合页面
 
 [Protocol and limits](mixed36.md) · [Aggregate counts](mixed36.json). Compare the same page pixels and reader set. Report paired losses and separate real documents from authored layouts. 同图对照，保留退步和数值间距问题，分开报告真实文档和自制页面。
