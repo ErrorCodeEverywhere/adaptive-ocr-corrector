@@ -26,6 +26,16 @@ python scripts/image.py table.png --engine glm-ocr --port 8080 --cells --max-ret
 
 Use the server's actual port. Keep the response as JSON. The automatic router and text-only output are unavailable for this mode. Existing calls to `read()` keep their previous behavior. `--kind table` is a layout hint and does not enable this feature.
 
+## Selective retries
+
+Pass `smart=True` to `reader.read_table("table.png", smart=True)` or add `--smart` alongside `--cells`. Plain `--cells` still uses the full 0.30 strategy. The retry budget remains an upper limit.
+
+~~~sh
+adaptive-ocr-image table.png --engine glm-ocr --port 8080 --cells --smart
+~~~
+
+The reader estimates how much visible ink the first reading accounts for. On some rows it checks short labels before deciding whether to reread a long final column. `coverage-skip` keeps the first reading without cell calls. `prefix-skip` returns just the cells checked so far. A skipped row can still be incomplete. To inspect all eligible cells, rerun without `--smart`. Do this for critical numbers, irregular layouts or suspected omissions. The reader may still skip unrecognized grids or simple rows in full mode.
+
 ## Read the result
 
 * `raw` is the full region read at 2× with 32 pixels of white padding. `text` is a preview. Always verify a change against the image. Whitespace and quote styles can differ.
@@ -37,6 +47,8 @@ Use the server's actual port. Keep the response as JSON. The automatic router an
 Ordinary single-line rows with enough tokens can skip retries. Wide gaps, merged cells, skew, ambiguous repeated values and broken rules can prevent repair. Check numbers, formulas, missing rows and inferred columns by hand. A disagreement, truncated first reading or failed retry keeps the initial text.
 
 ## 中文说明
+
+使用 `reader.read_table("table.png", smart=True)` 或 `--cells --smart` 开启按需重读。程序估计首轮文字是否覆盖可见内容，有时先核对左侧标签。`coverage-skip` 表示没有额外读格，`prefix-skip` 表示只检查了部分前置单元格。这两种情况都保留首轮文字，仍可能漏读。核对关键数值或需要单元格明细时，建议去掉 `--smart` 使用完整模式。
 
 输入浅色背景的表格局部截图，尽量保留外框。先遮盖敏感区域，再选择一个本地引擎。使用 `--cells` 或 `read_table()` 才会开启局部重读。默认最多额外调用 16 次，设为 0 可单独查看放大加边的首轮结果。
 

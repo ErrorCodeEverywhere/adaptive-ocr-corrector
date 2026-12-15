@@ -309,6 +309,78 @@ class TableImageTests(unittest.TestCase):
         r=self.reader("A B C D E F","A B","C","D","E","F","G","G").read_table(frame)
         self.assertEqual(r.text,"A B\tC\tD\nE\tF\tG")
 
+
+    def test_smart_does_not_change_full_default(self):
+        responses = ("Left label filled column", "Left label", "filled", "column")
+        default = self.reader(*responses).read_table(self.frame)
+        manual = self.reader(*responses).read_table(self.frame, smart=False)
+        self.assertEqual(default,manual)
+        self.assertEqual(default.retries,3)
+
+    def test_smart_skip_with_clear_coverage(self):
+        import numpy as np
+        im = self.frame.copy()
+        for x in [10,94,176]:
+            im[10:16,x+4:x+6]=255
+        im[35:41,14:16]=255
+        result = self.reader("Left label filled column").read_table(im, smart=True)
+        self.assertEqual((result.decision, result.retries), ("coverage-skip", 0))
+        self.assertEqual(result.raw, result.text)
+        self.assertFalse(result.cells)
+
+    def test_smart_missing_content_still_needs_confirmation(self):
+        ok=self.reader("A B","A B","C","D","C","D").read_table(self.frame,smart=True)
+        self.assertEqual((ok.decision,ok.retries),("recovered",5))
+        bad=self.reader("A B","A B","C","D","C","X").read_table(self.frame,smart=True)
+        self.assertEqual((bad.text,bad.decision),("A B","unconfirmed"))
+
+    def test_smart_budget_lower_bound(self):
+        import numpy as np
+        frame=np.vstack([self.frame,self.frame])
+        out=self.reader("E F","A B","D").read_table(frame, max_retries=7,smart=True)
+        self.assertEqual((out.decision,out.retries,out.text),("budget",2,"E F"))
+        self.assertTrue(out.review_required)
+
+    def test_smart_prefix_probe(self):
+        import numpy as np
+        im=np.full((60,300,3),255,np.uint8)
+        im[:,[0,65,299]]=0
+        im[[0,59],:]=0
+        im[10:23,8:38:2]=0
+        im[10:23,83:243:3]=0
+        im[34:47,83:203:3]=0
+        text="Name This is a long description of a place\nthat continues here"
+        out=self.reader(text,"Name").read_table(im, smart=True)
+        self.assertEqual((out.retries,out.decision,out.text),(1,"prefix-skip",text))
+        out=self.reader(text,"Town",text,"Town").read_table(im,smart=True)
+        self.assertEqual((out.retries,out.decision),(3,"recovered"))
+        self.assertTrue(out.text.startswith("Town\t"))
+
+    def test_smart_repeated_label_requires_body(self):
+        import numpy as np
+        im=np.full((60,300,3),255,np.uint8)
+        im[:,[0,65,299]]=0
+        im[[0,59],:]=0
+        im[10:23,8:38:2]=0
+        im[10:23,82:112:2]=0
+        im[10:23,124:243:3]=0
+        im[34:47,83:203:3]=0
+        text="Move this long description of a place and\ncontinue to the page below"
+        out=self.reader(text,"Move",text,"Move").read_table(im,smart=True)
+        self.assertEqual((out.retries,out.decision),(3,"recovered"))
+
+    def test_smart_option_checks(self):
+        from unittest.mock import patch
+        from contextlib import redirect_stderr
+        from io import StringIO
+        from adaptive_ocr import image_cli
+        reader=self.reader()
+        for flag in (0, 1, None, "yes"):
+            self.assertRaises(ValueError,reader.read_table,self.frame,smart=flag)
+        self.assertEqual(self.calls,[])
+        with patch.object(sys,"argv",["adaptive-ocr-image","--smart"]),redirect_stderr(StringIO()):
+            self.assertRaises(SystemExit,image_cli.main)
+
     def test_table_cli(self):
         from unittest.mock import patch
         from contextlib import redirect_stdout

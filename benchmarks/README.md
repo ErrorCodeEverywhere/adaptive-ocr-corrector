@@ -6,6 +6,22 @@
 
 Read the [study design](precision27.md) before updating [distances](precision27.json). Keep the direct and resized baselines separate. Verify both READMEs with `python benchmarks/render.py --check`. 同时核对改对、误改和待核候选数。旧版对照使用同一批识别文本。
 
+## 0.34 · Six-engine comparison / 六款引擎补测
+
+[Protocol and caveats](six34.md) · [Matched counts](six34.json). Rebuild the English subset from independent.json. For each reader, preserve all native, zoom, padded and reviewed observations, including empty and truncated outputs. 保留缺失和截断记录，按相同图片、相同尺寸逐项核对，数值组不计待确认候选。
+
+## 0.33 · Separate studies / 分场景对比
+
+[Cross-check study](cross33.md) · [Counts](cross33.json). The first chart combines historical results with the original scoring method for each task. Regenerate both READMEs with the render script after a study changes. 保留各组版本、样本范围和计分单位，不把复核提示计为自动修复。
+
+## 0.32 · Numeric fields / 数值字段
+
+[Scoring and limits](values32.md) · [Exact matches](values32.json). Keep real cells, generated cases and additional formatting checks separate. Never count pending alternatives as accepted fixes. 字段完全匹配率与英数逐字符正确率不可直接对比。
+
+## 0.31 · Selective retries / 按需重读
+
+[Timing and accuracy](schedule31.md) · [Aggregate data](schedule31.json). Keep the 357-image evaluation separate from the 61-image timing batch. Report final text differences, additional calls and warm timings separately. 分开报告识别文字、额外调用次数和实测用时。
+
 ## 0.30 · Table retries / 表格重读
 
 [Study design](cells30.md) · [Held-out results](cells30.json). Keep development, held-out and synthetic rows separate. Always report added calls, timing and damaged readings alongside gains. 保留原图和放大基线，单列退步、局部重读次数与计时。

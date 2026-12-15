@@ -1,6 +1,7 @@
 """Read an English PNG with a local engine. Image processing runs before recognition."""
 import argparse
 from dataclasses import asdict
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ from .router import OCRRouter
 def _reader(args, parser):
     if args.serial and args.engine != "auto":
         parser.error("--serial requires --engine auto")
-    if args.engine != "tesseract-js" and (args.module_dir or args.language_file):
+    if args.engine != "tesseract-js" and not args.cross_check and (args.module_dir or args.language_file):
         parser.error("--module-dir and --language-file require --engine tesseract-js")
     if args.engine == "auto":
         if args.mode != "auto" or args.port is not None or args.max_retries is not None:
@@ -94,8 +95,17 @@ def main():
     parser.add_argument("--language-file", type=Path, help="Local eng.traineddata.gz")
     parser.add_argument("--mode", choices=_MODES, default="auto")
     parser.add_argument("--kind", choices=("auto", "columns", "table", "text", "code"), default="auto")
+    parser.add_argument("--cross-check", action="store_true",
+                        help="With --value, use GLM-OCR and Tesseract.js. --engine chooses the primary")
+    parser.add_argument("--value", action="store_true",
+                        help="Check one numeric field against alternate local OCR views")
+    parser.add_argument("--decimals", type=int, choices=range(19), help="Expected decimal places for --value")
+    parser.add_argument("--decimal-mark", choices=(".", ","), help="Decimal separator for --decimals")
+    parser.add_argument("--unit", help="Expected unit, including case, e.g. mW (requires --value)")
     parser.add_argument("--cells", action="store_true",
                         help="Read a ruled table crop with one explicit local engine and bounded cell retries")
+    parser.add_argument("--smart", action="store_true",
+                        help="With --cells, skip likely redundant cell reads")
     parser.add_argument("--max-retries", type=int)
     parser.add_argument("--text", action="store_true", help="Print the preview only")
     args = parser.parse_args()
@@ -105,6 +115,18 @@ def main():
             parser.error("Use --local-dir instead of --server, --model-dir or --port")
         args.server, args.model_dir = local_paths(args.local_dir)
     args.engine = args.engine or ("auto" if args.local_dir else "paddle")
+    if args.cross_check and (not args.value or args.engine not in ("tesseract-js","glm-ocr") or
+                             not args.module_dir or not args.language_file):
+        parser.error("--cross-check requires --value, GLM-OCR or Tesseract.js, --module-dir and --language-file")
+    if (args.unit is not None or args.decimals is not None) and not args.value:
+        parser.error("--unit and --decimals require --value")
+    if args.decimal_mark is not None and args.decimals is None:
+        parser.error("--decimal-mark requires --decimals")
+    if args.value and (args.cells or args.engine=="auto" or args.mode!="auto" or args.kind!="auto"
+                       or args.doctor or args.text or (args.max_retries is not None and args.max_retries>2)):
+        parser.error("--value uses JSON, one explicit engine and at most 2 retries, without --cells")
+    if args.smart and not args.cells:
+        parser.error("--smart requires --cells")
     if args.cells and (args.engine=="auto" or args.mode!="auto" or args.kind not in ("auto","table")
                        or args.doctor or args.text or (args.max_retries is not None and args.max_retries>64)):
         parser.error("--cells uses JSON, one explicit engine, automatic mode and at most 64 retries")
@@ -127,12 +149,28 @@ def main():
         parser.error("Use a nonnegative retry budget")
     os.environ["PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK"] = "True"
     try:
-        with _reader(args, parser) as reader:
+        with ExitStack() as stack:
+            if args.cross_check:
+                vision = argparse.Namespace(**vars(args))
+                vision.engine = "glm-ocr"
+                glm = stack.enter_context(_reader(vision, parser))
+                tess = stack.enter_context(OCR.tesseract_js(args.module_dir, args.language_file))
+                reader, other = (tess, glm) if args.engine=="tesseract-js" else (glm, tess)
+            else:
+                reader = stack.enter_context(_reader(args, parser))
             batch = len(args.image)>1
             for index, path in enumerate(args.image):
-                if args.cells:
+                if args.value:
+                    limit = 2 if args.max_retries is None else args.max_retries
+                    options = dict(expected_unit=args.unit, max_retries=limit,
+                                   decimal_places=args.decimals, decimal_mark=args.decimal_mark or ".")
+                    if args.cross_check:
+                        result = reader.cross_check_value(path, other, **options)
+                    else:
+                        result = reader.read_value(path, **options)
+                elif args.cells:
                     limit = 16 if args.max_retries is None else args.max_retries
-                    result = reader.read_table(path, max_retries=limit)
+                    result = reader.read_table(path, max_retries=limit, smart=args.smart)
                 elif args.engine == "auto":
                     result = reader.read(path, kind=args.kind, strict_review=args.strict_review)
                 else:

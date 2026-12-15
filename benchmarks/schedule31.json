@@ -1,0 +1,113 @@
+{
+  "version": "0.31.0a1",
+  "glm": {
+    "100": {
+      "n": 8350,
+      "native": 75,
+      "base": 51,
+      "full": 32,
+      "smart": 32,
+      "full_calls": 54,
+      "smart_calls": 25
+    },
+    "75": {
+      "n": 8350,
+      "native": 115,
+      "base": 32,
+      "full": 14,
+      "smart": 14,
+      "full_calls": 56,
+      "smart_calls": 27
+    },
+    "50": {
+      "n": 8350,
+      "native": 598,
+      "base": 67,
+      "full": 31,
+      "smart": 31,
+      "full_calls": 24,
+      "smart_calls": 15
+    },
+    "all": {
+      "n": 25050,
+      "native": 788,
+      "base": 150,
+      "full": 77,
+      "smart": 77,
+      "full_calls": 134,
+      "smart_calls": 67
+    },
+    "time": {
+      "base": [
+        12.665084,
+        12.512041,
+        12.504112
+      ],
+      "full": [
+        21.767274,
+        22.218464,
+        22.094357
+      ],
+      "smart": [
+        13.546917,
+        13.614358,
+        13.573624
+      ]
+    }
+  },
+  "tess": {
+    "100": {
+      "n": 8350,
+      "native": 389,
+      "base": 420,
+      "full": 332,
+      "smart": 332,
+      "full_calls": 81,
+      "smart_calls": 59
+    },
+    "75": {
+      "n": 8350,
+      "native": 445,
+      "base": 493,
+      "full": 396,
+      "smart": 396,
+      "full_calls": 73,
+      "smart_calls": 53
+    },
+    "50": {
+      "n": 8350,
+      "native": 2756,
+      "base": 752,
+      "full": 680,
+      "smart": 680,
+      "full_calls": 42,
+      "smart_calls": 37
+    },
+    "all": {
+      "n": 25050,
+      "native": 3590,
+      "base": 1665,
+      "full": 1408,
+      "smart": 1408,
+      "full_calls": 196,
+      "smart_calls": 149
+    },
+    "time": {
+      "base": [
+        7.236766,
+        7.237371,
+        7.226594
+      ],
+      "full": [
+        10.557967,
+        10.540154,
+        10.545365
+      ],
+      "smart": [
+        8.195816,
+        8.160856,
+        8.172299
+      ]
+    }
+  }
+}

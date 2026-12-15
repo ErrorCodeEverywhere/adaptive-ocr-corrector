@@ -223,10 +223,26 @@ class OCR:
             model_name=name,model_dir=str(recognition_dir),**opts)
         return cls(engine,recognizer=reader,mode=mode)
 
-    def read_table(self, source, *, max_retries=16, protected_boxes=()):
+    def cross_check_value(self, source, other, *, expected_unit=None, decimal_places=None,
+                          decimal_mark=".", max_retries=2, protected_boxes=()):
+        """Audit the same numeric crop with a second local engine."""
+        from .cross import cross_check_value
+        return cross_check_value(self, other, source, expected_unit=expected_unit,
+                                 decimal_places=decimal_places, decimal_mark=decimal_mark,
+                                 max_retries=max_retries, protected_boxes=protected_boxes)
+
+    def read_value(self, source, *, expected_unit=None, decimal_places=None, decimal_mark=".",
+                   max_retries=2, protected_boxes=()):
+        """Compare a numeric field with alternate views without replacing the original."""
+        from .values import read_value
+        return read_value(self, source, expected_unit=expected_unit, max_retries=max_retries,
+                          decimal_places=decimal_places, decimal_mark=decimal_mark,
+                          protected_boxes=protected_boxes)
+
+    def read_table(self, source, *, max_retries=16, protected_boxes=(), smart=False):
         """Read a tightly cropped ruled table. Inspect raw, text and cells separately."""
         from .table import read_table
-        return read_table(self, source, max_retries=max_retries, protected_boxes=protected_boxes)
+        return read_table(self, source, max_retries=max_retries, protected_boxes=protected_boxes, smart=smart)
 
     def read(self, source, *, mode=None, kind="auto", max_retries=None,
              protected_boxes=()):

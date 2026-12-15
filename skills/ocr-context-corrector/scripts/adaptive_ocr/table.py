@@ -204,7 +204,7 @@ def _second(crop):
     return cv2.copyMakeBorder(zoom,24,24,24,24,cv2.BORDER_CONSTANT,value=(255,255,255))
 
 
-def _recover(frame, first, read, limit):
+def _recover(frame, first, read, limit, *, smart=False):
     from dataclasses import replace
     raw = first.raw
     attempts = 0
@@ -235,6 +235,13 @@ def _recover(frame, first, read, limit):
     if len(filled) > min(limit, 32):
         return finish("budget",flag=True)
 
+    schedule = "retry"
+    if smart:
+        from .scheduler import _schedule, _prefix_covered
+        schedule = _schedule(frame, raw, filled, inferred)
+        if schedule == "skip":
+            return finish("coverage-skip")
+
     def retry(box, verify=False):
         nonlocal attempts
         x,y,u,v = box
@@ -250,12 +257,27 @@ def _recover(frame, first, read, limit):
             return ""
         return text
 
+    # In a multi-row grid the single-word wrap path is disabled. If the raw
+    # string cannot start with any observed cell, each observed cell must be
+    # missing. Each would cost a verification call. Line-major order is still
+    # possible if the first visual line matches the start of the raw reading.
+    check_budget = smart and grid[-1][0][0] > 0
+    target = _key(raw) if check_budget else ""
     try:
         for (r,c),box,tight,_ in grid:
+            if schedule == "probe" and box == filled[-1][1]:
+                labels = [cell.text for cell in cells if cell.occupied]
+                if _prefix_covered(frame, raw, filled, labels):
+                    return finish("prefix-skip")
             text = retry(box) if tight else ""
             cells.append(TableCell(r,c,box,text,tight is not None))
             if tight and not text:
                 return finish("inconclusive",flag=True)
+            if check_budget and text:
+                if target.startswith(_key(text)) or (attempts==1 and target.startswith(_key(text.splitlines()[0]))):
+                    check_budget = False
+                elif len(filled) + attempts > limit:
+                    return finish("budget", flag=True)
         candidate = _render(cells)
         if _key(raw) == _key(candidate):
             return finish("unchanged")
@@ -283,12 +305,14 @@ def _recover(frame, first, read, limit):
         return finish("retry-failed",flag=True)
 
 
-def read_table(reader, source, *, max_retries=16, protected_boxes=()):
+def read_table(reader, source, *, max_retries=16, protected_boxes=(), smart=False):
     """Use one enlarged first pass, then the same engine on selected cell crops."""
+    if type(smart) is not bool:
+        raise ValueError("smart must be a boolean")
     if type(max_retries) is not int or not 0 <= max_retries <= 64:
         raise ValueError("Use a table retry budget from 0 to 64")
     if tuple(protected_boxes):
         raise ValueError("Redact protected information before table recognition")
     frame = _frame(source)
     first = reader.read(frame,mode="enlarge")
-    return _recover(frame,first,reader.read,max_retries)
+    return _recover(frame,first,reader.read,max_retries,smart=smart)

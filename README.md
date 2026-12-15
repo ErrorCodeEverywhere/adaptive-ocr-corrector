@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/cells30-en-mobile.svg">
-  <img src="benchmarks/cells30-en.svg" width="100%" alt="Native OCR, padded 2×, cell retries · GLM-OCR 97.053% / 99.234% / 99.706% · Tesseract.js 84.963% / 92.822% / 93.808%">
+  <source media="(max-width: 600px)" srcset="benchmarks/six34-en-mobile.svg">
+  <img src="benchmarks/six34-en.svg" width="100%" alt="English prose · alphanumeric accuracy · GLM-OCR 99.962%, Tesseract.js 99.785%, PaddleOCR-VL-1.8 99.956%, PP-OCRv5 99.899%, Windows OCR 93.380%, Qwen3-VL-2B 99.952% / English tables · alphanumeric accuracy · GLM-OCR 99.693%, Tesseract.js 94.379%, PaddleOCR-VL-1.8 98.128%, PP-OCRv5 97.401%, Windows OCR 88.499%, Qwen3-VL-2B 99.665% / Numbers &amp; symbols · exact field match · GLM-OCR 77.29%, Tesseract.js 57.14%, PaddleOCR-VL-1.8 75.95%, PP-OCRv5 84.25%, Windows OCR 40.78%, Qwen3-VL-2B 97.07%">
 </picture>
 
-Of 91 held-out rows, 5 benefited with GLM-OCR and 10 with Tesseract.js. Some rows share pages with development examples. Cell retries are optional. Verify each changed preview.
+Prose and tables score letters and digits. Numeric fields must match in full. Windows OCR returned empty readings on every native numeric crop. Adding only a white border produced 644 nonempty readings and 236 exact matches.
 
-[Method and timing](benchmarks/cells30.md) · [Earlier comparisons](#ocr-comparison)
+[Results by size](#ocr-comparison) · [Study design](benchmarks/six34.md)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@ Of 91 held-out rows, 5 benefited with GLM-OCR and 10 with Tesseract.js. Some row
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.30.0a1** · Try [cell retries](skills/ocr-context-corrector/references/cells.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.34.0a1** · See the [six-engine comparison](benchmarks/six34.md) or try [table retries](skills/ocr-context-corrector/references/cells.md) and [numeric review](skills/ocr-context-corrector/references/values.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.30.0a1 · Development preview**
+> **0.34.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -81,6 +81,186 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.34 · Six engines on matched crops
+
+Native reads the crop at the indicated size. Bicubic 2× doubles each dimension. Padding adds 32 white pixels per edge. For tables and values, the last column starts with padded 2× and uses the same engine. Pending alternatives earn no credit.
+
+Prose reuses 0.24 after excluding 100 UI samples. Each size has 94,848 letters and digits. Auto may use the native frame. Windows and Tesseract.js Auto may call a Paddle line reader. Tables have 8,350 alphanumeric characters per size. Numeric results require exact case, symbols and internal spaces across 273 fields per size.
+
+<details>
+<summary>English prose · alphanumeric accuracy · 0.24 · 400 passages · 1,200 crops</summary>
+
+| Size | Engine | Native | 2× only | Padded 2× | Auto |
+|---|---|---:|---:|---:|---:|
+| 100% | GLM-OCR | 99.963% | 99.958% | 99.960% | 99.960% |
+| 100% | Tesseract.js | 99.968% | 99.978% | 99.976% | 99.968% |
+| 100% | PaddleOCR-VL-1.8 | 99.929% | 99.934% | 99.557% | 99.957% |
+| 100% | PP-OCRv5 | 99.930% | 99.930% | 99.931% | 99.930% |
+| 100% | Windows OCR | 99.754% | 99.755% | 99.751% | 99.779% |
+| 100% | Qwen3-VL-2B | 97.660% | 99.958% | 99.974% | 99.974% |
+| 75% | GLM-OCR | 99.939% | 99.964% | 99.961% | 99.961% |
+| 75% | Tesseract.js | 99.725% | 99.950% | 99.953% | 99.735% |
+| 75% | PaddleOCR-VL-1.8 | 99.946% | 99.922% | 99.933% | 99.974% |
+| 75% | PP-OCRv5 | 93.544% | 99.919% | 99.912% | 99.909% |
+| 75% | Windows OCR | 98.445% | 99.305% | 99.383% | 98.534% |
+| 75% | Qwen3-VL-2B | 87.290% | 99.967% | 99.966% | 99.966% |
+| 50% | GLM-OCR | 90.828% | 99.956% | 99.965% | 99.965% |
+| 50% | Tesseract.js | 81.220% | 99.086% | 98.838% | 99.651% |
+| 50% | PaddleOCR-VL-1.8 | 99.937% | 99.942% | 99.902% | 99.937% |
+| 50% | PP-OCRv5 | 92.383% | 99.862% | 99.859% | 99.859% |
+| 50% | Windows OCR | 22.048% | 93.976% | 94.914% | 81.827% |
+| 50% | Qwen3-VL-2B | 49.632% | 98.695% | 99.917% | 99.917% |
+| All | GLM-OCR | 96.910% | 99.959% | 99.962% | 99.962% |
+| All | Tesseract.js | 93.638% | 99.671% | 99.589% | 99.785% |
+| All | PaddleOCR-VL-1.8 | 99.937% | 99.933% | 99.797% | 99.956% |
+| All | PP-OCRv5 | 95.286% | 99.904% | 99.901% | 99.899% |
+| All | Windows OCR | 73.416% | 97.679% | 98.016% | 93.380% |
+| All | Qwen3-VL-2B | 78.194% | 99.540% | 99.952% | 99.952% |
+
+</details>
+
+<details>
+<summary>English tables · alphanumeric accuracy · 0.34 · 119 rows · 357 crops</summary>
+
+| Size | Engine | Native | 2× only | Padded 2× | Smart retries |
+|---|---|---:|---:|---:|---:|
+| 100% | GLM-OCR | 99.102% | 99.341% | 99.389% | 99.617% |
+| 100% | Tesseract.js | 95.341% | 95.772% | 94.970% | 96.024% |
+| 100% | PaddleOCR-VL-1.8 | 98.287% | 98.539% | 97.880% | 98.216% |
+| 100% | PP-OCRv5 | 96.838% | 96.204% | 96.383% | 97.892% |
+| 100% | Windows OCR | 64.623% | 98.060% | 95.006% | 97.066% |
+| 100% | Qwen3-VL-2B | 98.527% | 99.796% | 99.677% | 99.892% |
+| 75% | GLM-OCR | 98.623% | 99.401% | 99.617% | 99.832% |
+| 75% | Tesseract.js | 94.671% | 95.078% | 94.096% | 95.257% |
+| 75% | PaddleOCR-VL-1.8 | 98.719% | 98.707% | 98.120% | 98.467% |
+| 75% | PP-OCRv5 | 97.341% | 96.431% | 96.503% | 98.012% |
+| 75% | Windows OCR | 49.880% | 94.802% | 93.018% | 94.467% |
+| 75% | Qwen3-VL-2B | 97.389% | 99.365% | 99.629% | 99.844% |
+| 50% | GLM-OCR | 92.838% | 98.503% | 99.198% | 99.629% |
+| 50% | Tesseract.js | 66.994% | 92.443% | 90.994% | 91.856% |
+| 50% | PaddleOCR-VL-1.8 | 97.329% | 97.593% | 97.365% | 97.701% |
+| 50% | PP-OCRv5 | 85.820% | 96.084% | 95.174% | 96.299% |
+| 50% | Windows OCR | 10.539% | 56.551% | 73.964% | 73.964% |
+| 50% | Qwen3-VL-2B | 68.263% | 97.329% | 99.257% | 99.257% |
+| All | GLM-OCR | 96.854% | 99.082% | 99.401% | 99.693% |
+| All | Tesseract.js | 85.669% | 94.431% | 93.353% | 94.379% |
+| All | PaddleOCR-VL-1.8 | 98.112% | 98.279% | 97.788% | 98.128% |
+| All | PP-OCRv5 | 93.333% | 96.240% | 96.020% | 97.401% |
+| All | Windows OCR | 41.681% | 83.138% | 87.329% | 88.499% |
+| All | Qwen3-VL-2B | 88.060% | 98.830% | 99.521% | 99.665% |
+
+</details>
+
+<details>
+<summary>Numbers & symbols · exact field match · 0.34 · 273 fields · 819 crops</summary>
+
+| Size | Engine | Native | 2× only | Padded 2× | Preview |
+|---|---|---:|---:|---:|---:|
+| 100% | GLM-OCR | 67.40% | 65.57% | 57.51% | 73.99% |
+| 100% | Tesseract.js | 58.24% | 65.20% | 65.20% | 65.20% |
+| 100% | PaddleOCR-VL-1.8 | 77.66% | 78.02% | 76.92% | 76.92% |
+| 100% | PP-OCRv5 | 87.55% | 89.38% | 88.64% | 88.64% |
+| 100% | Windows OCR | 0.00% | 49.08% | 49.08% | 49.08% |
+| 100% | Qwen3-VL-2B | 94.51% | 98.17% | 98.90% | 98.90% |
+| 75% | GLM-OCR | 67.77% | 58.24% | 61.90% | 78.02% |
+| 75% | Tesseract.js | 31.87% | 63.37% | 63.37% | 63.37% |
+| 75% | PaddleOCR-VL-1.8 | 77.29% | 77.66% | 75.82% | 75.82% |
+| 75% | PP-OCRv5 | 83.52% | 87.18% | 86.45% | 86.45% |
+| 75% | Windows OCR | 0.00% | 32.97% | 46.15% | 46.15% |
+| 75% | Qwen3-VL-2B | 95.60% | 95.60% | 98.90% | 98.90% |
+| 50% | GLM-OCR | 66.67% | 65.93% | 67.03% | 79.85% |
+| 50% | Tesseract.js | 9.89% | 42.49% | 42.86% | 42.86% |
+| 50% | PaddleOCR-VL-1.8 | 75.46% | 75.46% | 75.09% | 75.09% |
+| 50% | PP-OCRv5 | 69.23% | 80.22% | 77.66% | 77.66% |
+| 50% | Windows OCR | 0.00% | 0.00% | 27.11% | 27.11% |
+| 50% | Qwen3-VL-2B | 93.41% | 92.67% | 93.41% | 93.41% |
+| All | GLM-OCR | 67.28% | 63.25% | 62.15% | 77.29% |
+| All | Tesseract.js | 33.33% | 57.02% | 57.14% | 57.14% |
+| All | PaddleOCR-VL-1.8 | 76.80% | 77.05% | 75.95% | 75.95% |
+| All | PP-OCRv5 | 80.10% | 85.59% | 84.25% | 84.25% |
+| All | Windows OCR | 0.00% | 27.35% | 40.78% | 40.78% |
+| All | Qwen3-VL-2B | 94.51% | 95.48% | 97.07% | 97.07% |
+
+</details>
+
+
+### 0.33 · Two-engine numeric review
+
+A separate batch of 360 numeric crops tests what a second engine flags. Here a mismatch must survive removal of whitespace. Case, symbols and digits still count. Cross-checking leaves the primary text unchanged.
+
+| Primary | Errors | Flagged before | Flagged after | Added false alerts | Still missed |
+|---|---:|---:|---:|---:|---:|
+| Tesseract.js | 138 | 111 | 122 | 0 | 16 |
+| GLM-OCR | 45 | 33 | 33 | 10 | 12 |
+
+[Method / 方法](benchmarks/cross33.md) · [Python / Skill](skills/ocr-context-corrector/references/cross.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/values32-en-mobile.svg">
+  <img src="benchmarks/values32-en.svg" width="100%" alt="Exact field matches · GLM-OCR 67.28% / 62.15% / 77.29% · Tesseract.js 33.33% / 57.14% / 57.14%">
+</picture>
+
+Value mode preserves the first reading. GLM-OCR gained 124 exact matches from rendering formula notation. Tesseract.js tied its enlarged baseline. Repeated readings can miss the same sign or decimal point.
+
+[Method and missed errors](benchmarks/values32.md) · [Earlier comparisons](#ocr-comparison)
+
+### 0.32 · Exact numeric field matches
+
+| Engine | Size | Native | 0.31 padded 2× | 0.32 preview | Exact fields |
+|---|---|---:|---:|---:|---:|
+| GLM-OCR | 100% | 67.40% | 57.51% | 73.99% | 202 / 273 |
+| GLM-OCR | 75% | 67.77% | 61.90% | 78.02% | 213 / 273 |
+| GLM-OCR | 50% | 66.67% | 67.03% | 79.85% | 218 / 273 |
+| GLM-OCR | All | 67.28% | 62.15% | 77.29% | 633 / 819 |
+| Tesseract.js | 100% | 58.24% | 65.20% | 65.20% | 178 / 273 |
+| Tesseract.js | 75% | 31.87% | 63.37% | 63.37% | 173 / 273 |
+| Tesseract.js | 50% | 9.89% | 42.86% | 42.86% | 117 / 273 |
+| Tesseract.js | All | 33.33% | 57.14% | 57.14% | 468 / 819 |
+
+The three sizes repeat content. Among 99 SQLite cell crops, GLM-OCR matched 99 and Tesseract.js matched 97. The two correct alternatives remained pending.
+
+[Method / 方法](benchmarks/values32.md) · [Python / Skill](skills/ocr-context-corrector/references/values.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/schedule31-en-mobile.svg">
+  <img src="benchmarks/schedule31-en.svg" width="100%" alt="Native, enlarged, full and smart retries · GLM-OCR 96.854% / 99.401% / 99.693% / 99.693% · Tesseract.js 85.669% / 93.353% / 94.379% / 94.379%">
+</picture>
+
+Smart and full retries returned identical text on all 357 new images. Use full retries when you need individual cell readings or want to minimize missed omissions.
+
+[Method and timing](benchmarks/schedule31.md) · [Earlier results](#ocr-comparison)
+
+### 0.31 · Selective table retries
+
+| Engine | Size | Native | 0.29 padded 2× | 0.30 full | 0.31 smart | Extra calls |
+|---|---|---:|---:|---:|---:|---:|
+| GLM-OCR | 100% | 99.102% | 99.389% | 99.617% | 99.617% | 54 → 25 |
+| GLM-OCR | 75% | 98.623% | 99.617% | 99.832% | 99.832% | 56 → 27 |
+| GLM-OCR | 50% | 92.838% | 99.198% | 99.629% | 99.629% | 24 → 15 |
+| GLM-OCR | All | 96.854% | 99.401% | 99.693% | 99.693% | 134 → 67 |
+| Tesseract.js | 100% | 95.341% | 94.970% | 96.024% | 96.024% | 81 → 59 |
+| Tesseract.js | 75% | 94.671% | 94.096% | 95.257% | 95.257% | 73 → 53 |
+| Tesseract.js | 50% | 66.994% | 90.994% | 91.856% | 91.856% | 42 → 37 |
+| Tesseract.js | All | 85.669% | 93.353% | 94.379% | 94.379% | 196 → 149 |
+
+A separate timing run used 61 full-size crops. Times are median batch seconds across three rotating runs.
+
+| Engine | Padded 2× | Full | Smart | Saved vs full | Overhead vs 2× |
+|---|---:|---:|---:|---:|---:|
+| GLM-OCR | 12.51 | 22.09 | 13.57 | 38.6% | +8.5% |
+| Tesseract.js | 7.24 | 10.55 | 8.17 | 22.5% | +12.9% |
+
+[Method / 方法](benchmarks/schedule31.md) · [Python / Skill](skills/ocr-context-corrector/references/cells.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/cells30-en-mobile.svg">
+  <img src="benchmarks/cells30-en.svg" width="100%" alt="Native OCR, padded 2×, cell retries · GLM-OCR 97.053% / 99.234% / 99.706% · Tesseract.js 84.963% / 92.822% / 93.808%">
+</picture>
+
+Of 91 held-out rows, 5 benefited with GLM-OCR and 10 with Tesseract.js. Some rows share pages with development examples. Cell retries are optional. Verify each changed preview.
+
+[Method and timing](benchmarks/cells30.md) · [Earlier comparisons](#ocr-comparison)
 
 ### 0.30 · Local table retries
 

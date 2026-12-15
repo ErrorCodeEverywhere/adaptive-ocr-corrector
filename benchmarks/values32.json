@@ -1,0 +1,55 @@
+{
+  "version": "0.32.0a1",
+  "glm": {
+    "100": {
+      "count": 273,
+      "original_exact": 184,
+      "base_exact": 157,
+      "exact": 202
+    },
+    "75": {
+      "count": 273,
+      "original_exact": 185,
+      "base_exact": 169,
+      "exact": 213
+    },
+    "50": {
+      "count": 273,
+      "original_exact": 182,
+      "base_exact": 183,
+      "exact": 218
+    },
+    "all": {
+      "count": 819,
+      "original_exact": 551,
+      "base_exact": 509,
+      "exact": 633
+    }
+  },
+  "tess": {
+    "100": {
+      "count": 273,
+      "original_exact": 159,
+      "base_exact": 178,
+      "exact": 178
+    },
+    "75": {
+      "count": 273,
+      "original_exact": 87,
+      "base_exact": 173,
+      "exact": 173
+    },
+    "50": {
+      "count": 273,
+      "original_exact": 27,
+      "base_exact": 117,
+      "exact": 117
+    },
+    "all": {
+      "count": 819,
+      "original_exact": 273,
+      "base_exact": 468,
+      "exact": 468
+    }
+  }
+}

@@ -3,12 +3,16 @@ name: ocr-context-corrector
 description: Correct OCR in scans, screenshots and game interfaces using local context, project vocabulary, composite titles and confirmed feedback (OCR 纠错、词库学习、截图校对). Use for mixed scripts, visual confusions, catalog checks or feedback on a prior OCR reading. Skip ordinary copyediting.
 license: MIT
 metadata:
-  version: "0.30.0a1"
+  version: "0.34.0a1"
 ---
 
 # OCR Context Corrector
 
-For a tightly cropped English table with missing cells or wrapped labels, see [cell retries](references/cells.md). Use one explicit local engine and retain its original reading. Verify proposed insertions and ordering against the source. Redact sensitive areas before OCR.
+For a second opinion on a single numeric field, see [two-engine review](references/cross.md). Keep both results, including the primary warnings. Check any disagreement against the source image before accepting a change. Matching readings do not prove accuracy.
+
+For a single number or measurement, follow [numeric field review](references/values.md). Preserve the original string and show any disagreement. Never apply a suggested numeric change without verification. Use column constraints only if independently known.
+
+For a tightly cropped English table with missing cells or wrapped labels, see [cell retries](references/cells.md). Use one explicit local engine and retain its original reading. For quick previews, offer selective retries with --cells --smart. Use full retries when individual cell readings matter. A skipped retry does not confirm completeness. Verify proposed insertions and ordering against the source. Redact sensitive areas before OCR.
 
 When starting without a catalog or history, offer the [combined review list](references/plan.md). Keep uncertain names and code as written. Ask for verification before learning from any answer.
 
