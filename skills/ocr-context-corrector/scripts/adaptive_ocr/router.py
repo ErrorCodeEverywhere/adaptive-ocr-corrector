@@ -290,7 +290,8 @@ class OCRRouter:
         for values in (self._readers,self._factories):
             if len(set(map(id,values.values())))!=len(values):
                 raise ValueError("An engine cannot vote twice")
-        _choose(self._names,strategy,"auto",False)
+        if strategy != "adaptive":
+            _choose(self._names,strategy,"auto",False)
         self.strategy=strategy
         self._stack=ExitStack()
         self._closed=False
@@ -352,16 +353,24 @@ class OCRRouter:
             raise ValueError("Redact before routing or select a layout engine with protected boxes")
         import cv2
         frame=_frame(source)
-        h,w=frame.shape[:2]
-        plan=plan_image(cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY).tobytes(),w,h)
-        def read_one(key):
+        def resolve(key):
             if key not in self._readers:
                 reader=self._stack.enter_context(self._factories[key]())
                 if any(reader is obj for obj in self._readers.values()):
                     raise ValueError("Duplicate OCR instance")
                 self._readers[key]=reader
-            return self._readers[key].read(frame,kind=kind)
+            return self._readers[key]
         selected = self.strategy if strategy is None else strategy
+        if selected == "adaptive" and kind not in ("code", "columns"):
+            from .adaptive import route_adaptive
+            return route_adaptive(frame,self._names,resolve,kind)
+        h,w=frame.shape[:2]
+        plan=plan_image(cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY).tobytes(),w,h)
+        def read_one(key):
+            return resolve(key).read(frame,kind=kind)
+        if selected == "adaptive":
+            layout=_route(self._names,read_one,strategy="fast",kind=kind,ink_height=plan.ink_height)
+            return replace(layout,strategy="adaptive")
         if (self._overlap and selected == "accurate" and kind in ("auto","text")
                 and {"glm-ocr","paddle"}.issubset(self._readers)):
             # Accurate always asks both of these readers, including fallback.

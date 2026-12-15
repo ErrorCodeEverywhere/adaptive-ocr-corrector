@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/six34-en-mobile.svg">
-  <img src="benchmarks/six34-en.svg" width="100%" alt="English prose · alphanumeric accuracy · GLM-OCR 99.962%, Tesseract.js 99.785%, PaddleOCR-VL-1.8 99.956%, PP-OCRv5 99.899%, Windows OCR 93.380%, Qwen3-VL-2B 99.952% / English tables · alphanumeric accuracy · GLM-OCR 99.693%, Tesseract.js 94.379%, PaddleOCR-VL-1.8 98.128%, PP-OCRv5 97.401%, Windows OCR 88.499%, Qwen3-VL-2B 99.665% / Numbers &amp; symbols · exact field match · GLM-OCR 77.29%, Tesseract.js 57.14%, PaddleOCR-VL-1.8 75.95%, PP-OCRv5 84.25%, Windows OCR 40.78%, Qwen3-VL-2B 97.07%">
+  <source media="(max-width: 600px)" srcset="benchmarks/auto35-en-mobile.svg">
+  <img src="benchmarks/auto35-en.svg" width="100%" alt="English prose · characters 99.962% / English tables · characters 99.693% / Numbers &amp; symbols · exact fields 97.07%">
 </picture>
 
-Prose and tables score letters and digits. Numeric fields must match in full. Windows OCR returned empty readings on every native numeric crop. Adding only a white border produced 644 nonempty readings and 236 exact matches.
+Adaptive routing matched the highest fixed-engine score on each of these three sets. It selected GLM-OCR and Qwen. Local table review depends on detecting column structure.
 
-[Results by size](#ocr-comparison) · [Study design](benchmarks/six34.md)
+[Scores by size and timing](#ocr-comparison) · [Method and limits](benchmarks/auto35.md)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@ Prose and tables score letters and digits. Numeric fields must match in full. Wi
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.34.0a1** · See the [six-engine comparison](benchmarks/six34.md) or try [table retries](skills/ocr-context-corrector/references/cells.md) and [numeric review](skills/ocr-context-corrector/references/values.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.35.0a1** · Try [adaptive routing](skills/ocr-context-corrector/references/adaptive.md). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.34.0a1 · Development preview**
+> **0.35.0a1 · Development preview**
 >
 > The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
 
@@ -81,6 +81,63 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.35 · Adaptive vs fixed engines
+
+We gave the same router six readers, two readers or one fixed reader. It received pixels only. Prose and tables count alphanumeric characters. Numeric fields require an exact match.
+
+| Configuration | Prose | Tables | Numeric | 36 crops |
+|---|---:|---:|---:|---:|
+| All six available | 99.962% | 99.693% | 97.07% | — |
+| GLM + Qwen | 99.962% | 99.693% | 97.07% | 6.08 s |
+| GLM-OCR | 99.962% | 99.693% | 77.29% | 5.42 s |
+| Tesseract.js | 99.589% | 94.379% | 57.14% | — |
+| PaddleOCR-VL-1.8 | 99.797% | 98.128% | 75.95% | — |
+| PP-OCRv5 | 99.901% | 97.401% | 84.25% | — |
+| Windows OCR | 98.016% | 88.499% | 40.78% | — |
+| Qwen3-VL-2B | 99.952% | 99.665% | 97.07% | 8.53 s |
+
+Three configurations were timed live with 12 crops per task. Times are median batch seconds over three warm runs. All-six and GLM + Qwen produced identical previews in replay.
+
+<details><summary>0.35 scores by size</summary>
+
+| Size | Configuration | Prose | Tables | Numeric |
+|---|---|---:|---:|---:|
+| 100% | Adaptive | 99.960% | 99.617% | 98.90% |
+| 100% | GLM-OCR | 99.960% | 99.617% | 73.99% |
+| 100% | Tesseract.js | 99.976% | 96.024% | 65.20% |
+| 100% | PaddleOCR-VL-1.8 | 99.557% | 98.216% | 76.92% |
+| 100% | PP-OCRv5 | 99.931% | 97.892% | 88.64% |
+| 100% | Windows OCR | 99.751% | 97.066% | 49.08% |
+| 100% | Qwen3-VL-2B | 99.974% | 99.892% | 98.90% |
+| 75% | Adaptive | 99.961% | 99.832% | 98.90% |
+| 75% | GLM-OCR | 99.961% | 99.832% | 78.02% |
+| 75% | Tesseract.js | 99.953% | 95.257% | 63.37% |
+| 75% | PaddleOCR-VL-1.8 | 99.933% | 98.467% | 75.82% |
+| 75% | PP-OCRv5 | 99.912% | 98.012% | 86.45% |
+| 75% | Windows OCR | 99.383% | 94.467% | 46.15% |
+| 75% | Qwen3-VL-2B | 99.966% | 99.844% | 98.90% |
+| 50% | Adaptive | 99.965% | 99.629% | 93.41% |
+| 50% | GLM-OCR | 99.965% | 99.629% | 79.85% |
+| 50% | Tesseract.js | 98.838% | 91.856% | 42.86% |
+| 50% | PaddleOCR-VL-1.8 | 99.902% | 97.701% | 75.09% |
+| 50% | PP-OCRv5 | 99.859% | 96.299% | 77.66% |
+| 50% | Windows OCR | 94.914% | 73.964% | 27.11% |
+| 50% | Qwen3-VL-2B | 99.917% | 99.257% | 93.41% |
+
+</details>
+
+[Method / 方法](benchmarks/auto35.md) · [Python / CLI](skills/ocr-context-corrector/references/adaptive.md)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/six34-en-mobile.svg">
+  <img src="benchmarks/six34-en.svg" width="100%" alt="English prose · alphanumeric accuracy · GLM-OCR 99.962%, Tesseract.js 99.785%, PaddleOCR-VL-1.8 99.956%, PP-OCRv5 99.899%, Windows OCR 93.380%, Qwen3-VL-2B 99.952% / English tables · alphanumeric accuracy · GLM-OCR 99.693%, Tesseract.js 94.379%, PaddleOCR-VL-1.8 98.128%, PP-OCRv5 97.401%, Windows OCR 88.499%, Qwen3-VL-2B 99.665% / Numbers &amp; symbols · exact field match · GLM-OCR 77.29%, Tesseract.js 57.14%, PaddleOCR-VL-1.8 75.95%, PP-OCRv5 84.25%, Windows OCR 40.78%, Qwen3-VL-2B 97.07%">
+</picture>
+
+Prose and tables score letters and digits. Numeric fields must match in full. Windows OCR returned empty readings on every native numeric crop. Adding only a white border produced 644 nonempty readings and 236 exact matches.
+
+[Results by size](#ocr-comparison) · [Study design](benchmarks/six34.md)
 
 ### 0.34 · Six engines on matched crops
 

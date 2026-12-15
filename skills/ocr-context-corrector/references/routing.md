@@ -4,6 +4,8 @@
 
 Routing is opt-in. The image CLI still defaults to PP-OCRv5. Choose a single engine in direct mode to transcribe an image without review. Redact sensitive information before recognition. Routing does not accept protected boxes. Model files, executables and OCR dependencies are separate.
 
+For automatic selection across prose, tables and short fields, see [adaptive routing](adaptive.md). 默认模式不变，自动识别正文、表格和短字段可选用 [adaptive](adaptive.md)。
+
 ## Local setup
 
 Install the image extras in the source folder with `python -m pip install ".[image]"`. For the three optional GGUF model pairs and the llama-server executable, see [the model list](vision.md). Pass a trusted directory containing only models you intend to use. By default the router discovers complete pairs in this directory. Use `--profiles` to restrict the selection.

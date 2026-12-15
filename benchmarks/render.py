@@ -551,6 +551,8 @@ def update(check=False):
     compare = runpy.run_path(str(ROOT/"benchmarks/six34.py"))
     six = json.loads((ROOT/"benchmarks/six34.json").read_bytes())
     matched = compare["aggregate"](trial,six)
+    study35 = runpy.run_path(str(ROOT/"benchmarks/auto35.py"))
+    adaptive = study35["validate"](json.loads((ROOT/"benchmarks/auto35.json").read_bytes()))
     front = runpy.run_path(str(ROOT/"benchmarks/overview33.py"))
     study33 = runpy.run_path(str(ROOT/"benchmarks/summary33.py"))
     cross = study33["validate"](json.loads((ROOT/"benchmarks/cross33.json").read_bytes()))
@@ -573,7 +575,7 @@ def update(check=False):
     replay = study25["validate"](json.loads((ROOT/"benchmarks/learning.json").read_text("utf8")))
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
-    require(match and match.group(1)==six["version"], "Refresh the measurements for this version")
+    require(match and match.group(1)==adaptive["version"], "Refresh the measurements for this version")
     notes=ROOT/"benchmarks/model-study.md"
     head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
     _,end=tail.split("<!-- shared:end -->")
@@ -591,7 +593,7 @@ def update(check=False):
         header = header.replace(CHART_END, "\n"+note+"\n"+CHART_END)
         past_header = header.splitlines()[1:-1]
         earlier=holdout["header"](trial,scores24,zh).splitlines()[1:-1]
-        text=compare["header"](matched,zh)+text[text.index(CHART_END)+len(CHART_END):]
+        text=study35["header"](adaptive,zh)+text[text.index(CHART_END)+len(CHART_END):]
         for mobile in (False, True):
             tag = "zh-CN" if zh else "en"
             filename = f"ocr-{tag}" + ("-mobile" if mobile else "") + ".svg"
@@ -607,6 +609,7 @@ def update(check=False):
             changes[ROOT/"benchmarks"/filename.replace("ocr-", "values32-")]=study32["chart"](values,zh,mobile)
             changes[ROOT/"benchmarks"/filename.replace("ocr-", "overview33-")]=front["chart"](overview,zh,mobile)
             changes[ROOT/"benchmarks"/filename.replace("ocr-", "six34-")]=compare["chart"](matched,zh,mobile)
+            changes[ROOT/"benchmarks"/filename.replace("ocr-", "auto35-")]=study35["chart"](adaptive,matched,zh,mobile)
             learning_name=filename.replace("ocr-", "learning-")
             changes[ROOT/"benchmarks"/learning_name]=study25["chart"](replay,zh,mobile)
             trial_name = filename.replace("ocr-", "independent-")
@@ -627,7 +630,7 @@ def update(check=False):
         modes = routing["block"](routing_scores,zh).splitlines()[1:-1]
         subtitle = "0.22 · 复核模式与格式清理" if zh else "0.22 · Routing and formatting"
         history = "0.23 · 旧回归集" if zh else "0.23 · Earlier regression set"
-        intro = "\n".join([heading,"",compare["summary"](matched,zh),"",study33["summary"](cross,zh),"",*study32["header"](values,zh).splitlines()[1:-1],"",study32["summary"](values,zh),"",*study31["header"](schedule,zh).splitlines()[1:-1],"",study31["summary"](schedule,zh),"",*study30["header"](cells,zh).splitlines()[1:-1],"",study30["summary"](cells,zh),"",*study29["header"](field,zh).splitlines()[1:-1],"",study29["summary"](field,zh),"",*study28["header"](budget,zh).splitlines()[1:-1],"",study28["summary"](budget,zh),"",*study27["header"](risk,zh).splitlines()[1:-1],"",study27["summary"](risk,zh),"",*study26["header"](panels,zh).splitlines()[1:-1],"",study26["summary"](panels,zh),"",*study25["header"](replay,zh).splitlines()[1:-1],"",study25["summary"](replay,zh),"",*earlier,"",holdout["table"](scores24,zh).split("\n",1)[1],"","### "+history,"",*past_header,"",checklist, "", "### "+subtitle, "", *modes, "", "### "+title, "", *previous, body])
+        intro = "\n".join([heading,"",study35["summary"](adaptive,zh),"",*compare["header"](matched,zh).splitlines()[1:-1],"",compare["summary"](matched,zh),"",study33["summary"](cross,zh),"",*study32["header"](values,zh).splitlines()[1:-1],"",study32["summary"](values,zh),"",*study31["header"](schedule,zh).splitlines()[1:-1],"",study31["summary"](schedule,zh),"",*study30["header"](cells,zh).splitlines()[1:-1],"",study30["summary"](cells,zh),"",*study29["header"](field,zh).splitlines()[1:-1],"",study29["summary"](field,zh),"",*study28["header"](budget,zh).splitlines()[1:-1],"",study28["summary"](budget,zh),"",*study27["header"](risk,zh).splitlines()[1:-1],"",study27["summary"](risk,zh),"",*study26["header"](panels,zh).splitlines()[1:-1],"",study26["summary"](panels,zh),"",*study25["header"](replay,zh).splitlines()[1:-1],"",study25["summary"](replay,zh),"",*earlier,"",holdout["table"](scores24,zh).split("\n",1)[1],"","### "+history,"",*past_header,"",checklist, "", "### "+subtitle, "", *modes, "", "### "+title, "", *previous, body])
         label = "早期实验 · 50 段与 Gemini 小样本" if zh else "Pilot · 50 passages and a separate Gemini subset"
         archive = model_block(study,zh).splitlines()[1:-3]
         section = "\n".join([START,intro,*prior,"<details>",f"<summary>{label}</summary>","",

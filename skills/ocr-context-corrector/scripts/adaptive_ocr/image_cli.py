@@ -81,7 +81,7 @@ def main():
     parser.add_argument("--strict-review", action="store_true",
                         help="Treat advisory disagreements as review requests")
     parser.add_argument("--engine", choices=("auto", "paddle", "windows", "tesseract-js", *PROMPTS), default=None)
-    parser.add_argument("--strategy", choices=("fast","balanced","accurate"),
+    parser.add_argument("--strategy", choices=("fast","balanced","accurate","adaptive"),
                         help="Routing policy for --engine auto (default balanced)")
     parser.add_argument("--profiles", choices=tuple(PROMPTS), nargs="+",
                         help="Restrict automatic selection to these local vision profiles")
@@ -94,7 +94,7 @@ def main():
     parser.add_argument("--module-dir", type=Path, help="Trusted local node_modules/tesseract.js")
     parser.add_argument("--language-file", type=Path, help="Local eng.traineddata.gz")
     parser.add_argument("--mode", choices=_MODES, default="auto")
-    parser.add_argument("--kind", choices=("auto", "columns", "table", "text", "code"), default="auto")
+    parser.add_argument("--kind", choices=("auto", "columns", "table", "text", "code", "value"), default="auto")
     parser.add_argument("--cross-check", action="store_true",
                         help="With --value, use GLM-OCR and Tesseract.js. --engine chooses the primary")
     parser.add_argument("--value", action="store_true",
@@ -115,6 +115,8 @@ def main():
             parser.error("Use --local-dir instead of --server, --model-dir or --port")
         args.server, args.model_dir = local_paths(args.local_dir)
     args.engine = args.engine or ("auto" if args.local_dir else "paddle")
+    if args.kind=="value" and (args.engine!="auto" or args.strategy!="adaptive"):
+        parser.error("--kind value needs --engine auto --strategy adaptive. For one explicit reader use --value.")
     if args.cross_check and (not args.value or args.engine not in ("tesseract-js","glm-ocr") or
                              not args.module_dir or not args.language_file):
         parser.error("--cross-check requires --value, GLM-OCR or Tesseract.js, --module-dir and --language-file")

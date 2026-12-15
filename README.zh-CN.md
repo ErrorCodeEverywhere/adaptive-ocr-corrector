@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/six34-zh-CN-mobile.svg">
-  <img src="benchmarks/six34-zh-CN.svg" width="100%" alt="英文正文 · 英数逐字符正确率 · GLM-OCR 99.962%, Tesseract.js 99.785%, PaddleOCR-VL-1.8 99.956%, PP-OCRv5 99.899%, Windows OCR 93.380%, Qwen3-VL-2B 99.952% / 英文表格 · 英数逐字符正确率 · GLM-OCR 99.693%, Tesseract.js 94.379%, PaddleOCR-VL-1.8 98.128%, PP-OCRv5 97.401%, Windows OCR 88.499%, Qwen3-VL-2B 99.665% / 数值与符号 · 整个字段完全匹配率 · GLM-OCR 77.29%, Tesseract.js 57.14%, PaddleOCR-VL-1.8 75.95%, PP-OCRv5 84.25%, Windows OCR 40.78%, Qwen3-VL-2B 97.07%">
+  <source media="(max-width: 600px)" srcset="benchmarks/auto35-zh-CN-mobile.svg">
+  <img src="benchmarks/auto35-zh-CN.svg" width="100%" alt="英文正文 · 逐字符 99.962% / 英文表格 · 逐字符 99.693% / 数值与符号 · 整个字段 97.07%">
 </picture>
 
-前两组按英数字符计分。数值组要求整个字段完全匹配。Windows OCR 在数值原图上全部空读，只加白边后有 644 张返回了文字，其中 236 张完全匹配。
+在同一批截图上，自动模式的三组总分都与该组最高的固定引擎持平。实际选择了 GLM-OCR 和 Qwen。表格只在识别出列结构时才进入局部复核。
 
-[按尺寸查看](#ocr-效果对比) · [评估方法](benchmarks/six34.md)
+[各档与速度](#ocr-效果对比) · [路由方法与局限](benchmarks/auto35.md)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.34.0a1** · 查看[六款引擎实测](benchmarks/six34.md)，或试用[表格重读](skills/ocr-context-corrector/references/cells.md)和[数值复核](skills/ocr-context-corrector/references/values.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.35.0a1** · 试用[自动选引擎](skills/ocr-context-corrector/references/adaptive.md)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -55,7 +55,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.34.0a1 · 开发预览版**
+> **0.35.0a1 · 开发预览版**
 >
 > 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
 
@@ -81,6 +81,63 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.35 · 自动选择与固定引擎
+
+同一个路由器分别配置六个、两个或单个引擎。每张图只传入像素，所有配置使用相同的处理规则。正文和表格按英数字符计分，数值组要求整个字段完全匹配。
+
+| 配置 | 正文 | 表格 | 数值 | 36 张图耗时 |
+|---|---:|---:|---:|---:|
+| 六款可选 | 99.962% | 99.693% | 97.07% | — |
+| GLM + Qwen | 99.962% | 99.693% | 97.07% | 6.08 s |
+| GLM-OCR | 99.962% | 99.693% | 77.29% | 5.42 s |
+| Tesseract.js | 99.589% | 94.379% | 57.14% | — |
+| PaddleOCR-VL-1.8 | 99.797% | 98.128% | 75.95% | — |
+| PP-OCRv5 | 99.901% | 97.401% | 84.25% | — |
+| Windows OCR | 98.016% | 88.499% | 40.78% | — |
+| Qwen3-VL-2B | 99.952% | 99.665% | 97.07% | 8.53 s |
+
+计时仅覆盖三种配置。每组 12 张，取三轮批次的中位数，不计模型启动。六款可选与 GLM + Qwen 的回放结果相同。
+
+<details><summary>0.35 各档正确率</summary>
+
+| 尺寸 | 配置 | 正文 | 表格 | 数值 |
+|---|---|---:|---:|---:|
+| 100% | 自动 | 99.960% | 99.617% | 98.90% |
+| 100% | GLM-OCR | 99.960% | 99.617% | 73.99% |
+| 100% | Tesseract.js | 99.976% | 96.024% | 65.20% |
+| 100% | PaddleOCR-VL-1.8 | 99.557% | 98.216% | 76.92% |
+| 100% | PP-OCRv5 | 99.931% | 97.892% | 88.64% |
+| 100% | Windows OCR | 99.751% | 97.066% | 49.08% |
+| 100% | Qwen3-VL-2B | 99.974% | 99.892% | 98.90% |
+| 75% | 自动 | 99.961% | 99.832% | 98.90% |
+| 75% | GLM-OCR | 99.961% | 99.832% | 78.02% |
+| 75% | Tesseract.js | 99.953% | 95.257% | 63.37% |
+| 75% | PaddleOCR-VL-1.8 | 99.933% | 98.467% | 75.82% |
+| 75% | PP-OCRv5 | 99.912% | 98.012% | 86.45% |
+| 75% | Windows OCR | 99.383% | 94.467% | 46.15% |
+| 75% | Qwen3-VL-2B | 99.966% | 99.844% | 98.90% |
+| 50% | 自动 | 99.965% | 99.629% | 93.41% |
+| 50% | GLM-OCR | 99.965% | 99.629% | 79.85% |
+| 50% | Tesseract.js | 98.838% | 91.856% | 42.86% |
+| 50% | PaddleOCR-VL-1.8 | 99.902% | 97.701% | 75.09% |
+| 50% | PP-OCRv5 | 99.859% | 96.299% | 77.66% |
+| 50% | Windows OCR | 94.914% | 73.964% | 27.11% |
+| 50% | Qwen3-VL-2B | 99.917% | 99.257% | 93.41% |
+
+</details>
+
+[Method / 方法](benchmarks/auto35.md) · [Python / CLI](skills/ocr-context-corrector/references/adaptive.md)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/six34-zh-CN-mobile.svg">
+  <img src="benchmarks/six34-zh-CN.svg" width="100%" alt="英文正文 · 英数逐字符正确率 · GLM-OCR 99.962%, Tesseract.js 99.785%, PaddleOCR-VL-1.8 99.956%, PP-OCRv5 99.899%, Windows OCR 93.380%, Qwen3-VL-2B 99.952% / 英文表格 · 英数逐字符正确率 · GLM-OCR 99.693%, Tesseract.js 94.379%, PaddleOCR-VL-1.8 98.128%, PP-OCRv5 97.401%, Windows OCR 88.499%, Qwen3-VL-2B 99.665% / 数值与符号 · 整个字段完全匹配率 · GLM-OCR 77.29%, Tesseract.js 57.14%, PaddleOCR-VL-1.8 75.95%, PP-OCRv5 84.25%, Windows OCR 40.78%, Qwen3-VL-2B 97.07%">
+</picture>
+
+前两组按英数字符计分。数值组要求整个字段完全匹配。Windows OCR 在数值原图上全部空读，只加白边后有 644 张返回了文字，其中 236 张完全匹配。
+
+[按尺寸查看](#ocr-效果对比) · [评估方法](benchmarks/six34.md)
 
 ### 0.34 · 六款引擎对照
 

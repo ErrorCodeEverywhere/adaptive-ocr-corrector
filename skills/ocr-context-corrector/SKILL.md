@@ -3,10 +3,12 @@ name: ocr-context-corrector
 description: Correct OCR in scans, screenshots and game interfaces using local context, project vocabulary, composite titles and confirmed feedback (OCR 纠错、词库学习、截图校对). Use for mixed scripts, visual confusions, catalog checks or feedback on a prior OCR reading. Skip ordinary copyediting.
 license: MIT
 metadata:
-  version: "0.34.0a1"
+  version: "0.35.0a1"
 ---
 
 # OCR Context Corrector
+
+For one local screenshot crop whose content type is unknown, offer [adaptive routing](references/adaptive.md). It chooses from configured readers only. Check the selected reader, the reported route and any warnings. Split mixed pages before using this option. Never assume that all configured engines ran.
 
 For a second opinion on a single numeric field, see [two-engine review](references/cross.md). Keep both results, including the primary warnings. Check any disagreement against the source image before accepting a change. Matching readings do not prove accuracy.
 

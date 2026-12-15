@@ -1,0 +1,60 @@
+# Choose an OCR engine for one crop
+
+Use `adaptive` for a cropped English passage, table, short label or numeric field. Split mixed pages into regions first. The router only considers the readers you supply. It loads local factories on demand and reuses them while the context stays open. It does not download models or inspect available GPU memory.
+
+## Quick start
+
+Install the [image extras and local models](vision.md). The example uses existing GLM-OCR and Qwen3-VL-2B files. Adjust both paths. A second model can increase memory usage and first-use latency.
+
+~~~python
+from adaptive_ocr import OCRRouter
+
+with OCRRouter.from_local(
+    server="bin/llama-server.exe",
+    model_dir="models",
+    profiles=["glm-ocr", "qwen3-vl"],
+    strategy="adaptive",
+) as router:
+    result = router.read("crop.png")
+    print(result.primary, result.reason, result.text)
+    if result.review_required:
+        print(result.warnings, result.readings[result.primary])
+~~~
+
+~~~sh
+adaptive-ocr-image crop.png --engine auto --strategy adaptive --server bin/llama-server.exe --model-dir models --profiles glm-ocr qwen3-vl
+~~~
+
+From the Skill directory, replace `adaptive-ocr-image` with `python scripts/image.py`. Use multiple PNG paths before the options to reuse the loaded readers. The default JSON output preserves readings and warnings. Do not rely on a text-only preview for important measurements.
+
+For a CPU-only setup with local PaddleOCR installed, specify just the detector and recognizer. This uses one engine for all crop types.
+
+~~~sh
+adaptive-ocr-image crop.png --engine auto --strategy adaptive --detector models/PP-OCRv5_mobile_det --reader models/en_PP-OCRv5_mobile_rec
+~~~
+
+## Selection and fallback
+
+| Input | First choice if available | How it is handled |
+|---|---|---|
+| Prose | GLM-OCR | One padded 2× reading |
+| Recognizable table structure | GLM-OCR | Smart cell checks with up to 16 additional calls |
+| Compact line | Qwen3-VL-2B | Check the first reading. A leading quantity triggers two additional views. A short label keeps the first reading. |
+| Explicit code or columns | A layout reader | Existing layout handling |
+
+When a reader fails or returns an unusable first pass, the router tries another configured reader. It preserves failure details. A lone reader can still try cell recovery on an empty table. Very large crops can fall back to a direct reading and a warning.
+
+Use `kind="text"`, `kind="table"` or `kind="value"` to override the crop type. CLI equivalents are `--kind text`, `--kind table` and `--kind value`. Keep `--cells`, `--value`, column constraints and cross-check mode for an explicit single-engine workflow. Redact sensitive content before routing.
+
+* `primary` names the selected engine. `calls` lists engine attempts, excluding internal cell or field retries. `reason` describes the route.
+* `raw` belongs to the first reader that returned a result. A fallback can make that different from the final reader. Inspect `readings[primary]` for the selected ImageResult, TableResult or ValueCheck.
+* `table:weak-columns` indicates uncertain gaps. A `table-no-grid` warning means no reliable cell repair was possible. Borderless rows can still look like prose. Check reading order by hand.
+* A leading number is a clue, not proof. A version label can resemble a measurement. Missing signs, repeated wrong readings and ambiguous decimals still require source verification.
+
+The original balanced strategy remains the default. This option selects an engine for one region. It does not segment a full page or run all installed models.
+
+## 中文说明
+
+裁好一个区域后，使用 `--engine auto --strategy adaptive`。程序优先让 GLM-OCR 读正文和表格，紧凑的单行先交给 Qwen。如果读数像数值，才额外复核两次。没有配置某个引擎时，会从可用引擎中选择。资源有限时可以只指定 PP-OCRv5 的本地模型目录。
+
+返回结果中的 `primary` 表示选用的引擎，`reason` 表示路径。遇到弱列间距提示或数字字段，请对照原图。明确知道类型时，可用 `--kind` 指定。混合页面请先分区。默认流程保持不变。
