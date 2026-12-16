@@ -4,3 +4,6 @@ recursive-include examples *.py *.md *.txt *.json *.png *.ps1
 recursive-include skills/ocr-context-corrector *.py *.md *.txt *.json *.cjs *.ps1 *.yaml LICENSE
 recursive-include tests *.py *.md
 global-exclude *.pyc *.pyo *.gguf *.db *.sqlite*
+
+include START-HERE.md Install.cmd
+recursive-include installer *.py *.html *.css *.js *.json *.md *.png

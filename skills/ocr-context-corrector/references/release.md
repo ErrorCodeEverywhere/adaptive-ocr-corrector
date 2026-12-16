@@ -1,4 +1,4 @@
-# 1.0.0rc1 · Trial guide / 候选版试用
+# 1.0.0rc2 · Setup guide / 使用说明
 
 [English](#try-it-offline) · [中文](#离线试用)
 
@@ -11,7 +11,7 @@ python scripts/context.py --version
 python scripts/context.py --self-test
 ~~~
 
-Expect `1.0.0rc1` and JSON containing `"ok": true`. This checks context, protected values, learning, retraction and English review in memory. It does not start an image model or touch your feedback file. For an installed wheel use `python -m adaptive_ocr --self-test`. The image libraries and model files are optional. See [setup](start.md) and [Windows runtime](vision.md#windows-runtime).
+Expect `1.0.0rc2` and JSON containing `"ok": true`. This checks context, protected values, learning, retraction and English review in memory. It does not start an image model or touch your feedback file. For an installed wheel use `python -m adaptive_ocr --self-test`. The image libraries and model files are optional. See [setup](start.md) and [Windows runtime](vision.md#windows-runtime).
 
 ### What to try
 
@@ -36,7 +36,7 @@ To roll back, close the candidate and use the previous environment with the unto
 
 ## 离线试用
 
-解压到新目录。核心功能需要带 SQLite 的 Python 3.9 或更新版本。打开 Skill 目录，运行 `python scripts/context.py --version` 和 `python scripts/context.py --self-test`。版本应为 `1.0.0rc1`，自检应返回 `"ok": true`。安装 Python 包后也可运行 `python -m adaptive_ocr --self-test`。自检只用内存示例，不访问原有反馈库，也不启动图像模型。
+解压到新目录。核心功能需要带 SQLite 的 Python 3.9 或更新版本。打开 Skill 目录，运行 `python scripts/context.py --version` 和 `python scripts/context.py --self-test`。版本应为 `1.0.0rc2`，自检应返回 `"ok": true`。安装 Python 包后也可运行 `python -m adaptive_ocr --self-test`。自检只用内存示例，不访问原有反馈库，也不启动图像模型。
 
 建议先用虚构文字试一遍。确认在火腿语境下保留原文 HOM 并建议 HAM，受保护的编号不改，线索冲突时提示人工检查。再确认一条错字，关闭程序，重新打开同一份试验数据库并撤回。源码包中的 `examples/rc-trial` 提供可直接运行的示例。
 

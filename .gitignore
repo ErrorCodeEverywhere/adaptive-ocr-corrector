@@ -17,3 +17,8 @@ preferences.json
 Thumbs.db
 *.zip
 *.whl
+
+/local-data/
+/runtime/
+/models/
+*.part

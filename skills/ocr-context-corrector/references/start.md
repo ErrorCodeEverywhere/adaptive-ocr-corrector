@@ -4,6 +4,10 @@
 
 [Candidate self-test and feedback recovery / 候选版自检与恢复](release.md)
 
+Windows x64 users with the Full Package can extract the ZIP and double-click **Install.cmd**. This includes Python and a bilingual setup wizard. Other packages use the steps below.
+
+Windows x64 完整版自带独立 Python。解压后双击 **Install.cmd** 打开向导。源码或 Python 专用包可按下方步骤安装。
+
 ## Install once
 
 Use a fresh source directory with Python 3.9 or later. Run one of the following commands from the folder containing pyproject.toml.
@@ -17,7 +21,7 @@ For text-only review omit `--image`. Installation uses pip and may require inter
 For a local text-only install with the matching wheel, copy the wheel next to the script and use:
 
 ~~~sh
-python install_local.py --offline --wheel adaptive_ocr_corrector-1.0.0rc1-py3-none-any.whl
+python install_local.py --offline --wheel adaptive_ocr_corrector-1.0.0rc2-py3-none-any.whl
 ~~~
 
 Adding `--image` offline requires compatible dependency wheels in the same folder.

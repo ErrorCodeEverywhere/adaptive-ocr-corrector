@@ -1,0 +1,52 @@
+# Adaptive OCR Corrector · Full Package · 1.0.0rc2
+
+**[下载 Windows x64 完整版 / Download Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/01-adaptive-ocr-1.0.0rc2-full-win-x64.zip)** · [English](#quick-start-for-windows-x64)
+
+## Windows 64 位快速开始
+
+1. **完整解压** ZIP 到自己可以写入的文件夹，例如 D 盘或 E 盘。不要在压缩包里直接运行。此版本适用于 Windows x64。
+2. 双击 **Install.cmd**。保留打开的控制台，向导会在默认浏览器中打开本机页面。若没有自动弹出，请打开控制台显示的本机地址。请勿转发这个临时地址。
+3. **文字校对**可以直接离线使用。打开示例，选“校对文字”，检查 `arqument` 是否变为 `argument`。无需另装 Python。
+4. **图片识别**需要引擎。在“引擎管理”中选择一个或多个引擎，核对预计下载量，点击“安装并验证”。在已有英语 OCR 语言包的 Windows 上，建议先选 Windows OCR。安装后会用内置样图实际识别一次。
+5. 打开“图片识别”，选择已验证的引擎和随包示例 [examples/first-page.png](examples/first-page.png)，点击“读取图片”。第一行应为 `Adaptive OCR example`。建议对照模型的原始读数复核数字、标点和单位。单张图片限 20 MB 和 1,600 万像素。
+6. 点击“退出”关闭本机服务。再次双击 **Install.cmd** 可继续使用，已安装的引擎会保留。
+
+![引擎管理](installer/guide/setup-zh-CN.png)
+
+![随包示例的识别结果](installer/guide/read-zh-CN.png)
+
+### 这个包里有什么
+
+- 独立的 Windows x64 Python 运行环境、双语安装向导、文字校对与读图界面。
+- Python 库、单独可安装的 wheel、完整项目源码、Agent Skill、示例与自检工具。
+- 六个引擎的按需配置和下载校验清单。模型文件在选择之后下载。完整版没有额外的功能解锁步骤。
+
+### 模型、空间与隐私
+
+首次配置图像引擎需要联网。共用依赖只准备一次。安装时会校验下载内容，视觉模型运行程序还会通过 Windows 验证其发布者。下载失败时可重试，程序会复用校验通过的缓存。Windows OCR 需要系统英语 OCR 组件，该组件由 Windows 管理。视觉模型需要支持 Vulkan 的设备及相应驱动，实际可用性以安装后读图测试为准。
+
+程序、依赖和缓存保存在解压目录的 `local-data` 中，不改系统 PATH。图片只经本机回环地址传递，临时图片用完即清理。手动配置的学习数据库可能包含明文记录。请勿把使用过的整个目录打包分享，分享原始 ZIP 即可。
+
+已有三个视觉模型的配套 GGUF 文件时，可在首次配置前放入根目录的 `models` 文件夹。文件名和校验值见 [模型清单](skills/ocr-context-corrector/references/vision-models.json)。也可以在终端使用 `Install.cmd --models "D:\MyModels"` 指向原有目录。PP-OCRv5 的两份模型分别放在该目录下的 `PP-OCRv5_mobile_det` 和 `en_PP-OCRv5_mobile_rec` 文件夹。已存在但校验不符的用户模型不会被覆盖。
+
+如果遇到 Windows 拦截，保留保护设置并核实来源。若引擎文件损坏，退出后将 `local-data` 重命名留存，再打开向导重新安装。更新时解压到新文件夹，先备份自有数据。卸载时先退出，确认没有保存在本文件夹内的自有数据，再移除解压目录。
+
+## Quick start for Windows x64
+
+1. Extract the **entire Full Package ZIP** into a writable folder. Double-click **Install.cmd**. Keep the console open. The setup page opens in your default browser on this computer. Use the address in the console if needed. Keep that temporary address private.
+2. Choose **Review text** to try English correction offline. The portable Python runtime is included.
+3. To read a PNG, open **Engines**, select the readers you want, review the download size and choose **Install and verify**. Setup downloads the shared dependencies once and tests each engine with an actual image. Windows OCR needs the Windows English OCR language feature. Local vision models need a compatible Vulkan runtime.
+4. Open **Read PNG**, choose a verified engine and a local, single-frame PNG up to 20 MB and 16 million pixels. Check critical values against the image and the raw reading.
+5. Use **Exit** to close the local service. Open **Install.cmd** again to use your verified readers.
+
+Try [examples/first-page.png](examples/first-page.png) in the extracted folder. The first line should read `Adaptive OCR example`.
+
+![Engine selection](installer/guide/setup-en.png)
+
+![Example result](installer/guide/read-en.png)
+
+The package includes the library, wheel, Skill, source, examples and installer. Large models download on demand. After a failed download, retry to reuse verified files. Setup stores private dependencies in `local-data` beside the app. Images stay on the computer. Share the original ZIP, not your working folder. For existing model pairs, use the `models` directory or start with `Install.cmd --models "D:\MyModels"`. See [sources and licenses](installer/README.md) and [feedback backup](skills/ocr-context-corrector/references/release.md).
+
+If Windows blocks a file, keep protection enabled and verify its source. For a clean retry, exit and move the old local-data folder aside. Extract updates into a new folder. To remove the application, exit, preserve your own files and remove the extracted folder.
+
+[中文 README](README.zh-CN.md) · [English README](README.md) · [License](LICENSE)

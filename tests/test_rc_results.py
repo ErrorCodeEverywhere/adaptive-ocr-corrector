@@ -25,7 +25,7 @@ class CandidateResults(unittest.TestCase):
     def test_candidate_docs(self):
         for name in ("README.md","README.zh-CN.md"):
             text=(ROOT/name).read_text("utf8")
-            self.assertIn("1.0.0rc1",text[:1700])
+            self.assertIn("1.0.0rc2",text[:1700])
             self.assertIn("benchmarks/rc1.md",text[:1700])
             self.assertIn("benchmarks/six41-",text[:500])
             self.assertNotIn("0.37.0a1",text[:2800])
