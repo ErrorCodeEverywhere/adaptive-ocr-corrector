@@ -113,7 +113,17 @@ class PageTests(unittest.TestCase):
         from adaptive_ocr.adaptive import _dark_background
         for data in ([1,128],[1,255],[127,128],[127,255],[0,255,255],[0,0,128]):
             a=self.np.array(data,dtype=self.np.uint8)
-            self.assertEqual(_dark_background(a),bool(self.np.median(a)<128))
+            self.assertIs(_dark_background(a), bool(self.np.median(a) < 128))
+
+    def test_numpy_scalar_count_is_accepted_by_layout(self):
+        from adaptive_ocr.adaptive import _classify, _dark_background
+        original = self.np.count_nonzero
+        def scalar_count(values):
+            return self.np.int64(original(values))
+        with patch.object(self.np, "count_nonzero", side_effect=scalar_count):
+            for image in (self.block(), 255 - self.block()):
+                self.assertIs(type(_dark_background(image[:, :, 0])), bool)
+                self.assertIsNotNone(_classify(image, "auto")[1])
 
     def test_single_reader_page_cli(self):
         import contextlib

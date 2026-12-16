@@ -23,7 +23,8 @@ def _dark_background(gray):
     below = 2 * np.count_nonzero(gray < 128)
     if below == gray.size:
         return bool(np.median(gray) < 128)
-    return below > gray.size
+    # count_nonzero can return a NumPy integer. ink_bands requires a Python bool.
+    return bool(below > gray.size)
 
 
 def _classify(frame,kind):

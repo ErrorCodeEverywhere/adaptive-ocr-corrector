@@ -2,7 +2,7 @@
 
 [中文说明](#中文说明) · [Trial and backup guide](skills/ocr-context-corrector/references/release.md) · [Current results](benchmarks/rc1.md) · [Version history](VERSIONING.md)
 
-This is the first candidate for 1.0. OCR and correction rules are unchanged from the 0.41 six-engine build. The changes focus on installation, recoverable feedback and public interface checks. The six-reader chart reports 0.41 measurements. The separate RC comparison tests English prose with GLM-OCR.
+This is the first candidate for 1.0. OCR and correction rules are unchanged from the 0.41 six-engine build. The image path now converts the NumPy background comparison to a Python boolean for compatibility with NumPy 2.5. The changes focus on installation, recoverable feedback and public interface checks. The six-reader chart reports 0.41 measurements. The separate RC comparison tests English prose with GLM-OCR.
 
 ## What to install
 
@@ -40,7 +40,7 @@ Review the RC results including formula markup, collect an independent installat
 
 ## 中文说明
 
-这是首个 1.0 候选版。沿用 0.41 六引擎版的识别和纠错规则，新增统一版本查询、纯离线自检、数据库检查和无覆盖备份恢复。建议新建环境，先运行自检，再用 [试用与备份指南](skills/ocr-context-corrector/references/release.md#离线试用) 在副本上验证原有反馈。
+这是首个 1.0 候选版。已修复 NumPy 2.5 下图像背景判断返回类型不兼容的问题。沿用 0.41 六引擎版的识别和纠错规则，新增统一版本查询、纯离线自检、数据库检查和无覆盖备份恢复。建议新建环境，先运行自检，再用 [试用与备份指南](skills/ocr-context-corrector/references/release.md#离线试用) 在副本上验证原有反馈。
 
 1.x 拟承诺兼容的范围是英文文本校对、词条建议、反馈学习与撤回、相应的 Python 接口、命令行和 JSON 字段。具体名称见上表。字段 `raw` 始终保留原文，Python 的 `text` 对应字段 JSON 的 `value`。建议展示后再确认，待核项保留原文，保护项不进入学习记录。文本偏移按原始 Python 字符串的左闭右开区间计算。
 
