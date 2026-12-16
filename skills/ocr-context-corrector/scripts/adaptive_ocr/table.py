@@ -48,6 +48,11 @@ def _grid(frame):
     h,w = gray.shape
     if w < 46 or h < 10:
         return []
+    # A valid outer rule must begin in the first six columns. Check that
+    # inexpensive necessary condition before scanning a full prose crop.
+    threshold = max(.78, min(.92, 1 - 5/h))
+    if not ((gray[:, :6] < 218).mean(axis=0) >= threshold).any():
+        return []
     xs,ys = _rules(gray),_rules(gray.T)
     if not (3 <= len(xs) <= 33 and 2 <= len(ys) <= 33):
         return []

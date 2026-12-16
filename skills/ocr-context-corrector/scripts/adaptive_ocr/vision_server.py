@@ -16,13 +16,23 @@ WEIGHTS = {
 }
 
 
+SERVER_NAMES = ("llama-server", "llama-server.exe", "llama.exe")
+
+
+def _launch_prefix(exe):
+    """The official single-file Windows client exposes the server as a subcommand."""
+    if exe.name.lower() == "llama.exe":
+        return [str(exe), "serve"]
+    return [str(exe)]
+
+
 def _files(engine, server, model_dir):
     if engine not in WEIGHTS:
         raise ValueError("Unknown local vision profile")
     exe = Path(server).resolve()
     directory = Path(model_dir).resolve()
-    if not exe.is_file() or exe.name.lower() not in ("llama-server", "llama-server.exe"):
-        raise ValueError("Supply the trusted llama-server executable path")
+    if not exe.is_file() or exe.name.lower() not in SERVER_NAMES:
+        raise ValueError("Supply a trusted llama-server or llama.exe path")
     pair = [directory / name for name in WEIGHTS[engine]]
     for f in pair:
         if not f.is_file():
@@ -56,7 +66,7 @@ def managed_ocr(cls, engine, *, server, model_dir, mode, timeout, max_tokens):
                         max_tokens=max_tokens)
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("LLAMA_")}
     env["LLAMA_API_KEY"] = key
-    command = [str(exe), "-m", str(model), "--mmproj", str(projector),
+    command = [*_launch_prefix(exe), "-m", str(model), "--mmproj", str(projector),
                "--alias", engine, "--host", "127.0.0.1", "--port", str(port),
                "--offline", "--no-webui", "--parallel", "1", "--no-warmup",
                "--ctx-size", str(max(4096, max_tokens + 2048)), "--reasoning", "off"]
@@ -73,7 +83,11 @@ def managed_ocr(cls, engine, *, server, model_dir, mode, timeout, max_tokens):
             if time.monotonic() >= deadline:
                 raise RuntimeError("Local model startup timed out")
             time.sleep(.2)
-        raise RuntimeError(f"llama-server exited during startup ({proc.returncode}). "
+        if proc.returncode & 0xffffffff == 0xc0e90002:
+            raise RuntimeError("Windows blocked a runtime component. Check its publisher "
+                               "and use a verified, signed llama.exe with --server. "
+                               "Keep Windows protection enabled.")
+        raise RuntimeError(f"{exe.name} exited during startup ({proc.returncode}). "
                            "Check the server version, GGUF pair and available memory.")
     finally:
         if proc.poll() is None:

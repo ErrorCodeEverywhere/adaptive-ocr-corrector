@@ -6,6 +6,7 @@ from typing import Optional
 from .image import _frame, _LIMIT
 from .router import RoutedResult
 from .table_preview import page_preview
+from .quotation import quote_preview
 
 
 @dataclass(frozen=True)
@@ -93,10 +94,19 @@ def _parts(frame, limit, *, signals=None):
     import numpy as np
     gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
     h,w=gray.shape
-    dark=np.median(gray)<128
+    from .adaptive import _dark_background
+    dark=_dark_background(gray)
     mask=gray>82 if dark else gray<218
     if not mask.any():
         return [],("no-visible-ink",)
+    if signals is not None:
+        # A horizontal break needs at least four blank rows. Even a
+        # narrow column cut needs six pixels between ink coordinates.
+        # If neither cut is possible, skip component analysis entirely.
+        ys = np.flatnonzero(mask.any(axis=1))
+        xs = np.flatnonzero(mask.any(axis=0))
+        if not (np.diff(ys) >= 5).any() and not (np.diff(xs) >= 6).any():
+            return [((0,0,w,h),"")], ("single-region",)
     em=_letter_height(mask)
     blocks=[]
     warnings=[]
@@ -186,6 +196,10 @@ def _parts(frame, limit, *, signals=None):
     return blocks,tuple(dict.fromkeys(warnings))
 
 
+def _unbalanced_quotes(text):
+    return (text.count('"') % 2 != 0 or text.count("“") != text.count("”"))
+
+
 def _plain_block(result):
     """Do not promote an ordinary one-block layout into a content warning."""
     text = result.text
@@ -270,10 +284,19 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
         preview = result.text
         flags = ()
         if smart:
-            preview, flags = page_preview(frame[y:v,x:u], preview)
+            crop = frame[y:v,x:u]
+            preview, flags = page_preview(crop, preview)
+            if (not flags and decision in ("split-columns", "split-narrow")
+                    and result.reason.startswith("text:") and not result.review_required):
+                preview, flags = quote_preview(crop, preview, result.ink_height)
             warnings.extend(flags)
         if smart and decision == "single" and not flags and _plain_block(result):
-            warnings.remove("single-region")
+            if result.ink_height is None or result.ink_height < 9:
+                warnings.append("check-small-text")
+            elif _unbalanced_quotes(preview):
+                warnings.append("check-quote-pair")
+            else:
+                warnings.remove("single-region")
         text.append(separator+_trim_preview(preview, flags))
         if result.review_required:
             warnings.append("check-region")

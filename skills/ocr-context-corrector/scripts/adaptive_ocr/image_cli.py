@@ -85,7 +85,7 @@ def main():
                         help="Routing policy for --engine auto (default balanced)")
     parser.add_argument("--profiles", choices=tuple(PROMPTS), nargs="+",
                         help="Restrict automatic selection to these local vision profiles")
-    parser.add_argument("--server", type=Path, help="Path to a trusted local llama-server executable")
+    parser.add_argument("--server", type=Path, help="Path to a trusted local llama-server or official llama.exe executable")
     parser.add_argument("--model-dir", type=Path, help="Local vision GGUF and projector directory")
     parser.add_argument("--port", type=int, help="Trusted llama-server port on 127.0.0.1")
     parser.add_argument("--max-tokens", type=int, help="Vision output limit (default 384)")
@@ -121,10 +121,14 @@ def main():
     if args.max_regions is not None and (not args.page or not 1<=args.max_regions<=64):
         parser.error("--max-regions requires --page and an integer from 1 to 64")
     if args.page:
-        if (args.engine!="auto" or args.strategy not in (None,"adaptive") or args.kind!="auto"
+        if (args.kind != "auto"
+                or args.mode != "auto" or args.max_retries is not None
+                or args.strategy not in (None, "adaptive")
                 or args.value or args.cells or args.text or args.doctor):
-            parser.error("--page requires --engine auto, adaptive routing and JSON output")
-        args.strategy="adaptive"
+            parser.error("--page requires automatic image mode and JSON output")
+        if args.engine not in ("auto", "paddle") and args.reader:
+            parser.error("Single-engine page mode does not use a secondary --reader")
+        args.strategy = "adaptive" if args.engine == "auto" else None
     if args.kind=="value" and (args.engine!="auto" or args.strategy!="adaptive"):
         parser.error("--kind value needs --engine auto --strategy adaptive. For one explicit reader use --value.")
     if args.cross_check and (not args.value or args.engine not in ("tesseract-js","glm-ocr") or
@@ -153,8 +157,8 @@ def main():
         return
     if not args.image or not all(path.is_file() for path in args.image):
         parser.error("Supply existing local PNG files. Use --doctor to check dependencies.")
-    if args.strict_review and args.engine != "auto":
-        parser.error("--strict-review requires --engine auto")
+    if args.strict_review and args.engine != "auto" and not args.page:
+        parser.error("--strict-review requires --engine auto or --page")
     if len(args.image)>1 and args.text:
         parser.error("Use JSON for multiple inputs to preserve image boundaries")
     if args.max_retries is not None and args.max_retries < 0:
@@ -170,6 +174,9 @@ def main():
                 reader, other = (tess, glm) if args.engine=="tesseract-js" else (glm, tess)
             else:
                 reader = stack.enter_context(_reader(args, parser))
+            if args.page and args.engine != "auto":
+                # ExitStack owns the reader. The router only borrows that instance.
+                reader = stack.enter_context(OCRRouter({args.engine: reader}, strategy="adaptive"))
             batch = len(args.image)>1
             for index, path in enumerate(args.image):
                 if args.page:

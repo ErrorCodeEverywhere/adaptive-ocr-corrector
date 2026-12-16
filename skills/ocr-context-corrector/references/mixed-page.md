@@ -115,3 +115,32 @@ In smart mode, a single region can be informational. An ordinary text block with
 `html-table-preview` 表示生成了需核对的预览。标签不全、结构冲突或缺少图像依据时，保留原文并提示 `check-table-markup`。转录代码请查看原文。重要数值、符号、单位和单元格位置仍需对照原图。
 
 普通单段正文不再仅因无法继续分区就触发复核。数字、特定符号、括号不配对、模型告警或不完整读数等仍可能触发提示。逐字校对可使用 `--page --smart --strict-review` 或 `router.read_page(path, smart=True, strict_review=True)` 恢复单区域提醒。它不改变读数，也不保证能找出所有错字。
+
+## Small text and quotes
+
+The 0.41 changes apply to `router.read_page(path, smart=True)` and `--page --smart`. No new engine is required. A single ordinary text region that would otherwise skip review keeps a warning if the median visible line height is below nine pixels or unavailable. This estimate measures ink in the input, not a typographic font size or a model confidence score.
+
+| Warning | What to check |
+|---|---|
+| `check-small-text` | Verify a small or unmeasurable text block against the source. |
+| `check-quote-pair` | Inspect unbalanced or mixed double quotes. |
+| `quote-preview` | Compare the suggested curly double quotes in `page.text` with `page.raw` and the region result. |
+
+For English multi-column text, the preview can change the first matched pair at the start of a region if the first glyph shows curvature at two contrast thresholds. It does not insert missing quotes. Very small text, ambiguous strokes and likely source code can suppress the preview. A font with slanted straight quotes may still fool it. Keep the original for exact transcription and inspect the image.
+
+## 小字复核与引号预览
+
+使用 `--page --smart` 或 `router.read_page(path, smart=True)`。本来可以免复核的单段正文，如果可见文字行高的中位数低于 9 像素，或无法估计，就保留 `check-small-text` 提示。这里测量输入图中文字实际占用的像素，不能直接换算为字号或置信度。
+
+双栏正文仅在首个引号的像素笔画和上下文都支持时，才会尝试把开头第一对双引号改成弯引号。不会补写缺失引号。看到 `quote-preview` 或 `check-quote-pair` 时，请对照原图与 `page.raw`。斜体、特殊字体和低清图片容易混淆。需要逐字转录时保留原始读数。
+
+### Using one installed reader / 使用单个本机引擎
+
+You can run the page workflow from the Skill folder with either installed reader below. Replace the example paths with local files. The Windows command needs the English OCR language pack. The Tesseract.js command needs the installed module and English language data. Use `--engine auto` with configured local models for automatic model selection. The single-reader path uses only the named reader, with the same region and review rules.
+
+~~~sh
+python scripts/image.py page.png --engine windows --page --smart
+python scripts/image.py page.png --engine tesseract-js --module-dir PATH_TO_TESSERACT_JS --language-file PATH_TO_ENG_TRAINEDDATA_GZ --page --smart
+~~~
+
+在 Skill 目录中运行上面的命令。Windows OCR 需要已安装的英语识别语言包。Tesseract.js 需要填写本地模块目录和英语语言文件路径。两种单引擎模式都可追加 `--strict-review`，无需启动额外模型。

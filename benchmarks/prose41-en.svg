@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 735" font-family="Arial, Microsoft YaHei, sans-serif">
+<rect width="100%" height="100%" rx="16" fill="#102337"/>
+<text x="16" y="34" fill="white" font-weight="700" font-size="20" text-anchor="start">0.41 · English prose and quotations</text>
+<text x="16" y="60" fill="#CCDBF2" font-weight="400" font-size="15" text-anchor="start">48 regions × 3 sizes · 144 images per engine</text>
+<text x="16" y="83" fill="#CCDBF2" font-weight="400" font-size="14" text-anchor="start">Case and symbols count. Full bar = 100%.</text>
+<path d="M16 99 H924" stroke="#405976"/>
+<text x="303.5" y="124" fill="white" font-weight="700" font-size="14" text-anchor="middle">100%</text>
+<text x="482.5" y="124" fill="white" font-weight="700" font-size="14" text-anchor="middle">75%</text>
+<text x="661.5" y="124" fill="white" font-weight="700" font-size="14" text-anchor="middle">50%</text>
+<text x="840.5" y="124" fill="white" font-weight="700" font-size="14" text-anchor="middle">All</text>
+<text x="16" y="152" fill="#C5A4FF" font-weight="700" font-size="17" text-anchor="start">Tesseract.js</text>
+<text x="16" y="181" fill="#B6C7DC" font-weight="700" font-size="14" text-anchor="start">Direct</text>
+<text x="303.5" y="181" fill="white" font-weight="700" font-size="14" text-anchor="middle">86.79%</text>
+<rect x="226.53" y="187" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="226.53" y="187" width="133.60499" height="5" rx="2" fill="#B6C7DC"/>
+<text x="482.5" y="181" fill="white" font-weight="700" font-size="14" text-anchor="middle">85.08%</text>
+<rect x="405.53" y="187" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="405.53" y="187" width="130.97340" height="5" rx="2" fill="#B6C7DC"/>
+<text x="661.5" y="181" fill="white" font-weight="700" font-size="14" text-anchor="middle">21.11%</text>
+<rect x="584.53" y="187" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="584.53" y="187" width="32.50412" height="5" rx="2" fill="#B6C7DC"/>
+<text x="840.5" y="181" fill="white" font-weight="700" font-size="14" text-anchor="middle">64.33%</text>
+<rect x="763.53" y="187" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="763.53" y="187" width="99.02750" height="5" rx="2" fill="#B6C7DC"/>
+<text x="16" y="222" fill="#C5A4FF" font-weight="700" font-size="14" text-anchor="start">0.40 smart</text>
+<text x="303.5" y="222" fill="white" font-weight="700" font-size="14" text-anchor="middle">98.52%</text>
+<rect x="226.53" y="228" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="226.53" y="228" width="151.65929" height="5" rx="2" fill="#C5A4FF"/>
+<text x="482.5" y="222" fill="white" font-weight="700" font-size="14" text-anchor="middle">97.98%</text>
+<rect x="405.53" y="228" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="405.53" y="228" width="150.82994" height="5" rx="2" fill="#C5A4FF"/>
+<text x="661.5" y="222" fill="white" font-weight="700" font-size="14" text-anchor="middle">90.43%</text>
+<rect x="584.53" y="228" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="584.53" y="228" width="139.20310" height="5" rx="2" fill="#C5A4FF"/>
+<text x="840.5" y="222" fill="white" font-weight="700" font-size="14" text-anchor="middle">95.64%</text>
+<rect x="763.53" y="228" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="763.53" y="228" width="147.23078" height="5" rx="2" fill="#C5A4FF"/>
+<text x="16" y="263" fill="#76ECD5" font-weight="700" font-size="14" text-anchor="start">0.41 smart</text>
+<text x="303.5" y="263" fill="white" font-weight="700" font-size="14" text-anchor="middle">98.52%</text>
+<rect x="226.53" y="269" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="226.53" y="269" width="151.65929" height="5" rx="2" fill="#76ECD5"/>
+<text x="482.5" y="263" fill="white" font-weight="700" font-size="14" text-anchor="middle">97.99%</text>
+<rect x="405.53" y="269" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="405.53" y="269" width="150.84589" height="5" rx="2" fill="#76ECD5"/>
+<text x="661.5" y="263" fill="white" font-weight="700" font-size="14" text-anchor="middle">90.43%</text>
+<rect x="584.53" y="269" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="584.53" y="269" width="139.20310" height="5" rx="2" fill="#76ECD5"/>
+<text x="840.5" y="263" fill="white" font-weight="700" font-size="14" text-anchor="middle">95.65%</text>
+<rect x="763.53" y="269" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="763.53" y="269" width="147.23609" height="5" rx="2" fill="#76ECD5"/>
+<text x="16" y="306" fill="#FFAA70" font-weight="700" font-size="17" text-anchor="start">Windows OCR</text>
+<text x="16" y="335" fill="#B6C7DC" font-weight="700" font-size="14" text-anchor="start">Direct</text>
+<text x="303.5" y="335" fill="white" font-weight="700" font-size="14" text-anchor="middle">97.78%</text>
+<rect x="226.53" y="341" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="226.53" y="341" width="150.52691" height="5" rx="2" fill="#B6C7DC"/>
+<text x="482.5" y="335" fill="white" font-weight="700" font-size="14" text-anchor="middle">92.26%</text>
+<rect x="405.53" y="341" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="405.53" y="341" width="142.02608" height="5" rx="2" fill="#B6C7DC"/>
+<text x="661.5" y="335" fill="white" font-weight="700" font-size="14" text-anchor="middle">4.05%</text>
+<rect x="584.53" y="341" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="584.53" y="341" width="6.23607" height="5" rx="2" fill="#B6C7DC"/>
+<text x="840.5" y="335" fill="white" font-weight="700" font-size="14" text-anchor="middle">64.70%</text>
+<rect x="763.53" y="341" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="763.53" y="341" width="99.59635" height="5" rx="2" fill="#B6C7DC"/>
+<text x="16" y="376" fill="#FFAA70" font-weight="700" font-size="14" text-anchor="start">0.40 smart</text>
+<text x="303.5" y="376" fill="white" font-weight="700" font-size="14" text-anchor="middle">97.51%</text>
+<rect x="226.53" y="382" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="226.53" y="382" width="150.11223" height="5" rx="2" fill="#FFAA70"/>
+<text x="482.5" y="376" fill="white" font-weight="700" font-size="14" text-anchor="middle">95.82%</text>
+<rect x="405.53" y="382" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="405.53" y="382" width="147.51254" height="5" rx="2" fill="#FFAA70"/>
+<text x="661.5" y="376" fill="white" font-weight="700" font-size="14" text-anchor="middle">39.94%</text>
+<rect x="584.53" y="382" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="584.53" y="382" width="61.48350" height="5" rx="2" fill="#FFAA70"/>
+<text x="840.5" y="376" fill="white" font-weight="700" font-size="14" text-anchor="middle">77.76%</text>
+<rect x="763.53" y="382" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="763.53" y="382" width="119.70276" height="5" rx="2" fill="#FFAA70"/>
+<text x="16" y="417" fill="#76ECD5" font-weight="700" font-size="14" text-anchor="start">0.41 smart</text>
+<text x="303.5" y="417" fill="white" font-weight="700" font-size="14" text-anchor="middle">97.62%</text>
+<rect x="226.53" y="423" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="226.53" y="423" width="150.27172" height="5" rx="2" fill="#76ECD5"/>
+<text x="482.5" y="417" fill="white" font-weight="700" font-size="14" text-anchor="middle">95.87%</text>
+<rect x="405.53" y="423" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="405.53" y="423" width="147.57634" height="5" rx="2" fill="#76ECD5"/>
+<text x="661.5" y="417" fill="white" font-weight="700" font-size="14" text-anchor="middle">39.94%</text>
+<rect x="584.53" y="423" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="584.53" y="423" width="61.48350" height="5" rx="2" fill="#76ECD5"/>
+<text x="840.5" y="417" fill="white" font-weight="700" font-size="14" text-anchor="middle">77.81%</text>
+<rect x="763.53" y="423" width="153.94000" height="5" rx="2" fill="#39516B"/>
+<rect x="763.53" y="423" width="119.77719" height="5" rx="2" fill="#76ECD5"/>
+<path d="M16 460 H924" stroke="#405976"/>
+<text x="16" y="488" fill="white" font-weight="700" font-size="16" text-anchor="start">0.40 → 0.41 · Live readings</text>
+<text x="485" y="514" fill="#CCDBF2" font-weight="400" font-size="13" text-anchor="middle">Missed errors</text>
+<text x="791" y="514" fill="#CCDBF2" font-weight="400" font-size="13" text-anchor="middle">Seconds</text>
+<text x="16" y="540" fill="#C5A4FF" font-weight="700" font-size="14" text-anchor="start">Tesseract.js</text>
+<text x="485" y="540" fill="white" font-weight="700" font-size="14" text-anchor="middle">44 → 22</text>
+<text x="791" y="540" fill="white" font-weight="700" font-size="14" text-anchor="middle">28.46 → 28.37</text>
+<text x="16" y="569" fill="#FFAA70" font-weight="700" font-size="14" text-anchor="start">Windows OCR</text>
+<text x="485" y="569" fill="white" font-weight="700" font-size="14" text-anchor="middle">72 → 43</text>
+<text x="791" y="569" fill="white" font-weight="700" font-size="14" text-anchor="middle">3.52 → 3.41</text>
+<path d="M16 590 H924" stroke="#405976"/>
+<text x="16" y="618" fill="white" font-weight="400" font-size="16" text-anchor="start">Replay · GLM-OCR + Qwen</text>
+<text x="16" y="645" fill="#76ECD5" font-weight="700" font-size="16" text-anchor="start">1,500 images · 99.358% → 99.390%</text>
+<text x="16" y="670" fill="#CCDBF2" font-weight="400" font-size="13" text-anchor="start">Fewer misses, more flags. Replay excludes inference.</text>
+<text x="16" y="694" fill="#CCDBF2" font-weight="400" font-size="13" text-anchor="start">A miss is a non-exact image without a review flag.</text>
+</svg>

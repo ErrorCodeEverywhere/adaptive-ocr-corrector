@@ -4,14 +4,19 @@ import shutil
 from importlib.util import find_spec
 from pathlib import Path
 
-from .vision_server import WEIGHTS
+from .vision_server import WEIGHTS, SERVER_NAMES
 
 
 def local_paths(folder):
     """Use a single explicitly trusted directory, never the image's location."""
     root = Path(folder).expanduser().resolve()
     name = "llama-server.exe" if os.name == "nt" else "llama-server"
-    return root / "bin" / name, root / "models"
+    server = root / "bin" / name
+    if os.name == "nt" and not server.exists():
+        single = root / "bin" / "llama.exe"
+        if single.is_file():
+            server = single
+    return server, root / "models"
 
 
 def _file_status(path):
@@ -43,8 +48,8 @@ def setup_report(*, server=None, model_dir=None, profiles=None):
         lines.append("Local vision: use --local-dir PATH to check bin/ and models/.")
         return lines, not missing and not profiles
     server_ok = bool(server and Path(server).is_file() and os.access(server, os.X_OK)
-                     and Path(server).name.lower() in ("llama-server", "llama-server.exe"))
-    lines.append("llama-server: " + ("executable found" if server_ok
+                     and Path(server).name.lower() in SERVER_NAMES)
+    lines.append("Local runtime: " + (Path(server).name + " found" if server_ok
                                      else "missing or not executable"))
     found = []
     for name in profiles or WEIGHTS:

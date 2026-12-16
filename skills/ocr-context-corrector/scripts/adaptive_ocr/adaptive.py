@@ -17,13 +17,22 @@ _ORDER = {
 }
 
 
+def _dark_background(gray):
+    """Exact median comparison with a fast path for a clear majority."""
+    import numpy as np
+    below = 2 * np.count_nonzero(gray < 128)
+    if below == gray.size:
+        return bool(np.median(gray) < 128)
+    return below > gray.size
+
+
 def _classify(frame,kind):
     """Classify the crop before loading a model. Compact text is provisional."""
     import cv2
     import numpy as np
     h,w=frame.shape[:2]
     gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
-    dark=bool(np.median(gray)<128)
+    dark=_dark_background(gray)
     bands=ink_bands(gray.tobytes(),w,h,dark=dark)
     height=float(median(y1-y0 for _,y0,_,y1 in bands)) if bands else None
     if kind!="auto":

@@ -2,17 +2,17 @@
 
 [中文说明](#中文说明) · [Image options](image.md)
 
-Use this path for one upright English paragraph per image. It returns text and review flags. It cannot locate words or return calibrated confidence scores. For line boxes, reading order or protected regions, use a layout engine instead. Remove sensitive information before recognition.
+The default path reads one upright English paragraph per image. For page order, use --page --smart. Its local layout checks provide region boxes. Model responses do not provide word locations or calibrated confidence. Remove sensitive information before recognition.
 
 ## Install once
 
-From the folder containing `pyproject.toml`, install the image dependencies. Use the **0.21.0a1** sources or wheel.
+From the folder containing `pyproject.toml`, install the image dependencies. Use the **0.41.0a1** sources or wheel.
 
 ~~~sh
 python -m pip install ".[image]"
 ~~~
 
-Download a trusted [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases/tag/b13171) and extract it with its libraries. Choose one profile below. Put the named model and its matching vision projector in the same directory. The tests used the linked revisions and the Windows Vulkan build. The Python package does not include the executable or weights.
+Use the [official signed Windows app](#windows-runtime) or a trusted llama-server distribution with its matching libraries. Choose one profile below. Put the named model and its matching vision projector in the same directory. The tests used the linked revisions and the Windows Vulkan build. The Python package does not include the executable or weights.
 
 | Profile | Model and visual projector | Auto mode |
 | --- | --- | --- |
@@ -21,6 +21,26 @@ Download a trusted [llama.cpp release](https://github.com/ggml-org/llama.cpp/rel
 | `paddleocr-vl` | [PaddleOCR-VL-1.8](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8-GGUF/tree/160d75aebaf1c56c6bd3b8b195e14d2a2b9b52a2) · `PaddleOCR-VL-1.8-GGUF.gguf` + `PaddleOCR-VL-1.8-GGUF-mmproj.gguf` | Original size |
 
 These models are optional and have their own terms. Check [the tested file hashes](vision-models.json) against your downloads. The launcher checks filenames and GGUF headers only.
+
+## Windows runtime
+
+On Windows, the library recognizes both the traditional `llama-server.exe` and the official [ggml-org single-file app](https://github.com/ggml-org/llama-install.sh). The latter starts as `llama.exe serve`. The matched test used Windows x64 Vulkan build b13219, with a valid Authenticode signature from Hugging Face at test time. Different builds and CPU targets can have different hashes.
+
+Verify the publisher and signature of the executable you obtained from the official distribution before using it. Keep Windows protection enabled. The library accepts an explicit path, checks the file name and GGUF headers, then starts the server offline on loopback with a temporary key. The library does not certify a binary's publisher. A successful `--doctor` reports file availability only.
+
+~~~powershell
+$server = 'C:\tools\llama\llama.exe'
+$models = 'C:\models\ocr'
+Get-AuthenticodeSignature -LiteralPath $server | Select-Object Status, SignerCertificate
+adaptive-ocr-image --doctor --server $server --model-dir $models
+adaptive-ocr-image page.png --engine glm-ocr --server $server --model-dir $models --page --smart
+~~~
+
+Replace the paths with local ones. For a standalone Skill, replace `adaptive-ocr-image` with `python scripts/image.py` from the Skill directory. You can choose `qwen3-vl` or `paddleocr-vl` with the corresponding weights. The `--local-dir` layout uses `bin/llama.exe` and `models/` on Windows. If both executables exist, the traditional one keeps precedence. Use `--server` and `--model-dir` to choose the single-file app explicitly.
+
+Windows 支持两种入口。旧版程序使用 `llama-server.exe`。官方签名单文件版使用 `llama.exe`，库会自动添加 `serve` 子命令。请从官方渠道取得适合电脑的程序，先核对签名和发布者，保留 Windows 安全保护。测试所用 b13219 的签名发布者为 Hugging Face。软件自检只检查文件和模型头，不能替代签名核验或实际读图。
+
+若两个程序都在同一目录，建议显式指定 `--server` 和 `--model-dir`。旧的 `llama-server.exe` 仍优先用于自动目录发现。单文件版无需替换旧 DLL。选用单个引擎时也能使用 `--page --smart`。直接比较原图请用 `--mode direct` 并移除分区参数。
 
 ## Run the CLI or Skill
 
@@ -60,8 +80,8 @@ If a trusted llama-server already runs locally, select the **matching** model an
 
 ## 中文说明
 
-1. 在含有 `pyproject.toml` 的 0.21.0a1 源码目录执行 `python -m pip install ".[image]"`。仅校对已有文本不需要额外安装模型。
-2. 解压上方链接中的 llama.cpp 发行包，保留随附的动态库。任选一种模型，下载表中列出的两个 GGUF 文件，放入同一个目录。它们分别负责语言生成和图像输入。软件不会自动下载模型。请自行核对文件来源和哈希。
+1. 在含有 `pyproject.toml` 的 0.41.0a1 源码目录执行 `python -m pip install ".[image]"`。仅校对已有文本不需要额外安装模型。
+2. Windows 可选用上面的签名单文件版本。若使用传统 llama-server，请保留配套动态库。任选一种模型，下载表中列出的两个 GGUF 文件，放入同一个目录。它们分别负责语言生成和图像输入。软件不会自动下载模型。请自行核对文件来源和哈希。
 3. 把上面的命令改为实际路径。使用 `--server` 和 `--model-dir` 时，工具会启动临时本机进程，结束后自动关闭。处理多张图片时建议使用 Python 的 `with OCR.from_gguf(...)` 复用同一个模型。若已启动可信的本机模型，用 `--port` 替代这两个参数。请确保端口对应的实际模型与 `--engine` 一致。
 4. 默认模式下 GLM 和 Qwen 会先将图片放大两倍，四周各加 32 像素白边。PaddleOCR-VL 保留原尺寸。三个模型都只做整段识别和英文校对。用 `--mode direct` 获取未处理图片的结果。JSON 的 `raw` 是选图后的首次识别。
-5. 识别前请先遮盖敏感信息。本入口只适用于单段英文，不生成虚构的坐标或置信度，也不支持保护框、表格分栏和逐行重读。遇到重复、空白或截断会保留原始结果并标记复核。没有警告也可能出错，尤其要检查数字、标点和大小写。
+5. 识别前请先遮盖敏感信息。默认单段模式不生成词级坐标或置信度。分区请使用 --page --smart，返回的区域框来自本地版面分析。遇到重复、空白或截断会保留原始结果并标记复核。没有警告也可能出错，尤其要检查数字、标点和大小写。

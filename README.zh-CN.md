@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/clean40-zh-CN-mobile.svg">
-  <img src="benchmarks/clean40-zh-CN.svg" width="100%" alt="新图含符号正确率 · 0.39 92.64% → 0.40 99.78%">
+  <source media="(max-width: 600px)" srcset="benchmarks/six41-zh-CN-mobile.svg">
+  <img src="benchmarks/six41-zh-CN.svg" width="100%" alt="六个 OCR 引擎 · 相同图片对比">
 </picture>
 
-0.40 为有表格线的完整 HTML 表格提供纯文本预览。原始读数保留。普通单段文字减少复核提示，也可能漏掉错误。逐字核对时可启用 `--strict-review`。
+本组最高分为 **PaddleOCR-VL-1.8 + 0.41**，含符号正确率 **98.65%**，113/144 张全对。每行只调用一个引擎。0.41 的分区、引号预览和复核功能由 Python 库执行。
 
-[实测、回放与漏报](benchmarks/clean40.md) · [历次结果](#ocr-效果对比)
+[速度与方法](benchmarks/six41.md) · [Windows 本地运行](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [历次结果](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.40.0a1** · 试用[表格纯文本与复核选项](skills/ocr-context-corrector/references/mixed-page.md#表格文字与复核)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.41.0a1** · [Windows 签名版运行环境](skills/ocr-context-corrector/references/vision.md#windows-runtime) · 试用[小字复核与引号预览](skills/ocr-context-corrector/references/mixed-page.md#小字复核与引号预览)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -81,6 +81,60 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.41 · 六引擎同图实测
+
+每个引擎均处理全部 144 张图片，预热后轮换四种配置。时间为 0.41 按需处理总秒数。部分时段有其他任务运行，耗时不可用于速度排名。
+
+| 引擎 | 原图 | 放大 2× | 0.40 | 0.41 | 全对 / 144 | 总秒数 |
+|---|---:|---:|---:|---:|---:|---:|
+| GLM-OCR | 77.756% | 96.232% | 98.449% | 98.498% | 99 | 28.43 |
+| Tesseract.js | 64.329% | 84.017% | 95.642% | 95.645% | 70 | 40.27 |
+| PaddleOCR-VL-1.8 | 95.089% | 95.017% | 98.626% | 98.646% | 113 | 35.34 |
+| PP-OCRv5 | 83.931% | 84.943% | 98.014% | 98.063% | 68 | 129.59 |
+| Windows OCR | 64.698% | 78.561% | 77.759% | 77.808% | 29 | 4.54 |
+| Qwen3-VL-2B | 77.732% | 96.146% | 98.315% | 98.370% | 93 | 42.41 |
+
+[Results and limitations / 分项结果与局限](benchmarks/six41.md) · [Data / 数据](benchmarks/six41.json)
+
+
+#### 0.41 早期专项测试
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/prose41-zh-CN-mobile.svg">
+  <img src="benchmarks/prose41-zh-CN.svg" width="100%" alt="英文字符正确率与漏报">
+</picture>
+
+0.41 对小字更谨慎。双栏正文中的引号只有在首个字形提供依据时才会生成预览。新增提醒会增加人工复核量。
+
+[方法与局限](benchmarks/prose41.md) · [历次结果](#ocr-效果对比)
+
+### 0.41 · 小字复核与双栏引号
+
+两引擎分别实测相同的 144 张新图。旧图回放不含模型耗时。漏报和全对仍提示均按图片计数。
+
+| 组别 | 版本 | 字符正确率 | 复核 | 全对仍提示 | 漏报 |
+|---|---|---:|---:|---:|---:|
+| Tesseract.js | 0.40 | 95.642% | 47 | 16 | 44 |
+| Tesseract.js | 0.41 | 95.645% | 75 | 23 | 22 |
+| Windows OCR | 0.40 | 77.759% | 49 | 4 | 72 |
+| Windows OCR | 0.41 | 77.808% | 80 | 8 | 43 |
+| 回放 1,500 | 0.40 | 99.358% | 720 | 517 | 384 |
+| 回放 1,500 | 0.41 | 99.390% | 898 | 631 | 305 |
+| 回放 162 | 0.40 | 99.781% | 106 | 89 | 11 |
+| 回放 162 | 0.41 | 99.781% | 124 | 104 | 8 |
+
+[Method / 方法](benchmarks/prose41.md) · [Python / Skill](skills/ocr-context-corrector/references/mixed-page.md#small-text-and-quotes)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/clean40-zh-CN-mobile.svg">
+  <img src="benchmarks/clean40-zh-CN.svg" width="100%" alt="新图含符号正确率 · 0.39 92.64% → 0.40 99.78%">
+</picture>
+
+0.40 为有表格线的完整 HTML 表格提供纯文本预览。原始读数保留。普通单段文字减少复核提示，也可能漏掉错误。逐字核对时可启用 `--strict-review`。
+
+[实测、回放与漏报](benchmarks/clean40.md) · [历次结果](#ocr-效果对比)
 
 ### 0.40 · 表格文字与复核
 

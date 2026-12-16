@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/clean40-en-mobile.svg">
-  <img src="benchmarks/clean40-en.svg" width="100%" alt="Fresh accuracy including symbols · 0.39 92.64% → 0.40 99.78%">
+  <source media="(max-width: 600px)" srcset="benchmarks/six41-en-mobile.svg">
+  <img src="benchmarks/six41-en.svg" width="100%" alt="Six OCR engines on identical images">
 </picture>
 
-0.40 offers plain text for complete HTML tables with visible row rules and keeps the original reading. Fewer review flags on simple paragraphs can hide errors. Use `--strict-review` to keep single-region warnings.
+**PaddleOCR-VL-1.8 + 0.41** led this set at **98.65%** with 113/144 images exact. Each row uses one engine. The Python library handles page layout, quote previews and review flags.
 
-[Live tests, replay and missed errors](benchmarks/clean40.md) · [Earlier results](#ocr-comparison)
+[Timings and methods](benchmarks/six41.md) · [Windows setup](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [Previous results](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.40.0a1** · Try [plain-text tables and review controls](skills/ocr-context-corrector/references/mixed-page.md#table-text-and-review). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.41.0a1** · [Signed Windows runtime](skills/ocr-context-corrector/references/vision.md#windows-runtime) · Try [small-text review and quote previews](skills/ocr-context-corrector/references/mixed-page.md#small-text-and-quotes). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -81,6 +81,60 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.41 · Six readers on matched inputs
+
+Each reader processed all 144 images with four policies in rotating order after warm-up. Seconds cover 0.41 smart mode. Other work overlapped part of the run, so timings cannot rank readers.
+
+| Reader | Direct | 2× | 0.40 | 0.41 | Exact / 144 | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| GLM-OCR | 77.756% | 96.232% | 98.449% | 98.498% | 99 | 28.43 |
+| Tesseract.js | 64.329% | 84.017% | 95.642% | 95.645% | 70 | 40.27 |
+| PaddleOCR-VL-1.8 | 95.089% | 95.017% | 98.626% | 98.646% | 113 | 35.34 |
+| PP-OCRv5 | 83.931% | 84.943% | 98.014% | 98.063% | 68 | 129.59 |
+| Windows OCR | 64.698% | 78.561% | 77.759% | 77.808% | 29 | 4.54 |
+| Qwen3-VL-2B | 77.732% | 96.146% | 98.315% | 98.370% | 93 | 42.41 |
+
+[Results and limitations / 分项结果与局限](benchmarks/six41.md) · [Data / 数据](benchmarks/six41.json)
+
+
+#### Earlier 0.41 study
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/prose41-en-mobile.svg">
+  <img src="benchmarks/prose41-en.svg" width="100%" alt="English character accuracy and missed errors">
+</picture>
+
+0.41 flags more small text for review. The quote preview looks for visual evidence in a column’s first glyph. The additional flags increase review work.
+
+[Methods and limits](benchmarks/prose41.md) · [Earlier results](#ocr-comparison)
+
+### 0.41 · Small text and quotation marks
+
+The two live readers processed the same 144 images separately. Replay excludes model time. Review counts refer to images.
+
+| Set | Version | Accuracy | Flagged | Exact but flagged | Missed |
+|---|---|---:|---:|---:|---:|
+| Tesseract.js | 0.40 | 95.642% | 47 | 16 | 44 |
+| Tesseract.js | 0.41 | 95.645% | 75 | 23 | 22 |
+| Windows OCR | 0.40 | 77.759% | 49 | 4 | 72 |
+| Windows OCR | 0.41 | 77.808% | 80 | 8 | 43 |
+| Replay 1,500 | 0.40 | 99.358% | 720 | 517 | 384 |
+| Replay 1,500 | 0.41 | 99.390% | 898 | 631 | 305 |
+| Replay 162 | 0.40 | 99.781% | 106 | 89 | 11 |
+| Replay 162 | 0.41 | 99.781% | 124 | 104 | 8 |
+
+[Method / 方法](benchmarks/prose41.md) · [Python / Skill](skills/ocr-context-corrector/references/mixed-page.md#small-text-and-quotes)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/clean40-en-mobile.svg">
+  <img src="benchmarks/clean40-en.svg" width="100%" alt="Fresh accuracy including symbols · 0.39 92.64% → 0.40 99.78%">
+</picture>
+
+0.40 offers plain text for complete HTML tables with visible row rules and keeps the original reading. Fewer review flags on simple paragraphs can hide errors. Use `--strict-review` to keep single-region warnings.
+
+[Live tests, replay and missed errors](benchmarks/clean40.md) · [Earlier results](#ocr-comparison)
 
 ### 0.40 · Table text and review
 

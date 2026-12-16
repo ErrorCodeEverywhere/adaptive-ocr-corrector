@@ -6,6 +6,16 @@
 
 Read the [study design](precision27.md) before updating [distances](precision27.json). Keep the direct and resized baselines separate. Verify both READMEs with `python benchmarks/render.py --check`. 同时核对改对、误改和待核候选数。旧版对照使用同一批识别文本。
 
+## 0.41 · Six-reader comparison / 六引擎实测
+
+[Matched run](six41.md) · [Aggregate counts](six41.json). Refresh the first chart on feature releases with matched inputs for all six readers at 100%, 75% and 50%. Compare direct, bicubic 2× without padding, prior smart and current smart. Keep focused studies underneath. If a reader was unavailable, mark it as unavailable or historical. Never silently substitute a different reader or an older run.
+
+每次功能更新先列六引擎同图对比，再列本版专项结果。保留三个尺寸、四种处理方式、运行时间和误改统计。旧成绩与未实测项要明确标注。
+
+## 0.41 · Small text and quotes / 小字与引号
+
+[Protocol and limits](prose41.md) · [Paired counts](prose41.json). Compare Windows OCR and Tesseract.js live on the same 144 inputs. Keep the earlier GLM and Qwen call replays separate. 旧组回放只衡量版面处理和复核，不能推算模型速度。
+
 ## 0.40 · Table text and review / 表格文字和复核
 
 [Live readings and replay](clean40.md) · [Counts](clean40.json). Keep the 162 fresh images separate from the 1,500 development images. Count both unnecessary flags and unflagged errors. 新图实测与旧图回放分别计分，保留无效复核与漏报数据。
