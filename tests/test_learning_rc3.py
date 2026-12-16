@@ -22,6 +22,6 @@ class LearningEvidenceTests(unittest.TestCase):
         for f in ("README.md","README.zh-CN.md","START-HERE.md"):
             text=(ROOT/f).read_text('utf8')
             self.assertIn("installer/LEARNING.md",text)
-            self.assertIn("releases/download/v1.0.0rc3/01-adaptive-ocr-1.0.0rc3-full-win-x64.zip",text)
+            self.assertIn("releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip",text)
         for name in ("review-en","review-zh-CN","library-en","library-zh-CN"):
             self.assertTrue((ROOT/"installer/guide"/(name+".png")).is_file())

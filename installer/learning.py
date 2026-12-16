@@ -186,7 +186,7 @@ def _needs_check(raw, target, context):
     return a in lexicon() or bool(changes_meaning(a,b))
 
 
-def review(path,key,text):
+def review(path,key,text,closed_catalog=False):
     if not isinstance(text,str) or not 1<=len(text)<=12000:
         raise ValueError("Use 1–12000 characters / 请输入 1 至 12000 个字符")
     tokens=list(tokenize(text,[]))
@@ -197,7 +197,7 @@ def review(path,key,text):
     db = (sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)
           if path.is_file() else sqlite3.connect(":memory:"))
     with closing(db):
-        rows=process(db,{"fields":fields},project=key)["fields"]
+        rows=process(db,{"fields":fields},project=key,closed_catalog=closed_catalog)["fields"]
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='profiles'").fetchone():
             _,terms,labels=_state(db,key)
         else:
@@ -261,7 +261,7 @@ def dispatch(data,action,payload):
     path=Path(data)/"learning.sqlite3"
     key=project_id(payload.get("project","default"))
     if action=="review":
-        return review(path,key,payload.get("text"))
+        return review(path,key,payload.get("text"),payload.get("closed_catalog",False))
     if action=="create":
         # Creating an empty project is idempotent and never replaces its terms.
         path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)

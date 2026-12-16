@@ -10,7 +10,7 @@ For each feature release, rerun the matched OCR benchmark and refresh the top ch
 
 ## Release candidate
 
-**1.0.0rc3 is a prerelease.** See the [candidate scope and compatibility policy](RELEASE.md) and [test results](benchmarks/rc1.md). The six-engine scores are from 0.41.0a1.
+**1.0.0rc4 is a prerelease.** See the [candidate scope and compatibility policy](RELEASE.md) and [test results](benchmarks/rc1.md). The six-engine scores are from 0.41.0a1.
 
 The early numbers were development milestones. Some appeared in public commits and installable snapshots. The table provides labels for comparing the same artifacts across the documentation. Previous commits, package metadata and recorded measurements retain their original identifiers. The labels do not imply retroactive releases or new measurements.
 
@@ -42,6 +42,7 @@ The early numbers were development milestones. Some appeared in public commits a
 | 0.22.0a1 | — | Local routing, guarded review and VL text formatting | 本地引擎选择、复核保护及排版标记处理 |
 | 0.23.0a1 | — | Review priorities, concurrent checks, batch input and setup checks | 复核分级、并行检查、批量识别与安装自检 |
 | 0.24.0a1 | — | Independent source evaluation of the frozen 0.23 pipeline | 冻结 0.23 识别逻辑并用新来源验证 |
+| **1.0.0rc4** | — | Cross-word learning and optional complete list mode | 跨词学习与可选完整名单模式 |
 | **1.0.0rc3** | — | Interactive learning, dictionaries and feedback undo | 图形化学习、项目词库与撤回 |
 | **1.0.0rc2** | — | Windows Full Package, portable runtime and setup wizard | Windows 完整安装包、独立环境和安装向导 |
 | **1.0.0rc1** | — | First candidate, offline checks and verified snapshots | 首个候选版、离线自检及反馈备份恢复 |
@@ -67,7 +68,7 @@ The earlier 2.1 instructions predate the executable benchmark. E5 denotes a runt
 
 ### Trying the new numbering
 
-Python orders 1.0.0rc3 below 4.x. Use a fresh virtual environment and install from the 1.0.0rc3 source directory with `python -m pip install .`. Verify the version with `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"`. An existing 4.x version constraint will not select 1.0.0rc3. The Python import and skill name are unchanged. This numbering change does not migrate the learning database.
+Python orders 1.0.0rc4 below 4.x. Use a fresh virtual environment and install from the 1.0.0rc4 source directory with `python -m pip install .`. Verify the version with `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"`. An existing 4.x version constraint will not select 1.0.0rc4. The Python import and skill name are unchanged. This numbering change does not migrate the learning database.
 
 ### Proposed criteria for 1.0.0
 
@@ -80,11 +81,11 @@ Before 1.0, increment the middle number for a feature milestone and the last num
 
 ## 中文说明
 
-**1.0.0rc3 是第三个候选版。** 详见[支持范围和兼容政策](RELEASE.md#中文说明)及[回归验证](benchmarks/rc1.md)。六引擎图保留 0.41 的实测成绩。
+**1.0.0rc4 是第四个候选版。** 详见[支持范围和兼容政策](RELEASE.md#中文说明)及[回归验证](benchmarks/rc1.md)。六引擎图保留 0.41 的实测成绩。
 
 上表给旧里程碑增加了开发编号，便于查阅。原始提交、旧安装包和实测记录保留原编号，不补发历史版本。2.1 是更早的文字说明，未参加可执行版本对照。E5 是运行选项。0.8.0 与原 4.4.0 的纠错逻辑相同，不重复计算性能提升。
 
-Python 的版本排序把 1.0.0rc3 排在 4.x 之前。已有 4.x 约束的环境不会把它当成新版。建议新建虚拟环境，进入 1.0.0rc3 源码目录，运行 `python -m pip install .`。用 `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"` 检查版本。导入名、技能名和学习数据库格式保持不变。
+Python 的版本排序把 1.0.0rc4 排在 4.x 之前。已有 4.x 约束的环境不会把它当成新版。建议新建虚拟环境，进入 1.0.0rc4 源码目录，运行 `python -m pip install .`。用 `python -c "import adaptive_ocr; print(adaptive_ocr.__version__)"` 检查版本。导入名、技能名和学习数据库格式保持不变。
 
 ### 建议的 1.0.0 标准
 

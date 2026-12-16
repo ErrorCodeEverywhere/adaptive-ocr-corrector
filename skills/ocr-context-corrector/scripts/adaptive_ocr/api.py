@@ -41,11 +41,14 @@ class Corrector:
     """Use as a context manager. Omit db_path for a private in-memory database."""
 
     def __init__(self, project: str, db_path: Optional[Union[str, Path]] = None, *, semantic=None,
-                 adaptive: bool = True, engine: Optional[str] = None):
+                 adaptive: bool = True, engine: Optional[str] = None, closed_catalog: bool = False):
         self._project = slug(project)
         self._engine = slug(engine) if engine is not None else None
         if type(adaptive) is not bool:
             raise ValueError("adaptive must be boolean")
+        if type(closed_catalog) is not bool:
+            raise ValueError("closed_catalog must be boolean")
+        self._closed_catalog = closed_catalog
         self._adaptive = adaptive
         self._semantic = semantic
         path = ":memory:"
@@ -82,7 +85,8 @@ class Corrector:
         with self._db:
             return process(self._db, data, self._project, save, inspect,
                            allow_new=allow_new, confirm_only=confirm_only, cache=self._cache,
-                           semantic=self._semantic, adaptive=self._adaptive, engine=self._engine)
+                           semantic=self._semantic, adaptive=self._adaptive, engine=self._engine,
+                            closed_catalog=self._closed_catalog)
 
     def add_term(self, word: str, *, context: Iterable[str], variants: Iterable[str] = (),
                  exclude: Iterable[str] = (), aliases: Iterable[str] = ()) -> None:

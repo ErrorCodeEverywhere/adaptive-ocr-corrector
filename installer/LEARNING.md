@@ -53,3 +53,24 @@ The UI keeps one local, unencrypted SQLite database at `local-data/learning.sqli
 ![项目词库和学习记录](guide/library-zh-CN.png)
 
 项目数据以明文保存在解压目录的 `local-data/learning.sqlite3`。确认时保存记录编号、来源、原词、目标词与关键词。学习库不写入整段文字或图片。完整备份包括各项目的学习记录，先退出再使用[数据库工具](../skills/ocr-context-corrector/references/release.md#升级和恢复)。请分享原始 ZIP，保管好个人词库文件和已使用的目录。
+
+
+## RC4 · Cross-word suggestions
+
+1. Create a fresh project and review `Quilbrook registry`. Select `Quilbrook`, type `Quillbrook`, use the cue `registry` and choose **Confirm & learn**.
+2. Try `speling registry`. The preview should suggest `spelling`. Without the cue, this rule stays silent. English matching requires a unique dictionary completion of a missing double letter, an unrecognized lowercase spelling of at least six letters and a matching cue.
+3. For a fixed roster, add `Willowbrook` to the project dictionary with cue `registry`. Review `Open the Wilowbrook registry now.` Turn on **Complete list mode** only if all intended names are present. The suggested spelling changes to `Willowbrook`. Undo the confirmation to remove its support.
+4. Switching projects or changing manual terms resets this option. Keep it off for ordinary prose. A new name just one character away from a listed name may be changed incorrectly.
+
+![Complete list example](guide/catalog-en.png)
+
+## RC4 跨词建议
+
+1. 新建项目，校对 `Quilbrook registry`，选中 `Quilbrook`，正确拼写填 `Quillbrook`，关键词填 `registry`，点**确认并记住**。
+2. 试试 `speling registry`，预览会建议 `spelling`。去掉关键词，这条规则就不会触发。默认只给至少六个字母、英文词典未收录的全小写拼写尝试补回双写字母，并要求词典候选唯一。
+3. 如果使用固定名单，在项目词库添加 `Willowbrook`，关键词为 `registry`。校对 `Open the Wilowbrook registry now.`。确认名单完整后勾选**完整名单模式**，预览应出现 `Willowbrook`。撤回第 1 步的学习记录，这条建议就会消失。
+4. 普通文章或可能出现新名称时请保持关闭。名单外的正确名称可能被误改。切换项目或修改手动词库会关闭该选项。
+
+![完整名单示例](guide/catalog-zh-CN.png)
+
+[RC4 测试结果与限制 / Results and limitations](../benchmarks/learning-rc4.md)

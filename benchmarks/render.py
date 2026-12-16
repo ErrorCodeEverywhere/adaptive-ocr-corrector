@@ -589,7 +589,7 @@ def update(check=False):
     replay = study25["validate"](json.loads((ROOT/"benchmarks/learning.json").read_text("utf8")))
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
-    require(match and match.group(1)=="1.0.0rc3" and prose["version"]==six_live["version"]=="0.41.0a1", "Refresh the measurements for this version")
+    require(match and match.group(1)=="1.0.0rc4" and prose["version"]==six_live["version"]=="0.41.0a1", "Refresh the measurements for this version")
     notes=ROOT/"benchmarks/model-study.md"
     head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
     _,end=tail.split("<!-- shared:end -->")

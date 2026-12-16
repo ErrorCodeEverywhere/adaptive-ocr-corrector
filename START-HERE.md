@@ -1,6 +1,6 @@
-# Adaptive OCR Corrector · Full Package · 1.0.0rc3
+# Adaptive OCR Corrector · Full Package · 1.0.0rc4
 
-[Download / 下载完整版](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/01-adaptive-ocr-1.0.0rc3-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
+[Download / 下载完整版](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
 
 ## Windows 64 位快速开始
 

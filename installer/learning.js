@@ -1,5 +1,7 @@
 'use strict'
 Object.assign(messages,{
+ catalogMode:['完整名单模式','Complete list mode'],
+ catalogHint:['仅在全部目标词都在项目词库时开启。名单外的新名称可能被误改。切换项目后自动关闭。','Only use this when all target words are listed. Unlisted names may be changed. Switching projects turns it off.'],
  learn:['项目学习','Learning'],project:['当前项目','Project'],newProject:['新建项目','New project'],create:['创建','Create'],
  textIntro:['点选原文中的单词，核对建议或输入你自己的拼写。','Pick a word in the original to review a suggestion or enter your spelling.'],
  imageIntro:['图片只在本机处理。识别后可逐词确认，并保留原始读数。','Images stay local. Review individual words alongside the original reading.'],
@@ -27,7 +29,7 @@ Object.assign(messages,{
  }
  function problem(e){note(e.message||String(e),true)}
  function source(v){
-  return ({'check-word':t('原词也可能正确，请确认','Original may be valid. Check first.'),learned:t('确认记录','Confirmed example'),keep:t('已确认保留','Confirmed original'),
+  return ({'cross-word':t('跨词纠错 · 请核对','Cross-word match · check spelling'),'check-word':t('原词也可能正确，请确认','Original may be valid. Check first.'),learned:t('确认记录','Confirmed example'),keep:t('已确认保留','Confirmed original'),
    english:t('英文校对','English review'),conflict:t('线索冲突，请核对','Conflicting cues'),
    confirmed:t('确认记录','Feedback'),variant:t('词库匹配','Dictionary')})[v]||t('项目建议','Project suggestion')
  }
@@ -36,6 +38,8 @@ Object.assign(messages,{
   const termNames=Object.keys(library.terms).sort(),history=library.history
   $('project').replaceChildren(...library.projects.map(n=>new Option(n==='default'?t('默认项目','Default'):n,n)))
   $('project').value=project
+  $('catalogLine').hidden=!termNames.length
+  if(!termNames.length)$('closedCatalog').checked=false
   $('count').textContent=termNames.length+t(' 个词条 · ',termNames.length===1?' term · ':' terms · ')+history.length+t(' 条确认',history.length===1?' confirmation':' confirmations')
   $('dbPath').textContent=(state?state.storage:'local-data')+'/learning.sqlite3 · '+library.scope
   $('export').disabled=termNames.length===0
@@ -90,7 +94,7 @@ Object.assign(messages,{
   $(which+'Review').hidden=true
   if(which==='text')$('corrected').hidden=true
   try{
-   const r=await call('review',{text:input})
+   const r=await call('review',{text:input,closed_catalog:$('closedCatalog').checked})
    if(work[which]!==item||startProject!==project)return
    item.data=r
    const first=r.words.findIndex(x=>x.target!==x.raw||x.source==='conflict')
@@ -169,6 +173,7 @@ Object.assign(messages,{
   try{
    const result=await api('learning/list',{project:name})
    if(ticket!==opening)return
+   $('closedCatalog').checked=false
    project=result.project;library=result
    $('editor').hidden=true;$('projectForm').hidden=true
    $('findTerm').value=$('findLabel').value='';pageSize=30
@@ -183,6 +188,7 @@ Object.assign(messages,{
    const result=await call(action,{revision:rev||library.revision,...data})
    ++opening;library=result;project=result.project
    const switched=here!==project
+   if(switched||['delete','term','import'].includes(action))$('closedCatalog').checked=false
    if(switched){$('findTerm').value=$('findLabel').value='';pageSize=30}
    $('projectForm').hidden=true;$('editor').hidden=true
    if(choice&&work[choice.which]===choice.item){
@@ -198,6 +204,7 @@ Object.assign(messages,{
   }catch(e){problem(e)}finally{changing=false;$('project').disabled=false}
  }
  $('project').onchange=()=>load($('project').value)
+ $('closedCatalog').onchange=()=>refresh()
  $('newProject').onclick=()=>{$('projectForm').hidden=!$('projectForm').hidden;$('newName').value='';$('newName').focus()}
  $('createProject').onclick=()=>change('create',{project:$('newName').value.trim()},t('已切换项目','Project selected'))
  $('newName').onkeydown=e=>{if(e.key==='Enter')$('createProject').click()}

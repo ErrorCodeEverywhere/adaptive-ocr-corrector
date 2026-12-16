@@ -8,6 +8,7 @@ import re
 import sqlite3
 import sys
 
+from .word_patterns import WordPatterns
 from .engine import apply_guard, read_scores
 from .ranking import rank_unresolved
 from .semantic import LocalE5, rerank
@@ -220,15 +221,18 @@ SCHEMA = (
 )
 
 
-def _review_fields(db, data, project, save, report, state, semantic, adaptive):
+def _review_fields(db, data, project, save, report, state, semantic, adaptive, closed_catalog):
     """Build a fresh decision for each input, even on an index cache hit."""
     active, index, votes, transfer, title_index = state
+    patterns = getattr(transfer, "patterns", None) if adaptive else None
     if "text" in data:
         def lookup(token, neighbors, scores):
             row = decide({"id": "word", "raw": token, "context": neighbors},
                          index, votes, active, transfer)
             if adaptive:
                 rank_unresolved(row, neighbors, active, transfer, scores)
+            if patterns:
+                patterns.suggest(row, neighbors, closed_catalog)
             rerank(row, neighbors, semantic, active, index, transfer)
             if row["status"] == "suggestion" and is_protected(row["value"]):
                 row.update(value=token, status="review", basis="protected-target")
@@ -249,6 +253,8 @@ def _review_fields(db, data, project, save, report, state, semantic, adaptive):
             nearby = context_text(field.get("context", ""))
             if adaptive:
                 rank_unresolved(row, nearby, active, transfer, scores)
+            if patterns:
+                patterns.suggest(row, nearby, closed_catalog)
             rerank(row, nearby, semantic, active, index, transfer)
         if row["status"] == "suggestion" and is_protected(row["value"]):
             row.update(value=row["raw"], status="review", basis="protected-target")
@@ -269,7 +275,9 @@ def _review_fields(db, data, project, save, report, state, semantic, adaptive):
     return report
 
 
-def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, confirm_only=False, cache=None, semantic=None, adaptive=True, engine=None, before_write=None):
+def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, confirm_only=False, cache=None, semantic=None, adaptive=True, engine=None, before_write=None, closed_catalog=False):
+    if type(closed_catalog) is not bool:
+        raise ValueError("closed_catalog must be boolean")
     if type(adaptive) is not bool:
         raise ValueError("adaptive must be boolean")
     text_keys = {"text", "phrases", "protected_spans", "min_confidence", "ocr_tokens"}
@@ -323,7 +331,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
             if save and not cache["has_profile"]:
                 db.execute("INSERT OR IGNORE INTO profiles VALUES(?, '[]', '{}')", (project,))
             report = header(cache["confirmed"])
-            return _review_fields(db, data, project, save, report, cache["state"], semantic, adaptive)
+            return _review_fields(db, data, project, save, report, cache["state"], semantic, adaptive, closed_catalog)
     if not project and exists:
         text = context_text(data.get("project_context", ""))
         matched = [name for name, words in db.execute("SELECT project, anchors FROM profiles")
@@ -395,6 +403,8 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     learned = learn_pairs(history)
     index, votes = ({}, {}) if "titles" in data else build_index(active, history, learned)
     transfer = None if "titles" in data else Transfer(active, history)
+    if transfer is not None and history:
+        transfer.patterns = WordPatterns(terms, history, transfer)
     title_index = None
     if titles is not None:
         title_index = TitleIndex(titles, history)
@@ -403,7 +413,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
     if signature is not None:
         cache.update(signature=signature, state=state, has_profile=profile is not None,
                      confirmed=len(history))
-        return _review_fields(db, data, project, save, report, state, semantic, adaptive)
+        return _review_fields(db, data, project, save, report, state, semantic, adaptive, closed_catalog)
     if title_index is not None:
         report["title_patterns"] = {
             "marker": title_index.marker,
@@ -435,7 +445,7 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
             report["pending"] = [dict(zip(("id", "raw", "proposed"), row)) for row in db.execute(
                 "SELECT id,raw,proposed FROM events WHERE project=? AND actual IS NULL", (project,))]
         return report
-    return _review_fields(db, data, project, save, report, state, semantic, adaptive)
+    return _review_fields(db, data, project, save, report, state, semantic, adaptive, closed_catalog)
 
 
 def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False, *, semantic=None, adaptive=True, engine=None):

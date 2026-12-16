@@ -3,6 +3,10 @@
 #projectBar label{font-weight:600}
 #projectBar select{width:auto;min-width:150px;max-width:42%;padding:7px 10px;margin:0}
 #projectBar button,#projectForm button{padding:7px 11px}
+#catalogLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;font-size:14px}
+#catalogLine[hidden]{display:none}
+#catalogLine input{width:17px;height:17px;accent-color:#116b65;margin:0}
+#catalogLine small{font-weight:400;font-size:13px;line-height:1.5;color:#364e55}
 #count{margin-left:auto;font-size:14px;color:#47665f}
 #projectForm{margin-top:10px}
 #projectForm input{max-width:100%}
@@ -49,7 +53,11 @@
  #projectBar{padding:11px;gap:6px}
  #projectBar label{font-size:13px}
  #projectBar select{min-width:85px;flex:1;max-width:45%;font-size:13px}
- #count{width:100%;margin-left:0}
+ #catalogLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;font-size:14px}
+#catalogLine[hidden]{display:none}
+#catalogLine input{width:17px;height:17px;accent-color:#116b65;margin:0}
+#catalogLine small{font-weight:400;font-size:13px;line-height:1.5;color:#364e55}
+#count{width:100%;margin-left:0}
  .fields{grid-template-columns:minmax(0,1fr)}
  .entry{align-items:flex-start;flex-wrap:wrap}
  .rowactions button,.rowactions button.primary{flex-grow:1;padding:8px}

@@ -17,6 +17,8 @@ def confidence(row):
     if row["status"] != "suggestion":
         return None
     basis = row.get("basis")
+    if basis == "cross-word":
+        return "medium"
     if basis == "confirmed":
         return "high"
     if basis in {"adaptive", "semantic", "shared-cues", "structure", "damaged-span", "alias"}:
