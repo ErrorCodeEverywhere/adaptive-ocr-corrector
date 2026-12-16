@@ -11,6 +11,8 @@ from .project import ProjectContext
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from . import __version__
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("file", nargs="?", help="UTF-8 JSON file or - for stdin")
     parser.add_argument("--project", required=True)
     parser.add_argument("--engine")

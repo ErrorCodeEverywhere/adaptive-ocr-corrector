@@ -2,6 +2,8 @@
 from pathlib import Path
 import importlib.metadata
 import re
+import subprocess
+import json
 import sys
 
 before = list(sys.path)
@@ -22,4 +24,6 @@ for name in ["README.md", "README.zh-CN.md"]:
     assert snippets, name
     for snippet in snippets:
         exec(compile(snippet, name, "exec"), {})
+check = json.loads(subprocess.check_output([sys.executable, "-I", "-B", "-m", "adaptive_ocr", "--self-test"]))
+assert check["ok"] and check["version"] == __version__
 print("Installed package and README examples passed.")

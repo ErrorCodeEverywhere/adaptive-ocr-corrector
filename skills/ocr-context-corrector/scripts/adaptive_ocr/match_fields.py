@@ -138,6 +138,8 @@ def match(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from . import __version__
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("input", type=Path, help="UTF-8 JSON with catalog and fields")
     args = parser.parse_args()
     try:

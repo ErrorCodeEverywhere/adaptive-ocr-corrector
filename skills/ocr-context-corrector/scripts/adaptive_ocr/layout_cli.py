@@ -13,6 +13,8 @@ from .structure import review_page
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from . import __version__
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("file", help="UTF-8 line JSON or - for stdin")
     parser.add_argument("--image", type=Path, help="Local source in the OCR coordinate frame")
     parser.add_argument("--line-model", type=Path, help="Trusted, installed recognition model directory")

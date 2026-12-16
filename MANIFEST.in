@@ -1,0 +1,6 @@
+include LICENSE README.md README.zh-CN.md RELEASE.md VERSIONING.md install_local.py
+recursive-include benchmarks *.py *.md *.svg *.json *.csv *.cjs
+recursive-include examples *.py *.md *.txt *.json *.png *.ps1
+recursive-include skills/ocr-context-corrector *.py *.md *.txt *.json *.cjs *.ps1 *.yaml LICENSE
+recursive-include tests *.py *.md
+global-exclude *.pyc *.pyo *.gguf *.db *.sqlite*

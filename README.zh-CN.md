@@ -4,7 +4,7 @@
   <img src="benchmarks/six41-zh-CN.svg" width="100%" alt="六个 OCR 引擎 · 相同图片对比">
 </picture>
 
-本组最高分为 **PaddleOCR-VL-1.8 + 0.41**，含符号正确率 **98.65%**，113/144 张全对。每行只调用一个引擎。0.41 的分区、引号预览和复核功能由 Python 库执行。
+本组最高分为 **PaddleOCR-VL-1.8 + 0.41**，含符号正确率 **98.65%**，113/144 张全对。每行只调用一个引擎。0.41 的分区、引号预览和复核功能由 Python 库执行。 **1.0.0rc1** 沿用 0.41 的识别逻辑。上图为 0.41 的实测，候选版另有[正文回归结果](benchmarks/rc1.md)。
 
 [速度与方法](benchmarks/six41.md) · [Windows 本地运行](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [历次结果](#ocr-效果对比)
 <!-- ocr-chart:end -->
@@ -13,9 +13,18 @@
 
 ## 如何安装
 
-**[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
+**[下载 RC1 试用包](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc1/adaptive-ocr-1.0.0rc1-trial.zip)** · [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc1/adaptive_ocr_corrector-1.0.0rc1-py3-none-any.whl) · [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc1/ocr-context-corrector-1.0.0rc1-skill.zip) · [发布说明与校验值](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/tag/v1.0.0rc1)
 
-**0.41.0a1** · [Windows 签名版运行环境](skills/ocr-context-corrector/references/vision.md#windows-runtime) · 试用[小字复核与引号预览](skills/ocr-context-corrector/references/mixed-page.md#小字复核与引号预览)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**1.0.0rc1 · 预发布版**　[English](README.md#how-to-install) · [发布与兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复) · [试用示例](examples/rc-trial/README.md)
+
+解压试用包，打开里面的 `START-HERE.md`。上一个公开版本为 [0.41 六引擎版](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/tree/2643dc41045a53440aa0233822ba8a726387b3ca)。在含有 `pyproject.toml` 的新目录中打开终端。具备 Python 3.9+ 和 SQLite 时，下面两条命令可直接离线运行，无需安装或下载模型。
+
+~~~sh
+python skills/ocr-context-corrector/scripts/context.py --version
+python skills/ocr-context-corrector/scripts/context.py --self-test
+~~~
+
+应显示 `1.0.0rc1` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
 
 ~~~sh
 python install_local.py --image
@@ -55,9 +64,7 @@ python3 -m venv .venv
 
 ---
 
-> **0.37.0a1 · 开发预览版**
->
-> 1.0 发布前，接口仍可能调整。[查看版本对照、升级说明与 1.0 标准](VERSIONING.md#中文说明)。
+> 首个候选版以英文文本校对、词库和反馈为主。图像适配和复杂版面仍属试验功能。[版本和升级说明](VERSIONING.md#中文说明)
 
 [![Tests](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml/badge.svg)](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)

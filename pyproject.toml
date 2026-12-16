@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adaptive-ocr-corrector"
-version = "0.41.0a1"
+version = "1.0.0rc1"
 description = "Review OCR text with local vocabulary, catalog matching and verified corrections."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -23,6 +23,7 @@ Repository = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector"
 Issues = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/issues"
 
 [project.scripts]
+adaptive-ocr-db = "adaptive_ocr.database:main"
 adaptive-ocr-image = "adaptive_ocr.image_cli:main"
 adaptive-ocr-english = "adaptive_ocr.english_cli:main"
 adaptive-ocr-layout = "adaptive_ocr.layout_cli:main"

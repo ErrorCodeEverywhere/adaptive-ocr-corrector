@@ -10,6 +10,8 @@ from .project import ProjectContext
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    from . import __version__
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("file",help="UTF-8 OCR text, or - for standard input")
     parser.add_argument("--project",required=True,help="Stable lowercase project key")
     parser.add_argument("--root",type=Path,required=True,help="Trusted project directory")

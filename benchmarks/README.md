@@ -6,6 +6,10 @@
 
 Read the [study design](precision27.md) before updating [distances](precision27.json). Keep the direct and resized baselines separate. Verify both READMEs with `python benchmarks/render.py --check`. 同时核对改对、误改和待核候选数。旧版对照使用同一批识别文本。
 
+## 1.0.0rc1 · Prose regression / 正文回归
+
+[RC results](rc1.md) · [Counts](rc1.csv). The six-engine chart still shows the 0.41 run. The RC adds release checks with no change to recognition. 候选版只增加发布验证，首页六引擎成绩保留原版本号。
+
 ## 0.41 · Six-reader comparison / 六引擎实测
 
 [Matched run](six41.md) · [Aggregate counts](six41.json). Refresh the first chart on feature releases with matched inputs for all six readers at 100%, 75% and 50%. Compare direct, bicubic 2× without padding, prior smart and current smart. Keep focused studies underneath. If a reader was unavailable, mark it as unavailable or historical. Never silently substitute a different reader or an older run.

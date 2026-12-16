@@ -2,7 +2,7 @@
 
 This preview reads one upright PNG region or one uint8 BGR array. It does not open URLs, process an entire PDF, install models or execute recognized text. The text-only library still uses the standard library.
 
-[Optional local vision models · 本地视觉模型（0.21.0a1）](vision.md)
+[Optional local vision models · 本地视觉模型](vision.md)
 
 ## Windows OCR and Tesseract.js · 两种单引擎用法
 

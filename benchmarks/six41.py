@@ -119,6 +119,8 @@ def header(d,zh):
     best=d["results"][winner]["all"]["now"]["all"]
     note=(f"本组最高分为 **{NAMES[winner]} + 0.41**，含符号正确率 **{rate(best):.2%}**，{best['exact']}/144 张全对。每行只调用一个引擎。0.41 的分区、引号预览和复核功能由 Python 库执行。"
           if zh else f"**{NAMES[winner]} + 0.41** led this set at **{rate(best):.2%}** with {best['exact']}/144 images exact. Each row uses one engine. The Python library handles page layout, quote previews and review flags.")
+    note += (" **1.0.0rc1** 沿用 0.41 的识别逻辑。上图为 0.41 的实测，候选版另有[正文回归结果](benchmarks/rc1.md)。"
+             if zh else " **1.0.0rc1** keeps the 0.41 reader. The chart shows the 0.41 measurements. See the separate [RC prose regression](benchmarks/rc1.md).")
     link=("[速度与方法](benchmarks/six41.md) · [Windows 本地运行](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [历次结果](#ocr-效果对比)" if zh else
           "[Timings and methods](benchmarks/six41.md) · [Windows setup](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [Previous results](#ocr-comparison)")
     return "\n".join(["<!-- ocr-chart:start -->","<picture>",

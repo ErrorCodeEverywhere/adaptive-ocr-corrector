@@ -4,7 +4,7 @@
   <img src="benchmarks/six41-en.svg" width="100%" alt="Six OCR engines on identical images">
 </picture>
 
-**PaddleOCR-VL-1.8 + 0.41** led this set at **98.65%** with 113/144 images exact. Each row uses one engine. The Python library handles page layout, quote previews and review flags.
+**PaddleOCR-VL-1.8 + 0.41** led this set at **98.65%** with 113/144 images exact. Each row uses one engine. The Python library handles page layout, quote previews and review flags. **1.0.0rc1** keeps the 0.41 reader. The chart shows the 0.41 measurements. See the separate [RC prose regression](benchmarks/rc1.md).
 
 [Timings and methods](benchmarks/six41.md) · [Windows setup](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [Previous results](#ocr-comparison)
 <!-- ocr-chart:end -->
@@ -13,9 +13,18 @@
 
 ## How to install
 
-**[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
+**[Download the RC1 trial kit](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc1/adaptive-ocr-1.0.0rc1-trial.zip)** · [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc1/adaptive_ocr_corrector-1.0.0rc1-py3-none-any.whl) · [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc1/ocr-context-corrector-1.0.0rc1-skill.zip) · [Release notes and checksums](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/tag/v1.0.0rc1)
 
-**0.41.0a1** · [Signed Windows runtime](skills/ocr-context-corrector/references/vision.md#windows-runtime) · Try [small-text review and quote previews](skills/ocr-context-corrector/references/mixed-page.md#small-text-and-quotes). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**1.0.0rc1 · Prerelease** · [简体中文](README.zh-CN.md#如何安装) · [Scope and compatibility](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading) · [Try a session](examples/rc-trial/README.md)
+
+Extract the trial kit into a fresh folder and open `START-HERE.md`. The previous public build is [0.41 with six engines](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/tree/2643dc41045a53440aa0233822ba8a726387b3ca). From the folder containing `pyproject.toml`, run the following offline checks with Python 3.9+ and SQLite. No installation or model download is required.
+
+~~~sh
+python skills/ocr-context-corrector/scripts/context.py --version
+python skills/ocr-context-corrector/scripts/context.py --self-test
+~~~
+
+Expect `1.0.0rc1` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
 
 ~~~sh
 python install_local.py --image
@@ -55,9 +64,7 @@ The JSON output should suggest `argument` for `arqument`. Text review works with
 
 ---
 
-> **0.37.0a1 · Development preview**
->
-> The public API may change before 1.0. [Version history and migration from 4.x](VERSIONING.md).
+> This candidate focuses on English text review, vocabulary and feedback. Image adapters and complex layouts remain experimental. [Version and upgrade notes](VERSIONING.md)
 
 [![Tests](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml/badge.svg)](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/actions/workflows/tests.yml)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)

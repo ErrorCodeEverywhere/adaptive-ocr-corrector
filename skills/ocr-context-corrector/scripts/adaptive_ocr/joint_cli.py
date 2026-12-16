@@ -11,6 +11,8 @@ from .routing import EngineText
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    from . import __version__
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("file",help="UTF-8 JSON object mapping engine names to text, or -")
     parser.add_argument("--primary",required=True)
     parser.add_argument("--language",choices=("auto","en","zh","mixed"),default="auto")

@@ -8,6 +8,11 @@ import venv
 
 
 def main():
+    # Windows may use a legacy encoding when an IDE captures output.
+    # Match the child processes even when the checkout path contains CJK text.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", action="store_true",
                         help="Install the image extras as well as the text-only tools.")
@@ -37,13 +42,14 @@ def main():
     pip_args = ["--no-index","--find-links",str(args.wheel.resolve().parent)] if args.offline else []
     try:
         venv.EnvBuilder(with_pip=True).create(folder)
-        command = [str(python), "-I", "-B"]
+        command = [str(python), "-I", "-B", "-X", "utf8"]
         subprocess.run(command+["-m","pip","--isolated","install","--disable-pip-version-check",
                                  *pip_args,target],cwd=root,check=True)
         subprocess.run(command+["-c","from adaptive_ocr import __version__, review_english; "
                                  "print('Adaptive OCR Corrector', __version__); "
                                  "print(review_english('The optional arqument is missing.').text)"],
                        cwd=root,check=True)
+        subprocess.run(command+["-m","adaptive_ocr","--self-test"],cwd=root,check=True)
         if args.image:
             subprocess.run(command+["-m","adaptive_ocr.image_cli","--doctor"],cwd=root,check=True)
     except (OSError,subprocess.CalledProcessError) as exc:

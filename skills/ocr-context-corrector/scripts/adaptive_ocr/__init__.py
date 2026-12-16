@@ -20,7 +20,7 @@ from .engine import tesseract_confidence
 from .context import run
 from .semantic import LocalE5
 
-__version__ = "0.41.0a1"
+__version__ = "1.0.0rc1"
 from .table import TableCell, TableResult
 
 from .values import ValueCheck, audit_value, quantity_spans

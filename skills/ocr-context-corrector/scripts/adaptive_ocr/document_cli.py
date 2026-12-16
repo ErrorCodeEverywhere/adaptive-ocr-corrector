@@ -11,6 +11,8 @@ from .masked import MaskedEnglish
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from . import __version__
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("file", help="UTF-8 text, or - for standard input")
     parser.add_argument("--blocks", action="store_true", help="Read a JSON array of token blocks")
     parser.add_argument("--no-document", action="store_true", help="Compare without document evidence")

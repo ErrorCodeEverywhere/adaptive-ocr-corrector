@@ -10,6 +10,8 @@ from .syntax import review_python
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from . import __version__
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("file", help="UTF-8 text or - for stdin")
     parser.add_argument("--python", action="store_true", help="Static Python syntax review")
     parser.add_argument("--model", type=Path, help="Verified local English model directory")

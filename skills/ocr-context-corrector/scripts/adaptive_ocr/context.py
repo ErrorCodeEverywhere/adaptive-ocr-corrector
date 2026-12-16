@@ -462,6 +462,8 @@ def run(data, path=DEFAULT_DB, project=None, save=False, inspect=False, *, seman
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from . import __version__
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("input", nargs="?", help="UTF-8 JSON path, or - for standard input")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Private SQLite file")
     parser.add_argument("--project", help="Stable slug for one project")
@@ -474,7 +476,19 @@ def main():
     parser.add_argument("--no-adaptive", action="store_true",
                         help="Disable scoring of unresolved spellings for comparison with 0.7.0")
     parser.add_argument("--engine", help="Keep learning separate inside this project, e.g. tesseract-eng")
+    parser.add_argument("--self-test", action="store_true",
+                        help="Exercise review and feedback in memory without accessing a user database")
     args = parser.parse_args()
+    if args.self_test:
+        if len(sys.argv) != 2:
+            parser.error("--self-test takes no other arguments")
+        from .selftest import check_installation
+        try:
+            report = check_installation()
+        except (RuntimeError, sqlite3.Error, ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(report, sort_keys=True))
+        return
     try:
         if args.inspect:
             if args.input:

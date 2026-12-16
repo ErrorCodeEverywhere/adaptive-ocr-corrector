@@ -73,6 +73,8 @@ def _reader(args, parser):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    from . import __version__
+    parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("image", type=Path, nargs="*",
                         help="One or more PNGs. Multiple inputs emit one JSON record per image.")
     parser.add_argument("--doctor", action="store_true", help="Check local files without running a model")

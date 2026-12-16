@@ -26,14 +26,17 @@ jobs:
       - run: python -m pip install .
       - run: python -I -B -X utf8 -m unittest discover -s tests -v
       - run: python -I tests/installed_smoke.py
+      - name: Check candidate commands and documentation
+        run: |
+          adaptive-ocr --version
+          adaptive-ocr --self-test
+          adaptive-ocr-db --version
+          python -I -B -X utf8 benchmarks/render.py --check
+          python -I -B -X utf8 examples/rc-trial/try_release.py
       - name: Test optional image adapters
         if: matrix.python == '3.12'
         run: |
           python -m pip install ".[image]"
-          python -I -B -X utf8 -m unittest discover -s tests -p "test_image.py"
-          python -I -B -X utf8 -m unittest discover -s tests -p "test_engines.py"
-          python -I -B -X utf8 -m unittest discover -s tests -p "test_vision.py"
-          python -I -B -X utf8 -m unittest discover -s tests -p "test_router.py"
-          python -I -B -X utf8 -m unittest discover -s tests -p "test_review23.py"
+          python -I -B -X utf8 -m unittest discover -s tests
       - run: adaptive-ocr examples/context.json --db local/demo.sqlite3
       - run: adaptive-ocr-match examples/fields.json
