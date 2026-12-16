@@ -138,7 +138,7 @@ class VerifiedDownloads(unittest.TestCase):
             self.assertIn("Install.cmd",text[:1750])
             self.assertIn("Full Package",text[:1550])
             self.assertNotIn("-trial.zip",text)
-            self.assertIn("01-adaptive-ocr-1.0.0rc2-full-win-x64.zip",text[:500])
+            self.assertIn("01-adaptive-ocr-1.0.0rc3-full-win-x64.zip",text[:500])
             self.assertIn("examples/first-page.png",text)
             self.assertNotIn("Local candidate",text)
             self.assertNotIn("本地候选版",text)

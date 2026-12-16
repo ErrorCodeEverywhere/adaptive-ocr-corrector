@@ -2,12 +2,15 @@
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/app.css">
-<title>Adaptive OCR Corrector</title>
+<link rel="stylesheet" href="/learning.css"><title>Adaptive OCR Corrector</title>
 <header><div class="bar"><div class="logo"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4H7Q4 4 4 7V12M24 4H29Q32 4 32 7V12M12 32H7Q4 32 4 29V24M24 32H29Q32 32 32 29V24M11 23L17 11H19L25 23M14 19H22"/></svg>Adaptive OCR<span id="version"></span></div><div class="actions"><button id="language">English</button><button id="quit" data-i="exit">退出</button></div></div></header>
 <main>
 <div id="error" role="alert" hidden></div>
 <section class="intro"><div><h1 data-i="title">配置识别引擎</h1><p data-i="subtitle">先选引擎，再按需下载。已有的文字校对功能可以直接使用。</p></div><div class="status" id="status" role="status"></div></section>
-<nav><button id="setup" data-i="setup">引擎管理</button><button id="text" data-i="text">文字校对</button><button id="image" data-i="image">图片识别</button></nav>
+<nav><button id="setup" data-i="setup">引擎管理</button><button id="text" data-i="text">文字校对</button><button id="image" data-i="image">图片识别</button><button id="learn" data-i="learn">项目学习</button></nav>
+<div id="projectBar" hidden><label for="project" data-i="project">当前项目</label><select id="project"></select><button id="newProject" data-i="newProject">新建项目</button><span id="count"></span></div>
+<div id="projectForm" hidden><input id="newName" maxlength="45" placeholder="Project name / 项目名" aria-label="Project name / 项目名"><button id="createProject" data-i="create">创建</button><button id="cancelProject" data-i="cancel">取消</button></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
 <section id="manage">
 <div class="panel"><div class="line"><h2 data-i="choose">选择引擎</h2><button class="ghost" id="clear" data-i="clear">清空选择</button></div><div id="cards"></div>
 <p class="note" data-i="requirements"></p></div>
@@ -18,12 +21,39 @@
 <div id="outcome" aria-live="polite"></div></div>
 <details><summary data-i="help">安装、隐私与移除</summary><p data-i="helptext"></p></details>
 </section>
-<section id="prose" hidden><div class="panel"><h2 data-i="sample">检查英文文本</h2><p data-i="textnote"></p><label for="input" data-i="input">输入文字</label><textarea id="input" maxlength="12000" rows="6" spellcheck="false">The optional arqument is missing.</textarea><div class="line"><button id="example" data-i="reset">恢复示例</button><button class="primary" id="review" data-i="review">校对文字</button></div><div id="corrected" hidden><h3 data-i="suggested">建议文本</h3><pre id="suggestion"></pre><small id="flags"></small></div></div></section>
+<section id="prose" hidden><div class="panel"><h2 data-i="sample">检查英文文本</h2><p data-i="textnote"></p><label for="input" data-i="input">输入文字</label><textarea id="input" maxlength="12000" rows="6" spellcheck="false">The optional arqument is missing.</textarea><div class="line"><button id="learningExample" data-i="learnExample">学习示例</button><button id="example" data-i="reset">恢复示例</button><button class="primary" id="review" data-i="review">校对文字</button></div><div id="textReview" class="workspace" hidden></div><div id="corrected" hidden><h3 data-i="suggested">建议文本</h3><pre id="suggestion"></pre><small id="flags"></small></div></div></section>
 <section id="pictures" hidden><div class="panel"><h2 data-i="localpng">读取本机 PNG 图片</h2><p data-i="pngnote"></p>
 <p id="missing" data-i="missing"></p><button id="goto" data-i="setup">引擎管理</button>
 <div id="reader"><label for="profile" data-i="engine">识别引擎</label><select id="profile"></select><label for="file" data-i="png">选择 PNG</label><input type="file" id="file" accept="image/png"><img id="preview" alt="" hidden><button class="primary" id="read" data-i="read">读取图片</button>
 <p id="working" role="status"></p>
-<div id="result" hidden><h3 data-i="output">建议读数</h3><pre id="reading"></pre><p id="notes"></p><details><summary data-i="raw">模型原始读数</summary><pre id="original"></pre></details></div>
+<div id="result" hidden><h3 data-i="output">建议读数</h3><pre id="reading"></pre><p id="notes"></p><div id="imageReview" class="workspace" hidden></div><details><summary data-i="raw">模型原始读数</summary><pre id="original"></pre></details></div>
 </div></div></section>
+<section id="library" hidden>
+ <div class="panel">
+  <div class="line"><h2 data-i="dictionary">项目词库</h2><button id="addTerm" class="primary" data-i="addTerm">添加词条</button></div>
+  <p class="note" data-i="dictionaryInfo"></p>
+  <div id="editor" hidden>
+   <div class="fields">
+    <label><span data-i="word"></span><input id="word" maxlength="64" placeholder="MISO"></label>
+    <label><span data-i="variants"></span><input id="variants" placeholder="MISQ"></label>
+    <label><span data-i="cues"></span><input id="cues" placeholder="soybean, soup"></label>
+    <label><span data-i="exclude"></span><input id="exclude" placeholder="code"></label>
+    <label><span data-i="aliases"></span><input id="aliases" placeholder="broth"></label>
+   </div>
+   <small data-i="separator"></small>
+   <div class="actions"><button id="saveTerm" class="primary" data-i="save"></button><button id="cancelTerm" data-i="cancel"></button></div>
+  </div>
+  <div class="tools"><input id="findTerm" type="search" placeholder="搜索词条 / Search terms" aria-label="Search terms"><button id="export" data-i="export">导出词库</button><button id="import" data-i="import">导入词库</button><input type="file" id="jsonFile" accept="application/json,.json" hidden></div>
+  <div id="terms"></div>
+  <p class="note" data-i="transferNote"></p>
+ </div>
+ <div class="panel"><div class="line"><h2 data-i="history">学习记录</h2><button class="ghost" id="reload" data-i="reload">刷新</button></div>
+  <p class="note" data-i="historyNote"></p>
+  <input id="findLabel" type="search" placeholder="搜索原词、改词或线索 / Search feedback" aria-label="Search feedback">
+  <div id="records"></div><button id="more" data-i="more" hidden></button>
+ </div>
+ <div class="panel privacy"><h2 data-i="privacy"></h2><p data-i="privacyNote"></p><code id="dbPath"></code></div>
+</section>
+
 <footer>Adaptive OCR Corrector <span>·</span> <span data-i="foot">本地运行</span></footer>
-</main><script src="/app.js"></script></html>
+</main><script src="/app.js"></script><script src="/learning.js"></script></html>

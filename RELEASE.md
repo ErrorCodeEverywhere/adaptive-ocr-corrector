@@ -1,16 +1,16 @@
-# Adaptive OCR Corrector 1.0.0rc2
+# Adaptive OCR Corrector 1.0.0rc3
 
 [中文说明](#中文说明) · [Setup and backup guide](skills/ocr-context-corrector/references/release.md) · [RC1 results](benchmarks/rc1.md) · [Version history](VERSIONING.md)
 
-This second candidate makes the **Full Package** the recommended Windows x64 download. Open [START-HERE.md](START-HERE.md) after extracting it. The wizard prepares selected readers and runs a local image test. OCR and correction rules are unchanged from the 0.41 six-engine build. The image path now converts the NumPy background comparison to a Python boolean for compatibility with NumPy 2.5. The changes focus on installation, recoverable feedback and public interface checks. The six-reader chart reports 0.41 measurements. The earlier RC1 comparison tests English prose with GLM-OCR.
+This third candidate adds [interactive project learning](installer/LEARNING.md). New and existing projects can keep separate feedback, export manual terms and undo a saved decision. See the [paired evaluation](benchmarks/learning-rc3.md) for improvements and missed opportunities. The release keeps the **Full Package** the recommended Windows x64 download. Open [START-HERE.md](START-HERE.md) after extracting it. The wizard prepares selected readers and runs a local image test. The underlying OCR readers are unchanged. The wizard adds a separate project preview after recognition. The image path now converts the NumPy background comparison to a Python boolean for compatibility with NumPy 2.5. The changes focus on installation, recoverable feedback and public interface checks. The six-reader chart reports 0.41 measurements. The earlier RC1 comparison tests English prose with GLM-OCR.
 
 ## What to install
 
 - **Full Package** on Windows x64 bundles the application and a portable Python runtime. Double-click `Install.cmd` after extraction. The optional model files remain separate.
 
 - For the standalone Agent Skill, extract its ZIP and run `python scripts/context.py --self-test`.
-- For a text-only wheel, create a fresh virtual environment. Run `python -m pip install --no-index ./adaptive_ocr_corrector-1.0.0rc2-py3-none-any.whl` inside it, then `python -m adaptive_ocr --self-test`.
-- For a source checkout, run `python install_local.py` or `python install_local.py --image`. To install offline from a wheel in the parent folder, run `python install_local.py --offline --wheel ../adaptive_ocr_corrector-1.0.0rc2-py3-none-any.whl`. The installer creates its own .venv and refuses to replace an existing one. It uses UTF-8 for captured logs and child processes so non-ASCII directory names remain readable.
+- For a text-only wheel, create a fresh virtual environment. Run `python -m pip install --no-index ./adaptive_ocr_corrector-1.0.0rc3-py3-none-any.whl` inside it, then `python -m adaptive_ocr --self-test`.
+- For a source checkout, run `python install_local.py` or `python install_local.py --image`. To install offline from a wheel in the parent folder, run `python install_local.py --offline --wheel ../adaptive_ocr_corrector-1.0.0rc3-py3-none-any.whl`. The installer creates its own .venv and refuses to replace an existing one. It uses UTF-8 for captured logs and child processes so non-ASCII directory names remain readable.
 - For an upgrade, keep the previous environment available. Before testing with saved labels, [take a snapshot and restore a trial copy](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading). This candidate needs no schema rewrite.
 
 ## Proposed compatibility boundary
@@ -42,7 +42,7 @@ Review the RC results including formula markup, collect an independent installat
 
 ## 中文说明
 
-这是第二个 1.0 候选版。Windows x64 默认推荐 Full Package，解压后双击 Install.cmd。文字校对离线可用，图像引擎按需安装和验证。另有 Python wheel 和独立 Agent Skill。已修复 NumPy 2.5 下图像背景判断返回类型不兼容的问题。沿用 0.41 六引擎版的识别和纠错规则，新增统一版本查询、纯离线自检、数据库检查和无覆盖备份恢复。建议新建环境，先运行自检，再用 [使用与备份指南](skills/ocr-context-corrector/references/release.md#离线试用) 在副本上验证原有反馈。
+这是第三个 1.0 候选版。新增[点词校对、项目词库和撤回学习](installer/LEARNING.md#用自己的词校对)，请查看[学习前后对照](benchmarks/learning-rc3.md)。Windows x64 默认推荐 Full Package，解压后双击 Install.cmd。文字校对离线可用，图像引擎按需安装和验证。另有 Python wheel 和独立 Agent Skill。已修复 NumPy 2.5 下图像背景判断返回类型不兼容的问题。沿用 0.41 六引擎底层识别，向导增加独立的项目校对预览，新增统一版本查询、纯离线自检、数据库检查和无覆盖备份恢复。建议新建环境，先运行自检，再用 [使用与备份指南](skills/ocr-context-corrector/references/release.md#离线试用) 在副本上验证原有反馈。
 
 1.x 拟承诺兼容的范围是英文文本校对、词条建议、反馈学习与撤回、相应的 Python 接口、命令行和 JSON 字段。具体名称见上表。字段 `raw` 始终保留原文，Python 的 `text` 对应字段 JSON 的 `value`。建议展示后再确认，待核项保留原文，保护项不进入学习记录。文本偏移按原始 Python 字符串的左闭右开区间计算。
 

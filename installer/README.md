@@ -13,12 +13,12 @@ Use the **Full Package** for double-click setup. It runs the embedded Python int
 
 ## Maintenance
 
-Use a fresh copy of the Full Package for upgrades. Valid cached downloads can be reused. Setup stages new dependencies privately, verifies the selected assets and publishes an engine's ready status only after real recognition succeeds. A cancelled operation leaves previously verified downloads available. Existing model paths supplied with `--models` are read only. The offline text demo uses the code included in the Skill. It does not update feedback history.
+Use a fresh copy of the Full Package for upgrades. Valid cached downloads can be reused. Setup stages new dependencies privately, verifies the selected assets and publishes an engine's ready status only after real recognition succeeds. A cancelled operation leaves previously verified downloads available. Existing model paths supplied with `--models` are read only. The offline text demo uses the same library as the Skill. Only explicit confirmations, keep decisions and term management update the project database. Exporting a dictionary excludes feedback. See [project learning](LEARNING.md).
 
 Maintainers can build from an audited source tree with `python installer/build_full.py --source PATH_TO_SOURCE_ZIP --python-zip PATH_TO_OFFICIAL_EMBED_ZIP --wheel PATH_TO_BUILT_WHEEL --output NEW_FULL_ZIP`. The builder verifies the pinned runtime digest and matches the wheel against the bundled library. The build does not include local-data, model files, browser sessions or cached user files.
 
 ## 中文说明
 
-双击安装需要完整版。程序在解压目录内运行，使用临时端口和会话密钥，只接受当前本机页面的请求。安装器在选择引擎后从上方列出的渠道下载所需文件。校验通过并实际读图成功后才会登记为可用。可复用已校验的缓存，不会改写指定目录中的旧模型。更换版本时建议使用新目录。
+双击安装需要完整版。项目词库和确认记录的操作见[项目学习](LEARNING.md#用自己的词校对)。程序在解压目录内运行，使用临时端口和会话密钥，只接受当前本机页面的请求。安装器在选择引擎后从上方列出的渠道下载所需文件。校验通过并实际读图成功后才会登记为可用。可复用已校验的缓存，不会改写指定目录中的旧模型。更换版本时建议使用新目录。
 
 Python 的许可随运行环境一起提供。可选组件和模型各自遵循其发布方的条款，使用或再分发前请核对相应许可。安装向导不会关闭安全软件或改动系统执行策略。

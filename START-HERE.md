@@ -1,6 +1,6 @@
-# Adaptive OCR Corrector · Full Package · 1.0.0rc2
+# Adaptive OCR Corrector · Full Package · 1.0.0rc3
 
-**[下载 Windows x64 完整版 / Download Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/01-adaptive-ocr-1.0.0rc2-full-win-x64.zip)** · [English](#quick-start-for-windows-x64)
+[Download / 下载完整版](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/01-adaptive-ocr-1.0.0rc3-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
 
 ## Windows 64 位快速开始
 
@@ -14,6 +14,10 @@
 ![引擎管理](installer/guide/setup-zh-CN.png)
 
 ![随包示例的识别结果](installer/guide/read-zh-CN.png)
+
+### 教会程序一个新词
+
+在“文字校对”中点击“学习示例”，选中 MISQ，填入 MISO，关键词保留 soybean。确认后换一句含有 soybean MISQ 的文字再校对。点击“项目学习”管理词库、查看记录和撤回。学习数据以明文保存在 local-data/learning.sqlite3，升级前请备份。
 
 ### 这个包里有什么
 
@@ -44,6 +48,8 @@ Try [examples/first-page.png](examples/first-page.png) in the extracted folder. 
 ![Engine selection](installer/guide/setup-en.png)
 
 ![Example result](installer/guide/read-en.png)
+
+Use **Review text → Learning example** to confirm a spelling. Manage terms and undo labels under **Learning**. Back up the unencrypted local-data/learning.sqlite3 database before upgrading.
 
 The package includes the library, wheel, Skill, source, examples and installer. Large models download on demand. After a failed download, retry to reuse verified files. Setup stores private dependencies in `local-data` beside the app. Images stay on the computer. Share the original ZIP, not your working folder. For existing model pairs, use the `models` directory or start with `Install.cmd --models "D:\MyModels"`. See [sources and licenses](installer/README.md) and [feedback backup](skills/ocr-context-corrector/references/release.md).
 

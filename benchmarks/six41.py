@@ -119,13 +119,12 @@ def header(d,zh):
     best=d["results"][winner]["all"]["now"]["all"]
     note=(f"本组最高分为 **{NAMES[winner]} + 0.41**，含符号正确率 **{rate(best):.2%}**，{best['exact']}/144 张全对。每行只调用一个引擎。0.41 的分区、引号预览和复核功能由 Python 库执行。"
           if zh else f"**{NAMES[winner]} + 0.41** led this set at **{rate(best):.2%}** with {best['exact']}/144 images exact. Each row uses one engine. The Python library handles page layout, quote previews and review flags.")
-    note += (" **1.0.0rc2** 沿用 0.41 的识别逻辑。上图为 0.41 的实测，另见 [RC1 正文回归结果](benchmarks/rc1.md)。"
-             if zh else " **1.0.0rc2** keeps the 0.41 reader. The chart shows the 0.41 measurements. See the earlier [RC1 prose regression](benchmarks/rc1.md).")
+    note += (" **1.0.0rc3** 沿用 0.41 的识别逻辑。上图为 0.41 的实测，另见 [RC1 正文回归结果](benchmarks/rc1.md)。"
+             if zh else " **1.0.0rc3** keeps the 0.41 reader. The chart shows the 0.41 measurements. See the earlier [RC1 prose regression](benchmarks/rc1.md).")
     link=("[速度与方法](benchmarks/six41.md) · [Windows 本地运行](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [历次结果](#ocr-效果对比)" if zh else
           "[Timings and methods](benchmarks/six41.md) · [Windows setup](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [Previous results](#ocr-comparison)")
-    installer = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/01-adaptive-ocr-1.0.0rc2-full-win-x64.zip"
-    button = (f"**[下载完整版 · Windows x64]({installer})** · [如何安装](#如何安装) · [English](README.md)"
-              if zh else f"**[Download Full Package · Windows x64]({installer})** · [How to install](#how-to-install) · [简体中文](README.zh-CN.md)")
+    button = ("**[下载完整版 Full Package · Windows x64](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/01-adaptive-ocr-1.0.0rc3-full-win-x64.zip)** · [如何安装](#如何安装) · [项目学习](installer/LEARNING.md#用自己的词校对)"
+              if zh else "**[Download Full Package · Windows x64](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/01-adaptive-ocr-1.0.0rc3-full-win-x64.zip)** · [How to install](#how-to-install) · [Learning](installer/LEARNING.md)")
     return "\n".join(["<!-- ocr-chart:start -->",button,"","<picture>",
             f'  <source media="(max-width: 600px)" srcset="benchmarks/six41-{tag}-mobile.svg">',
             f'  <img src="benchmarks/six41-{tag}.svg" width="100%" alt="{alt}">',

@@ -1,5 +1,7 @@
 # Comparing OCR engines · OCR 引擎对照
 
+[RC3 project feedback evaluation / 图形化学习对照](learning-rc3.md) · [Counts](learning-rc3.csv). The six-engine chart remains the underlying 0.41 baseline.
+
 1.0.0rc2 changes distribution and installation. The recognition rules and the 0.41 benchmark remain unchanged. RC2 更新安装与分发，沿用 0.41 六引擎成绩。
 
 [English README](../README.md#ocr-comparison) · [中文主页](../README.zh-CN.md#ocr-效果对比) · [All configurations / 完整数据](results.md) · [Per-image counts / 逐图计数](english.json)

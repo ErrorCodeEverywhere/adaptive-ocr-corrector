@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
-**[下载完整版 · Windows x64](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/01-adaptive-ocr-1.0.0rc2-full-win-x64.zip)** · [如何安装](#如何安装) · [English](README.md)
+**[下载完整版 Full Package · Windows x64](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/01-adaptive-ocr-1.0.0rc3-full-win-x64.zip)** · [如何安装](#如何安装) · [项目学习](installer/LEARNING.md#用自己的词校对)
 
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/six41-zh-CN-mobile.svg">
   <img src="benchmarks/six41-zh-CN.svg" width="100%" alt="六个 OCR 引擎 · 相同图片对比">
 </picture>
 
-本组最高分为 **PaddleOCR-VL-1.8 + 0.41**，含符号正确率 **98.65%**，113/144 张全对。每行只调用一个引擎。0.41 的分区、引号预览和复核功能由 Python 库执行。 **1.0.0rc2** 沿用 0.41 的识别逻辑。上图为 0.41 的实测，另见 [RC1 正文回归结果](benchmarks/rc1.md)。
+本组最高分为 **PaddleOCR-VL-1.8 + 0.41**，含符号正确率 **98.65%**，113/144 张全对。每行只调用一个引擎。0.41 的分区、引号预览和复核功能由 Python 库执行。 **1.0.0rc3** 沿用 0.41 的识别逻辑。上图为 0.41 的实测，另见 [RC1 正文回归结果](benchmarks/rc1.md)。
 
 [速度与方法](benchmarks/six41.md) · [Windows 本地运行](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [历次结果](#ocr-效果对比)
 <!-- ocr-chart:end -->
@@ -15,16 +15,26 @@
 
 ## 如何安装
 
-**[① 下载 Full Package 完整安装包（Windows x64）](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/01-adaptive-ocr-1.0.0rc2-full-win-x64.zip)** · [图文教程](START-HERE.md) · [所有文件与校验值](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/tag/v1.0.0rc2)
+**1.0.0rc3 · 第三个候选版** · [安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对) · [学习实测](benchmarks/learning-rc3.md)
 
-1. **下载并解压。** 保存 `01-adaptive-ocr-1.0.0rc2-full-win-x64.zip`，右键选择“全部提取”，打开解压后的 `Adaptive-OCR-1.0.0rc2` 文件夹。完整版内置 Python，无需另装。
+1. **下载并解压。** 保存 `01-adaptive-ocr-1.0.0rc3-full-win-x64.zip`，右键选择“全部提取”，打开解压后的 `Adaptive-OCR-1.0.0rc3` 文件夹。完整版内置 Python，无需另装。
 2. **双击 `Install.cmd`。** 保持控制台打开，默认浏览器会显示本机向导。没有自动打开时，复制控制台中的临时地址到本机浏览器。右上角可以切换语言。
 3. **先试文字校对。** 点击“文字校对” → “校对文字”。示例中的 `arqument` 应变为 `argument`。这一步离线可用。
 4. **安装一个图像引擎。** 在“引擎管理”中勾选一个引擎，查看下载量，再点“安装并验证”。若电脑已有英语 OCR 语言包，可先选 **Windows OCR**。首次安装需要联网。等到“已通过样图测试”再继续。
 5. **读第一张图。** 打开“图片识别”，选择已验证的引擎和随包的 [examples/first-page.png](examples/first-page.png)，点击“读取图片”。结果第一行应为 `Adaptive OCR example`。用完点“退出”，下次双击同一个 `Install.cmd`。
 
+### 让项目记住一个错词
+
+打开**文字校对 → 学习示例**，点选 `MISQ`，改为 `MISO`，关键词保留 `soybean`。点击**确认并记住**，再用 `Check the soybean MISQ recipe.` 测试。打开**项目学习**可增删改查词条、导入导出 JSON 或撤回学习。每个项目独立保存。图片结果也可以点词纠错。
+
+![点词确认并记住](installer/guide/review-zh-CN.png)
+
+**学习效果**　第一组 96 张新句子上，Tesseract.js 按需模式从 13 个字符错误降至 12 个，撤回后恢复为 13 个。Windows OCR 持平。历史段落回放没有显示稳定的跨主题收益。[完整结果与限制](benchmarks/learning-rc3.md)
+
+[Windows ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/01-adaptive-ocr-1.0.0rc3-full-win-x64.zip) · [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/adaptive_ocr_corrector-1.0.0rc3-py3-none-any.whl) · [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/ocr-context-corrector-1.0.0rc3-skill.zip)
+
 <details>
-<summary>查看安装向导和第一张图的识别结果</summary>
+<summary>查看安装和首次读图步骤（RC2 界面）</summary>
 
 ![勾选 Windows OCR](installer/guide/setup-zh-CN.png)
 
@@ -32,15 +42,15 @@
 
 </details>
 
-**找不到 Install.cmd 或 runtime 文件夹？** GitHub 自动生成的 Source code 压缩包和源码专用包都不包含便携运行环境。请用上方完整版链接，并完整解压。若学校或公司的安全策略阻止运行，请保持保护开启并联系管理员。
+**找不到 Install.cmd 或 runtime 文件夹？** GitHub 自动生成的 Source code 压缩包和源码专用包都不包含便携运行环境。请使用本次的完整版 ZIP，并完整解压。若学校或公司的安全策略阻止运行，请保持保护开启并联系管理员。
 
 | 下载 | 适用对象 | 使用方式 |
 |---|---|---|
-| **[Full Package 完整版](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/01-adaptive-ocr-1.0.0rc2-full-win-x64.zip)** | Windows x64 用户 | 解压后双击 Install.cmd，按需安装引擎 |
-| [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/adaptive_ocr_corrector-1.0.0rc2-py3-none-any.whl) | Python 开发者 | 在新环境中用 pip 安装该文件 |
-| [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/ocr-context-corrector-1.0.0rc2-skill.zip) | Codex 等支持 Skills 的宿主 | 解压并复制整个 ocr-context-corrector 目录 |
+| **Full Package 完整版** | Windows x64 用户 | 解压后双击 Install.cmd，按需安装引擎 |
+| Python wheel | Python 开发者 | 在新环境中用 pip 安装该文件 |
+| Agent Skill | Codex 等支持 Skills 的宿主 | 解压并复制整个 ocr-context-corrector 目录 |
 
-**1.0.0rc2 · 预发布版** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
+**1.0.0rc3 · 第三个候选版** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
 
 ### 开发者安装（可选）
 
@@ -51,7 +61,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-应显示 `1.0.0rc2` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
+应显示 `1.0.0rc3` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
 
 ~~~sh
 python install_local.py --image

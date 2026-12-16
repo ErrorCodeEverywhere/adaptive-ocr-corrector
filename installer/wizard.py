@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import sqlite3
 import shutil
 import sys
 import tempfile
@@ -19,8 +20,9 @@ from assets import Cancelled
 sys.path.insert(0, str(SCRIPTS))
 from adaptive_ocr import __version__, review_english
 from adaptive_ocr.selftest import check_installation
+from learning import dispatch
 
-FILES = {"/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"),
+FILES = {"/learning.js": ("learning.js", "text/javascript"), "/learning.css": ("learning.css", "text/css"), "/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"),
          "/app.js": ("app.js", "text/javascript")}
 LIMIT = 20*1024*1024
 
@@ -104,6 +106,12 @@ class Session:
                 self.last=time.monotonic()
 
     def route(self, action, obj):
+        if action.startswith("learning/"):
+            with self.lock:
+                try:
+                    return dispatch(self.install.data,action[9:],obj)
+                except sqlite3.Error as exc:
+                    raise ValueError("Learning database unavailable / 无法访问学习数据库") from exc
         if action=="state":
             return self.status()
         if action=="estimate":
@@ -180,7 +188,7 @@ class Handler(BaseHTTPRequestHandler):
                 key=self.headers.get("X-Engine","")
                 result=session.route("image",(key,self.rfile.read(n)))
             else:
-                if not 0<=n<=65536 or self.headers.get_content_type()!="application/json":
+                if not 0<=n<=(262144 if self.path=="/learning/import" else 80000) or self.headers.get_content_type()!="application/json":
                     raise ValueError("Invalid request")
                 data=json.loads(self.rfile.read(n))
                 if not isinstance(data,dict):

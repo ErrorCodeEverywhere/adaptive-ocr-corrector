@@ -1,0 +1,61 @@
+#projectBar,#projectForm,.tools,.rowactions,.choices{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#projectBar{padding:12px 16px;background:#e4f0ee;border:1px solid #cfe3df;border-radius:12px}
+#projectBar label{font-weight:600}
+#projectBar select{width:auto;min-width:150px;max-width:42%;padding:7px 10px;margin:0}
+#projectBar button,#projectForm button{padding:7px 11px}
+#count{margin-left:auto;font-size:14px;color:#47665f}
+#projectForm{margin-top:10px}
+#projectForm input{max-width:100%}
+#notice{overflow-wrap:anywhere}
+#library .panel>.note{margin:10px 0}
+#library .panel>.note:last-child{margin-bottom:0}
+#editor,.decision{padding:16px;border-radius:12px;background:#edf6f3;border:1px solid #c4e3da;margin-top:12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields label,#prose .fields label,#reader .fields label{font-size:14px;margin:0;font-weight:600}
+.fields input,#findLabel{display:block;font-weight:400;width:100%;padding:9px;margin:5px 0 0}
+#editor small,.decision small{display:block;line-height:1.6;margin-top:10px;overflow-wrap:anywhere}
+#editor .actions{margin-top:14px;flex-wrap:wrap}
+#editor #cancelTerm{border-color:#c0cfca}
+.tools{margin:16px 0 11px}
+.tools input[type=search]{flex:1;min-width:140px;max-width:100%}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+.entry small{display:block}
+.entry p{font-size:14px}
+.entry button{padding:6px 11px;font-size:14px}
+.entry>.rowactions{flex-shrink:0}
+.danger{color:#a04027;white-space:nowrap;border-color:#e7c8bd}
+.empty{padding:18px 12px;background:#f5f8f8;text-align:center;border-radius:9px;font-size:14px;margin:12px 0}
+.privacy code{display:block;margin-top:9px;padding:10px 12px;background:#edf2f2;white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
+.workspace{margin-top:18px;border-top:1px solid var(--edge);padding:15px 0 0}
+.workspace h3{margin:3px 0}
+.workspace .line{flex-wrap:wrap}
+.workspace .line button{font-size:13px}
+.tokens{margin-top:10px;padding:14px;white-space:pre-wrap;line-height:2;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:#f6f8f9;border:1px solid #dae5e7;border-radius:10px}
+.token{font:inherit;color:var(--text);line-height:1.4;padding:2px 1px;border:0;border-radius:3px;background:transparent;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.token.different{background:#c7eee4;color:#09534a;border-bottom:2px solid #29897b;font-weight:600}
+.token.ask{background:#ffebc7;color:#7a4914}
+.token.kept{border-bottom:2px dotted #5d777a}
+.token:hover,.token.selected{outline:2px solid #157364;background:#fff}
+.decision .line{margin-bottom:10px;font-size:17px;overflow-wrap:anywhere}
+.badge,.cue{font-size:12px;padding:3px 9px;border-radius:20px;background:white;color:#13614e}
+.cue{margin-top:7px}
+.rowactions{margin-top:10px}
+.rowactions button{font-size:14px;padding:8px 11px}
+.rowactions button.primary{min-width:100px}
+#more{margin-top:15px}
+@media(max-width:620px){
+ nav{overflow:auto;gap:12px;flex-wrap:wrap}
+ nav button{font-size:13px}
+ #projectBar{padding:11px;gap:6px}
+ #projectBar label{font-size:13px}
+ #projectBar select{min-width:85px;flex:1;max-width:45%;font-size:13px}
+ #count{width:100%;margin-left:0}
+ .fields{grid-template-columns:minmax(0,1fr)}
+ .entry{align-items:flex-start;flex-wrap:wrap}
+ .rowactions button,.rowactions button.primary{flex-grow:1;padding:8px}
+ .tools button{padding:7px;font-size:13px}
+ .decision{padding:11px}
+ .decision .rowactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .decision .rowactions button{font-size:13px;padding:9px 3px}
+ #prose .line{flex-wrap:wrap;gap:7px}
+}

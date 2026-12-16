@@ -269,7 +269,7 @@ def _review_fields(db, data, project, save, report, state, semantic, adaptive):
     return report
 
 
-def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, confirm_only=False, cache=None, semantic=None, adaptive=True, engine=None):
+def process(db, data, project=None, save=False, inspect=False, *, allow_new=False, confirm_only=False, cache=None, semantic=None, adaptive=True, engine=None, before_write=None):
     if type(adaptive) is not bool:
         raise ValueError("adaptive must be boolean")
     text_keys = {"text", "phrases", "protected_spans", "min_confidence", "ocr_tokens"}
@@ -304,6 +304,8 @@ def process(db, data, project=None, save=False, inspect=False, *, allow_new=Fals
         db.execute("BEGIN IMMEDIATE")
         for statement in SCHEMA:
             db.execute(statement)
+        if before_write is not None:
+            before_write(db)
     else:
         db.execute("BEGIN")
     exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='profiles'").fetchone()

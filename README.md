@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
-**[Download Full Package · Windows x64](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/01-adaptive-ocr-1.0.0rc2-full-win-x64.zip)** · [How to install](#how-to-install) · [简体中文](README.zh-CN.md)
+**[Download Full Package · Windows x64](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/01-adaptive-ocr-1.0.0rc3-full-win-x64.zip)** · [How to install](#how-to-install) · [Learning](installer/LEARNING.md)
 
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/six41-en-mobile.svg">
   <img src="benchmarks/six41-en.svg" width="100%" alt="Six OCR engines on identical images">
 </picture>
 
-**PaddleOCR-VL-1.8 + 0.41** led this set at **98.65%** with 113/144 images exact. Each row uses one engine. The Python library handles page layout, quote previews and review flags. **1.0.0rc2** keeps the 0.41 reader. The chart shows the 0.41 measurements. See the earlier [RC1 prose regression](benchmarks/rc1.md).
+**PaddleOCR-VL-1.8 + 0.41** led this set at **98.65%** with 113/144 images exact. Each row uses one engine. The Python library handles page layout, quote previews and review flags. **1.0.0rc3** keeps the 0.41 reader. The chart shows the 0.41 measurements. See the earlier [RC1 prose regression](benchmarks/rc1.md).
 
 [Timings and methods](benchmarks/six41.md) · [Windows setup](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [Previous results](#ocr-comparison)
 <!-- ocr-chart:end -->
@@ -15,16 +15,26 @@
 
 ## How to install
 
-**[1. Download the Full Package for Windows x64](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/01-adaptive-ocr-1.0.0rc2-full-win-x64.zip)** · [Illustrated guide](START-HERE.md#quick-start-for-windows-x64) · [All files and checksums](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/tag/v1.0.0rc2)
+**1.0.0rc3 · Release candidate** · [Install](START-HERE.md) · [Learning guide](installer/LEARNING.md) · [Learning results](benchmarks/learning-rc3.md)
 
-1. **Extract the ZIP.** Save `01-adaptive-ocr-1.0.0rc2-full-win-x64.zip`, right-click it and choose **Extract All**. Open the extracted `Adaptive-OCR-1.0.0rc2` folder. Python is included.
+1. **Extract the ZIP.** Save `01-adaptive-ocr-1.0.0rc3-full-win-x64.zip`, right-click it and choose **Extract All**. Open the extracted `Adaptive-OCR-1.0.0rc3` folder. Python is included.
 2. **Double-click `Install.cmd`.** Leave the console open. The wizard opens in your default browser on this computer. If it does not open, paste the temporary address from the console into your browser. Switch languages in the upper-right corner.
 3. **Try offline text review.** Select **Review text** and run the sample. Check that `arqument` becomes `argument`. This step needs no downloads.
 4. **Install one image reader.** Open **Engines**, select an engine, check the download size and choose **Install and verify**. Start with **Windows OCR** if the English OCR language pack is installed. Initial setup needs internet access. Wait for the image test to pass.
 5. **Read your first image.** Open **Read PNG**, pick the verified engine and choose [examples/first-page.png](examples/first-page.png) from the extracted folder. Click **Read image**. The first line should say `Adaptive OCR example`. Choose **Exit** when done. Reopen `Install.cmd` next time.
 
+### Teach a spelling
+
+Open **Review text → Learning example**. Select `MISQ`, enter `MISO`, keep `soybean` as the cue and click **Confirm & learn**. Try `Check the soybean MISQ recipe.` in the same project. Open **Learning** to manage terms, import or export a dictionary, or undo feedback. Image previews have the same controls.
+
+![Confirm a correction](installer/guide/review-en.png)
+
+**Learning results.** On the first 96 test sentences, Tesseract.js smart mode went from 13 character errors to 12 and back to 13 after undo. Windows OCR tied its baseline. Historical replay did not show a consistent gain across topics. [Results and limitations](benchmarks/learning-rc3.md)
+
+[Windows ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/01-adaptive-ocr-1.0.0rc3-full-win-x64.zip) · [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/adaptive_ocr_corrector-1.0.0rc3-py3-none-any.whl) · [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc3/ocr-context-corrector-1.0.0rc3-skill.zip)
+
 <details>
-<summary>See the engine selection and example result</summary>
+<summary>See engine selection and the sample reading (RC2 interface)</summary>
 
 ![Windows OCR selected in the setup wizard](installer/guide/setup-en.png)
 
@@ -32,15 +42,15 @@
 
 </details>
 
-**Missing Install.cmd or the runtime folder?** GitHub's automatic source archives and the developer source ZIP omit the portable runtime. Use the Full Package link above and extract the entire ZIP. If your organization blocks execution, keep protection enabled and check with your administrator.
+**Missing Install.cmd or the runtime folder?** GitHub's automatic source archives and the developer source ZIP omit the portable runtime. Use the Full Package ZIP and extract the entire ZIP. If your organization blocks execution, keep protection enabled and check with your administrator.
 
 | Download | Intended use | How to start |
 |---|---|---|
-| **[Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/01-adaptive-ocr-1.0.0rc2-full-win-x64.zip)** | Windows x64 | Extract and double-click Install.cmd |
-| [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/adaptive_ocr_corrector-1.0.0rc2-py3-none-any.whl) | Python development | Install the downloaded file with pip in a fresh environment |
-| [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc2/ocr-context-corrector-1.0.0rc2-skill.zip) | Codex and compatible hosts | Extract and copy the entire ocr-context-corrector folder |
+| **Full Package** | Windows x64 | Extract and double-click Install.cmd |
+| Python wheel | Python development | Install the downloaded file with pip in a fresh environment |
+| Agent Skill | Codex and compatible hosts | Extract and copy the entire ocr-context-corrector folder |
 
-**1.0.0rc2 · Prerelease** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
+**1.0.0rc3 · Release candidate** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
 
 ### Optional developer setup
 
@@ -51,7 +61,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-Expect `1.0.0rc2` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
+Expect `1.0.0rc3` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
 
 ~~~sh
 python install_local.py --image

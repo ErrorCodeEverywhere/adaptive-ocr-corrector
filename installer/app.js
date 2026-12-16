@@ -33,10 +33,14 @@ async function api(path,payload={},image=false){
 }
 function view(where){
  tab=where
- for(const [name,id]of [['setup','manage'],['text','prose'],['image','pictures']]){
+ for(const [name,id]of [['setup','manage'],['text','prose'],['image','pictures'],['learn','library']]){
   $(id).hidden=where!==name;$(name).classList.toggle('current',where===name);$(name).setAttribute('aria-pressed',where===name)
  }
  document.querySelector('h1').textContent=where==='setup'?t('title'):t(where)
+ document.querySelector('.intro p').textContent=where==='setup'?t('subtitle'):t(where+'Intro')
+ $('projectBar').hidden=where==='setup'
+ if(where==='setup')$('projectForm').hidden=true
+ if(window.learnUI)window.learnUI.changed(where)
 }
 async function estimate(){
  const seq=++estimateId,keys=Array.from(chosen)
@@ -99,7 +103,7 @@ function update(s){
  if(task==='image'){
   $('working').textContent=''
   if(s.result){
-   $('result').hidden=false;$('reading').textContent=s.result.text;$('original').textContent=s.result.raw
+   $('result').hidden=false;window.learnUI.scan('image',s.result.text);$('reading').textContent=s.result.text;$('original').textContent=s.result.raw
    $('notes').textContent=s.result.review?t('需复核 · ','Check · ')+s.result.warnings.join(', '):t('未触发提醒，请核对原图。','No warning. Compare with the original.')
   }
  }
@@ -120,7 +124,7 @@ async function start(where,body){
  clearTimeout(timer);timer=setTimeout(poll,500)
 }
 $('language').onclick=()=>{en=!en;render()}
-for(const n of ['setup','image','text'])$(n).onclick=()=>view(n)
+for(const n of ['setup','image','text','learn'])$(n).onclick=()=>view(n)
 $('clear').onclick=()=>{chosen.clear();render()}
 $('install').onclick=()=>{if(chosen.size&&!active){$('outcome').replaceChildren();start('install',{engines:[...chosen]})}}
 $('cancel').onclick=async()=>{try{await api('cancel');$('message').textContent=t('即将停止…','Stopping…')}catch(e){showError(e)}}
@@ -129,27 +133,21 @@ $('quit').onclick=async()=>{
  closed=true;clearTimeout(timer);try{await api('quit')}catch{}
  sessionStorage.removeItem('ocr-key');document.querySelector('main').textContent=t('本机服务已退出。可以关闭这个标签页。','The local service has closed. You can close this tab.');$('quit').disabled=$('language').disabled=true
 }
-$('example').onclick=()=>{$('input').value='The optional arqument is missing.';$('corrected').hidden=true}
-$('review').onclick=async()=>{
- try{
-  $('error').hidden=true
-  const r=await api('text',{text:$('input').value})
-  $('suggestion').textContent=r.text;$('flags').textContent=t('提示数量 ','Findings ')+r.flags;$('corrected').hidden=false
- }catch(e){showError(e)}
-}
+$('example').onclick=()=>{$('input').value='The optional arqument is missing.';window.learnUI.reset('text')}
+$('review').onclick=()=>window.learnUI.scan('text',$('input').value)
+$('input').oninput=()=>window.learnUI.reset('text')
 $('goto').onclick=()=>view('setup')
-$('profile').onchange=()=>{$('result').hidden=true}
+$('profile').onchange=()=>{$('result').hidden=true;window.learnUI.reset('image')}
 let imageURL
 $('file').onchange=()=>{
- const f=$('file').files[0];$('result').hidden=true
+ const f=$('file').files[0];$('result').hidden=true;window.learnUI.reset('image')
  if(imageURL)URL.revokeObjectURL(imageURL)
  $('preview').hidden=true;$('read').disabled=true
  if(!f)return
  if(f.size>20971520||f.type!=='image/png'){showError(Error(t('选择 20 MB 以内的 PNG。','Select a PNG up to 20 MB.')));return}
  $('error').hidden=true;imageURL=URL.createObjectURL(f);$('preview').src=imageURL;$('preview').hidden=false;$('read').disabled=active
 }
-$('read').onclick=()=>{const f=$('file').files[0];if(f&&!active){$('result').hidden=true;start('image',f)}}
+$('read').onclick=()=>{const f=$('file').files[0];if(f&&!active){$('result').hidden=true;window.learnUI.reset('image');start('image',f)}}
 async function init(){
  try{state=await api('state');active=state.busy;if(active)task='install';render();poll()}catch(e){showError(e)}
 }
-init()

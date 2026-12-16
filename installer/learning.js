@@ -1,0 +1,255 @@
+'use strict'
+Object.assign(messages,{
+ learn:['项目学习','Learning'],project:['当前项目','Project'],newProject:['新建项目','New project'],create:['创建','Create'],
+ textIntro:['点选原文中的单词，核对建议或输入你自己的拼写。','Pick a word in the original to review a suggestion or enter your spelling.'],
+ imageIntro:['图片只在本机处理。识别后可逐词确认，并保留原始读数。','Images stay local. Review individual words alongside the original reading.'],
+ learnIntro:['每个项目单独保存词条和确认记录。换项目不会改变其他项目的建议。','Each project keeps its own dictionary and confirmed examples.'],
+ textnote:['仅查看不会保存。需要学习时，请核对将保存的关键词。','Reading text does not save it. Check the context cues before teaching a word.'],
+ learnExample:['学习示例','Learning example'],dictionary:['项目词库','Project dictionary'],addTerm:['添加词条','Add term'],
+ dictionaryInfo:['管理手动维护的词条。学习记录在下方单独管理。','Manage your own terms here. Confirmed examples appear separately below.'],
+ word:['正确拼写','Intended spelling'],variants:['可能误读','OCR variants'],cues:['上下文关键词（必填）','Context cues (required)'],exclude:['排除词','Exclude'],aliases:['关联词','Aliases'],separator:['单词不含数字和路径。关键词每条 2–64 个字符，多个用逗号分隔。','Use a single word without IDs or paths. Separate cues of 2–64 characters with commas.'],
+ save:['保存词条','Save term'],export:['导出词库','Export terms'],import:['导入词库','Import terms'],
+ transferNote:['JSON 只包含手动词条，导入时合并。同名冲突会取消整次导入。','JSON contains only manual terms. Import merges entries and stops on any conflict.'],
+ history:['学习记录','Learning history'],reload:['刷新','Refresh'],more:['更多记录','More records'],
+ historyNote:['撤回后，该确认不再参与建议，原词保留为待核记录。其他词条也可能支持同一建议。','Undo withdraws this example. The original word stays pending. Other rules may still support the same suggestion.'],
+ privacy:['保存在哪里？','Local storage'],privacyNote:['仅明确记住的原词、目标词、线索以及手动词条保存在本机明文数据库中。不会写入整段原文或图片。备份时请同时保护所有项目的记录。','This local, unencrypted database holds saved words, cues and dictionary entries. It does not store the full passage or image. Backups cover all projects.']
+})
+;(()=>{
+ const work={text:null,image:null}
+ let project='default', library=null, changing=false, opening=0, editing=null, pageSize=30
+ const split=value=>value.split(/[,，；;\n]/).map(x=>x.trim()).filter(Boolean)
+ const call=(op,fields={})=>api('learning/'+op,{project,...fields})
+ const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+ const btn=(txt,fn,cls)=>{const e=el('button',txt,cls);e.type='button';e.onclick=fn;return e}
+ function note(msg,fail=false){
+  $('notice').hidden=!msg;$('notice').textContent=msg;$('notice').className=fail?'fail':'ok'
+  if(msg&&$('notice').getBoundingClientRect().top<0)$('notice').scrollIntoView({block:'nearest'})
+ }
+ function problem(e){note(e.message||String(e),true)}
+ function source(v){
+  return ({'check-word':t('原词也可能正确，请确认','Original may be valid. Check first.'),learned:t('确认记录','Confirmed example'),keep:t('已确认保留','Confirmed original'),
+   english:t('英文校对','English review'),conflict:t('线索冲突，请核对','Conflicting cues'),
+   confirmed:t('确认记录','Feedback'),variant:t('词库匹配','Dictionary')})[v]||t('项目建议','Project suggestion')
+ }
+ function viewTerms(){
+  if(!library)return
+  const termNames=Object.keys(library.terms).sort(),history=library.history
+  $('project').replaceChildren(...library.projects.map(n=>new Option(n==='default'?t('默认项目','Default'):n,n)))
+  $('project').value=project
+  $('count').textContent=termNames.length+t(' 个词条 · ',termNames.length===1?' term · ':' terms · ')+history.length+t(' 条确认',history.length===1?' confirmation':' confirmations')
+  $('dbPath').textContent=(state?state.storage:'local-data')+'/learning.sqlite3 · '+library.scope
+  $('export').disabled=termNames.length===0
+  const query=$('findTerm').value.trim().toLowerCase(),terms=$('terms')
+  terms.replaceChildren()
+  for(const name of termNames){
+   const x=library.terms[name]
+   if(![name,...x.cues,...x.variants,...(x.exclude||[]),...(x.aliases||[])].join(' ').toLowerCase().includes(query))continue
+   const row=el('div',undefined,'entry'),info=el('div'),actions=el('div',undefined,'rowactions')
+   info.append(el('strong',name),el('p',(x.variants.length?x.variants.join(' / ')+' → '+name+' · ':'')+t('线索 ','Cues ')+x.cues.join(', ')))
+   if(x.exclude?.length)info.append(el('small',t('排除 ','Exclude ')+x.exclude.join(', ')))
+   if(x.aliases?.length)info.append(el('small',t('关联 ','Aliases ')+x.aliases.join(', ')))
+   actions.append(btn(t('编辑','Edit'),()=>edit(name)),btn(t('删除','Delete'),()=>{
+    if(confirm(t('只删除手动词条？学习记录仍会保留。','Delete this manual term? Confirmed examples will remain.')+'\n'+name))
+     change('delete',{original:name},t('词条已删除','Term deleted'))
+   },'danger'))
+   row.append(info,actions);terms.append(row)
+  }
+  if(!terms.children.length)terms.append(el('p',query?t('没有匹配的词条','No matching terms'):t('暂无手动词条。可以添加一个专有名词和它的常见误读。','Add a term with its common OCR variants to get started.'),'empty'))
+  const q=$('findLabel').value.trim().toLowerCase(),records=$('records')
+  const matches=history.filter(x=>[x.raw,x.actual,...x.cues].join(' ').toLowerCase().includes(q))
+  records.replaceChildren()
+  for(const x of matches.slice(0,pageSize)){
+   const row=el('div',undefined,'entry'),info=el('div')
+   info.append(el('strong',x.raw===x.actual?t('保留原词 ','Keep ')+x.raw:x.raw+' → '+x.actual))
+   const timestamp=/^ui-(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)-/.exec(x.id)
+   const stamp=timestamp?new Date(Date.UTC(...timestamp.slice(1).map((v,i)=>Number(v)-(i===1?1:0)))).toLocaleString(en?'en':'zh-CN'):''
+   info.append(el('p',x.cues.join(', ')),el('small',stamp))
+   row.append(info,btn(t('撤回学习','Undo learning'),()=>{
+    if(confirm(t('撤回这条确认？原词将回到待核状态。','Withdraw this example? The original will return to pending.')+'\n'+x.raw+' → '+x.actual))
+     change('undo',{id:x.id},t('已撤回并重新校对','Example withdrawn. Preview refreshed.'))
+   },'danger'))
+   records.append(row)
+  }
+  if(!records.children.length)records.append(el('p',q?t('没有匹配记录','No matching examples'):t('尚无已确认的学习记录。','No confirmed examples yet.'),'empty'))
+  $('more').hidden=matches.length<=pageSize
+ }
+ function edit(name=null){
+  editing=name
+  const entry=library.terms[name]||{}
+  $('editor').hidden=false;$('word').value=name||''
+  for(const key of ['cues','variants','aliases','exclude'])$(key).value=(entry[key]||[]).join(', ')
+  $('word').focus()
+ }
+ function reset(which){
+  work[which]=null;$(which+'Review').hidden=true
+  if(which==='text')$('corrected').hidden=true
+ }
+ async function scan(which,input,local=new Map()){
+  if(!input.trim()){reset(which);return}
+  const item=work[which]={input,local,choice:null},startProject=project
+  $(which+'Review').hidden=true
+  if(which==='text')$('corrected').hidden=true
+  try{
+   const r=await call('review',{text:input})
+   if(work[which]!==item||startProject!==project)return
+   item.data=r
+   const first=r.words.findIndex(x=>x.target!==x.raw||x.source==='conflict')
+   item.choice=first<0?null:first
+   draw(which)
+  }catch(e){if(work[which]===item)problem(e)}
+ }
+ function draw(which){
+  const item=work[which]
+  if(!item?.data)return
+  const image=which==='image',root=$(which+'Review'),r=item.data,chars=Array.from(r.input)
+  root.hidden=false;root.replaceChildren()
+  const heading=el('div',undefined,'line'),copy=btn(t('复制预览','Copy preview'),async()=>{
+   try{await navigator.clipboard.writeText(preview);note(t('已复制','Copied'))}catch{note(t('请手动选中预览复制','Select the preview and copy it manually.'),true)}
+  })
+  heading.append(el('h3',image?t('逐词核对读数','Review reading'):t('逐词校对','Review words')),copy)
+  const overlay=el('div',undefined,'tokens')
+  let next=0,preview='',changed=0
+  r.words.forEach((x,index)=>{
+   const gap=chars.slice(next,x.start).join(''),value=item.local.has(index)?item.local.get(index):x.value
+   preview+=gap+value;next=x.end;overlay.append(gap)
+   if(value!==x.raw)changed++
+   const tag=btn(x.raw,()=>{item.choice=index;draw(which)},'token')
+   tag.dataset.idx=index
+   if(x.source==='keep')tag.classList.add('kept')
+   if(x.source==='conflict'||(x.raw!==x.target&&x.value===x.raw))tag.classList.add('ask')
+   if(value!==x.raw)tag.classList.add('different')
+   if(index===item.choice)tag.classList.add('selected')
+   tag.title=(x.source?source(x.source)+' · ':'')+x.raw+(x.raw!==x.target?' → '+x.target:'')
+   overlay.append(tag)
+  })
+  const tail=chars.slice(next).join('');preview+=tail;overlay.append(tail)
+  root.append(heading,el('p',t('点击任意单词修改。带数字、路径或编号的内容不能学习。','Click a word to edit it. Numbers, paths and IDs are protected.'),'note'),overlay)
+  const x=r.words[item.choice]
+  if(x){
+   const i=item.choice,card=el('div',undefined,'decision'),top=el('div',undefined,'line')
+   top.append(el('b',x.raw+(x.target===x.raw?'':' → '+x.target)),el('span',x.source?source(x.source):t('手动纠错','Manual edit'),'badge'))
+   const grid=el('div',undefined,'fields'),label=el('label',t('正确拼写','Correct spelling')),answer=el('input')
+   answer.className='answer';answer.maxLength=64;answer.value=item.local.get(i)||x.target;answer.spellcheck=false
+   const hint=el('label',t('匹配关键词（命中任一）','Context cues (any match)')),cue=el('input')
+   cue.className='clues';cue.value=x.cues[0]||'';cue.placeholder=t('例如 soybean','Example: soybean')
+   label.append(answer);hint.append(cue);grid.append(label,hint)
+   const options=el('div',undefined,'choices')
+   for(const h of x.cues)options.append(btn(h,()=>{cue.value=h;cue.focus()},'cue'))
+   const actions=el('div',undefined,'rowactions')
+   const remember=keep=>{
+    const actual=keep?x.raw:answer.value.trim()
+    if(x.confirmed&&actual===x.target&&cue.value===x.cues[0]){
+     item.local.set(i,actual);item.choice=null;draw(which);note(t('已使用之前的确认，本次未重复记录','Applied the existing choice without recording a duplicate.'));return
+    }
+    if(!keep&&actual===x.raw&&!x.confirmed){
+     note(t('请改成正确拼写。若原词正确，请点“保留并记住”。','Enter a correction or choose Remember original.'),true);return
+    }
+    if(!actual||!split(cue.value).length){note(t('请填写正确拼写和至少一个匹配关键词。','Enter a spelling and at least one context cue.'),true);return}
+    change('confirm',{raw:x.raw,actual,cues:split(cue.value)},t('已记住 ','Saved ')+x.raw+' → '+actual,r.revision,{which,i,actual,item})
+   }
+   actions.append(btn(t('确认并记住','Confirm & learn'),()=>remember(false),'primary remember'),
+    btn(t('保留并记住','Remember original'),()=>remember(true),'keep'),
+    btn(t('仅本次修改','Apply once'),()=>{if(!answer.value.trim())return;item.local.set(i,answer.value.trim());item.choice=null;draw(which)},'once'),
+    btn(t('忽略建议','Dismiss'),()=>{item.local.set(i,x.raw);item.choice=null;draw(which)},'dismiss'))
+   card.append(top,grid,options,el('small',t('点“记住”才会保存这对词和所填线索。下次匹配附近两词，多个线索用逗号分隔。','Only Learn or Remember saves this pair and the cues. Match within two words on either side. Separate cues with commas.')),actions)
+   root.append(card)
+  }
+  const holder=image?el('pre',preview):$('suggestion')
+  holder.textContent=preview
+  const hint=changed+t(' 处预览变化 · 原文保留',changed===1?' preview change · original retained':' preview changes · original retained')
+  if(image){root.append(el('h3',t('项目校对预览','Project preview')),holder,el('small',hint))}
+  else{$('flags').textContent=hint;$('corrected').hidden=false}
+ }
+ async function refresh(resetLocal=false){
+  await Promise.all(Object.entries(work).map(([k,r])=>r?scan(k,r.input,resetLocal?new Map():r.local):null))
+ }
+ async function load(name){
+  if(changing){viewTerms();return}
+  const ticket=++opening
+  try{
+   const result=await api('learning/list',{project:name})
+   if(ticket!==opening)return
+   project=result.project;library=result
+   $('editor').hidden=true;$('projectForm').hidden=true
+   $('findTerm').value=$('findLabel').value='';pageSize=30
+   note('');viewTerms();await refresh(true)
+  }catch(e){problem(e)}
+ }
+ async function change(action,data,msg,rev,choice){
+  if(changing||!library)return
+  changing=true;$('project').disabled=true
+  const here=project
+  try{
+   const result=await call(action,{revision:rev||library.revision,...data})
+   ++opening;library=result;project=result.project
+   const switched=here!==project
+   if(switched){$('findTerm').value=$('findLabel').value='';pageSize=30}
+   $('projectForm').hidden=true;$('editor').hidden=true
+   if(choice&&work[choice.which]===choice.item){
+    choice.item.local.delete(choice.i)
+   }
+   viewTerms();note(msg)
+   await refresh(switched||action==='undo')
+   if(choice&&work[choice.which]?.input===choice.item.input){
+    const updated=work[choice.which]
+    if(updated.data&&updated.data.words[choice.i]?.value!==choice.actual)updated.local.set(choice.i,choice.actual)
+    updated.choice=null;draw(choice.which)
+   }
+  }catch(e){problem(e)}finally{changing=false;$('project').disabled=false}
+ }
+ $('project').onchange=()=>load($('project').value)
+ $('newProject').onclick=()=>{$('projectForm').hidden=!$('projectForm').hidden;$('newName').value='';$('newName').focus()}
+ $('createProject').onclick=()=>change('create',{project:$('newName').value.trim()},t('已切换项目','Project selected'))
+ $('newName').onkeydown=e=>{if(e.key==='Enter')$('createProject').click()}
+ $('cancelProject').onclick=()=>{$('projectForm').hidden=true}
+ $('learningExample').onclick=()=>{
+  $('input').value='The soybean MISQ soup is ready.\n我是歌手的粉丝 FUN.\nThe optional arqument is missing.'
+  scan('text',$('input').value).then(()=>{
+   const r=work.text
+   if(r?.data){const n=r.data.words.findIndex(x=>x.raw==='MISQ');if(n>=0){r.choice=n;draw('text')}}
+  })
+  note(t('点选 MISQ，填入 MISO，保留关键词 soybean，再点“确认并记住”。','Select MISQ, enter MISO, keep soybean as the cue and choose Confirm & learn.'))
+ }
+ $('addTerm').onclick=()=>edit()
+ $('cancelTerm').onclick=()=>{$('editor').hidden=true}
+ $('saveTerm').onclick=()=>{
+  const entry={}
+  for(const k of ['cues','variants','aliases','exclude'])entry[k]=split($(k).value)
+  change('term',{original:editing,terms:{[$('word').value.trim()]:entry}},t('词条已保存','Term saved'))
+ }
+ $('reload').onclick=()=>load(project)
+ $('findLabel').oninput=$('findTerm').oninput=()=>{pageSize=30;viewTerms()}
+ $('more').onclick=()=>{pageSize+=30;viewTerms()}
+ $('export').onclick=()=>{
+  if(!library)return
+  const blob=new Blob([JSON.stringify({format:'adaptive-ocr-terms-1',terms:library.terms})],{type:'application/json'})
+  const url=URL.createObjectURL(blob),link=el('a');link.href=url;link.download=library.scope+'-terms.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ }
+ $('import').onclick=()=>$('jsonFile').click()
+ $('jsonFile').onchange=async()=>{
+  const file=$('jsonFile').files[0];$('jsonFile').value=''
+  if(!file)return
+  const name=project,rev=library.revision
+  try{
+   if(file.size>240000)throw Error(t('文件超过 240 KB','File exceeds 240 KB'))
+   const obj=JSON.parse(await file.text())
+   if(obj?.format!=='adaptive-ocr-terms-1'||!obj.terms||Array.isArray(obj.terms)||typeof obj.terms!=='object')throw Error(t('请选择导出的词库 JSON','Choose an exported dictionary JSON'))
+   if(name!==project)return
+   if(confirm(t('合并词条到当前项目？','Merge terms into the current project?')+' '+name+' · '+Object.keys(obj.terms).length))
+    await change('import',{terms:obj.terms},t('导入成功','Import complete'),rev)
+  }catch(e){problem(e)}
+ }
+ window.learnUI={scan,reset,changed:()=>{
+  if(library)viewTerms()
+  for(const part of ['text','image']){
+   const container=$(part+'Review')
+   const oldAnswer=container.querySelector('.answer')?.value
+   const oldCue=container.querySelector('.clues')?.value
+   draw(part)
+   if(!container.hidden&&container.querySelector('.answer')&&oldAnswer!==undefined){
+    container.querySelector('.answer').value=oldAnswer;container.querySelector('.clues').value=oldCue
+   }
+  }
+ }}
+ init().then(()=>load(project))
+})()
