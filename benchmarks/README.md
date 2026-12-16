@@ -6,6 +6,10 @@
 
 Read the [study design](precision27.md) before updating [distances](precision27.json). Keep the direct and resized baselines separate. Verify both READMEs with `python benchmarks/render.py --check`. 同时核对改对、误改和待核候选数。旧版对照使用同一批识别文本。
 
+## 0.40 · Table text and review / 表格文字和复核
+
+[Live readings and replay](clean40.md) · [Counts](clean40.json). Keep the 162 fresh images separate from the 1,500 development images. Count both unnecessary flags and unflagged errors. 新图实测与旧图回放分别计分，保留无效复核与漏报数据。
+
 ## 0.39 · Independent evaluation / 独立验证
 
 [Protocol and results](validation39.md) · [Aggregate scores](validation39.json) · [Reproduction](study39/README.md). The comparison measures 0.37 and 0.38. Release 0.39 changes the evaluation, with no new reader. Preserve the original scores, including literal HTML output. 表格标签产生的额外字符保留在主分数中，纯文本诊断单列。

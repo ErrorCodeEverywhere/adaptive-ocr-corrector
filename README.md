@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/validation39-en-mobile.svg">
-  <img src="benchmarks/validation39-en.svg" width="100%" alt="English accuracy including symbols · 0.37 94.33% → 0.38 94.43%">
+  <source media="(max-width: 600px)" srcset="benchmarks/clean40-en-mobile.svg">
+  <img src="benchmarks/clean40-en.svg" width="100%" alt="Fresh accuracy including symbols · 0.39 92.64% → 0.40 99.78%">
 </picture>
 
-0.39 tests the unchanged 0.38 reader on 300 original PDF and web crops and 200 newly typeset layouts. Extra HTML tags count as errors.
+0.40 offers plain text for complete HTML tables with visible row rules and keeps the original reading. Fewer review flags on simple paragraphs can hide errors. Use `--strict-review` to keep single-region warnings.
 
-[Breakdown, speed and limitations](benchmarks/validation39.md) · [Earlier results](#ocr-comparison)
+[Live tests, replay and missed errors](benchmarks/clean40.md) · [Earlier results](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[Download GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [简体中文](README.zh-CN.md#如何安装)
 
-**0.39.0a1** · Try [column ordering and symbol previews](skills/ocr-context-corrector/references/mixed-page.md#selective-page-splitting). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
+**0.40.0a1** · Try [plain-text tables and review controls](skills/ocr-context-corrector/references/mixed-page.md#table-text-and-review). Download and unzip the archive above. Open a terminal in the folder containing `pyproject.toml`. With Python 3.9+ installed, this command creates a local virtual environment, installs the tools and checks the installation.
 
 ~~~sh
 python install_local.py --image
@@ -81,6 +81,31 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 0.40 · Table text and review
+
+New crops use new content from the same source families. Replay uses saved 0.39 calls. Missed counts images with a character difference and no review flag.
+
+| Set | Version | Accuracy | Exact | Flagged | Exact but flagged | Missed |
+|---|---|---:|---:|---:|---:|---:|
+| Live | 0.39 | 92.643% | 129/162 | 160 | 127 | 0 |
+| Live | 0.40 | 99.781% | 134/162 | 106 | 89 | 11 |
+| Live | 0.40 strict | 99.781% | 134/162 | 162 | 134 | 0 |
+| Replay | 0.39 | 94.428% | 883/1500 | 1203 | 876 | 290 |
+| Replay | 0.40 | 99.358% | 913/1500 | 720 | 517 | 384 |
+| Replay | 0.40 strict | 99.358% | 913/1500 | 1203 | 906 | 290 |
+
+[Method / 方法](benchmarks/clean40.md) · [Python / Skill](skills/ocr-context-corrector/references/mixed-page.md#table-text-and-review)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/validation39-en-mobile.svg">
+  <img src="benchmarks/validation39-en.svg" width="100%" alt="English accuracy including symbols · 0.37 94.33% → 0.38 94.43%">
+</picture>
+
+0.39 tests the unchanged 0.38 reader on 300 original PDF and web crops and 200 newly typeset layouts. Extra HTML tags count as errors.
+
+[Breakdown, speed and limitations](benchmarks/validation39.md) · [Earlier results](#ocr-comparison)
 
 ### 0.39 · Frozen-reader evaluation
 

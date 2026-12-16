@@ -343,10 +343,25 @@ class OCRRouter:
         router._overlap = overlap
         return router
 
-    def read_page(self, source, *, max_regions=16, protected_boxes=(), smart=False):
-        """Segment a mixed page and use adaptive routing for each crop."""
+    def read_page(self, source, *, max_regions=16, protected_boxes=(), smart=False,
+                  strict_review=False):
+        """Read page regions. Strict review retains single-block notices in smart mode."""
+        if type(strict_review) is not bool:
+            raise ValueError("strict_review must be a boolean")
         from .mixed_page import read_page
-        return read_page(self, source, max_regions=max_regions, protected_boxes=protected_boxes, smart=smart)
+        page = read_page(self, source, max_regions=max_regions, protected_boxes=protected_boxes, smart=smart)
+        if not strict_review:
+            return page
+        # Restore the older single-region review policy without changing the
+        # reading, invoking another model or affecting the region evidence.
+        flags = list(page.warnings)
+        if page.decision == "single" and "single-region" not in flags:
+            flags.insert(0, "single-region")
+        for region in page.regions:
+            if region.result is not None:
+                flags.extend(region.result.advisories)
+        return replace(page, warnings=tuple(dict.fromkeys(flags)),
+                       review_required=page.review_required or bool(flags))
 
     def read(self, source, *, kind="auto", strategy=None, protected_boxes=(), strict_review=False):
         """Use strict_review to require manual inspection even on minor differences."""

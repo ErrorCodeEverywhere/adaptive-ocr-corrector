@@ -79,7 +79,7 @@ def main():
     parser.add_argument("--local-dir", type=Path, help="Trusted directory with bin/ and models/")
     parser.add_argument("--serial", action="store_true", help="Disable overlapping warm Accurate checks")
     parser.add_argument("--strict-review", action="store_true",
-                        help="Treat advisory disagreements as review requests")
+                        help="Review advisory disagreements and retain single-region warnings on pages")
     parser.add_argument("--engine", choices=("auto", "paddle", "windows", "tesseract-js", *PROMPTS), default=None)
     parser.add_argument("--strategy", choices=("fast","balanced","accurate","adaptive"),
                         help="Routing policy for --engine auto (default balanced)")
@@ -122,7 +122,7 @@ def main():
         parser.error("--max-regions requires --page and an integer from 1 to 64")
     if args.page:
         if (args.engine!="auto" or args.strategy not in (None,"adaptive") or args.kind!="auto"
-                or args.value or args.cells or args.text or args.strict_review or args.doctor):
+                or args.value or args.cells or args.text or args.doctor):
             parser.error("--page requires --engine auto, adaptive routing and JSON output")
         args.strategy="adaptive"
     if args.kind=="value" and (args.engine!="auto" or args.strategy!="adaptive"):
@@ -173,7 +173,8 @@ def main():
             batch = len(args.image)>1
             for index, path in enumerate(args.image):
                 if args.page:
-                    result = reader.read_page(path,max_regions=args.max_regions or 16,smart=args.smart)
+                    result = reader.read_page(path, max_regions=args.max_regions or 16, smart=args.smart,
+                                              strict_review=args.strict_review)
                 elif args.value:
                     limit = 2 if args.max_retries is None else args.max_retries
                     options = dict(expected_unit=args.unit, max_retries=limit,

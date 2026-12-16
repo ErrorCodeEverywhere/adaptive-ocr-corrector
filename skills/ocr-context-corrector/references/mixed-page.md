@@ -92,3 +92,26 @@ The smart page preview may turn a Markdown table into tab-separated cells when b
 仍使用 `--page --smart`。检测到单行标题下方存在连续栏间空白、两侧文字起点接近且有足够行数时，先读完整个左栏。多行标题、跨栏页脚和短侧栏仍可能干扰判断。
 
 表格线与行列数相符时，程序可以把 Markdown 表格转成制表符分隔的预览。至少两行有明确的公式写法时，才尝试还原少数单位、指数和关系符。出现 `table-format-preview` 或 `math-cell-preview` 时，请把 `page.text` 与 `page.raw` 和原图核对。遇到疑似负号会标记 `check-numeric-dash`，保留原字符。默认的 `read_page()` 不启用这些规则。
+
+## Table text and review
+
+Use `--engine auto --page --smart` for a page preview. For a complete, isolated HTML table with visible horizontal rules, the preview uses tabs between cells and newlines between rows. The original reading remains in `page.raw` and the region evidence. The reader does not execute markup. Unknown tags or attributes, conflicting spans, incomplete rows and missing visual evidence leave the reading unchanged with `check-table-markup`. A successful conversion adds `html-table-preview` and still requests review.
+
+Spanned cells have a value at the top left and blanks in the covered slots. Leading and trailing tabs can represent empty cells. The display cannot recover a missing value or distinguish a covered slot from an empty cell. Use the raw reading for literal code and check signs, units and columns against the image.
+
+~~~python
+page = router.read_page("page.png", smart=True, strict_review=True)
+print(page.decision, page.review_required, page.warnings)
+print(page.text)
+print(page.raw)
+~~~
+
+In smart mode, a single region can be informational. An ordinary text block with at least four words and no detected risk signals keeps `decision="single"` without automatically requiring review. A model warning, an incomplete read, numeric content, selected symbols or unbalanced brackets can keep the flag. This filter cannot detect every wrong letter. Add `--strict-review` or `strict_review=True` to restore the single-region notice and surface reader advisories. It changes flags only. It does not require manual approval on every multi-region page. Plain `--page` still uses the full segmentation path.
+
+## 表格文字与复核
+
+使用 `--engine auto --page --smart`。若读数为完整的独立 HTML 表格，且图片横线与行数相符，`page.text` 按行展示，以制表符分隔单元格。跨行或跨列的内容只在左上角保留一次，其余位置留空。开头和结尾的制表符也可能代表空单元格。原始读数保留在 `page.raw` 和各区域中。
+
+`html-table-preview` 表示生成了需核对的预览。标签不全、结构冲突或缺少图像依据时，保留原文并提示 `check-table-markup`。转录代码请查看原文。重要数值、符号、单位和单元格位置仍需对照原图。
+
+普通单段正文不再仅因无法继续分区就触发复核。数字、特定符号、括号不配对、模型告警或不完整读数等仍可能触发提示。逐字校对可使用 `--page --smart --strict-review` 或 `router.read_page(path, smart=True, strict_review=True)` 恢复单区域提醒。它不改变读数，也不保证能找出所有错字。

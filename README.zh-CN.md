@@ -1,12 +1,12 @@
 <!-- ocr-chart:start -->
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/validation39-zh-CN-mobile.svg">
-  <img src="benchmarks/validation39-zh-CN.svg" width="100%" alt="英文含符号正确率 · 0.37 94.33% → 0.38 94.43%">
+  <source media="(max-width: 600px)" srcset="benchmarks/clean40-zh-CN-mobile.svg">
+  <img src="benchmarks/clean40-zh-CN.svg" width="100%" alt="新图含符号正确率 · 0.39 92.64% → 0.40 99.78%">
 </picture>
 
-0.39 沿用 0.38 识别逻辑。300 个论文和技术文档区域来自原始页面，另有 200 个重新排版的双栏和表格区域。多出的 HTML 标签计入错误。
+0.40 为有表格线的完整 HTML 表格提供纯文本预览。原始读数保留。普通单段文字减少复核提示，也可能漏掉错误。逐字核对时可启用 `--strict-review`。
 
-[分项、速度与限制](benchmarks/validation39.md) · [历史对比](#ocr-效果对比)
+[实测、回放与漏报](benchmarks/clean40.md) · [历次结果](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -15,7 +15,7 @@
 
 **[下载 GitHub main ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/archive/refs/heads/main.zip)** · [English](README.md#how-to-install)
 
-**0.39.0a1** · 试用[跨栏排序和表格符号预览](skills/ocr-context-corrector/references/mixed-page.md#按需分区)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
+**0.40.0a1** · 试用[表格纯文本与复核选项](skills/ocr-context-corrector/references/mixed-page.md#表格文字与复核)。下载并解压上方 ZIP，在含有 `pyproject.toml` 的目录中打开终端。已安装 Python 3.9 或更新版本时，运行以下命令即可创建独立环境、安装并验证工具。
 
 ~~~sh
 python install_local.py --image
@@ -81,6 +81,31 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 0.40 · 表格文字与复核
+
+新组使用同一批来源中的新内容。旧组回放沿用 0.39 的模型读数。漏报按存在字符差异但未提示复核的图片计算。
+
+| 组别 | 版本 | 含符号正确率 | 全对图片 | 提示复核 | 全对仍提示 | 漏报 |
+|---|---|---:|---:|---:|---:|---:|
+| 新实测 | 0.39 | 92.643% | 129/162 | 160 | 127 | 0 |
+| 新实测 | 0.40 | 99.781% | 134/162 | 106 | 89 | 11 |
+| 新实测 | 0.40 严格 | 99.781% | 134/162 | 162 | 134 | 0 |
+| 旧回放 | 0.39 | 94.428% | 883/1500 | 1203 | 876 | 290 |
+| 旧回放 | 0.40 | 99.358% | 913/1500 | 720 | 517 | 384 |
+| 旧回放 | 0.40 严格 | 99.358% | 913/1500 | 1203 | 906 | 290 |
+
+[Method / 方法](benchmarks/clean40.md) · [Python / Skill](skills/ocr-context-corrector/references/mixed-page.md#table-text-and-review)
+
+
+<picture>
+  <source media="(max-width: 600px)" srcset="benchmarks/validation39-zh-CN-mobile.svg">
+  <img src="benchmarks/validation39-zh-CN.svg" width="100%" alt="英文含符号正确率 · 0.37 94.33% → 0.38 94.43%">
+</picture>
+
+0.39 沿用 0.38 识别逻辑。300 个论文和技术文档区域来自原始页面，另有 200 个重新排版的双栏和表格区域。多出的 HTML 标签计入错误。
+
+[分项、速度与限制](benchmarks/validation39.md) · [历史对比](#ocr-效果对比)
 
 ### 0.39 · 冻结版本的独立验证
 

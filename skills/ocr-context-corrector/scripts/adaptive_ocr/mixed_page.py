@@ -1,5 +1,6 @@
 """Read small English documents in visual regions before per-crop OCR."""
 from dataclasses import dataclass
+import re
 from typing import Optional
 
 from .image import _frame, _LIMIT
@@ -185,6 +186,21 @@ def _parts(frame, limit, *, signals=None):
     return blocks,tuple(dict.fromkeys(warnings))
 
 
+def _plain_block(result):
+    """Do not promote an ordinary one-block layout into a content warning."""
+    text = result.text
+    return (result.reason.startswith("text:") and not result.review_required
+            and not result.warnings and not result.failures and not _incomplete(result)
+            and len(text.split()) >= 4
+            and not re.search(r"[\d\t<>\\|{}=\ufffd]|[−±×µ°≤≥]", text)
+            and all(text.count(a) == text.count(b) for a, b in (("(", ")"), ("[", "]"))))
+
+
+def _trim_preview(text, flags):
+    # Leading and trailing tabs in a rectangular preview represent empty cells.
+    return text if "html-table-preview" in flags else text.strip()
+
+
 def _incomplete(result):
     # Repeated words can be legitimate in tables. A repetition advisory alone
     # should not force a second reading or discard an otherwise useful result.
@@ -235,7 +251,7 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
                     region=PageRegion((0,0,w,h),"",first_pass)
                     preview, flags = page_preview(frame, first_pass.text)
                     warnings.extend(flags)
-                    return MixedPage((w,h),(region,),first_pass.raw.strip(),preview.strip(),
+                    return MixedPage((w,h),(region,),first_pass.raw.strip(),_trim_preview(preview, flags),
                                      tuple(dict.fromkeys(warnings)),bool(warnings),"whole")
                 warnings.append("whole-incomplete")
                 decision="split-fallback"
@@ -252,10 +268,13 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
         regions.append(PageRegion(box,separator,result))
         raw.append(separator+result.raw.strip())
         preview = result.text
+        flags = ()
         if smart:
             preview, flags = page_preview(frame[y:v,x:u], preview)
             warnings.extend(flags)
-        text.append(separator+preview.strip())
+        if smart and decision == "single" and not flags and _plain_block(result):
+            warnings.remove("single-region")
+        text.append(separator+_trim_preview(preview, flags))
         if result.review_required:
             warnings.append("check-region")
     if boxes and not any(r.result is not None for r in regions):
@@ -263,5 +282,7 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
             raise RuntimeError("No page region could be read")
         return MixedPage((w,h),tuple(regions),first_pass.raw.strip(),first_pass.text.strip(),
                          tuple(dict.fromkeys(warnings)),True,"failed-regions",first_pass)
-    return MixedPage((w,h),tuple(regions),"".join(raw).strip(),"".join(text).strip(),
+    joined = "".join(text)
+    preview = _trim_preview(joined.strip(" \r\n"), warnings)
+    return MixedPage((w,h),tuple(regions),"".join(raw).strip(),preview,
                      tuple(dict.fromkeys(warnings)),bool(warnings),decision,first_pass)

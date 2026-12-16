@@ -1,6 +1,8 @@
 """Conservative plain-text preview for OCR readers that emit Markdown tables."""
 import re
 
+from .html_table import html_table_preview
+
 
 def _grid(frame, rows, columns):
     """Check for actual horizontal and vertical borders, including intersections."""
@@ -37,7 +39,8 @@ _SIGN = re.compile(r"(?<![\w./:−\-–—])[-‐‑–—](?=[ \t]?(?:[0-9]|\.[
 
 def page_preview(frame, text):
     """Keep ambiguous numeric signs for visual review without changing them."""
-    preview, flags = _table_preview(frame, text)
+    table = html_table_preview(frame, text)
+    preview, flags = table if table is not None else _table_preview(frame, text)
     if not flags and "$" in text:
         preview, flags = _plain_grid(frame, text)
     if _SIGN.search(preview):
