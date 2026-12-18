@@ -111,6 +111,40 @@ class SmartPageTests(unittest.TestCase):
         self.assertEqual(page.warnings,())
         self.assertFalse(page.review_required)
 
+    def test_missing_underscores_keep_single_block_review(self):
+        import numpy as np
+        for width, token, observed in ((8, "load_data", "load data"),
+                                       (16, "__name__", "_name_")):
+            frame = np.full((44, 320, 3), 255, np.uint8)
+            for x in range(8, 310, 8):
+                frame[8:22, x:x+4] = 0
+            for x in ((80,) if width == 8 else (80, 144)):
+                frame[8:22, x:x+width] = 255
+                frame[24, x:x+width] = 0
+            for image in (frame, 255 - frame):
+                with self.subTest(token=token, background=image[0,0,0]):
+                    text = "Please read the " + observed + " field."
+                    engine = Engine(text)
+                    with patch.object(engine, "read", wraps=engine.read) as call, \
+                            OCRRouter({"paddle": engine}) as router:
+                        page = router.read_page(image, smart=True)
+                    self.assertEqual(call.call_count, 1)
+                    self.assertEqual((page.raw, page.text), (text, text))
+                    self.assertIn("check-underscore", page.warnings)
+                    self.assertTrue(page.review_required)
+                    complete = text.replace(observed, token)
+                    self.assertFalse(self.read(image, complete).review_required)
+
+    def test_midline_dash_and_detached_letter_base_do_not_trigger_review(self):
+        import numpy as np
+        frame = np.full((44, 320, 3), 255, np.uint8)
+        frame[8:22, 8:310:8] = 0
+        frame[8:22, 80:96] = 255
+        frame[15, 80:94] = 0
+        frame[24, 144:152] = 0
+        page = self.read(frame, "Please read the user-defined field.")
+        self.assertFalse(page.review_required)
+
     def test_retain_other_signals(self):
         for text in ("Trial contains 20 samples", "A result at −18 °C", "Missing bracket (left unfinished",
                      "Very short", "A literal command with <br>", "Read the value of x = y"):

@@ -123,14 +123,19 @@ The 0.41 changes apply to `router.read_page(path, smart=True)` and `--page --sma
 | Warning | What to check |
 |---|---|
 | `check-small-text` | Verify a small or unmeasurable text block against the source. |
+| `check-underscore` | Compare identifiers with the image. A space may stand for an underscore, or a double underscore may have become a single one. |
 | `check-quote-pair` | Inspect unbalanced or mixed double quotes. |
 | `quote-preview` | Compare the suggested curly double quotes in `page.text` with `page.raw` and the region result. |
+
+Smart mode checks for missing underscores in single text blocks that would otherwise pass without review. It compares short strokes below the letters with the number of underscores and pairs in the reading. It leaves the text unchanged and makes no extra OCR call. The check skips images over one million pixels or blocks with more than 256 candidate strokes. Faint or joined strokes can escape detection.
 
 For English multi-column text, the preview can change the first matched pair at the start of a region if the first glyph shows curvature at two contrast thresholds. It does not insert missing quotes. Very small text, ambiguous strokes and likely source code can suppress the preview. A font with slanted straight quotes may still fool it. Keep the original for exact transcription and inspect the image.
 
 ## 小字复核与引号预览
 
 使用 `--page --smart` 或 `router.read_page(path, smart=True)`。本来可以免复核的单段正文，如果可见文字行高的中位数低于 9 像素，或无法估计，就保留 `check-small-text` 提示。这里测量输入图中文字实际占用的像素，不能直接换算为字号或置信度。
+
+看到 `check-underscore` 时，请对照原图检查标识符，例如 `load_data` 是否被读成了 `load data`，或 `__name__` 是否少了下划线。智能模式只在原本可免复核的单段正文中检查字母下方的短横线，保留原读数，不额外调用 OCR。图片超过 100 万像素或候选笔画超过 256 条时会跳过检查。笔画过淡或粘连时仍可能漏报。
 
 双栏正文仅在首个引号的像素笔画和上下文都支持时，才会尝试把开头第一对双引号改成弯引号。不会补写缺失引号。看到 `quote-preview` 或 `check-quote-pair` 时，请对照原图与 `page.raw`。斜体、特殊字体和低清图片容易混淆。需要逐字转录时保留原始读数。
 

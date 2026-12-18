@@ -200,6 +200,42 @@ def _unbalanced_quotes(text):
     return (text.count('"') % 2 != 0 or text.count("“") != text.count("”"))
 
 
+def _missing_underscore(frame, text, height):
+    """Look for low horizontal strokes that the reading cannot account for."""
+    import cv2
+    import numpy as np
+    from .adaptive import _dark_background
+
+    # Bound component analysis and avoid resampling one-pixel strokes.
+    if frame.shape[0] * frame.shape[1] > 1_000_000:
+        return False
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    ink = gray > 78 if _dark_background(gray) else gray < 177
+    stats = cv2.connectedComponentsWithStats(ink.astype("uint8"))[2][1:]
+    widths, heights, areas = stats[:, 2], stats[:, 3], stats[:, 4]
+    strokes = stats[(widths >= .4 * height) & (widths <= 1.8 * height)
+                    & (widths >= 4 * heights) & (areas >= .8 * widths * heights)]
+    if not len(strokes) or len(strokes) > 256:
+        return False
+
+    # Reject detached letter bases with ink directly above them, and
+    # midline dashes with neighbouring letters continuing below them.
+    h = round(height)
+    count = pairs = 0
+    for x, y, w, t, _ in strokes:
+        if ink[max(0, y-h):y, x:x+w].any():
+            continue
+        side = ink[:, max(0, x-2*h):x+w+2*h]
+        above = side[max(0, y-h):y].sum()
+        below = side[y+t:y+t+max(2, h//3)].sum()
+        if above >= h and below * 8 < above:
+            count += 1
+            # Adjacent underscores can merge into one long stroke.
+            if w > height:
+                pairs += 1
+    return count + pairs > text.count("_") or pairs > text.count("__")
+
+
 def _plain_block(result):
     """Do not promote an ordinary one-block layout into a content warning."""
     text = result.text
@@ -295,6 +331,8 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
                 warnings.append("check-small-text")
             elif _unbalanced_quotes(preview):
                 warnings.append("check-quote-pair")
+            elif _missing_underscore(crop, preview, result.ink_height):
+                warnings.append("check-underscore")
             else:
                 warnings.remove("single-region")
         text.append(separator+_trim_preview(preview, flags))
