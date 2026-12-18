@@ -124,10 +124,15 @@ The 0.41 changes apply to `router.read_page(path, smart=True)` and `--page --sma
 |---|---|
 | `check-small-text` | Verify a small or unmeasurable text block against the source. |
 | `check-underscore` | Compare identifiers with the image. A space may stand for an underscore, or a double underscore may have become a single one. |
-| `check-quote-pair` | Inspect unbalanced or mixed double quotes. |
+| `check-quote-pair` | Check quotation marks, including a missing closing single quote or a pair read as letters. |
+| `check-lookalike` | Check the case of letters next to a slash. A lowercase `l` may represent an uppercase `I`. |
+| `check-line-fragment` | Check for a stray letter at a line break that repeats the start of the next word. |
+| `check-word-coverage` | Compare each line with the image. One line appears to contain an extra group of letters. |
 | `quote-preview` | Compare the suggested curly double quotes in `page.text` with `page.raw` and the region result. |
 
 Smart mode checks for missing underscores in single text blocks that would otherwise pass without review. It compares short strokes below the letters with the number of underscores and pairs in the reading. It leaves the text unchanged and makes no extra OCR call. The check skips images over one million pixels or blocks with more than 256 candidate strokes. Faint or joined strokes can escape detection.
+
+The word count check needs 3 to 64 lines. The image and the reading must agree on the line count and on the number of words in every line except one. Unclear spacing can hide an omission. These warnings apply to the block as a whole. They leave the reading unchanged.
 
 For English multi-column text, the preview can change the first matched pair at the start of a region if the first glyph shows curvature at two contrast thresholds. It does not insert missing quotes. Very small text, ambiguous strokes and likely source code can suppress the preview. A font with slanted straight quotes may still fool it. Keep the original for exact transcription and inspect the image.
 
@@ -136,6 +141,10 @@ For English multi-column text, the preview can change the first matched pair at 
 使用 `--page --smart` 或 `router.read_page(path, smart=True)`。本来可以免复核的单段正文，如果可见文字行高的中位数低于 9 像素，或无法估计，就保留 `check-small-text` 提示。这里测量输入图中文字实际占用的像素，不能直接换算为字号或置信度。
 
 看到 `check-underscore` 时，请对照原图检查标识符，例如 `load_data` 是否被读成了 `load data`，或 `__name__` 是否少了下划线。智能模式只在原本可免复核的单段正文中检查字母下方的短横线，保留原读数，不额外调用 OCR。图片超过 100 万像素或候选笔画超过 256 条时会跳过检查。笔画过淡或粘连时仍可能漏报。
+
+看到 `check-quote-pair` 时，检查单引号是否缺失或被读成字母。`check-lookalike` 提醒你核对斜线旁的小写 `l` 和大写 `I`。`check-line-fragment` 提醒你检查行尾是否多出了下一行的首字母。
+
+`check-word-coverage` 表示某一行可能漏词。它只检查 3 至 64 行的单段正文，要求图文行数一致，且只有一行的图像比读数多出一组疑似单词的笔画。间距不清时仍会漏报。这些提示针对整段，保留原读数。
 
 双栏正文仅在首个引号的像素笔画和上下文都支持时，才会尝试把开头第一对双引号改成弯引号。不会补写缺失引号。看到 `quote-preview` 或 `check-quote-pair` 时，请对照原图与 `page.raw`。斜体、特殊字体和低清图片容易混淆。需要逐字转录时保留原始读数。
 

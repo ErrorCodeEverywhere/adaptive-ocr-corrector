@@ -52,7 +52,7 @@ def labels(zh):
     return ("原图直读","仅放大 2×","0.40 按需","0.41 按需") if zh else ("Direct","2× only","0.40 smart","0.41 smart")
 
 
-def chart(d,zh,mobile):
+def chart(d,zh,mobile,*,columns=MODES,headings=None,title=None,footer=None):
     width=426 if mobile else 1024
     left=70 if mobile else 226
     gap=213 if mobile else 163
@@ -68,14 +68,14 @@ def chart(d,zh,mobile):
     def line(y):
         parts.append(f'<path d="M14 {y} H{width-14}" stroke="#365069"/>')
 
-    t(16,32,"六引擎 · 英文 OCR 正确率" if zh else "English OCR · Six local readers",21,"white",700)
+    t(16,32,title or ("六引擎 · 英文 OCR 正确率" if zh else "English OCR · Six local readers"),21,"white",700)
     t(16,59,"同批 48 张原图 × 3 档 · 每个引擎 144 张" if zh else "48 originals × 3 scales · 144 inputs per reader",15)
     t(16,83,"计入符号和大小写，仅忽略空白。" if zh else "Case and symbols count. Whitespace is ignored.",14)
     line(100)
 
     def head(y):
         t(14,y,"尺寸" if zh else "Scale",13 if mobile else 16)
-        for j,name in enumerate(labels(zh)):
+        for j,name in enumerate(headings or labels(zh)):
             t(left+(j+.5)*step,y,name,13 if mobile else 16,"#C9DDEF" if j<3 else "#76F0D3",700,"middle")
     if not mobile:
         head(127)
@@ -87,7 +87,7 @@ def chart(d,zh,mobile):
         t(14,y+10,name,16 if mobile else 18,color,700)
         modes=d["results"][key]["all"]
         a=rate(modes["raw"]["all"])
-        b=rate(modes["now"]["all"])
+        b=rate(modes[columns[-1]]["all"])
         gain=(b-a)*100
         delta=f"{gain:+.2f} pp"
         t(width-16,y+10,("较原图 " if zh else "vs direct ")+delta,13 if mobile else 15,color,600,"end")
@@ -97,7 +97,7 @@ def chart(d,zh,mobile):
             pos=y+(59 if mobile else 40)+k*(43 if mobile else 33)
             title=("合计" if zh else "All") if size=="all" else size+"%"
             t(14,pos,title,14 if mobile else 15,"white" if k==3 else "#B7CADF",700 if k==3 else 400)
-            for j,mode in enumerate(MODES):
+            for j,mode in enumerate(columns):
                 val=rate(modes[mode][size])
                 x=left+(j+.5)*step
                 label=f"{val:.2%}" if val>=0 else "0%*"
@@ -108,7 +108,7 @@ def chart(d,zh,mobile):
     line(y)
     t(14,y+24,"满条 = 100% · pp 表示百分点 · 仅放大不加白边" if zh else "Full bar = 100%. pp = percentage points. 2× has no border.",13)
     t(14,y+47,"各行只调用标明的引擎。正文与双栏各占一半。" if zh else "One engine per row. Half prose, half two-column images.",13)
-    t(14,y+70,"0.40 和 0.41 均开启按需分区。" if zh else "0.40 and 0.41 use smart page mode.",13)
+    t(14,y+70,footer or ("0.40 和 0.41 均开启按需分区。" if zh else "0.40 and 0.41 use smart page mode."),13)
     return "\n".join(parts+["</svg>",""])
 
 

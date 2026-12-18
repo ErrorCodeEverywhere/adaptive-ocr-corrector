@@ -1,14 +1,14 @@
 <!-- ocr-chart:start -->
-**[下载完整版 Full Package · Windows x64](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)** · [如何安装](#如何安装) · [项目学习](installer/LEARNING.md#用自己的词校对)
+**[下载完整版 Full Package · Windows x64 · RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)** · [如何安装](#如何安装) · [项目学习](installer/LEARNING.md#用自己的词校对)
 
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/six41-zh-CN-mobile.svg">
-  <img src="benchmarks/six41-zh-CN.svg" width="100%" alt="六个 OCR 引擎 · 相同图片对比">
+  <source media="(max-width: 600px)" srcset="benchmarks/six100-zh-CN-mobile.svg">
+  <img src="benchmarks/six100-zh-CN.svg" width="100%" alt="1.0.0 六引擎英文字符正确率">
 </picture>
 
-本组最高分为 **PaddleOCR-VL-1.8 + 0.41**，含符号正确率 **98.65%**，113/144 张全对。每行只调用一个引擎。0.41 的分区、引号预览和复核功能由 Python 库执行。 **1.0.0rc4** 沿用 0.41 的识别逻辑。上图为 0.41 的实测，另见 [RC1 正文回归结果](benchmarks/rc1.md)。
+**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在半尺寸图上得分 **39.94%**。另测开发分支的小字优化后为 **66.07%**，48 张图仍需逐张复核。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。
 
-[速度与方法](benchmarks/six41.md) · [Windows 本地运行](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [历次结果](#ocr-效果对比)
+[方法、耗时与 Windows 小字测试](benchmarks/six100.md) · [RC1 回归](benchmarks/rc1.md) · [历次结果](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -125,6 +125,21 @@ adaptive-ocr-image page.png --engine auto --strategy balanced --server ./llama/l
 
 <!-- ocr-comparison:start -->
 ## OCR 效果对比
+
+### 1.0.0 · 六引擎同图实测
+
+Python 列为按需分区。完整流程使用独立 Skill、严格复核和英文校对。全对张数和总耗时均按完整流程统计。
+
+| 引擎 | 原图 | 放大 2× | Python | 完整流程 | 全对 / 144 | 总秒数 |
+|---|---:|---:|---:|---:|---:|---:|
+| GLM-OCR | 77.756% | 96.232% | 98.498% | 98.498% | 99 | 26.86 |
+| Tesseract.js | 64.329% | 84.017% | 95.645% | 95.645% | 70 | 28.19 |
+| PaddleOCR-VL-1.8 | 95.089% | 95.017% | 98.646% | 98.646% | 113 | 33.75 |
+| PP-OCRv5 | 83.931% | 84.943% | 98.063% | 98.069% | 68 | 101.70 |
+| Windows OCR | 64.698% | 78.561% | 77.808% | 77.808% | 29 | 3.42 |
+| Qwen3-VL-2B | 77.732% | 96.146% | 98.370% | 98.370% | 93 | 43.44 |
+
+[Methods / 方法](benchmarks/six100.md) · [Data / 数据](benchmarks/six100.csv)
 
 ### 0.41 · 六引擎同图实测
 

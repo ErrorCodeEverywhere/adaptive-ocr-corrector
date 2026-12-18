@@ -107,6 +107,43 @@ class AdaptiveTests(unittest.TestCase):
         self.assertEqual((r.primary,r.calls),("paddle",("paddle",)))
         self.assertEqual(r.readings["paddle"].status,"consistent")
 
+    def test_windows_tiny_text_keeps_source_coordinates(self):
+        from adaptive_ocr import OCR
+        from adaptive_ocr.layout import OCRLine
+        import numpy as np
+
+        class Lines:
+            def read_lines(self, image):
+                frames.append(image.shape[:2])
+                return [OCRLine("Read this short line", (35, 38, 62, 47))]
+
+        for backend, height, scale in (("windows", 8, 3), ("windows", 9, 2),
+                                       ("tesseract-js", 8, 2)):
+            with self.subTest(backend=backend, height=height):
+                frames = []
+                frame = np.full((50, 360, 3), 255, np.uint8)
+                for y in (6, 20, 34):
+                    frame[y:y+height, 6:350:3] = 0
+                reader = OCR(Lines())
+                reader.engine.backend = backend
+                with OCRRouter({backend:reader}, strategy="adaptive") as router:
+                    result = router.read(frame)
+                self.assertEqual(frames, [(50*scale+64, 360*scale+64)])
+                reading = result.readings[backend]
+                self.assertEqual(reading.plan.scale, scale)
+                self.assertEqual(reading.plan.source_size, (360, 50))
+                if scale == 3:
+                    self.assertEqual(reading.plan.source_box(reading.lines[0].box), (1, 2, 10, 5))
+                    self.assertEqual(reading.plan.reason, "windows-small-text")
+                    self.assertIn("check-small-text", result.warnings)
+                    self.assertTrue(result.review_required)
+                    self.assertEqual(reader.read(frame, mode="enlarge").plan.scale, 2)
+                    self.assertEqual(reader.read(frame, mode="direct").plan.scale, 1)
+                    frame[:, ::2] = 255
+                    with OCRRouter({"windows": reader}, strategy="adaptive") as router:
+                        sparse = router.read(frame)
+                    self.assertEqual(sparse.readings["windows"].plan.scale, 2)
+
     def test_weak_columns_are_flagged(self):
         import numpy as np
         img=np.full((90,550,3),255,np.uint8)

@@ -1,14 +1,14 @@
 <!-- ocr-chart:start -->
-**[Download Full Package · Windows x64](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)** · [How to install](#how-to-install) · [Learning](installer/LEARNING.md)
+**[Download Full Package · Windows x64 · RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)** · [How to install](#how-to-install) · [Learning](installer/LEARNING.md)
 
 <picture>
-  <source media="(max-width: 600px)" srcset="benchmarks/six41-en-mobile.svg">
-  <img src="benchmarks/six41-en.svg" width="100%" alt="Six OCR engines on identical images">
+  <source media="(max-width: 600px)" srcset="benchmarks/six100-en-mobile.svg">
+  <img src="benchmarks/six100-en.svg" width="100%" alt="1.0.0 character accuracy across six OCR engines">
 </picture>
 
-**PaddleOCR-VL-1.8 + 0.41** led this set at **98.65%** with 113/144 images exact. Each row uses one engine. The Python library handles page layout, quote previews and review flags. **1.0.0rc4** keeps the 0.41 reader. The chart shows the 0.41 measurements. See the earlier [RC1 prose regression](benchmarks/rc1.md).
+**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **39.94%** at half size. A separate development build scored **66.07%** on the same images. All 48 still had errors. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.
 
-[Timings and methods](benchmarks/six41.md) · [Windows setup](skills/ocr-context-corrector/references/vision.md#windows-runtime) · [Previous results](#ocr-comparison)
+[Methods, timings and Windows small text](benchmarks/six100.md) · [RC1 regression](benchmarks/rc1.md) · [Previous results](#ocr-comparison)
 <!-- ocr-chart:end -->
 
 # Adaptive OCR Corrector
@@ -125,6 +125,21 @@ This example uses local vision models only. To match the four-engine comparison,
 
 <!-- ocr-comparison:start -->
 ## OCR comparison
+
+### 1.0.0 · Six readers on matched inputs
+
+Python uses smart page mode. Full runs the standalone Skill with strict review and English proofreading. Exact counts and total time refer to the full workflow.
+
+| Reader | Direct | 2× | Python | Full | Exact / 144 | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| GLM-OCR | 77.756% | 96.232% | 98.498% | 98.498% | 99 | 26.86 |
+| Tesseract.js | 64.329% | 84.017% | 95.645% | 95.645% | 70 | 28.19 |
+| PaddleOCR-VL-1.8 | 95.089% | 95.017% | 98.646% | 98.646% | 113 | 33.75 |
+| PP-OCRv5 | 83.931% | 84.943% | 98.063% | 98.069% | 68 | 101.70 |
+| Windows OCR | 64.698% | 78.561% | 77.808% | 77.808% | 29 | 3.42 |
+| Qwen3-VL-2B | 77.732% | 96.146% | 98.370% | 98.370% | 93 | 43.44 |
+
+[Methods / 方法](benchmarks/six100.md) · [Data / 数据](benchmarks/six100.csv)
 
 ### 0.41 · Six readers on matched inputs
 

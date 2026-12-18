@@ -27,5 +27,5 @@ class CandidateResults(unittest.TestCase):
             text=(ROOT/name).read_text("utf8")
             self.assertIn("1.0.0rc4",text[:1700])
             self.assertIn("benchmarks/rc1.md",text[:1700])
-            self.assertIn("benchmarks/six41-",text[:500])
+            self.assertIn("benchmarks/six100-",text[:500])
             self.assertNotIn("0.37.0a1",text[:2800])

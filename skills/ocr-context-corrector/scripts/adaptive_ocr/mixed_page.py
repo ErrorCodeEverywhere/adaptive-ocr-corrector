@@ -196,21 +196,19 @@ def _parts(frame, limit, *, signals=None):
     return blocks,tuple(dict.fromkeys(warnings))
 
 
-def _unbalanced_quotes(text):
-    return (text.count('"') % 2 != 0 or text.count("“") != text.count("”"))
+def _unclosed_single_quote(text):
+    # Ignore contractions and trailing possessives. Only an unmatched
+    # opening mark is actionable for straight single quotes.
+    if "'" not in text:
+        return False
+    starts = re.findall(r"(?<![\w)\]])'(?=[a-z])(?!tis\b|twas\b|til\b|cause\b|em\b)", text, re.I)
+    ends = re.findall(r"(?<=\S)'(?!\w)", text)
+    return len(starts) > len(ends)
 
 
-def _missing_underscore(frame, text, height):
+def _missing_underscore(ink, text, height):
     """Look for low horizontal strokes that the reading cannot account for."""
     import cv2
-    import numpy as np
-    from .adaptive import _dark_background
-
-    # Bound component analysis and avoid resampling one-pixel strokes.
-    if frame.shape[0] * frame.shape[1] > 1_000_000:
-        return False
-    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    ink = gray > 78 if _dark_background(gray) else gray < 177
     stats = cv2.connectedComponentsWithStats(ink.astype("uint8"))[2][1:]
     widths, heights, areas = stats[:, 2], stats[:, 3], stats[:, 4]
     strokes = stats[(widths >= .4 * height) & (widths <= 1.8 * height)
@@ -234,6 +232,99 @@ def _missing_underscore(frame, text, height):
             if w > height:
                 pairs += 1
     return count + pairs > text.count("_") or pairs > text.count("__")
+
+
+def _raised_quotes(row, words):
+    """Look for raised quotes read as I or l at both ends of a word."""
+    h = len(row)
+    spans = _runs(row.any(axis=0), max(3, round(h / 4)))
+    if len(spans) != len(words):
+        return False
+    for word, (left, right) in zip(words, spans):
+        if not re.fullmatch(r"[Il][a-zA-Z]+[Il][.,;:!?]?", word):
+            continue
+        token = row[:, left:right]
+        parts = _runs(token.any(axis=0), 1)
+        if len(parts) < 3:
+            continue
+        # A trailing comma or period may occupy its own component.
+        raised = [i for i, (x, end) in enumerate(parts)
+                  if end-x <= h/4 and not token[h//2:, x:end].any()]
+        last = len(parts) - 1
+        if word[-1] in ".,;:!?" and last not in raised:
+            last -= 1
+        if last >= 2 and 0 in raised and last in raised:
+            return True
+    return False
+
+
+def _extra_word(ink, bands, lines):
+    """Require at least two matching rows before flagging one extra ink group."""
+    import numpy as np
+
+    if len(lines) != len(bands) or not 3 <= len(lines) <= 64:
+        return False
+    extra = False
+    for (_, top, _, bottom), line in zip(bands, lines):
+        h = bottom-top
+        xs = np.flatnonzero(ink[top:bottom].any(axis=0))
+        gaps = np.diff(xs) - 1
+        threshold = max(3, round(h / 5))
+        # Reject spacing where lowering the threshold one pixel splits a word.
+        if (gaps == threshold - 1).any():
+            return False
+        cuts = np.flatnonzero(gaps >= threshold)
+        difference = len(cuts) + 1 - len(line.split())
+        if not difference:
+            continue
+        # A detached punctuation mark or a split letter is not a word.
+        if extra or difference != 1:
+            return False
+        if any(span[-1] - span[0] + 1 < h/2 for span in np.split(xs, cuts+1)):
+            return False
+        extra = True
+    return extra
+
+
+def _block_warning(frame, text, height):
+    """Review otherwise ordinary single blocks without another OCR call."""
+    import cv2
+    from .adaptive import _dark_background
+    from .layout import ink_bands
+
+    if height is None or height < 9:
+        return "check-small-text"
+    if text.count('"') % 2 or text.count("“") != text.count("”"):
+        return "check-quote-pair"
+    text_warning = None
+    if _unclosed_single_quote(text):
+        text_warning = "check-quote-pair"
+    elif re.search(r"\b(?:l/[A-Z]|[A-Z]/l)\b", text):
+        text_warning = "check-lookalike"
+    # Bound component analysis and avoid resampling one-pixel strokes.
+    if frame.shape[0] * frame.shape[1] > 1_000_000:
+        return text_warning
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    dark = _dark_background(gray)
+    ink = gray > 78 if dark else gray < 177
+    if _missing_underscore(ink, text, height):
+        return "check-underscore"
+    if text_warning:
+        return text_warning
+    lines = text.splitlines()
+    suspect_quotes = re.search(r"\b[Il][a-zA-Z]+[Il]\b", text)
+    if len(lines) == 1 and not suspect_quotes:
+        return None
+    bands = ink_bands(gray.tobytes(), gray.shape[1], gray.shape[0], dark=dark)
+    if len(lines) > len(bands) and re.search(r"\b([b-hj-z]) *\r?\n *\1[a-z]{2,}\b", text):
+        return "check-line-fragment"
+    if suspect_quotes and len(lines) == len(bands):
+        for (_, top, _, bottom), line in zip(bands, lines):
+            if _raised_quotes(ink[top:bottom], line.split()):
+                return "check-quote-pair"
+    if _extra_word(ink, bands, lines):
+        return "check-word-coverage"
+    return None
 
 
 def _plain_block(result):
@@ -321,18 +412,17 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
         flags = ()
         if smart:
             crop = frame[y:v,x:u]
+            if "check-small-text" in result.warnings:
+                warnings.append("check-small-text")
             preview, flags = page_preview(crop, preview)
             if (not flags and decision in ("split-columns", "split-narrow")
                     and result.reason.startswith("text:") and not result.review_required):
                 preview, flags = quote_preview(crop, preview, result.ink_height)
             warnings.extend(flags)
         if smart and decision == "single" and not flags and _plain_block(result):
-            if result.ink_height is None or result.ink_height < 9:
-                warnings.append("check-small-text")
-            elif _unbalanced_quotes(preview):
-                warnings.append("check-quote-pair")
-            elif _missing_underscore(crop, preview, result.ink_height):
-                warnings.append("check-underscore")
+            warning = _block_warning(crop, preview, result.ink_height)
+            if warning:
+                warnings.append(warning)
             else:
                 warnings.remove("single-region")
         text.append(separator+_trim_preview(preview, flags))

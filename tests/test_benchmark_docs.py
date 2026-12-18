@@ -161,16 +161,31 @@ class ComparisonTests(unittest.TestCase):
             if path.name.startswith("routing-"):
                 self.assertIn("99.972% → 99.973%", {t.text for t in texts})
 
+    def test_handoff_chart_uses_measured_workflow_counts(self):
+        import xml.etree.ElementTree as ET
+        folder = ROOT / "benchmarks"
+        for lang in ("en", "zh-CN"):
+            for suffix in ("", "-mobile"):
+                root = ET.parse(folder / f"six100-{lang}{suffix}.svg")
+                labels = [el.text for el in root.iter() if el.tag.endswith("}text")]
+                self.assertIn("1.0.0", labels[0])
+                self.assertNotIn("0.41", " ".join(labels))
+                self.assertNotIn("66.07%", labels)  # Separate development build.
+                for name, expected in (("Windows OCR", ["4.05%", "41.79%", "39.94%", "39.94%"]),
+                                       ("PP-OCRv5", ["80.18%", "81.46%", "97.38%", "97.40%"])):
+                    start = labels.index("50%", labels.index(name))
+                    self.assertEqual(labels[start+1:start+5], expected)
+
     def test_top_picture_points_to_the_generated_files(self):
         for zh, filename in ((False,'README.md'),(True,'README.zh-CN.md')):
             text = (ROOT/filename).read_text('utf8')
             tag = 'zh-CN' if zh else 'en'
             self.assertTrue(text.startswith(MODULE['CHART_START']))
             first = text.split(MODULE['CHART_END'],1)[0]
-            self.assertIn('srcset="benchmarks/six41-'+tag+'-mobile.svg"',first)
-            self.assertIn('src="benchmarks/six41-'+tag+'.svg"',first)
+            self.assertIn('srcset="benchmarks/six100-'+tag+'-mobile.svg"',first)
+            self.assertIn('src="benchmarks/six100-'+tag+'.svg"',first)
             self.assertIn('alt="',first)
-            self.assertIn('benchmarks/six41.md', first)
+            self.assertIn('benchmarks/six100.md', first)
             self.assertIn('benchmarks/prose41.md', text)
             self.assertIn('src="benchmarks/prose41-'+tag+'.svg"',text.split(MODULE["START"])[1])
             self.assertIn('benchmarks/clean40.md', text)

@@ -2,7 +2,7 @@
 import re
 from statistics import median
 
-from .image import _LIMIT
+from .image import _LIMIT, ImagePlan, OCR
 from .layout import ink_bands
 from .table import _grid, _spaced_row, _recover
 from .values import read_value
@@ -84,6 +84,30 @@ def _review(reader,frame,first,task,mode):
     return first,None
 
 
+def _windows_small_text(reader, frame, height):
+    """Sharpen enlarged strokes once, keeping boxes in working pixels."""
+    import cv2
+    import numpy as np
+    from dataclasses import replace
+
+    h, w = frame.shape[:2]
+    # At the eight-pixel boundary, sharpening sparse text can break fine
+    # strokes. Keep the ordinary pass unless ink covers at least 1/8.
+    if height == 8:
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        ink = gray > 78 if _dark_background(gray) else gray < 177
+        if np.count_nonzero(ink) * 8 < ink.size:
+            return reader.read(frame, mode="enlarge")
+    large = cv2.resize(frame, (3*w, 3*h), interpolation=cv2.INTER_CUBIC)
+    blur = cv2.GaussianBlur(large, (0, 0), 1)
+    sharp = cv2.addWeighted(large, 3, blur, -2, 0)
+    padded = cv2.copyMakeBorder(sharp, 32, 32, 32, 32, cv2.BORDER_CONSTANT,
+                                value=(255, 255, 255))
+    result = reader.read(padded, mode="direct")
+    plan = ImagePlan("enlarge", "enlarge", "windows-small-text", height, 3, 32, (w, h))
+    return replace(result, plan=plan)
+
+
 def route_adaptive(frame,names,resolve,kind):
     from .router import RoutedResult, _usable
     if kind not in ("auto","text","table","value"):
@@ -100,7 +124,14 @@ def route_adaptive(frame,names,resolve,kind):
         calls.append(key)
         try:
             reader=resolve(key)
-            first=reader.read(frame,mode=mode)
+            # Only the built-in Windows text reader needs this preparation.
+            # Keep oversized frames, tables and value retries on the usual path.
+            if (key == "windows" and task == "text" and height is not None and height <= 8
+                    and isinstance(reader, OCR) and getattr(reader.engine, "backend", None) == "windows"
+                    and 3*max(w, h)+64 <= 4096 and (3*w+64)*(3*h+64) <= _LIMIT):
+                first = _windows_small_text(reader, frame, height)
+            else:
+                first=reader.read(frame,mode=mode)
         except (ValueError, RuntimeError, OSError, ImportError) as exc:
             failures[key]=type(exc).__name__
             continue
@@ -138,6 +169,8 @@ def route_adaptive(frame,names,resolve,kind):
         flags.append("fallback-used")
     if failures:
         flags.append("engine-failed")
+    if getattr(getattr(readings[selected], "plan", None), "reason", None) == "windows-small-text":
+        flags.append("check-small-text")
     if signal=="uncertain-layout":
         flags.append(signal)
     warnings=tuple(dict.fromkeys([*result.warnings,*flags]))

@@ -154,6 +154,72 @@ class SmartPageTests(unittest.TestCase):
         self.assertTrue(page.review_required)
         self.assertIn("check-region",page.warnings)
 
+    def test_single_quotes_and_ambiguous_initials(self):
+        for text, flag in (
+            ("Use 'left' and 'right for these options.", "check-quote-pair"),
+            ("Call the procedure 'START.", "check-quote-pair"),
+            ("Use the l/O port here.", "check-lookalike"),
+        ):
+            with self.subTest(text=text):
+                page = self.read(self.prose, text)
+                self.assertIn(flag, page.warnings)
+                self.assertTrue(page.review_required)
+                self.assertEqual((page.raw, page.text), (text, text))
+                self.assertNotIn(flag, self.read(self.prose, text, smart=False).warnings)
+        for text in ("The students' files aren't here.", "Read 'don't' as one word.",
+                     "Check 'send()' before calling it.", "Use open()'s default mode here.",
+                     """The message said 'Use "text".'""",
+                     "Wait 'til the next train.", "Use the I/O port here.",
+                     "Open the local/OCR folder now."):
+            with self.subTest(text=text):
+                self.assertFalse(self.read(self.prose, text).review_required)
+
+    def test_orphan_initial_needs_a_split_row(self):
+        for text in ("Set the c\ncounter before use.", "They are f\nfast readers."):
+            self.assertIn("check-line-fragment", self.read(self.prose, text).warnings)
+        for text in ("Set the a\nalarm before use.", "Set the c\nvalue before use."):
+            self.assertFalse(self.read(self.prose, text).review_required)
+
+    def test_raised_marks_misread_as_letters(self):
+        import numpy as np
+        frame = np.full((40, 200, 3), 255, np.uint8)
+        for x in (8, 39, 103, 140):
+            frame[8:28, x:x+24] = 0
+        frame[8:13, 72:74] = frame[8:13, 89:91] = 0
+        frame[13:28, 78:86] = 0
+        text = "Choose mode Ixl for writing."
+        self.assertIn("check-quote-pair", self.read(frame, text).warnings)
+        self.assertFalse(self.read(frame, "Choose mode 'x' for writing.").review_required)
+        frame[8:28, 72:74] = frame[8:28, 89:91] = 0
+        self.assertFalse(self.read(frame, text).review_required)
+
+    def test_word_gap_requires_agreement_on_other_lines(self):
+        import numpy as np
+        frame = np.full((100, 240, 3), 255, np.uint8)
+        for y in (8, 36, 64):
+            for x in range(8, 210, 36):
+                frame[y:y+20, x:x+28] = 0
+        full = "Each line has six short words"
+        short = "Each line has short words"
+        text = "\n".join((full, short, full))
+        for image in (frame, 255-frame):
+            for strict in (False, True):
+                engine = Engine(text)
+                with patch.object(engine, "read", wraps=engine.read) as call, \
+                        OCRRouter({"windows": engine}) as router:
+                    page = router.read_page(image, smart=True, strict_review=strict)
+                self.assertEqual(call.call_count, 1)
+                self.assertEqual((page.raw, page.text), (text, text))
+                self.assertIn("check-word-coverage", page.warnings)
+                self.assertTrue(page.review_required)
+        for lines in ((full, full, full), (short, short, full), (full, short)):
+            self.assertFalse(self.read(frame, "\n".join(lines)).review_required)
+        ambiguous = frame.copy()
+        ambiguous[36:56, 18:21] = 255  # A gap one pixel below the cutoff.
+        self.assertFalse(self.read(ambiguous, text).review_required)
+        frame[36:56, 10:36] = 255  # A detached punctuation mark.
+        self.assertFalse(self.read(frame, text).review_required)
+
     def test_json_escaped_columns_survive(self):
         from PIL import Image
         with tempfile.TemporaryDirectory() as folder:
