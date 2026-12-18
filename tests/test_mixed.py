@@ -265,6 +265,22 @@ class PageTests(unittest.TestCase):
         self.assertGreater(result.regions[2].box[0],result.regions[1].box[0])
         self.assertEqual(result.text,"left one\n\nleft two\n\nright one\n\nright two")
 
+    def test_windows_tiny_aligned_spaces_are_not_nested_columns(self):
+        self.im = self.np.full((72, 420, 3), 255, self.np.uint8)
+        for x in (10, 220):
+            for y in (13, 26):
+                for start, stop in ((0, 60), (66, 180)):
+                    for dx in range(start, stop, 4):
+                        self.im[y:y+8, x+dx:x+dx+3] = 0
+            self.im[51:58, x:x+40:2] = 0
+        words = ("First paragraph here", "Caption one", "Second paragraph here", "Caption two")
+        with patch("adaptive_ocr.mixed_page._letter_height", return_value=5), \
+                OCRRouter({"windows":Reader(*words, "extra", "extra")}) as router:
+            page = router.read_page(self.im, smart=True)
+        self.assertEqual(len(page.regions), 4)
+        self.assertEqual(page.text, "\n\n".join(words))
+        self.assertGreater(page.regions[2].box[0], page.regions[1].box[2])
+
     def test_short_row_is_not_two_columns(self):
         self.im[:]=255
         self.line(15,9,180)

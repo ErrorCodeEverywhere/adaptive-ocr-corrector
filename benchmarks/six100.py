@@ -54,8 +54,8 @@ def header(data, zh):
     button = (f"**[下载完整版 Full Package · Windows x64 · RC4]({url})** · [如何安装](#如何安装) · [项目学习](installer/LEARNING.md#用自己的词校对)"
               if zh else f"**[Download Full Package · Windows x64 · RC4]({url})** · [How to install](#how-to-install) · [Learning](installer/LEARNING.md)")
     windows = data["results"]["windows"]["all"]["full"]["50"]
-    note = (f"**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在半尺寸图上得分 **{rate(windows):.2%}**。另测开发分支的小字优化后为 **66.07%**，48 张图仍需逐张复核。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。"
-            if zh else f"**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **{rate(windows):.2%}** at half size. A separate development build scored **66.07%** on the same images. All 48 still had errors. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.")
+    note = (f"**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在 48 张半尺寸图上得分 **{rate(windows):.2%}**。开发分支在同组图上达到 **87.98%**，另测 200 张新图为 **74.45%**。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。"
+            if zh else f"**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **{rate(windows):.2%}** at half size. The development branch scored **87.98%** on those 48 images and **74.45%** on 200 new images. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.")
     links = ("[方法、耗时与 Windows 小字测试](benchmarks/six100.md) · [RC1 回归](benchmarks/rc1.md) · [历次结果](#ocr-效果对比)"
              if zh else "[Methods, timings and Windows small text](benchmarks/six100.md) · [RC1 regression](benchmarks/rc1.md) · [Previous results](#ocr-comparison)")
     return "\n".join(["<!-- ocr-chart:start -->", button, "", "<picture>",

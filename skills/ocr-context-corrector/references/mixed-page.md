@@ -57,7 +57,7 @@ The program first estimates ink height and checks for two broad areas with a con
 |---|---|
 | `whole` | The first whole-page reading was retained. |
 | `split-columns` | Parallel columns triggered region OCR. |
-| `split-narrow` | Two tall blocks with a narrow but persistent gap triggered region OCR. |
+| `split-narrow` | Two tall blocks with a narrow but persistent gap triggered region OCR. For tiny nested columns in Windows-only smart mode, both sides must contain ink on at least three shared lines. |
 | `split-large` | The whole 2× padded frame would exceed the image pixel limit. |
 | `split-fallback` | A failed, empty or truncated whole reading led to region retries. |
 | `failed-regions` | Every retry failed. Inspect the incomplete whole reading and the errors. |

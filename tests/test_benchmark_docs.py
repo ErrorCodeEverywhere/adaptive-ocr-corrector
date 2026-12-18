@@ -171,6 +171,7 @@ class ComparisonTests(unittest.TestCase):
                 self.assertIn("1.0.0", labels[0])
                 self.assertNotIn("0.41", " ".join(labels))
                 self.assertNotIn("66.07%", labels)  # Separate development build.
+                self.assertNotIn("87.98%", labels)
                 for name, expected in (("Windows OCR", ["4.05%", "41.79%", "39.94%", "39.94%"]),
                                        ("PP-OCRv5", ["80.18%", "81.46%", "97.38%", "97.40%"])):
                     start = labels.index("50%", labels.index(name))

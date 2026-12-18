@@ -144,6 +144,44 @@ class AdaptiveTests(unittest.TestCase):
                         sparse = router.read(frame)
                     self.assertEqual(sparse.readings["windows"].plan.scale, 2)
 
+    def test_windows_subpixel_text_preserves_geometry_and_channel_order(self):
+        from adaptive_ocr import OCR
+        from adaptive_ocr.layout import OCRLine
+        import numpy as np
+
+        frames = []
+
+        class Lines:
+            backend = "windows"
+
+            def read_lines(self, image):
+                frames.append(image)
+                return [OCRLine("An example of small text", (35, 38, 62, 47))]
+
+        # Synthetic RGB subpixels sample the same stroke at small offsets.
+        image = np.full((52, 240, 3), 255, np.uint8)
+        for y in (6, 21, 36):
+            for x in range(10, 224, 6):
+                image[y:y+9, x:x+3] = [[90, 135, 180], [50, 50, 50], [180, 135, 90]]
+        with OCRRouter({"windows": OCR(Lines())}, strategy="adaptive") as router:
+            for source in (image, image[:, :, ::-1]):
+                result = router.read(source, kind="text")
+                reading = result.readings["windows"]
+                self.assertEqual(reading.plan.reason, "windows-subpixel")
+                self.assertEqual(reading.plan.source_box(reading.lines[0].box), (1, 2, 10, 5))
+                self.assertIn("check-small-text", result.warnings)
+                self.assertTrue(result.review_required)
+            self.assertEqual(len(frames), 2)
+            self.assertEqual(frames[0].shape, (220, 784, 3))
+            np.testing.assert_array_equal(frames[0], frames[1])
+            np.testing.assert_array_equal(frames[0][:,:,0], frames[0][:,:,2])
+            single = router.read(image[:20], kind="text")
+            self.assertEqual(single.readings["windows"].plan.scale, 2)
+            for plain in (image[:,:,1:2].repeat(3, axis=2),
+                          np.where(image < 255, [120, 60, 10], 255).astype(np.uint8)):
+                result = router.read(plain, kind="text")
+                self.assertEqual(result.readings["windows"].plan.scale, 2)
+
     def test_weak_columns_are_flagged(self):
         import numpy as np
         img=np.full((90,550,3),255,np.uint8)

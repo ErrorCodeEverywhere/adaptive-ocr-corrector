@@ -6,7 +6,7 @@
   <img src="benchmarks/six100-en.svg" width="100%" alt="1.0.0 character accuracy across six OCR engines">
 </picture>
 
-**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **39.94%** at half size. A separate development build scored **66.07%** on the same images. All 48 still had errors. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.
+**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **39.94%** at half size. The development branch scored **87.98%** on those 48 images and **74.45%** on 200 new images. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.
 
 [Methods, timings and Windows small text](benchmarks/six100.md) · [RC1 regression](benchmarks/rc1.md) · [Previous results](#ocr-comparison)
 <!-- ocr-chart:end -->

@@ -89,7 +89,7 @@ def _body_columns(mask, em):
     return (bottom + start) // 2, cut, right - left < max(1.85 * em, .055 * width)
 
 
-def _parts(frame, limit, *, signals=None):
+def _parts(frame, limit, *, signals=None, check_nested_gutters=False):
     import cv2
     import numpy as np
     gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
@@ -153,7 +153,13 @@ def _parts(frame, limit, *, signals=None):
             strips=[local[:,x:u] for x,u in zip(cuts,cuts[1:])]
             occupied=[np.flatnonzero(s.any(axis=1)) for s in strips]
             overlap=min(a[-1] for a in occupied)-max(a[0] for a in occupied)
-            if overlap>=3*em and any(sum(s.any(axis=1))>3*em for s in strips):
+            # In a tiny column, two aligned word spaces can look like a
+            # second gutter. A separate caption can inflate the block height.
+            supported = True
+            if check_nested_gutters and narrow and depth and em < 9:
+                shared = strips[0].any(axis=1) & strips[1].any(axis=1)
+                supported = len(_runs(shared, 2)) >= 3
+            if supported and overlap>=3*em and any(sum(s.any(axis=1))>3*em for s in strips):
                 if signals is not None:
                     signals.add("narrow-columns" if narrow else "parallel-columns")
                 for i,(x,u) in enumerate(zip(cuts,cuts[1:])):
@@ -362,7 +368,8 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
     frame=_frame(source)
     h,w=frame.shape[:2]
     signals=set()
-    boxes,notes=_parts(frame,max_regions,signals=signals if smart else None)
+    boxes,notes=_parts(frame,max_regions,signals=signals if smart else None,
+                       check_nested_gutters=smart and router._names == {"windows"})
     warnings=list(notes)
     decision="regions"
     first_pass=None

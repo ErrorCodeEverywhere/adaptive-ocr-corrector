@@ -84,6 +84,41 @@ def _review(reader,frame,first,task,mode):
     return first,None
 
 
+def _subpixel_text(frame):
+    """Recover horizontal samples only when channel offsets follow glyph edges."""
+    import cv2
+    import numpy as np
+
+    h, w = frame.shape[:2]
+    if w < 3:
+        return None
+    blue, green, red = cv2.split(frame.astype(np.float32))
+    # On a subpixel-rendered edge the two outer channels bracket green.
+    # A solid text colour alone does not reverse direction across a stroke.
+    delta = blue - red
+    gradient = (green[:, 2:] - green[:, :-2]) * .5
+    spread = np.maximum.reduce((blue, green, red)) - np.minimum.reduce((blue, green, red))
+    edges = (np.abs(gradient) >= 12) & (spread[:, 1:-1] <= 96)
+    x = gradient[edges]
+    y = delta[:, 1:-1][edges]
+    if len(x) < 64 or min(np.count_nonzero(x > 0), np.count_nonzero(x < 0)) < 16:
+        return None
+    cross = float(np.sum(x*y))
+    energy = float(np.sum(x*x))
+    # Require a substantial shift and a normalized correlation of at least .5.
+    if abs(cross) < .2*energy or cross*cross < .25*energy*float(np.sum(y*y)):
+        return None
+
+    left, right = (red, blue) if cross > 0 else (blue, red)
+    # Expand the offsets around green. Keep strongly coloured pixels neutral
+    # instead of turning a coloured link into a row of vertical stripes.
+    samples = np.stack((2*left-green, green, 2*right-green), axis=2)
+    coloured = spread > 96
+    samples[coloured] = ((blue[coloured]+green[coloured]+red[coloured])/3)[:, None]
+    strip = np.clip(samples, 0, 255).astype(np.uint8).reshape(h, 3*w)
+    return cv2.resize(strip, (3*w, 3*h), interpolation=cv2.INTER_CUBIC)
+
+
 def _windows_small_text(reader, frame, height):
     """Sharpen enlarged strokes once, keeping boxes in working pixels."""
     import cv2
@@ -91,20 +126,33 @@ def _windows_small_text(reader, frame, height):
     from dataclasses import replace
 
     h, w = frame.shape[:2]
-    # At the eight-pixel boundary, sharpening sparse text can break fine
-    # strokes. Keep the ordinary pass unless ink covers at least 1/8.
-    if height == 8:
+    # Do not replace the ordinary 2x pass on a single readable line.
+    if height > 8:
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        ink = gray > 78 if _dark_background(gray) else gray < 177
-        if np.count_nonzero(ink) * 8 < ink.size:
+        if len(ink_bands(gray.tobytes(), w, h, dark=_dark_background(gray))) < 2:
             return reader.read(frame, mode="enlarge")
-    large = cv2.resize(frame, (3*w, 3*h), interpolation=cv2.INTER_CUBIC)
-    blur = cv2.GaussianBlur(large, (0, 0), 1)
-    sharp = cv2.addWeighted(large, 3, blur, -2, 0)
+    subpixel = _subpixel_text(frame)
+    if subpixel is None:
+        if height > 8:
+            return reader.read(frame, mode="enlarge")
+        # Sharpening sparse strokes at the eight-pixel boundary can break them.
+        if height == 8:
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            ink = gray > 78 if _dark_background(gray) else gray < 177
+            if np.count_nonzero(ink) * 8 < ink.size:
+                return reader.read(frame, mode="enlarge")
+        reason = "windows-small-text"
+        large = cv2.resize(frame, (3*w, 3*h), interpolation=cv2.INTER_CUBIC)
+        blur = cv2.GaussianBlur(large, (0, 0), 1)
+        sharp = cv2.addWeighted(large, 3, blur, -2, 0)
+    else:
+        reason = "windows-subpixel"
+        blur = cv2.GaussianBlur(subpixel, (0, 0), 1.25)
+        sharp = cv2.cvtColor(cv2.addWeighted(subpixel, 2.5, blur, -1.5, 0), cv2.COLOR_GRAY2BGR)
     padded = cv2.copyMakeBorder(sharp, 32, 32, 32, 32, cv2.BORDER_CONSTANT,
                                 value=(255, 255, 255))
     result = reader.read(padded, mode="direct")
-    plan = ImagePlan("enlarge", "enlarge", "windows-small-text", height, 3, 32, (w, h))
+    plan = ImagePlan("enlarge", "enlarge", reason, height, 3, 32, (w, h))
     return replace(result, plan=plan)
 
 
@@ -126,7 +174,7 @@ def route_adaptive(frame,names,resolve,kind):
             reader=resolve(key)
             # Only the built-in Windows text reader needs this preparation.
             # Keep oversized frames, tables and value retries on the usual path.
-            if (key == "windows" and task == "text" and height is not None and height <= 8
+            if (key == "windows" and task == "text" and height is not None and height <= 9
                     and isinstance(reader, OCR) and getattr(reader.engine, "backend", None) == "windows"
                     and 3*max(w, h)+64 <= 4096 and (3*w+64)*(3*h+64) <= _LIMIT):
                 first = _windows_small_text(reader, frame, height)
@@ -169,7 +217,8 @@ def route_adaptive(frame,names,resolve,kind):
         flags.append("fallback-used")
     if failures:
         flags.append("engine-failed")
-    if getattr(getattr(readings[selected], "plan", None), "reason", None) == "windows-small-text":
+    plan = getattr(readings[selected], "plan", None)
+    if getattr(plan, "reason", None) in ("windows-small-text", "windows-subpixel"):
         flags.append("check-small-text")
     if signal=="uncertain-layout":
         flags.append(signal)
