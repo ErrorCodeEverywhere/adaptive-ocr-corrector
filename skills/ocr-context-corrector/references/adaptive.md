@@ -42,9 +42,9 @@ adaptive-ocr-image crop.png --engine auto --strategy adaptive --detector models/
 | Compact line | Qwen3-VL-2B | Check the first reading. A leading quantity triggers two additional views. A short label keeps the first reading. |
 | Explicit code or columns | A layout reader | Existing layout handling |
 
-Windows OCR checks tiny text for consistent colour shifts along the edges of letters. When it finds them, it reconstructs horizontal detail from the RGB channels and records `windows-subpixel` in the plan. The median ink height must be at most nine pixels. Above eight pixels, at least two lines are required.
+Windows OCR checks tiny text for consistent colour shifts along letter edges. For light crops up to 65,536 pixels with a median ink height of at most eight pixels, `windows-restored` uses a fixed filter to recover strokes and reads at 4×. The padded image must fit within 4,096 pixels per side. A large uncovered line prefix can trigger one 3× retry. A matching suffix and compatible boxes are required for a `windows-prefix-preview`. Check the original line and coordinates in `raw` and `lines`.
 
-Without that signal, Windows OCR uses `windows-small-text` for median ink heights below eight pixels. At exactly eight pixels it requires ink to cover at least one eighth of the crop. Both paths enlarge and sharpen the image before a single read. The padded 3× image must fit within 4,096 pixels per side and 16 million pixels in total. Check the source whenever `check-small-text` appears. Thin strokes can still be distorted.
+Other eligible subpixel crops use `windows-subpixel` at 3×. Above eight pixels, at least two lines are required and the maximum median height is nine pixels. Without colour shifts, `windows-small-text` applies below eight pixels or at eight pixels if ink covers at least one eighth of the crop. The padded 3× image must fit within 4,096 pixels per side and 16 million pixels in total. Check the source whenever `check-small-text` appears. Thin strokes can still be distorted.
 
 When a reader fails or returns an unusable first pass, the router tries another configured reader. It preserves failure details. A lone reader can still try cell recovery on an empty table. Very large crops can fall back to a direct reading and a warning.
 
@@ -59,9 +59,9 @@ The original balanced strategy remains the default. This option selects an engin
 
 ## 中文说明
 
-Windows OCR 在自适应正文模式下会检查字形边缘的颜色变化。可见行高中位数不超过 9 像素且颜色通道的偏移规律一致时，程序会利用子像素信息恢复横向细节，路径为 `windows-subpixel`。行高超过 8 像素时还要求至少有两行文字。
+Windows OCR 在自适应正文模式下会检查字形边缘的颜色变化。浅底图像存在规律性的通道偏移、可见行高中位数不超过 8 像素且区域不超过 65,536 像素时，`windows-restored` 使用固定滤镜恢复笔画，再放大到四倍识别。加边后每边最多 4,096 像素。行首有大片笔画未覆盖时可额外重读一次。看到 `windows-prefix-preview` 请核对原图，`raw` 和 `lines` 保留首次读数和坐标。
 
-缺少这种信号时，行高中位数低于 8 像素的正文沿用 `windows-small-text`。恰好 8 像素时还要求笔画至少覆盖区域的八分之一。两条路径都只识别一次。三倍放大并加边后每边最多 4,096 像素，总计不超过 1,600 万像素。看到 `check-small-text` 时请核对原图，细笔画仍可能失真。
+其余符合条件的子像素图像沿用三倍放大的 `windows-subpixel`。行高中位数超过 8 像素时须至少有两行且中位数不超过 9 像素。缺少子像素信号时，行高中位数低于 8 像素的正文沿用 `windows-small-text`。恰好 8 像素时还要求笔画至少覆盖区域的八分之一。看到 `check-small-text` 时请核对原图，细笔画仍可能失真。
 
 裁好一个区域后，使用 `--engine auto --strategy adaptive`。程序优先让 GLM-OCR 读正文和表格，紧凑的单行先交给 Qwen。如果读数像数值，才额外复核两次。没有配置某个引擎时，会从可用引擎中选择。资源有限时可以只指定 PP-OCRv5 的本地模型目录。
 

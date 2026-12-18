@@ -54,8 +54,8 @@ def header(data, zh):
     button = (f"**[下载完整版 Full Package · Windows x64 · RC4]({url})** · [如何安装](#如何安装) · [项目学习](installer/LEARNING.md#用自己的词校对)"
               if zh else f"**[Download Full Package · Windows x64 · RC4]({url})** · [How to install](#how-to-install) · [Learning](installer/LEARNING.md)")
     windows = data["results"]["windows"]["all"]["full"]["50"]
-    note = (f"**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在 48 张半尺寸图上得分 **{rate(windows):.2%}**。开发分支在同组图上达到 **87.98%**，另测 200 张新图为 **74.45%**。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。"
-            if zh else f"**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **{rate(windows):.2%}** at half size. The development branch scored **87.98%** on those 48 images and **74.45%** on 200 new images. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.")
+    note = (f"**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在 48 张半尺寸图上的字符正确率为 **{rate(windows):.2%}**。开发版在同组调试图上达到 **97.52%**，另测 200 张新图为 **80.85%**。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。"
+            if zh else f"**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **{rate(windows):.2%}** at half size. The development build scored **97.52%** on the same 48 tuning images and **80.85%** on 200 new images. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.")
     links = ("[方法、耗时与 Windows 小字测试](benchmarks/six100.md) · [RC1 回归](benchmarks/rc1.md) · [历次结果](#ocr-效果对比)"
              if zh else "[Methods, timings and Windows small text](benchmarks/six100.md) · [RC1 regression](benchmarks/rc1.md) · [Previous results](#ocr-comparison)")
     return "\n".join(["<!-- ocr-chart:start -->", button, "", "<picture>",
@@ -68,13 +68,14 @@ def summary(data, zh):
     lines = ["### 1.0.0 · 六引擎同图实测" if zh else "### 1.0.0 · Six readers on matched inputs", "",
              ("Python 列为按需分区。完整流程使用独立 Skill、严格复核和英文校对。全对张数和总耗时均按完整流程统计。"
               if zh else "Python uses smart page mode. Full runs the standalone Skill with strict review and English proofreading. Exact counts and total time refer to the full workflow."), "",
-             ("| 引擎 | 原图 | 放大 2× | Python | 完整流程 | 全对 / 144 | 总秒数 |" if zh else
-              "| Reader | Direct | 2× | Python | Full | Exact / 144 | Seconds |"),
-             "|---|---:|---:|---:|---:|---:|---:|"]
-    for key, name in data["names"].items():
-        runs = data["results"][key]["all"]
-        values = [f"{rate(runs[mode]['all']):.3%}" for mode in COLUMNS]
-        full = runs["full"]["all"]
-        lines.append("| " + " | ".join([name, *values, str(full["exact"]), f'{full["seconds"]:.2f}']) + " |")
+             ("| 尺寸 | 引擎 | 原图 | 放大 2× | Python | 完整流程 | 全对 / 48 | 总秒数 |" if zh else
+              "| Scale | Reader | Direct | 2× | Python | Full | Exact / 48 | Seconds |"),
+             "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for size in ("100", "75", "50"):
+        for key, name in data["names"].items():
+            runs = data["results"][key]["all"]
+            values = [f"{rate(runs[mode][size]):.3%}" for mode in COLUMNS]
+            full = runs["full"][size]
+            lines.append("| " + " | ".join([size+"%", name, *values, str(full["exact"]), f'{full["seconds"]:.2f}']) + " |")
     lines.extend(["", "[Methods / 方法](benchmarks/six100.md) · [Data / 数据](benchmarks/six100.csv)"])
     return "\n".join(lines)

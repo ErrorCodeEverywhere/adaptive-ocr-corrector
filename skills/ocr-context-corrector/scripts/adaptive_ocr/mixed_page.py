@@ -355,6 +355,31 @@ def _incomplete(result):
             any(w in result.warnings for w in ("output-truncated", "unexpected-stop")))
 
 
+def _blank_caption(router, crop, result):
+    """Retry only an empty compact region, keeping all original value evidence."""
+    from .image import OCR
+
+    if (router._names != {"windows"} or result.reason != "value:compact-line"
+            or result.raw.strip() or result.text.strip()
+            or result.ink_height is None or result.ink_height > 8):
+        return None
+    reader = router._readers.get("windows")
+    if not isinstance(reader, OCR) or getattr(reader.engine, "backend", None) != "windows":
+        return None
+    value = result.readings["windows"]
+    if any(re.search(r"[\d%±°]", text) for text in getattr(value, "readings", ())):
+        return None
+    try:
+        retry = router.read(crop, kind="text", strategy="adaptive")
+    except (RuntimeError, ValueError, OSError, ImportError):
+        return None
+    candidate = retry.text.strip()
+    if (getattr(retry.readings["windows"].plan, "reason", None) == "windows-restored"
+            and re.fullmatch(r"[A-Za-z]{3,24}(?: [A-Za-z]{1,24}){0,3}", candidate)):
+        return candidate
+    return None
+
+
 def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
     """Read a page in order, retaining partial failures and all original boxes."""
     if router._closed:
@@ -422,6 +447,11 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
             if "check-small-text" in result.warnings:
                 warnings.append("check-small-text")
             preview, flags = page_preview(crop, preview)
+            if not preview and decision in ("split-columns", "split-narrow"):
+                caption = _blank_caption(router, crop, result)
+                if caption:
+                    preview = caption
+                    flags = ("windows-label-preview", "check-small-text")
             if (not flags and decision in ("split-columns", "split-narrow")
                     and result.reason.startswith("text:") and not result.review_required):
                 preview, flags = quote_preview(crop, preview, result.ink_height)

@@ -1,4 +1,5 @@
 include LICENSE README.md README.zh-CN.md RELEASE.md VERSIONING.md install_local.py
+include skills/ocr-context-corrector/scripts/adaptive_ocr/stroke_filter.npz
 recursive-include benchmarks *.py *.md *.svg *.json *.csv *.cjs
 recursive-include examples *.py *.md *.txt *.json *.png *.ps1
 recursive-include skills/ocr-context-corrector *.py *.md *.txt *.json *.cjs *.ps1 *.yaml LICENSE

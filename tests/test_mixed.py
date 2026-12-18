@@ -281,6 +281,39 @@ class PageTests(unittest.TestCase):
         self.assertEqual(page.text, "\n\n".join(words))
         self.assertGreater(page.regions[2].box[0], page.regions[1].box[2])
 
+    def test_windows_caption_retry_is_only_a_preview(self):
+        from adaptive_ocr import OCR
+        from adaptive_ocr.layout import OCRLine
+
+        frame = self.np.full((14, 54, 3), 255, self.np.uint8)
+        for x in range(3, 48, 5):
+            frame[3:10, x:x+3] = [[90, 135, 180], [50, 50, 50], [180, 135, 90]]
+
+        class Blank:
+            backend = "windows"
+
+            def read_lines(self, image):
+                if image.shape[0] == 4*14+64:
+                    return [OCRLine(answer, (32, 32, 128, 64))]
+                return []
+
+        def split(*args, signals, **kwargs):
+            signals.add("parallel-columns")
+            return [((0, 0, 54, 14), ""), ((54, 0, 108, 14), "\n\n")], ()
+
+        for answer in ("Chart Q", "42 ms", "x", "-4.2", "ID7"):
+            with self.subTest(answer=answer), patch("adaptive_ocr.mixed_page._parts", split), \
+                    OCRRouter({"windows":OCR(Blank())}) as router:
+                page = router.read_page(self.np.hstack((frame, frame)), smart=True)
+                self.assertFalse(page.raw.strip())
+                self.assertTrue(page.review_required)
+                self.assertFalse(page.regions[0].result.text)
+                if answer == "Chart Q":
+                    self.assertIn("windows-label-preview", page.warnings)
+                    self.assertEqual(page.text, "Chart Q\n\nChart Q")
+                else:
+                    self.assertFalse(page.text.strip())
+
     def test_short_row_is_not_two_columns(self):
         self.im[:]=255
         self.line(15,9,180)

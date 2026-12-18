@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 426 1494" font-family="Arial, Microsoft YaHei, sans-serif">
-<rect width="426" height="1494" rx="16" fill="#0F2136"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 426 1272" font-family="Arial, Microsoft YaHei, sans-serif">
+<rect width="426" height="1272" rx="16" fill="#0F2136"/>
 <text x="16" y="32" fill="white" font-size="21" font-weight="700" text-anchor="start">六引擎 · 英文 OCR 正确率</text>
 <text x="16" y="59" fill="#C7D9EC" font-size="15" font-weight="400" text-anchor="start">同批 48 张原图 × 3 档 · 每个引擎 144 张</text>
 <text x="16" y="83" fill="#C7D9EC" font-size="14" font-weight="400" text-anchor="start">计入符号和大小写，仅忽略空白。</text>
 <path d="M14 100 H412" stroke="#365069"/>
 <text x="14" y="132" fill="#A9ED76" font-size="16" font-weight="700" text-anchor="start">GLM-OCR</text>
-<text x="410" y="132" fill="#A9ED76" font-size="13" font-weight="600" text-anchor="end">较原图 +20.74 pp</text>
 <text x="14" y="156" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
 <text x="113.0" y="156" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
 <text x="199.0" y="156" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
@@ -50,321 +49,238 @@
 <text x="371.0" y="267" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.18%</text>
 <rect x="333.590" y="273" width="74.82000" height="5" rx="2" fill="#354D66"/>
 <rect x="333.590" y="273" width="73.45569" height="5" rx="2" fill="#A9ED76"/>
-<text x="14" y="310" fill="white" font-size="14" font-weight="700" text-anchor="start">合计</text>
-<text x="113.0" y="310" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">77.76%</text>
-<rect x="75.590" y="316" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="316" width="58.17697" height="5" rx="2" fill="#A9ED76"/>
-<text x="199.0" y="310" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.23%</text>
-<rect x="161.590" y="316" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="316" width="72.00094" height="5" rx="2" fill="#A9ED76"/>
-<text x="285.0" y="310" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.45%</text>
-<rect x="247.590" y="316" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="316" width="73.65982" height="5" rx="2" fill="#A9ED76"/>
-<text x="371.0" y="310" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.50%</text>
-<rect x="333.590" y="316" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="316" width="73.69599" height="5" rx="2" fill="#A9ED76"/>
-<path d="M14 324 H412" stroke="#365069"/>
-<text x="14" y="345" fill="#C5A4FF" font-size="16" font-weight="700" text-anchor="start">Tesseract.js</text>
-<text x="410" y="345" fill="#C5A4FF" font-size="13" font-weight="600" text-anchor="end">较原图 +31.32 pp</text>
-<text x="14" y="369" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
-<text x="113.0" y="369" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
-<text x="199.0" y="369" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
-<text x="285.0" y="369" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
-<text x="371.0" y="369" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
-<text x="14" y="394" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
-<text x="113.0" y="394" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.79%</text>
-<rect x="75.590" y="400" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="400" width="64.93650" height="5" rx="2" fill="#C5A4FF"/>
-<text x="199.0" y="394" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">87.06%</text>
-<rect x="161.590" y="400" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="400" width="65.13805" height="5" rx="2" fill="#C5A4FF"/>
-<text x="285.0" y="394" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.52%</text>
-<rect x="247.590" y="400" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="400" width="73.71150" height="5" rx="2" fill="#C5A4FF"/>
-<text x="371.0" y="394" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.52%</text>
-<rect x="333.590" y="400" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="400" width="73.71150" height="5" rx="2" fill="#C5A4FF"/>
-<text x="14" y="437" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
-<text x="113.0" y="437" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">85.08%</text>
-<rect x="75.590" y="443" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="443" width="63.65746" height="5" rx="2" fill="#C5A4FF"/>
-<text x="199.0" y="437" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.19%</text>
-<rect x="161.590" y="443" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="443" width="64.48690" height="5" rx="2" fill="#C5A4FF"/>
-<text x="285.0" y="437" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.98%</text>
-<rect x="247.590" y="443" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="443" width="73.30841" height="5" rx="2" fill="#C5A4FF"/>
-<text x="371.0" y="437" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">97.99%</text>
-<rect x="333.590" y="443" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="443" width="73.31616" height="5" rx="2" fill="#C5A4FF"/>
-<text x="14" y="480" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
-<text x="113.0" y="480" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">21.11%</text>
-<rect x="75.590" y="486" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="486" width="15.79809" height="5" rx="2" fill="#C5A4FF"/>
-<text x="199.0" y="480" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">78.80%</text>
-<rect x="161.590" y="486" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="486" width="58.95990" height="5" rx="2" fill="#C5A4FF"/>
-<text x="285.0" y="480" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">90.43%</text>
-<rect x="247.590" y="486" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="486" width="67.65737" height="5" rx="2" fill="#C5A4FF"/>
-<text x="371.0" y="480" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">90.43%</text>
-<rect x="333.590" y="486" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="486" width="67.65737" height="5" rx="2" fill="#C5A4FF"/>
-<text x="14" y="523" fill="white" font-size="14" font-weight="700" text-anchor="start">合计</text>
-<text x="113.0" y="523" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">64.33%</text>
-<rect x="75.590" y="529" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="529" width="48.13069" height="5" rx="2" fill="#C5A4FF"/>
-<text x="199.0" y="523" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">84.02%</text>
-<rect x="161.590" y="529" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="529" width="62.86162" height="5" rx="2" fill="#C5A4FF"/>
-<text x="285.0" y="523" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.64%</text>
-<rect x="247.590" y="529" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="529" width="71.55909" height="5" rx="2" fill="#C5A4FF"/>
-<text x="371.0" y="523" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">95.65%</text>
-<rect x="333.590" y="529" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="529" width="71.56168" height="5" rx="2" fill="#C5A4FF"/>
-<path d="M14 537 H412" stroke="#365069"/>
-<text x="14" y="558" fill="#FFE571" font-size="16" font-weight="700" text-anchor="start">PaddleOCR-VL-1.8</text>
-<text x="410" y="558" fill="#FFE571" font-size="13" font-weight="600" text-anchor="end">较原图 +3.56 pp</text>
-<text x="14" y="582" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
-<text x="113.0" y="582" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
-<text x="199.0" y="582" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
-<text x="285.0" y="582" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
-<text x="371.0" y="582" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
-<text x="14" y="607" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
-<text x="113.0" y="607" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.37%</text>
-<rect x="75.590" y="613" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="613" width="72.10688" height="5" rx="2" fill="#FFE571"/>
-<text x="199.0" y="607" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.54%</text>
-<rect x="161.590" y="613" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="613" width="72.23091" height="5" rx="2" fill="#FFE571"/>
-<text x="285.0" y="607" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.58%</text>
-<rect x="247.590" y="613" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="613" width="73.75801" height="5" rx="2" fill="#FFE571"/>
-<text x="371.0" y="607" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.60%</text>
-<rect x="333.590" y="613" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="613" width="73.77351" height="5" rx="2" fill="#FFE571"/>
-<text x="14" y="650" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
-<text x="113.0" y="650" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.23%</text>
-<rect x="75.590" y="656" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="656" width="71.25419" height="5" rx="2" fill="#FFE571"/>
-<text x="199.0" y="650" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.66%</text>
-<rect x="161.590" y="656" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="656" width="71.57201" height="5" rx="2" fill="#FFE571"/>
-<text x="285.0" y="650" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">99.12%</text>
-<rect x="247.590" y="656" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="656" width="74.16110" height="5" rx="2" fill="#FFE571"/>
-<text x="371.0" y="650" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">99.16%</text>
-<rect x="333.590" y="656" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="656" width="74.19211" height="5" rx="2" fill="#FFE571"/>
-<text x="14" y="693" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
-<text x="113.0" y="693" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">93.66%</text>
-<rect x="75.590" y="699" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="699" width="70.07592" height="5" rx="2" fill="#FFE571"/>
-<text x="199.0" y="693" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">92.85%</text>
-<rect x="161.590" y="699" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="699" width="69.47128" height="5" rx="2" fill="#FFE571"/>
-<text x="285.0" y="693" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.18%</text>
-<rect x="247.590" y="699" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="699" width="73.45569" height="5" rx="2" fill="#FFE571"/>
-<text x="371.0" y="693" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.18%</text>
-<rect x="333.590" y="699" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="699" width="73.45569" height="5" rx="2" fill="#FFE571"/>
-<text x="14" y="736" fill="white" font-size="14" font-weight="700" text-anchor="start">合计</text>
-<text x="113.0" y="736" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.09%</text>
-<rect x="75.590" y="742" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="742" width="71.14567" height="5" rx="2" fill="#FFE571"/>
-<text x="199.0" y="736" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.02%</text>
-<rect x="161.590" y="742" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="742" width="71.09140" height="5" rx="2" fill="#FFE571"/>
-<text x="285.0" y="736" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.63%</text>
-<rect x="247.590" y="742" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="742" width="73.79160" height="5" rx="2" fill="#FFE571"/>
-<text x="371.0" y="736" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.65%</text>
-<rect x="333.590" y="742" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="742" width="73.80710" height="5" rx="2" fill="#FFE571"/>
-<path d="M14 750 H412" stroke="#365069"/>
-<text x="14" y="771" fill="#66CDFF" font-size="16" font-weight="700" text-anchor="start">PP-OCRv5</text>
-<text x="410" y="771" fill="#66CDFF" font-size="13" font-weight="600" text-anchor="end">较原图 +14.13 pp</text>
-<text x="14" y="795" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
-<text x="113.0" y="795" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
-<text x="199.0" y="795" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
-<text x="285.0" y="795" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
-<text x="371.0" y="795" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
-<text x="14" y="820" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
-<text x="113.0" y="820" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.68%</text>
-<rect x="75.590" y="826" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="826" width="64.85123" height="5" rx="2" fill="#66CDFF"/>
-<text x="199.0" y="820" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.66%</text>
-<rect x="161.590" y="826" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="826" width="64.83573" height="5" rx="2" fill="#66CDFF"/>
-<text x="285.0" y="820" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.98%</text>
-<rect x="247.590" y="826" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="826" width="73.30841" height="5" rx="2" fill="#66CDFF"/>
-<text x="371.0" y="820" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.06%</text>
-<rect x="333.590" y="826" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="826" width="73.37042" height="5" rx="2" fill="#66CDFF"/>
-<text x="14" y="863" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
-<text x="113.0" y="863" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">84.94%</text>
-<rect x="75.590" y="869" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="869" width="63.54894" height="5" rx="2" fill="#66CDFF"/>
-<text x="199.0" y="863" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.71%</text>
-<rect x="161.590" y="869" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="869" width="64.87449" height="5" rx="2" fill="#66CDFF"/>
-<text x="285.0" y="863" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.68%</text>
-<rect x="247.590" y="869" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="869" width="73.83553" height="5" rx="2" fill="#66CDFF"/>
-<text x="371.0" y="863" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.75%</text>
-<rect x="333.590" y="869" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="869" width="73.88204" height="5" rx="2" fill="#66CDFF"/>
-<text x="14" y="906" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
-<text x="113.0" y="906" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">80.18%</text>
-<rect x="75.590" y="912" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="912" width="59.99088" height="5" rx="2" fill="#66CDFF"/>
-<text x="199.0" y="906" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">81.46%</text>
-<rect x="161.590" y="912" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="912" width="60.95210" height="5" rx="2" fill="#66CDFF"/>
-<text x="285.0" y="906" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.38%</text>
-<rect x="247.590" y="912" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="912" width="72.85880" height="5" rx="2" fill="#66CDFF"/>
-<text x="371.0" y="906" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">97.38%</text>
-<rect x="333.590" y="912" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="912" width="72.85880" height="5" rx="2" fill="#66CDFF"/>
-<text x="14" y="949" fill="white" font-size="14" font-weight="700" text-anchor="start">合计</text>
-<text x="113.0" y="949" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">83.93%</text>
-<rect x="75.590" y="955" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="955" width="62.79702" height="5" rx="2" fill="#66CDFF"/>
-<text x="199.0" y="949" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">84.94%</text>
-<rect x="161.590" y="955" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="955" width="63.55411" height="5" rx="2" fill="#66CDFF"/>
-<text x="285.0" y="949" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.01%</text>
-<rect x="247.590" y="955" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="955" width="73.33425" height="5" rx="2" fill="#66CDFF"/>
-<text x="371.0" y="949" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.06%</text>
-<rect x="333.590" y="955" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="955" width="73.37042" height="5" rx="2" fill="#66CDFF"/>
-<path d="M14 963 H412" stroke="#365069"/>
-<text x="14" y="984" fill="#FFAA70" font-size="16" font-weight="700" text-anchor="start">Windows OCR</text>
-<text x="410" y="984" fill="#FFAA70" font-size="13" font-weight="600" text-anchor="end">较原图 +13.11 pp</text>
-<text x="14" y="1008" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
-<text x="113.0" y="1008" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
-<text x="199.0" y="1008" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
-<text x="285.0" y="1008" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
-<text x="371.0" y="1008" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
-<text x="14" y="1033" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
-<text x="113.0" y="1033" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.78%</text>
-<rect x="75.590" y="1039" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="1039" width="73.16112" height="5" rx="2" fill="#FFAA70"/>
-<text x="199.0" y="1033" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.93%</text>
-<rect x="161.590" y="1039" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="1039" width="73.26965" height="5" rx="2" fill="#FFAA70"/>
-<text x="285.0" y="1033" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.51%</text>
-<rect x="247.590" y="1039" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="1039" width="72.95958" height="5" rx="2" fill="#FFAA70"/>
-<text x="371.0" y="1033" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">97.62%</text>
-<rect x="333.590" y="1039" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="1039" width="73.03709" height="5" rx="2" fill="#FFAA70"/>
-<text x="14" y="1076" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
-<text x="113.0" y="1076" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">92.26%</text>
-<rect x="75.590" y="1082" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="1082" width="69.02943" height="5" rx="2" fill="#FFAA70"/>
-<text x="199.0" y="1076" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.96%</text>
-<rect x="161.590" y="1082" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="1082" width="71.79681" height="5" rx="2" fill="#FFAA70"/>
-<text x="285.0" y="1076" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.82%</text>
-<rect x="247.590" y="1082" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="1082" width="71.69604" height="5" rx="2" fill="#FFAA70"/>
-<text x="371.0" y="1076" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">95.87%</text>
-<rect x="333.590" y="1082" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="1082" width="71.72705" height="5" rx="2" fill="#FFAA70"/>
-<text x="14" y="1119" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
-<text x="113.0" y="1119" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">4.05%</text>
-<rect x="75.590" y="1125" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="1125" width="3.03094" height="5" rx="2" fill="#FFAA70"/>
-<text x="199.0" y="1119" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">41.79%</text>
-<rect x="161.590" y="1125" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="1125" width="31.27061" height="5" rx="2" fill="#FFAA70"/>
-<text x="285.0" y="1119" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">39.94%</text>
-<rect x="247.590" y="1125" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="1125" width="29.88304" height="5" rx="2" fill="#FFAA70"/>
-<text x="371.0" y="1119" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">39.94%</text>
-<rect x="333.590" y="1125" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="1125" width="29.88304" height="5" rx="2" fill="#FFAA70"/>
-<text x="14" y="1162" fill="white" font-size="14" font-weight="700" text-anchor="start">合计</text>
-<text x="113.0" y="1162" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">64.70%</text>
-<rect x="75.590" y="1168" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="1168" width="48.40717" height="5" rx="2" fill="#FFAA70"/>
-<text x="199.0" y="1162" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">78.56%</text>
-<rect x="161.590" y="1168" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="1168" width="58.77902" height="5" rx="2" fill="#FFAA70"/>
-<text x="285.0" y="1162" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">77.76%</text>
-<rect x="247.590" y="1168" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="1168" width="58.17955" height="5" rx="2" fill="#FFAA70"/>
-<text x="371.0" y="1162" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">77.81%</text>
-<rect x="333.590" y="1168" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="1168" width="58.21573" height="5" rx="2" fill="#FFAA70"/>
-<path d="M14 1176 H412" stroke="#365069"/>
-<text x="14" y="1197" fill="#FF93C5" font-size="16" font-weight="700" text-anchor="start">Qwen3-VL-2B</text>
-<text x="410" y="1197" fill="#FF93C5" font-size="13" font-weight="600" text-anchor="end">较原图 +20.64 pp</text>
-<text x="14" y="1221" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
-<text x="113.0" y="1221" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
-<text x="199.0" y="1221" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
-<text x="285.0" y="1221" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
-<text x="371.0" y="1221" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
-<text x="14" y="1246" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
-<text x="113.0" y="1246" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">94.94%</text>
-<rect x="75.590" y="1252" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="1252" width="71.03714" height="5" rx="2" fill="#FF93C5"/>
-<text x="199.0" y="1246" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.52%</text>
-<rect x="161.590" y="1252" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="1252" width="72.21541" height="5" rx="2" fill="#FF93C5"/>
-<text x="285.0" y="1246" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.17%</text>
-<rect x="247.590" y="1252" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="1252" width="73.44794" height="5" rx="2" fill="#FF93C5"/>
-<text x="371.0" y="1246" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.27%</text>
-<rect x="333.590" y="1252" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="1252" width="73.52546" height="5" rx="2" fill="#FF93C5"/>
-<text x="14" y="1289" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
-<text x="113.0" y="1289" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">90.15%</text>
-<rect x="75.590" y="1295" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="1295" width="67.44808" height="5" rx="2" fill="#FF93C5"/>
-<text x="199.0" y="1289" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.82%</text>
-<rect x="161.590" y="1295" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="1295" width="72.44021" height="5" rx="2" fill="#FF93C5"/>
-<text x="285.0" y="1289" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.80%</text>
-<rect x="247.590" y="1295" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="1295" width="73.92080" height="5" rx="2" fill="#FF93C5"/>
-<text x="371.0" y="1289" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.86%</text>
-<rect x="333.590" y="1295" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="1295" width="73.96731" height="5" rx="2" fill="#FF93C5"/>
-<text x="14" y="1332" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
-<text x="113.0" y="1332" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">48.10%</text>
-<rect x="75.590" y="1338" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="1338" width="35.99143" height="5" rx="2" fill="#FF93C5"/>
-<text x="199.0" y="1332" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.10%</text>
-<rect x="161.590" y="1338" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="1338" width="71.15342" height="5" rx="2" fill="#FF93C5"/>
-<text x="285.0" y="1332" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.98%</text>
-<rect x="247.590" y="1338" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="1338" width="73.30841" height="5" rx="2" fill="#FF93C5"/>
-<text x="371.0" y="1332" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">97.98%</text>
-<rect x="333.590" y="1338" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="1338" width="73.30841" height="5" rx="2" fill="#FF93C5"/>
-<text x="14" y="1375" fill="white" font-size="14" font-weight="700" text-anchor="start">合计</text>
-<text x="113.0" y="1375" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">77.73%</text>
-<rect x="75.590" y="1381" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="75.590" y="1381" width="58.15888" height="5" rx="2" fill="#FF93C5"/>
-<text x="199.0" y="1375" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.15%</text>
-<rect x="161.590" y="1381" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="161.590" y="1381" width="71.93634" height="5" rx="2" fill="#FF93C5"/>
-<text x="285.0" y="1375" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.31%</text>
-<rect x="247.590" y="1381" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="247.590" y="1381" width="73.55905" height="5" rx="2" fill="#FF93C5"/>
-<text x="371.0" y="1375" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.37%</text>
-<rect x="333.590" y="1381" width="74.82000" height="5" rx="2" fill="#354D66"/>
-<rect x="333.590" y="1381" width="73.60039" height="5" rx="2" fill="#FF93C5"/>
-<path d="M14 1406 H412" stroke="#365069"/>
-<text x="14" y="1430" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">满条 = 100% · pp 表示百分点 · 仅放大不加白边</text>
-<text x="14" y="1453" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">各行只调用标明的引擎。正文与双栏各占一半。</text>
-<text x="14" y="1476" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">0.40 和 0.41 均开启按需分区。</text>
+<path d="M14 287 H412" stroke="#365069"/>
+<text x="14" y="308" fill="#C5A4FF" font-size="16" font-weight="700" text-anchor="start">Tesseract.js</text>
+<text x="14" y="332" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
+<text x="113.0" y="332" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
+<text x="199.0" y="332" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
+<text x="285.0" y="332" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
+<text x="371.0" y="332" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
+<text x="14" y="357" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
+<text x="113.0" y="357" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.79%</text>
+<rect x="75.590" y="363" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="363" width="64.93650" height="5" rx="2" fill="#C5A4FF"/>
+<text x="199.0" y="357" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">87.06%</text>
+<rect x="161.590" y="363" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="363" width="65.13805" height="5" rx="2" fill="#C5A4FF"/>
+<text x="285.0" y="357" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.52%</text>
+<rect x="247.590" y="363" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="363" width="73.71150" height="5" rx="2" fill="#C5A4FF"/>
+<text x="371.0" y="357" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.52%</text>
+<rect x="333.590" y="363" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="363" width="73.71150" height="5" rx="2" fill="#C5A4FF"/>
+<text x="14" y="400" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
+<text x="113.0" y="400" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">85.08%</text>
+<rect x="75.590" y="406" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="406" width="63.65746" height="5" rx="2" fill="#C5A4FF"/>
+<text x="199.0" y="400" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.19%</text>
+<rect x="161.590" y="406" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="406" width="64.48690" height="5" rx="2" fill="#C5A4FF"/>
+<text x="285.0" y="400" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.98%</text>
+<rect x="247.590" y="406" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="406" width="73.30841" height="5" rx="2" fill="#C5A4FF"/>
+<text x="371.0" y="400" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">97.99%</text>
+<rect x="333.590" y="406" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="406" width="73.31616" height="5" rx="2" fill="#C5A4FF"/>
+<text x="14" y="443" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
+<text x="113.0" y="443" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">21.11%</text>
+<rect x="75.590" y="449" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="449" width="15.79809" height="5" rx="2" fill="#C5A4FF"/>
+<text x="199.0" y="443" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">78.80%</text>
+<rect x="161.590" y="449" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="449" width="58.95990" height="5" rx="2" fill="#C5A4FF"/>
+<text x="285.0" y="443" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">90.43%</text>
+<rect x="247.590" y="449" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="449" width="67.65737" height="5" rx="2" fill="#C5A4FF"/>
+<text x="371.0" y="443" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">90.43%</text>
+<rect x="333.590" y="449" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="449" width="67.65737" height="5" rx="2" fill="#C5A4FF"/>
+<path d="M14 463 H412" stroke="#365069"/>
+<text x="14" y="484" fill="#FFE571" font-size="16" font-weight="700" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="14" y="508" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
+<text x="113.0" y="508" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
+<text x="199.0" y="508" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
+<text x="285.0" y="508" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
+<text x="371.0" y="508" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
+<text x="14" y="533" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
+<text x="113.0" y="533" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.37%</text>
+<rect x="75.590" y="539" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="539" width="72.10688" height="5" rx="2" fill="#FFE571"/>
+<text x="199.0" y="533" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.54%</text>
+<rect x="161.590" y="539" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="539" width="72.23091" height="5" rx="2" fill="#FFE571"/>
+<text x="285.0" y="533" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.58%</text>
+<rect x="247.590" y="539" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="539" width="73.75801" height="5" rx="2" fill="#FFE571"/>
+<text x="371.0" y="533" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.60%</text>
+<rect x="333.590" y="539" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="539" width="73.77351" height="5" rx="2" fill="#FFE571"/>
+<text x="14" y="576" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
+<text x="113.0" y="576" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.23%</text>
+<rect x="75.590" y="582" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="582" width="71.25419" height="5" rx="2" fill="#FFE571"/>
+<text x="199.0" y="576" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.66%</text>
+<rect x="161.590" y="582" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="582" width="71.57201" height="5" rx="2" fill="#FFE571"/>
+<text x="285.0" y="576" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">99.12%</text>
+<rect x="247.590" y="582" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="582" width="74.16110" height="5" rx="2" fill="#FFE571"/>
+<text x="371.0" y="576" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">99.16%</text>
+<rect x="333.590" y="582" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="582" width="74.19211" height="5" rx="2" fill="#FFE571"/>
+<text x="14" y="619" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
+<text x="113.0" y="619" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">93.66%</text>
+<rect x="75.590" y="625" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="625" width="70.07592" height="5" rx="2" fill="#FFE571"/>
+<text x="199.0" y="619" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">92.85%</text>
+<rect x="161.590" y="625" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="625" width="69.47128" height="5" rx="2" fill="#FFE571"/>
+<text x="285.0" y="619" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.18%</text>
+<rect x="247.590" y="625" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="625" width="73.45569" height="5" rx="2" fill="#FFE571"/>
+<text x="371.0" y="619" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.18%</text>
+<rect x="333.590" y="625" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="625" width="73.45569" height="5" rx="2" fill="#FFE571"/>
+<path d="M14 639 H412" stroke="#365069"/>
+<text x="14" y="660" fill="#66CDFF" font-size="16" font-weight="700" text-anchor="start">PP-OCRv5</text>
+<text x="14" y="684" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
+<text x="113.0" y="684" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
+<text x="199.0" y="684" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
+<text x="285.0" y="684" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
+<text x="371.0" y="684" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
+<text x="14" y="709" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
+<text x="113.0" y="709" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.68%</text>
+<rect x="75.590" y="715" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="715" width="64.85123" height="5" rx="2" fill="#66CDFF"/>
+<text x="199.0" y="709" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.66%</text>
+<rect x="161.590" y="715" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="715" width="64.83573" height="5" rx="2" fill="#66CDFF"/>
+<text x="285.0" y="709" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.98%</text>
+<rect x="247.590" y="715" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="715" width="73.30841" height="5" rx="2" fill="#66CDFF"/>
+<text x="371.0" y="709" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.06%</text>
+<rect x="333.590" y="715" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="715" width="73.37042" height="5" rx="2" fill="#66CDFF"/>
+<text x="14" y="752" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
+<text x="113.0" y="752" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">84.94%</text>
+<rect x="75.590" y="758" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="758" width="63.54894" height="5" rx="2" fill="#66CDFF"/>
+<text x="199.0" y="752" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">86.71%</text>
+<rect x="161.590" y="758" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="758" width="64.87449" height="5" rx="2" fill="#66CDFF"/>
+<text x="285.0" y="752" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.68%</text>
+<rect x="247.590" y="758" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="758" width="73.83553" height="5" rx="2" fill="#66CDFF"/>
+<text x="371.0" y="752" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.75%</text>
+<rect x="333.590" y="758" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="758" width="73.88204" height="5" rx="2" fill="#66CDFF"/>
+<text x="14" y="795" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
+<text x="113.0" y="795" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">80.18%</text>
+<rect x="75.590" y="801" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="801" width="59.99088" height="5" rx="2" fill="#66CDFF"/>
+<text x="199.0" y="795" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">81.46%</text>
+<rect x="161.590" y="801" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="801" width="60.95210" height="5" rx="2" fill="#66CDFF"/>
+<text x="285.0" y="795" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.38%</text>
+<rect x="247.590" y="801" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="801" width="72.85880" height="5" rx="2" fill="#66CDFF"/>
+<text x="371.0" y="795" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">97.38%</text>
+<rect x="333.590" y="801" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="801" width="72.85880" height="5" rx="2" fill="#66CDFF"/>
+<path d="M14 815 H412" stroke="#365069"/>
+<text x="14" y="836" fill="#FFAA70" font-size="16" font-weight="700" text-anchor="start">Windows OCR</text>
+<text x="14" y="860" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
+<text x="113.0" y="860" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
+<text x="199.0" y="860" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
+<text x="285.0" y="860" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
+<text x="371.0" y="860" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
+<text x="14" y="885" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
+<text x="113.0" y="885" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.78%</text>
+<rect x="75.590" y="891" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="891" width="73.16112" height="5" rx="2" fill="#FFAA70"/>
+<text x="199.0" y="885" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.93%</text>
+<rect x="161.590" y="891" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="891" width="73.26965" height="5" rx="2" fill="#FFAA70"/>
+<text x="285.0" y="885" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.51%</text>
+<rect x="247.590" y="891" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="891" width="72.95958" height="5" rx="2" fill="#FFAA70"/>
+<text x="371.0" y="885" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">97.62%</text>
+<rect x="333.590" y="891" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="891" width="73.03709" height="5" rx="2" fill="#FFAA70"/>
+<text x="14" y="928" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
+<text x="113.0" y="928" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">92.26%</text>
+<rect x="75.590" y="934" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="934" width="69.02943" height="5" rx="2" fill="#FFAA70"/>
+<text x="199.0" y="928" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.96%</text>
+<rect x="161.590" y="934" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="934" width="71.79681" height="5" rx="2" fill="#FFAA70"/>
+<text x="285.0" y="928" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.82%</text>
+<rect x="247.590" y="934" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="934" width="71.69604" height="5" rx="2" fill="#FFAA70"/>
+<text x="371.0" y="928" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">95.87%</text>
+<rect x="333.590" y="934" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="934" width="71.72705" height="5" rx="2" fill="#FFAA70"/>
+<text x="14" y="971" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
+<text x="113.0" y="971" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">4.05%</text>
+<rect x="75.590" y="977" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="977" width="3.03094" height="5" rx="2" fill="#FFAA70"/>
+<text x="199.0" y="971" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">41.79%</text>
+<rect x="161.590" y="977" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="977" width="31.27061" height="5" rx="2" fill="#FFAA70"/>
+<text x="285.0" y="971" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">39.94%</text>
+<rect x="247.590" y="977" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="977" width="29.88304" height="5" rx="2" fill="#FFAA70"/>
+<text x="371.0" y="971" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">39.94%</text>
+<rect x="333.590" y="977" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="977" width="29.88304" height="5" rx="2" fill="#FFAA70"/>
+<path d="M14 991 H412" stroke="#365069"/>
+<text x="14" y="1012" fill="#FF93C5" font-size="16" font-weight="700" text-anchor="start">Qwen3-VL-2B</text>
+<text x="14" y="1036" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">尺寸</text>
+<text x="113.0" y="1036" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">原图直读</text>
+<text x="199.0" y="1036" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">仅放大 2×</text>
+<text x="285.0" y="1036" fill="#C9DDEF" font-size="13" font-weight="700" text-anchor="middle">0.40 按需</text>
+<text x="371.0" y="1036" fill="#76F0D3" font-size="13" font-weight="700" text-anchor="middle">0.41 按需</text>
+<text x="14" y="1061" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">100%</text>
+<text x="113.0" y="1061" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">94.94%</text>
+<rect x="75.590" y="1067" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="1067" width="71.03714" height="5" rx="2" fill="#FF93C5"/>
+<text x="199.0" y="1061" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.52%</text>
+<rect x="161.590" y="1067" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="1067" width="72.21541" height="5" rx="2" fill="#FF93C5"/>
+<text x="285.0" y="1061" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.17%</text>
+<rect x="247.590" y="1067" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="1067" width="73.44794" height="5" rx="2" fill="#FF93C5"/>
+<text x="371.0" y="1061" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.27%</text>
+<rect x="333.590" y="1067" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="1067" width="73.52546" height="5" rx="2" fill="#FF93C5"/>
+<text x="14" y="1104" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">75%</text>
+<text x="113.0" y="1104" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">90.15%</text>
+<rect x="75.590" y="1110" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="1110" width="67.44808" height="5" rx="2" fill="#FF93C5"/>
+<text x="199.0" y="1104" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">96.82%</text>
+<rect x="161.590" y="1110" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="1110" width="72.44021" height="5" rx="2" fill="#FF93C5"/>
+<text x="285.0" y="1104" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">98.80%</text>
+<rect x="247.590" y="1110" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="1110" width="73.92080" height="5" rx="2" fill="#FF93C5"/>
+<text x="371.0" y="1104" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">98.86%</text>
+<rect x="333.590" y="1110" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="1110" width="73.96731" height="5" rx="2" fill="#FF93C5"/>
+<text x="14" y="1147" fill="#B7CADF" font-size="14" font-weight="400" text-anchor="start">50%</text>
+<text x="113.0" y="1147" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">48.10%</text>
+<rect x="75.590" y="1153" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="75.590" y="1153" width="35.99143" height="5" rx="2" fill="#FF93C5"/>
+<text x="199.0" y="1147" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">95.10%</text>
+<rect x="161.590" y="1153" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="161.590" y="1153" width="71.15342" height="5" rx="2" fill="#FF93C5"/>
+<text x="285.0" y="1147" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">97.98%</text>
+<rect x="247.590" y="1153" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="247.590" y="1153" width="73.30841" height="5" rx="2" fill="#FF93C5"/>
+<text x="371.0" y="1147" fill="#87F4D8" font-size="13" font-weight="700" text-anchor="middle">97.98%</text>
+<rect x="333.590" y="1153" width="74.82000" height="5" rx="2" fill="#354D66"/>
+<rect x="333.590" y="1153" width="73.30841" height="5" rx="2" fill="#FF93C5"/>
+<path d="M14 1184 H412" stroke="#365069"/>
+<text x="14" y="1208" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">每档 48 张图 · 满条 = 100% · 仅放大不加白边</text>
+<text x="14" y="1231" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">各行只调用标明的引擎。正文与双栏各占一半。</text>
+<text x="14" y="1254" fill="#C7D9EC" font-size="13" font-weight="400" text-anchor="start">0.40 和 0.41 均开启按需分区。</text>
 </svg>

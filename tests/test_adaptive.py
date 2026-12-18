@@ -162,25 +162,57 @@ class AdaptiveTests(unittest.TestCase):
         image = np.full((52, 240, 3), 255, np.uint8)
         for y in (6, 21, 36):
             for x in range(10, 224, 6):
-                image[y:y+9, x:x+3] = [[90, 135, 180], [50, 50, 50], [180, 135, 90]]
+                image[y:y+8, x:x+3] = [[90, 135, 180], [50, 50, 50], [180, 135, 90]]
         with OCRRouter({"windows": OCR(Lines())}, strategy="adaptive") as router:
             for source in (image, image[:, :, ::-1]):
                 result = router.read(source, kind="text")
                 reading = result.readings["windows"]
-                self.assertEqual(reading.plan.reason, "windows-subpixel")
-                self.assertEqual(reading.plan.source_box(reading.lines[0].box), (1, 2, 10, 5))
+                self.assertEqual(reading.plan.reason, "windows-restored")
+                self.assertEqual(reading.plan.scale, 4)
+                self.assertEqual(reading.plan.source_box(reading.lines[0].box), (0, 1, 8, 4))
                 self.assertIn("check-small-text", result.warnings)
                 self.assertTrue(result.review_required)
             self.assertEqual(len(frames), 2)
-            self.assertEqual(frames[0].shape, (220, 784, 3))
+            self.assertEqual(frames[0].shape, (272, 1024, 3))
             np.testing.assert_array_equal(frames[0], frames[1])
             np.testing.assert_array_equal(frames[0][:,:,0], frames[0][:,:,2])
-            single = router.read(image[:20], kind="text")
+            taller = image.copy()
+            for y in (6, 21, 36):
+                taller[y+8] = image[y]
+            self.assertEqual(router.read(taller, kind="text").readings["windows"].plan.scale, 3)
+            single = router.read(taller[:20], kind="text")
             self.assertEqual(single.readings["windows"].plan.scale, 2)
-            for plain in (image[:,:,1:2].repeat(3, axis=2),
-                          np.where(image < 255, [120, 60, 10], 255).astype(np.uint8)):
+            for plain in (taller[:,:,1:2].repeat(3, axis=2),
+                          np.where(taller < 255, [120, 60, 10], 255).astype(np.uint8)):
                 result = router.read(plain, kind="text")
                 self.assertEqual(result.readings["windows"].plan.scale, 2)
+
+    def test_recover_only_a_confirmed_missing_prefix(self):
+        from adaptive_ocr import OCR
+        from adaptive_ocr.layout import OCRLine
+        import numpy as np
+        image = np.full((24, 240, 3), 255, np.uint8)
+        for x in range(10, 224, 6):
+            image[7:14, x:x+3] = [[90, 135, 180], [50, 50, 50], [180, 135, 90]]
+        body = "appears in the following expression."
+
+        class Lines:
+            backend = "windows"
+
+            def read_lines(self, frame):
+                if frame.shape[0] == 4*24+64:
+                    return [OCRLine(body, (300, 60, 928, 88))]
+                return [OCRLine(other, (62, 53, 704, 74))]
+
+        for other in ("A missing term " + body, "Total 72 " + body, "An unrelated reading"):
+            with OCRRouter({"windows":OCR(Lines())}, strategy="adaptive") as router:
+                result = router.read(image, kind="text")
+                self.assertEqual(result.raw, body)
+                if other.startswith("A missing"):
+                    self.assertIn("windows-prefix-preview", result.warnings)
+                    self.assertEqual(result.text, other)
+                else:
+                    self.assertEqual(result.text, body)
 
     def test_weak_columns_are_flagged(self):
         import numpy as np

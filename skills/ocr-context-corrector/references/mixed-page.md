@@ -123,6 +123,7 @@ The 0.41 changes apply to `router.read_page(path, smart=True)` and `--page --sma
 | Warning | What to check |
 |---|---|
 | `check-small-text` | Verify a small or unmeasurable text block against the source. |
+| `windows-label-preview` | Check an alphabetic label recovered from an empty compact region in a column. The original region and `page.raw` keep the first result. |
 | `check-underscore` | Compare identifiers with the image. A space may stand for an underscore, or a double underscore may have become a single one. |
 | `check-quote-pair` | Check quotation marks, including a missing closing single quote or a pair read as letters. |
 | `check-lookalike` | Check the case of letters next to a slash. A lowercase `l` may represent an uppercase `I`. |
@@ -137,6 +138,8 @@ The word count check needs 3 to 64 lines. The image and the reading must agree o
 For English multi-column text, the preview can change the first matched pair at the start of a region if the first glyph shows curvature at two contrast thresholds. It does not insert missing quotes. Very small text, ambiguous strokes and likely source code can suppress the preview. A font with slanted straight quotes may still fool it. Keep the original for exact transcription and inspect the image.
 
 ## 小字复核与引号预览
+
+Windows 单引擎智能分栏中，短标题空读时可以按正文补读。只有纯英文字母和空格组成的候选才进入预览。看到 `windows-label-preview` 时，请核对原图和空读区域，原始结果仍保存在 `page.raw` 中。
 
 使用 `--page --smart` 或 `router.read_page(path, smart=True)`。本来可以免复核的单段正文，如果可见文字行高的中位数低于 9 像素，或无法估计，就保留 `check-small-text` 提示。这里测量输入图中文字实际占用的像素，不能直接换算为字号或置信度。
 

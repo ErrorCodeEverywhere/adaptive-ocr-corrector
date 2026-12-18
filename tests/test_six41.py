@@ -19,14 +19,17 @@ class SixEngineResults(unittest.TestCase):
         for zh in (False,True):
             for mobile in (False,True):
                 root=ElementTree.fromstring(MOD["chart"](d,zh,mobile))
-                self.assertEqual(len(root.findall("{*}rect")), 1+2*6*4*4)
+                self.assertEqual(len(root.findall("{*}rect")), 1+2*6*3*4)
                 labels=[node.text for node in root.findall("{*}text")]
+                self.assertFalse({"All", "合计", "综合"}.intersection(labels))
+                self.assertNotIn(" pp", " ".join(labels))
                 for key,title in MOD["NAMES"].items():
                     self.assertIn(title,labels)
                     for mode in MOD["MODES"]:
                         rows=d["results"][key]["all"][mode]
                         self.assertEqual(rows['all']['images'],144)
-                        for r in rows.values():
+                        for size in ("100", "75", "50"):
+                            r = rows[size]
                             val=1-r["errors"]/r["n"]
                             self.assertIn(f"{val:.2%}" if val>=0 else "0%*",labels)
 

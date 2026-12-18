@@ -55,7 +55,7 @@ def labels(zh):
 def chart(d,zh,mobile,*,columns=MODES,headings=None,title=None,footer=None):
     width=426 if mobile else 1024
     left=70 if mobile else 226
-    gap=213 if mobile else 163
+    gap=176 if mobile else 134
     top=122 if mobile else 155
     step=(width-left-12)/4
     height=top+gap*6+94
@@ -86,17 +86,11 @@ def chart(d,zh,mobile,*,columns=MODES,headings=None,title=None,footer=None):
             line(y-11)
         t(14,y+10,name,16 if mobile else 18,color,700)
         modes=d["results"][key]["all"]
-        a=rate(modes["raw"]["all"])
-        b=rate(modes[columns[-1]]["all"])
-        gain=(b-a)*100
-        delta=f"{gain:+.2f} pp"
-        t(width-16,y+10,("较原图 " if zh else "vs direct ")+delta,13 if mobile else 15,color,600,"end")
         if mobile:
             head(y+34)
-        for k,size in enumerate(SIZES):
+        for k,size in enumerate(("100", "75", "50")):
             pos=y+(59 if mobile else 40)+k*(43 if mobile else 33)
-            title=("合计" if zh else "All") if size=="all" else size+"%"
-            t(14,pos,title,14 if mobile else 15,"white" if k==3 else "#B7CADF",700 if k==3 else 400)
+            t(14,pos,size+"%",14 if mobile else 15,"#B7CADF")
             for j,mode in enumerate(columns):
                 val=rate(modes[mode][size])
                 x=left+(j+.5)*step
@@ -106,7 +100,7 @@ def chart(d,zh,mobile,*,columns=MODES,headings=None,title=None,footer=None):
                     parts.append(f'<rect x="{x-step*.435:.3f}" y="{pos+6}" width="{step*.87*frac:.5f}" height="5" rx="2" fill="{ink}"/>')
     y=height-88
     line(y)
-    t(14,y+24,"满条 = 100% · pp 表示百分点 · 仅放大不加白边" if zh else "Full bar = 100%. pp = percentage points. 2× has no border.",13)
+    t(14,y+24,"每档 48 张图 · 满条 = 100% · 仅放大不加白边" if zh else "48 images per scale. Full bar = 100%. 2× has no border.",13)
     t(14,y+47,"各行只调用标明的引擎。正文与双栏各占一半。" if zh else "One engine per row. Half prose, half two-column images.",13)
     t(14,y+70,footer or ("0.40 和 0.41 均开启按需分区。" if zh else "0.40 and 0.41 use smart page mode."),13)
     return "\n".join(parts+["</svg>",""])
@@ -135,12 +129,13 @@ def summary(d,zh):
     lines=["### 0.41 · 六引擎同图实测" if zh else "### 0.41 · Six readers on matched inputs","",
            ("每个引擎均处理全部 144 张图片，预热后轮换四种配置。时间为 0.41 按需处理总秒数。部分时段有其他任务运行，耗时不可用于速度排名。"
             if zh else "Each reader processed all 144 images with four policies in rotating order after warm-up. Seconds cover 0.41 smart mode. Other work overlapped part of the run, so timings cannot rank readers."),"",
-           ("| 引擎 | 原图 | 放大 2× | 0.40 | 0.41 | 全对 / 144 | 总秒数 |" if zh else
-            "| Reader | Direct | 2× | 0.40 | 0.41 | Exact / 144 | Seconds |"),"|---|---:|---:|---:|---:|---:|---:|"]
-    for key,name in NAMES.items():
-        runs=d["results"][key]["all"]
-        metrics=[f"{rate(runs[k]['all']):.3%}" for k in MODES]
-        current=runs["now"]["all"]
-        lines.append("| "+" | ".join([name,*metrics,str(current["exact"]),f'{current["seconds"]:.2f}'])+" |")
+           ("| 尺寸 | 引擎 | 原图 | 放大 2× | 0.40 | 0.41 | 全对 / 48 | 总秒数 |" if zh else
+            "| Scale | Reader | Direct | 2× | 0.40 | 0.41 | Exact / 48 | Seconds |"),"|---|---|---:|---:|---:|---:|---:|---:|"]
+    for size in ("100", "75", "50"):
+        for key,name in NAMES.items():
+            runs=d["results"][key]["all"]
+            metrics=[f"{rate(runs[k][size]):.3%}" for k in MODES]
+            current=runs["now"][size]
+            lines.append("| "+" | ".join([size+"%", name,*metrics,str(current["exact"]),f'{current["seconds"]:.2f}'])+" |")
     lines.extend(["","[Results and limitations / 分项结果与局限](benchmarks/six41.md) · [Data / 数据](benchmarks/six41.json)",""])
     return "\n".join(lines)

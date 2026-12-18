@@ -84,7 +84,7 @@ def _review(reader,frame,first,task,mode):
     return first,None
 
 
-def _subpixel_text(frame):
+def _subpixel_text(frame, *, restore_detail):
     """Recover horizontal samples only when channel offsets follow glyph edges."""
     import cv2
     import numpy as np
@@ -110,6 +110,15 @@ def _subpixel_text(frame):
         return None
 
     left, right = (red, blue) if cross > 0 else (blue, red)
+    # The learned filter is bounded to small, light-background crops.
+    # Leave larger inputs and dark themes on the original 3x path.
+    if restore_detail and h*w <= 65536 and 4*max(w, h)+64 <= 4096 and not _dark_background(green):
+        from .stroke_filter import restore
+        try:
+            return restore(right, green, left)
+        except FileNotFoundError:
+            # A partial installation may have omitted the optional weights.
+            pass
     # Expand the offsets around green. Keep strongly coloured pixels neutral
     # instead of turning a coloured link into a row of vertical stripes.
     samples = np.stack((2*left-green, green, 2*right-green), axis=2)
@@ -119,8 +128,48 @@ def _subpixel_text(frame):
     return cv2.resize(strip, (3*w, 3*h), interpolation=cv2.INTER_CUBIC)
 
 
-def _windows_small_text(reader, frame, height):
-    """Sharpen enlarged strokes once, keeping boxes in working pixels."""
+def _prefix_preview(reader, frame, height, first):
+    """Retry a large uncovered left margin, preserving the original line boxes."""
+    import cv2
+    from dataclasses import replace
+
+    h, w = frame.shape[:2]
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    bands = ink_bands(gray.tobytes(), w, h)
+    if len(bands) != len(first.lines) or first.warnings:
+        return first
+    gaps = []
+    for i, (band, line) in enumerate(zip(bands, first.lines)):
+        left, top, _, bottom = first.plan.source_box(line.box)
+        if bottom <= band[1] or top >= band[3]:
+            return first
+        if left - band[0] > max(3*height, .12*w) and len(line.text) >= 16:
+            gaps.append(i)
+    if len(gaps) != 1:
+        return first
+    i = gaps[0]
+    try:
+        retry = _windows_small_text(reader, frame, height, restore_detail=False)
+    except (OSError, RuntimeError, ValueError):
+        return first
+    if len(retry.lines) != len(bands) or retry.warnings:
+        return first
+    other = retry.lines[i]
+    left, top, _, bottom = retry.plan.source_box(other.box)
+    if (left > bands[i][0]+height or bottom <= bands[i][1] or top >= bands[i][3]
+            or not other.text.endswith(" " + first.lines[i].text)):
+        return first
+    prefix = other.text[:-len(first.lines[i].text)].strip()
+    if len(prefix) < 3 or len(prefix) > 64 or re.search(r"[\d±°%=]", prefix):
+        return first
+    lines = [line.text for line in first.lines]
+    lines[i] = other.text
+    return replace(first, text="\n".join(lines), review_required=True,
+                   warnings=("windows-prefix-preview",))
+
+
+def _windows_small_text(reader, frame, height, *, restore_detail=True):
+    """Prepare tiny text, keeping the first pass in working coordinates."""
     import cv2
     import numpy as np
     from dataclasses import replace
@@ -131,7 +180,8 @@ def _windows_small_text(reader, frame, height):
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         if len(ink_bands(gray.tobytes(), w, h, dark=_dark_background(gray))) < 2:
             return reader.read(frame, mode="enlarge")
-    subpixel = _subpixel_text(frame)
+    subpixel = _subpixel_text(frame, restore_detail=restore_detail and height <= 8)
+    scale = 3
     if subpixel is None:
         if height > 8:
             return reader.read(frame, mode="enlarge")
@@ -145,6 +195,11 @@ def _windows_small_text(reader, frame, height):
         large = cv2.resize(frame, (3*w, 3*h), interpolation=cv2.INTER_CUBIC)
         blur = cv2.GaussianBlur(large, (0, 0), 1)
         sharp = cv2.addWeighted(large, 3, blur, -2, 0)
+    elif subpixel.shape == (2*h, 2*w):
+        reason = "windows-restored"
+        scale = 4
+        enlarged = cv2.resize(subpixel, (4*w, 4*h), interpolation=cv2.INTER_CUBIC)
+        sharp = cv2.cvtColor(enlarged, cv2.COLOR_GRAY2BGR)
     else:
         reason = "windows-subpixel"
         blur = cv2.GaussianBlur(subpixel, (0, 0), 1.25)
@@ -152,8 +207,11 @@ def _windows_small_text(reader, frame, height):
     padded = cv2.copyMakeBorder(sharp, 32, 32, 32, 32, cv2.BORDER_CONSTANT,
                                 value=(255, 255, 255))
     result = reader.read(padded, mode="direct")
-    plan = ImagePlan("enlarge", "enlarge", reason, height, 3, 32, (w, h))
-    return replace(result, plan=plan)
+    plan = ImagePlan("enlarge", "enlarge", reason, height, scale, 32, (w, h))
+    first = replace(result, plan=plan)
+    if reason == "windows-restored" and first.lines:
+        return _prefix_preview(reader, frame, height, first)
+    return first
 
 
 def route_adaptive(frame,names,resolve,kind):
@@ -218,7 +276,7 @@ def route_adaptive(frame,names,resolve,kind):
     if failures:
         flags.append("engine-failed")
     plan = getattr(readings[selected], "plan", None)
-    if getattr(plan, "reason", None) in ("windows-small-text", "windows-subpixel"):
+    if getattr(plan, "reason", None) in ("windows-small-text", "windows-subpixel", "windows-restored"):
         flags.append("check-small-text")
     if signal=="uncertain-layout":
         flags.append(signal)
