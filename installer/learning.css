@@ -11,6 +11,11 @@
 #projectForm{margin-top:10px}
 #projectForm input{max-width:100%}
 #notice{overflow-wrap:anywhere}
+#projectBackup .line,#restorePanel{flex-wrap:wrap;gap:10px}
+#restorePanel{display:flex;align-items:center;margin-top:16px}
+#backupSummary{width:100%;font-weight:600;margin-bottom:4px}
+#labelFilter{width:auto;margin:0}
+#restoreName{min-width:0;max-width:100%}
 #library .panel>.note{margin:10px 0}
 #library .panel>.note:last-child{margin-bottom:0}
 #editor,.decision{padding:16px;border-radius:12px;background:#edf6f3;border:1px solid #c4e3da;margin-top:12px}

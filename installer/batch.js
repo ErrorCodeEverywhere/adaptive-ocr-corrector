@@ -1,5 +1,7 @@
 'use strict'
 Object.assign(messages,{
+ saveJob:['保存任务副本','Save progress'],openJob:['打开保存的任务','Resume from file'],
+ jobPrivacy:['任务副本含原文件、结果和已配对的答案，未加密。只打开可信的 .ocrjob 文件。','Unencrypted job files include inputs, results and matched answers. Only open trusted .ocrjob files.'],
  batch:['批处理','Batch'],batchIntro:['批量识别或校对，逐页核对结果，再导出到本机。','Read images or review existing text, check individual pages and export locally.'],
  batchImages:['图片识别与校对','Read and correct images'],batchText:['已有 OCR 文字校对','Review OCR exports'],
  batchDrop:['拖入多个文件，或选择整个文件夹','Drop files or select a folder'],batchFiles:['选择文件','Choose files'],batchFolder:['导入文件夹','Import folder'],
@@ -17,7 +19,7 @@ Object.assign(messages,{
 ;(()=>{
  const $b=id=>document.getElementById('batch'+id)
  const el=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text??'';if(cls)n.className=cls;return n}
- const path=f=>f.webkitRelativePath?f.webkitRelativePath.split('/').slice(1).join('/'):f.name
+ const path=f=>f.batchPath||(f.webkitRelativePath?f.webkitRelativePath.split('/').slice(1).join('/'):f.name)
  const ext=name=>name.slice(name.lastIndexOf('.')).toLowerCase()
  const kind=()=>$b('Kind').value
  const perPage=30
@@ -45,6 +47,9 @@ Object.assign(messages,{
   for(const id of ['chooseFiles','chooseFolder','clearBatch','chooseRefs'])$(id).disabled=busy
   $('chooseRefs').disabled=busy||!rows.length||rows.some(draft)
   $('clearBatch').hidden=!rows.length
+  $b('OpenJob').disabled=busy||active||submitting
+  $b('SaveJob').hidden=!rows.length
+  $b('SaveJob').disabled=busy||active||submitting||rows.some(draft)
   $b('Start').disabled=busy||active||submitting||!ready||!remaining||rows.some(draft)
   $b('Start').textContent=running?t('处理中…','Processing…'):started?(remaining?t('继续处理','Resume'):t('处理结束','Finished')):t('batchGo')
   $b('Pause').hidden=!running;$b('Pause').disabled=stop
@@ -235,8 +240,9 @@ Object.assign(messages,{
   const items=rows.filter(r=>retry?failed(r):r.data.status==='pending')
   if(!items.length)return
   const selected={kind:kind(),project:window.learnUI.project(),closed_catalog:$('closedCatalog').checked,
-    engine:kind()==='images'?profile():null}
-  if(settings&&JSON.stringify(settings)!==JSON.stringify(selected)){
+    engine:kind()==='images'?profile():null,
+    allowed:kind()==='images'?state.settings.engines.join(','):''}
+  if(settings&&Object.keys(selected).some(k=>settings[k]!==selected[k])){
    note(t('请切回本批次原来的项目、名单模式和引擎，或另开一批。','Restore this batch’s project, list mode and reader, or start a new batch.'),true)
    return
   }
@@ -337,6 +343,34 @@ Object.assign(messages,{
  $b('Find').oninput=$b('With').oninput=showMatches
  $b('Apply').onclick=()=>replaceAll(false)
  $b('Undo').onclick=()=>replaceAll(true)
+ $b('SaveJob').onclick=async()=>{
+  if(busy||!rows.length||rows.some(draft))return
+  if(!confirm(t('将原文件、当前结果和标准答案保存到未加密的任务文件中。请存放到可信位置。继续吗？','Save inputs, results and reference answers in an unencrypted job file? Keep the file private.')))return
+  freeze(true);note()
+  try{
+   const blob=await batchJobs.save(rows,kind(),settings,Math.max(0,rows.indexOf(current)))
+   const url=URL.createObjectURL(blob),a=el('a')
+   a.href=url;a.download='Adaptive-OCR-'+Date.now()+'.ocrjob';a.click()
+   setTimeout(()=>URL.revokeObjectURL(url),30000)
+   note(t('请检查下载。重启后点击“打开保存的任务”，再继续处理。','Check your downloads. Use Resume from file after restarting.'))
+  }catch(e){note(e.message,true)}finally{freeze(false)}
+ }
+ $b('OpenJob').onclick=()=>$b('JobFile').click()
+ $b('JobFile').onchange=async()=>{
+  const file=$b('JobFile').files[0];$b('JobFile').value=''
+  if(!file||busy||!discard())return
+  freeze(true);note()
+  try{
+   const job=await batchJobs.read(file,evaluate)
+   resetReplace()
+   $b('Kind').value=job.kind;settings=job.settings;rows=job.rows;current=job.current
+   inputs=rows.map(r=>r.file);ignored=unused=0;dirty=false
+   $b('Filter').value='all';page=Math.floor(rows.indexOf(current)/perPage)
+   $b('Current').textContent=t('已恢复任务','Job restored')
+   const scope=settings?[settings.project,settings.engine==='auto'?settings.allowed:settings.engine,settings.closed_catalog?t('完整名单','Complete list'):''].filter(Boolean).join(' · '):''
+   note(t('已恢复。确认项目和引擎设置后可继续。','Restored. Check the project and reader before resuming. ')+scope)
+  }catch(e){note(e.message,true)}finally{freeze(false);refresh()}
+ }
  async function download(){
   if(busy||rows.some(draft))return
   const format=$b('Format').value

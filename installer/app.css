@@ -11,6 +11,14 @@
 .card:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
 @media(max-width:650px){.modes,.presets{grid-template-columns:1fr}.bar{padding:10px 0;flex-wrap:wrap}.logo{font-size:17px;gap:5px}nav{gap:10px;flex-wrap:wrap}.logo svg{display:none}.logo span{font-size:11px}.line{flex-wrap:wrap}}
 
+.quickStart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quickStart button{text-align:left;border-radius:12px;padding:16px 18px}
+.quickStart b{display:block;font-size:16px;color:var(--teal)}
+.quickStart span{display:block;font-size:14px;color:var(--slate);margin-top:4px}
+#moreSetup{font-size:15px;scroll-margin-top:12px}
+#moreSetup summary{font-weight:600}
+#job,#outcome:not(:empty){background:white;padding:14px;border-radius:10px;margin:12px 0}
+@media(max-width:700px){.quickStart{grid-template-columns:1fr;gap:7px}.quickStart button{padding:10px 14px}.quickStart span{margin-top:0}}
 .discovery{border-left:4px solid var(--teal)}
 #foundHint{font-size:14px;margin:5px 0}
 .foundRow{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--edge);padding:7px 0}

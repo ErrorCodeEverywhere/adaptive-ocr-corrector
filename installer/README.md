@@ -10,7 +10,7 @@
 
 [使用指南 / Batch guide](../skills/ocr-context-corrector/references/batch.md)
 
-The batch worker reuses reader instances until the run finishes or pauses. Files are sent individually to the local service. The desktop queue lives in the browser tab. Export before closing it.
+The batch worker reuses reader instances until the run finishes or pauses. Files are sent individually to the local service. The desktop queue stays in the browser tab unless you explicitly save an unencrypted .ocrjob file. It includes the selected inputs, saved results and matched answers.
 
 ## Standalone processing
 

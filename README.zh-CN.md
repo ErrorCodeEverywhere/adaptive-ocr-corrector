@@ -1,5 +1,5 @@
 <!-- ocr-chart:start -->
-# Adaptive OCR Corrector v1.1.0a10
+# Adaptive OCR Corrector v1.1.0a11
 
 **[Windows x64 安装与选择](#如何安装)** · [项目学习](installer/LEARNING.md#用自己的词校对) · [旧版 RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
@@ -17,11 +17,15 @@
 
 ## 如何安装
 
-**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a10-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
+**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a11-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
+
+**小字复读提速**。同图复测两批十字体样本，中位耗时分别从 152.23 降至 **68.91 毫秒**、从 143.42 降至 **64.02 毫秒**。1,682 张回归图的读数、首读行框和复核标记均保持一致。[完整对照及适用范围](benchmarks/windows-speed.md)
+
+首次启动可直接校对文字、预处理图片或选择已检测到的 OCR。“帮我选择引擎”先显示建议和下载量。切换安装目录前，可在“项目学习”中[备份学习记录并恢复到新项目](installer/LEARNING.md)。
 
 ### 批量处理与校对
 
-在“批处理”中选择多个文件或导入整个文件夹。图片沿用当前 OCR 设置，TXT、JSON 和 TSV 可直接校对。添加标准答案后逐页查看改动和错误，支持批量替换、撤销、暂停和失败重试。导出 ZIP 可同时获得每页文字、CSV 评估表和 JSON 明细。[文件命名与用法](skills/ocr-context-corrector/references/batch.md)
+在“批处理”中选择多个文件或导入整个文件夹。图片沿用当前 OCR 设置，TXT、JSON 和 TSV 可直接校对。添加标准答案后逐页查看改动和错误，支持批量替换、撤销、暂停和失败重试。跨重启继续时，先保存未加密的 `.ocrjob` 任务副本。导出 ZIP 可同时获得每页文字、CSV 评估表和 JSON 明细。[文件命名与用法](skills/ocr-context-corrector/references/batch.md)
 
 ### OCR Pipeline · 只用你需要的步骤
 
@@ -99,7 +103,7 @@
 | Python wheel | Python 开发者 | 在新环境中用 pip 安装该文件 |
 | Agent Skill | Codex 等支持 Skills 的宿主 | 解压并复制整个 ocr-context-corrector 目录 |
 
-**1.1.0a10 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
+**1.1.0a11 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
 
 ### 开发者安装（可选）
 
@@ -110,7 +114,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-应显示 `1.1.0a10` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
+应显示 `1.1.0a11` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
 
 ~~~sh
 python install_local.py --image

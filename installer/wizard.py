@@ -28,11 +28,12 @@ from adaptive_ocr.selftest import check_installation
 from learning import dispatch, project_id, display_name
 from adaptive_ocr.batch import plan_batch, score_page, export_batch
 from batch_server import BatchJob
+import project_archive
 
 FILES = {"/learning.js": ("learning.js", "text/javascript"), "/learning.css": ("learning.css", "text/css"), "/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"),
          "/app.js": ("app.js", "text/javascript")}
 LIMIT = 20*1024*1024
-FILES.update({"/batch.js": ("batch.js","text/javascript"), "/batch.css": ("batch.css","text/css")})
+FILES.update({"/jobs.js": ("jobs.js","text/javascript"), "/batch.js": ("batch.js","text/javascript"), "/batch.css": ("batch.css","text/css")})
 EXPORT_LIMIT = 2*1024*1024
 
 
@@ -70,6 +71,7 @@ class Session:
         self.active = ""
         self.busy = False
         self.batch = None
+        self.single = None
         self.message = ""
         self.result = None
         self.comparison = None
@@ -141,6 +143,23 @@ class Session:
             self.message = ""
             threading.Thread(target=self._run,args=(keys,image,compare,project),daemon=False).start()
 
+    def release_single(self):
+        if self.single:
+            self.single.close()
+            self.single=None
+
+    def read_windows(self, image, project):
+        if self.single and self.single.project!=project:
+            self.release_single()
+        if not self.single:
+            self.single=BatchJob(self.install,dict(kind="images",engine="windows",
+                                 project=display_name(project)),single=True)
+        result=self.single._read(image)
+        self.single.last=time.monotonic()
+        if "error" in result:
+            raise ValueError("Windows OCR · "+result["error"])
+        return result
+
     def _run(self, keys, image, compare=False, project="default"):
         try:
             for key in keys:
@@ -152,6 +171,11 @@ class Session:
                 try:
                     if image is None:
                         self.install.install(key)
+                    elif (key=="windows" and not compare and
+                          (self.install.settings() or {}).get("mode")=="fixed"):
+                        result=self.read_windows(image,project)
+                        with self.lock:
+                            self.result=result
                     else:
                         with tempfile.TemporaryDirectory(dir=self.install.data) as tmp:
                             file=Path(tmp)/"input.png"
@@ -181,6 +205,8 @@ class Session:
                         self.failures[key]=str(exc)[:400] or type(exc).__name__
         finally:
             with self.lock:
+                if self.finished.is_set():
+                    self.release_single()
                 if self.pending_reader is not None:
                     previous, proposed, existed = self.pending_reader
                     self.pending_reader = None
@@ -244,6 +270,7 @@ class Session:
             if action=="batch/open":
                 if self.busy:
                     raise ValueError("Wait for the current task / 请等当前任务结束")
+                self.release_single()
                 self.batch = BatchJob(self.install,obj)
                 self.busy = True
                 return dict(token=self.batch.token)
@@ -330,6 +357,10 @@ class Session:
                 if self.batch and action not in ("learning/list","learning/review"):
                     raise ValueError("Pause the batch before editing / 请先暂停批处理")
                 try:
+                    if action=="learning/backup":
+                        return project_archive.backup(self.install.data,obj["project"])
+                    if action=="learning/restore":
+                        return project_archive.restore(self.install.data,obj["project"],obj["backup"])
                     return dispatch(self.install.data,action[9:],obj)
                 except sqlite3.Error as exc:
                     raise ValueError("Learning database unavailable / 无法访问学习数据库") from exc
@@ -348,6 +379,7 @@ class Session:
             with self.lock:
                 if self.busy:
                     raise ValueError("Wait for the current task / 请等当前任务结束")
+                self.release_single()
                 self.install.discover(self.reuse_from)
                 return self.status()
         if action == "configure":
@@ -355,6 +387,7 @@ class Session:
                 if self.busy:
                     raise ValueError("A task is already running")
                 try:
+                    self.release_single()
                     return self.configure(obj)
                 except Exception:
                     self.install.selected_sources.clear()
@@ -409,7 +442,7 @@ class Session:
         elif action=="quit":
             self.cancel.set()
             self.end_batch()
-            self.finished.set()
+            return {"closing":True}
         else:
             raise ValueError("Unknown action")
         return self.status()
@@ -474,6 +507,7 @@ class Handler(BaseHTTPRequestHandler):
                 result=session.route(action,(key,self.rfile.read(n),project))
             else:
                 maximum = {"/import-ocr": 3*EXPORT_LIMIT, "/learning/import": 262144,
+                           "/learning/restore": project_archive.LIMIT+4096,
                            "/batch/plan": 4*1024*1024, "/batch/score": 400000,
                            "/batch/export": 64*1024*1024,
                            "/evaluate": 400000}.get(self.path, 80000)
@@ -485,6 +519,15 @@ class Handler(BaseHTTPRequestHandler):
                 result=session.route(self.path[1:],data)
                 if self.path=="/batch/export":
                     return self.respond(result,mime="application/octet-stream")
+            if self.path=="/quit":
+                # The server runs daemon request handlers. Acknowledge the last
+                # request before letting the main thread close its listener.
+                try:
+                    self.respond(result)
+                    self.wfile.flush()
+                finally:
+                    session.finished.set()
+                return
             return self.respond(result)
         except (ValueError,TypeError,OSError,RuntimeError,KeyError,OverflowError,AttributeError) as exc:
             return self.respond({"error":str(exc)[:240]},400)
@@ -517,12 +560,17 @@ def main():
                 with session.lock:
                     if session.batch and not session.batch.running and time.monotonic()-session.batch.last>90:
                         session.end_batch()
+                    if session.single and not session.busy and time.monotonic()-session.single.last>90:
+                        session.release_single()
                 if not session.busy and time.monotonic()-session.last>300:
                     break
                 server.handle_request()
         finally:
             session.cancel.set()
             session.end_batch()
+            with session.lock:
+                if not session.busy:
+                    session.release_single()
 
 
 if __name__=="__main__":

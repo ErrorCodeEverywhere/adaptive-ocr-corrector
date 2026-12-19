@@ -225,7 +225,7 @@ def _short_cores(counts):
     return False
 
 
-def _desktop_input(frame, height, *, details=False):
+def _desktop_input(frame, height, *, details=False, review=None):
     """Prepare low-contrast desktop strokes without starting a reader."""
     import cv2
     import numpy as np
@@ -279,6 +279,8 @@ def _desktop_input(frame, height, *, details=False):
         profile, reason, sx = "desktop", "windows-desktop", 4
     if profile != "faint":
         try:
+            if review is not None:
+                review()
             pixels = restore(blue, green, red, profile=profile)
         except FileNotFoundError:
             return None
@@ -291,7 +293,26 @@ def _desktop_input(frame, height, *, details=False):
 
 def _desktop_text(reader, frame, height):
     from dataclasses import replace
-    prepared = _desktop_input(frame, height, details=True)
+    from concurrent.futures import ThreadPoolExecutor
+    from .windows_preview import review_ink
+    parallel = (4 <= height <= 7 and frame.shape[0]*frame.shape[1] <= 24000
+                and 5*max(frame.shape[:2])+64 <= 4096
+                and callable(getattr(reader.engine,"windows_views",None)))
+    ink = None
+    if parallel:
+        # Both filters depend only on the original frame. Keep the same
+        # arithmetic and limit concurrency to one additional CPU worker.
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            def start_review():
+                nonlocal ink
+                try:
+                    ink = pool.submit(review_ink, frame)
+                except RuntimeError:
+                    # No thread available. Compute the same filter inline.
+                    ink = None
+            prepared = _desktop_input(frame, height, details=True, review=start_review)
+    else:
+        prepared = _desktop_input(frame, height, details=True)
     if prepared is None:
         return None
     pixels, plan, restored = prepared
@@ -301,7 +322,7 @@ def _desktop_text(reader, frame, height):
             and callable(getattr(reader.engine, "windows_details", None))):
         from .windows_preview import review_words
         try:
-            return review_words(reader.engine, frame, pixels, plan, restored)
+            return review_words(reader.engine, frame, pixels, plan, restored, ink=ink)
         except (KeyError, TypeError, ValueError, OSError, RuntimeError):
             # A missing optional asset or unavailable detailed response should
             # never prevent the usual first pass.

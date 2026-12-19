@@ -9,7 +9,13 @@
 3. 如有标准答案，可按下表命名，或在处理后“添加答案文件夹”。点击“开始批处理”。暂停会等待当前文件结束，再次点击可继续。损坏文件单独标为失败，其余文件继续。点击“重试失败项”只处理失败的文件。
 4. 筛选“待复核”，查看原图、原始读数、页面读数和自动校对结果。相同文本只展示一次。在“导出文本”中修改，再点“确认并下一项”。可恢复自动校对，也可只改答案并更新评分。修改和评分不会写入项目学习记录。
 5. 若多页有相同误读，展开“批量查找与替换”。预览匹配后再应用。查找区分大小写，按字面匹配，包括单词内部和编号，作用于本批次所有已处理且未确认的页面，不受列表筛选限制。支持撤销最近一次替换，之后另行确认或修改的页面会保留。
-6. 选择导出格式。未确认时使用最近保存的文本。未保存的编辑须先确认或恢复。结果仅在当前窗口保留，关闭、刷新或清空前请导出。暂停后可先导出已完成部分。继续时请沿用原项目、名单模式和读图设置。
+6. 选择导出格式。未确认时使用最近保存的文本。未保存的编辑须先确认或恢复。默认只在当前窗口保留进度，关闭、刷新或清空前请保存任务或导出。暂停后可先导出已完成部分。继续时请沿用原项目、名单模式和读图设置。
+
+### 关闭后继续
+
+暂停后确认或恢复未保存的编辑，点击“保存任务副本”。确认后浏览器会下载一个未加密的 `.ocrjob` 文件，包含输入文件、保存的结果、进度和已配对的标准答案。重启后在“批处理”点击“打开保存的任务”，选择可信的任务副本。程序检查清单和每个输入的完整性，重新计算已有页面的评分，不重跑已完成的识别。请切回原项目、名单模式和读图设置，点击“继续处理”。此功能不会保存学习数据库、引擎文件或撤销历史。
+
+任务仅在手动保存时更新。它适用于在同一安装中继续未完成的工作。任务清单最多 64 MiB，原文件单独附在清单后。请保护任务文件，不要将它作为普通结果报告分享。完整性校验不能证明来源可信。
 
 ### 文件和标准答案
 
@@ -21,7 +27,7 @@
 | 独立答案文件夹 | `answers/A/page2.txt` | 选择 `answers` 文件夹，保留与输入相同的子目录结构 |
 | 同目录有同名异格式输入 | `A/page2.png.ref.txt`、`A/page2.jpg.ref.txt` | 优先按完整文件名匹配，重名且无法区分时跳过评分 |
 
-每段文字、预览和答案最多 12,000 个字符。答案文件使用 UTF-8，最多 64 KiB。答案只用于本机评分，不会送给 OCR、写入学习库或作为单独字段导出。缺失、冲突或无效的答案不会计为零分。可逐页补充答案，不需要重新识别。TIFF 需要单帧，浏览器内不显示 TIFF 原图。
+每段文字、预览和答案最多 12,000 个字符。答案文件使用 UTF-8，最多 64 KiB。答案用于本机评分，不会送给 OCR 或写入学习库。普通结果报告不附答案，手动保存的任务副本会包含已配对答案。缺失、冲突或无效的答案不会计为零分。可逐页补充答案，不需要重新识别。TIFF 需要单帧，浏览器内不显示 TIFF 原图。
 
 按[阶段评估规则](evaluation.md)计算字符编辑距离，忽略空白，保留大小写和标点。每个阶段与上一阶段比较。页面计数按原始读数与导出文本的错误数判断改善、持平和退步。不同字体或尺寸不会平均成一个正确率。
 
@@ -69,6 +75,6 @@ From an extracted Skill use `python scripts/pipeline.py` in place of `adaptive-o
 
 Choose **Batch** and either **Read and correct images** or **Review OCR exports**. Select multiple files or import a folder recursively. Fixed mode keeps your selected reader. Automatic mode uses the allowed installed set. Text-only jobs need no reader. Inputs are single-frame PNG, JPEG, BMP, WebP or TIFF up to 20 MiB and 16 megapixels, or UTF-8 TXT, JSON and Tesseract TSV up to 2 MiB. Each passage is limited to 12,000 characters.
 
-For `A/page.png` use `A/page.ref.txt` in the input folder or `A/page.txt` in a separate reference folder. Resolve ambiguous names with `A/page.png.ref.txt`. References are UTF-8 up to 64 KiB. Adding references after a run updates scores without rerunning OCR. Missing references leave accuracy blank. Reference text is excluded from exports and learning.
+For `A/page.png` use `A/page.ref.txt` in the input folder or `A/page.txt` in a separate reference folder. Resolve ambiguous names with `A/page.png.ref.txt`. References are UTF-8 up to 64 KiB. Adding references after a run updates scores without rerunning OCR. Missing references leave accuracy blank. Regular result exports and learning exclude the reference text.
 
-Pause between files or retry only failures. Review the preview and confirm edits one page at a time. Literal replacement is case-sensitive and includes IDs and partial words across all processed, unconfirmed pages, even when the list is filtered. Undo affects only the last replacement and skips pages edited since. The session stays in memory. Export before closing or refreshing. ZIP includes per-page TXT files, UTF-8 CSV metrics and JSON snapshots. Combined TXT contains successful pages only. Browser export requests are limited to 64 MiB of serialized results.
+Pause between files or retry only failures. Review the preview and confirm edits one page at a time. Literal replacement is case-sensitive and includes IDs and partial words across all processed, unconfirmed pages, even when the list is filtered. Undo affects only the last replacement and skips pages edited since. The session stays in memory by default. To resume later, pause and choose **Save progress**. Keep the unencrypted `.ocrjob` file private. It includes input files, saved results and matched reference text. Choose **Resume from file** after restarting. Restore the same project, reader and list settings before continuing. Completed pages are rescored without OCR. Only open trusted files. The manifest is limited to 64 MiB excluding the appended input files. Undo history and learning databases are separate. ZIP includes per-page TXT files, UTF-8 CSV metrics and JSON snapshots. Combined TXT contains successful pages only. Browser export requests are limited to 64 MiB of serialized results.

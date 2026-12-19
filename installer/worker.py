@@ -113,7 +113,7 @@ def read_page(installation, name, config, source, action, acquire):
     return output
 
 
-def batch_loop(data, name, project):
+def batch_loop(data, name, project, *, single=False):
     """Keep native libraries isolated. Only the current image crosses the pipe."""
     from contextlib import ExitStack, nullcontext, redirect_stdout
     from setup_core import Installation, SCRIPTS, VERSION
@@ -122,10 +122,9 @@ def batch_loop(data, name, project):
     sys.path.insert(0,str(installation.package_dir("image")))
     sys.path.insert(0,str(SCRIPTS))
     from adaptive_ocr.batch import IMAGE_BYTES, decode_image
+    from adaptive_ocr.pipeline import _pipeline_frame
     config = (dict(engine=name,version=VERSION,models=str(installation.models))
               if name=="auto" else installation.config(name))
-    if (data/"processing.sqlite3").is_file():
-        config["processing_project"] = project
     output = sys.stdout.buffer
     with redirect_stdout(sys.stderr), ExitStack() as stack:
         readers = {}
@@ -144,12 +143,19 @@ def batch_loop(data, name, project):
             if len(payload)!=size:
                 return
             try:
-                frame = decode_image(payload)
+                if (data/"processing.sqlite3").is_file():
+                    config["processing_project"] = project
+                else:
+                    config.pop("processing_project",None)
+                frame = _pipeline_frame(payload) if single else decode_image(payload)
                 result = read_page(installation,name,config,frame,"read",acquire)
             except Exception as exc:
                 result = dict(error=type(exc).__name__)
+            finally:
+                frame=payload=None
             output.write((json.dumps(result,ensure_ascii=True)+"\n").encode("ascii"))
             output.flush()
+            result=None
 
 
 def open_reader(installation, name, config=None):
@@ -224,8 +230,8 @@ def open_reader(installation, name, config=None):
 
 
 if __name__=="__main__":
-    if sys.argv[1]=="batch":
-        batch_loop(Path(sys.argv[2]),sys.argv[3],sys.argv[4])
+    if sys.argv[1] in ("batch","single"):
+        batch_loop(Path(sys.argv[2]),sys.argv[3],sys.argv[4],single=sys.argv[1]=="single")
     elif sys.argv[1]=="unpack":
         decompress(Path(sys.argv[2]),Path(sys.argv[3]))
     elif sys.argv[1]=="prepare":

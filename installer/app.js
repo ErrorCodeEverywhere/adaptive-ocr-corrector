@@ -42,6 +42,10 @@ Object.assign(messages,{
  umiPort:['Umi-OCR 本机端口','Umi-OCR local port'],connectUmi:['验证并固定使用','Verify and use only'],
  pythonHint:['未列出 Python 引擎时，请在原环境中启动 Install.cmd，或使用 --reuse-from 指定环境目录。核对解释器、软件包和模型来源后再使用。','If a Python reader is missing, start Install.cmd from its environment or pass the environment directory with --reuse-from. Verify the interpreter, package and model locations before use.'],
  rescan:['重新检测','Scan again'],
+ quickText:['直接校对文字','Review existing text'],quickTextHint:['粘贴文字或导入文件，无需安装 OCR。','Paste or import OCR output. No reader needed.'],
+ quickPrepareHint:['优化图片后交给你的 OCR。','Save an improved PNG for your own reader.'],
+ quickAuto:['帮我选择引擎','Help me choose'],quickAutoHint:['先看本机建议和下载量，再决定。','Check suggested readers and download size first.'],
+ moreSetup:['选择其他引擎或调整自动模式','Other readers and automatic mode'],
  setup:['设置','Settings'],title:['选择读图方式','Choose how to read images'],
  subtitle:['保存一次，以后直接选图、拖入或粘贴截图。随时可以在这里更改。','Save once, then choose, drop or paste a PNG. You can change these settings anytime.'],
  mode:['读图方式','Reading mode'],skip:['已有识别结果？直接校对文字','Have OCR text? Review it now'],
@@ -72,9 +76,12 @@ function resetDraft(){
  autoRead=saved?.autoRead??true
  chosen=new Set(saved?.engines||bundles[state.recommended])
  $('advanced').open=mode==='fixed'||!!saved
+ $('moreSetup').open=!!state.settings||!available().length
 }
 function showDetected(){
  const keys=available()
+ $('firstUse').hidden=!!state.settings
+ for(const id of ['skip','quickPrepare','quickAuto'])$(id).disabled=active||submitting
  const preferred=existingPlan()
  $('rescan').disabled=active||submitting
  $('foundTitle').textContent=keys.length?t('使用现有 OCR','Use existing OCR'):t('未检测到可复用的引擎','No compatible reader found')
@@ -134,7 +141,16 @@ function profile(){
  return state.settings?.mode==='auto'?'auto':state.settings?.engines[0]
 }
 function showError(e){$('error').textContent=e.message||String(e);$('error').hidden=false}
-async function api(path,payload={},image=false){
+const inFlight=new Set()
+function api(path,payload={},image=false){
+ if(closed&&path!=='quit')return Promise.reject(Error(t('服务正在退出','Closing local service')))
+ const request=sendAPI(path,payload,image)
+ inFlight.add(request)
+ const done=()=>inFlight.delete(request)
+ request.then(done,done)
+ return request
+}
+async function sendAPI(path,payload,image){
  const headers={'X-Setup':key,'Content-Type':image?'image/png':'application/json'}
  if(image)headers['X-Engine']=profile()
  if(image&&comparable.includes(profile()))headers['X-Project']=encodeURIComponent(window.learnUI.project())
@@ -237,6 +253,7 @@ function update(s){
  state=s;active=s.busy
  if(!was&&!active&&!task)return
  $('job').hidden=!active||task==='image'
+ if(!active&&s.settings)$('moreSetup').open=true
  $('message').textContent=(names[s.active]||'')+'  '+s.message
  if(task==='image'&&active)$('working').textContent=t('正在本机读取，请等待…','Reading locally…')
  if(active){if(!was){render();if(task==='configure')$('job').scrollIntoView({block:'nearest'})}return}
@@ -271,7 +288,7 @@ function update(s){
 async function poll(){
  if(closed)return
  try{update(await api('state'))}catch(e){if(!closed)showError(e);return}
- timer=setTimeout(poll,active?600:60000)
+ timer=setTimeout(poll,active?(task==='image'&&profile()==='windows'?120:600):60000)
 }
 async function start(where,body){
  if(active||submitting)return
@@ -281,11 +298,18 @@ async function start(where,body){
   const s=await api(where,body,where==='image')
   task=where;submitting=false;update(s)
  }catch(e){showError(e);submitting=false;active=false;task='';render()}
- clearTimeout(timer);timer=setTimeout(poll,active?500:60000)
+ clearTimeout(timer);timer=setTimeout(poll,active?(task==='image'&&profile()==='windows'?90:500):60000)
 }
 $('language').onclick=()=>{en=!en;render()}
 for(const n of ['setup','image','prepare','text','batch','learn'])$(n).onclick=()=>view(n)
 $('skip').onclick=()=>view('text')
+$('quickPrepare').onclick=()=>view('prepare')
+$('quickAuto').onclick=()=>{
+ if(active||submitting)return
+ $('moreSetup').open=true
+ mode='auto';chosen=new Set(bundles[state.recommended]);$('advanced').open=false
+ render();$('moreSetup').scrollIntoView({block:'start'});$('auto').focus()
+}
 $('clear').onclick=()=>{chosen.clear();$('advanced').open=true;render()}
 for(const id of ['fixed','auto'])$(id).onchange=()=>{
  mode=id
@@ -315,8 +339,11 @@ $('rescan').onclick=async()=>{
 }
 $('cancel').onclick=async()=>{try{await api('cancel');$('message').textContent=t('即将停止…','Stopping…')}catch(e){showError(e)}}
 $('quit').onclick=async()=>{
+ if(closed)return
  if((active||window.batchUI?.hasWork())&&!confirm(t('退出将停止处理，未导出的结果会丢失。是否退出？','Exit and discard unsaved results?')))return
- closed=true;clearTimeout(timer);try{await api('quit')}catch{}
+ closed=true;clearTimeout(timer)
+ await Promise.allSettled([...inFlight])
+ try{await api('quit')}catch{}
  sessionStorage.removeItem('ocr-key');document.querySelector('main').textContent=t('本机服务已退出。可以关闭这个标签页。','The local service has closed. You can close this tab.');$('quit').disabled=$('language').disabled=true
 }
 let importRevision=0

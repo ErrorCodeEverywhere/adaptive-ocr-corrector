@@ -1,5 +1,9 @@
 'use strict'
 Object.assign(messages,{
+ archiveTitle:['项目备份与恢复','Project backup and restore'],saveProject:['备份当前项目','Back up project'],openProject:['打开备份','Open backup'],
+ archiveHint:['备份包含当前项目的词库、有效确认、处理方式记录和暂停设置。文件为明文，请妥善保管。恢复只会创建新项目。','Includes terms, active confirmations, processing records and pause settings. Keep this plain-text file private. Restore creates a separate project.'],
+ restoreName:['新项目名称','New project name'],restoreProject:['恢复为新项目','Restore as new project'],
+ allFeedback:['全部确认','All confirmations'],onlyCorrections:['只看改词','Corrections'],onlyKeeps:['只看保留','Kept words'],
  catalogMode:['完整名单模式','Complete list mode'],
  catalogHint:['仅在全部目标词都在项目词库时开启。名单外的新名称可能被误改。切换项目后自动关闭。','Only use this when all target words are listed. Unlisted names may be changed. Switching projects turns it off.'],
  learn:['项目学习','Learning'],project:['当前项目','Project'],newProject:['新建项目','New project'],create:['创建','Create'],
@@ -60,7 +64,9 @@ Object.assign(messages,{
   }
   if(!terms.children.length)terms.append(el('p',query?t('没有匹配的词条','No matching terms'):t('暂无手动词条。可以添加一个专有名词和它的常见误读。','Add a term with its common OCR variants to get started.'),'empty'))
   const q=$('findLabel').value.trim().toLowerCase(),records=$('records')
-  const matches=history.filter(x=>[x.raw,x.actual,...x.cues].join(' ').toLowerCase().includes(q))
+  const filter=$('labelFilter').value
+  const matches=history.filter(x=>(filter==='all'||(x.raw===x.actual)===(filter==='keep'))&&
+    [x.raw,x.actual,...x.cues].join(' ').toLowerCase().includes(q))
   records.replaceChildren()
   for(const x of matches.slice(0,pageSize)){
    const row=el('div',undefined,'entry'),info=el('div')
@@ -363,6 +369,48 @@ Object.assign(messages,{
  }
  $('reload').onclick=()=>load(project)
  $('findLabel').oninput=$('findTerm').oninput=()=>{pageSize=30;viewTerms()}
+ $('labelFilter').onchange=()=>{pageSize=30;viewTerms()}
+ let restoreData=null
+ $('saveProject').onclick=async()=>{
+  if(!library||changing)return
+  const scope=library.scope
+  try{
+   const data=await call('backup')
+   const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+   const a=el('a');a.href=url;a.download='OCR-'+scope+'-'+Date.now()+'.json'
+   a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+   note(t('已请求下载项目备份。请核对下载文件。','Backup requested. Check your downloads.'))
+  }catch(e){problem(e)}
+ }
+ $('openProject').onclick=()=>$('projectFile').click()
+ $('closeRestore').onclick=()=>{restoreData=null;$('restorePanel').hidden=true}
+ $('projectFile').onchange=async()=>{
+  const file=$('projectFile').files[0];$('projectFile').value=''
+  if(!file)return
+  $('closeRestore').click()
+  try{
+   if(file.size>16*1024**2)throw Error(t('备份超过 16 MiB','Backup exceeds 16 MiB'))
+   const data=JSON.parse(await file.text())
+   if(data?.format!=='adaptive-ocr-project-1'||typeof data.project!=='string'||!Array.isArray(data.history))
+    throw Error(t('请选择项目备份 JSON 文件','Choose a project backup JSON file'))
+   const trials=Object.values(data.processing).reduce((n,g)=>n+g.records.length,0)
+   $('backupSummary').textContent=data.project+' · '+Object.keys(data.terms).length+t(' 个词条 · ',' terms · ')+
+    data.history.length+t(' 条确认 · ',' confirmations · ')+trials+t(' 条对照',' comparisons')
+   $('restoreName').value=data.project.slice(0,12)+t(' 副本',' copy')
+   restoreData=data;$('restorePanel').hidden=false;$('restoreName').focus()
+  }catch(e){problem(e)}
+ }
+ $('restoreProject').onclick=async()=>{
+  if(!restoreData||changing)return
+  const name=$('restoreName').value.trim()
+  $('restoreProject').disabled=true
+  try{
+   const result=await api('learning/restore',{project:name,backup:restoreData})
+   $('closeRestore').click();$('labelFilter').value='all'
+   await load(result.project)
+   note(t('已恢复到新项目 ','Restored into ')+result.project)
+  }catch(e){problem(e)}finally{$('restoreProject').disabled=false}
+ }
  $('more').onclick=()=>{pageSize+=30;viewTerms()}
  $('export').onclick=()=>{
   if(!library)return

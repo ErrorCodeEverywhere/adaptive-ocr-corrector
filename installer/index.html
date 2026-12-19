@@ -13,9 +13,17 @@
 <div id="projectForm" hidden><input id="newName" maxlength="45" placeholder="Project name / 项目名" aria-label="Project name / 项目名"><button id="createProject" data-i="create">创建</button><button id="cancelProject" data-i="cancel">取消</button></div>
 <div id="notice" role="status" aria-live="polite" hidden></div>
 <section id="manage">
+<div id="firstUse" hidden>
+ <div class="quickStart">
+  <button id="skip"><b data-i="quickText"></b><span data-i="quickTextHint"></span></button>
+  <button id="quickPrepare"><b data-i="prepare"></b><span data-i="quickPrepareHint"></span></button>
+  <button id="quickAuto"><b data-i="quickAuto"></b><span data-i="quickAutoHint"></span></button>
+ </div>
+</div>
 <div class="panel discovery">
   <div class="line"><h2 id="foundTitle"></h2><button class="ghost" id="rescan" data-i="rescan"></button></div>
   <p id="foundHint"></p>
+  <button id="reuse" class="primary" hidden></button>
   <div id="foundList"></div>
   <p id="incompleteReaders" class="note" hidden></p>
   <details id="localReaders">
@@ -25,10 +33,10 @@
     <button id="connectUmi" data-i="connectUmi"></button></div>
    <p data-i="pythonHint"></p>
   </details>
-  <button id="reuse" class="primary" hidden></button>
 </div>
+<details id="moreSetup"><summary data-i="moreSetup"></summary>
 <div class="panel">
-<div class="line"><h2 data-i="mode">读图方式</h2><button class="ghost" id="skip" data-i="skip">直接校对文字</button></div>
+<div class="line"><h2 data-i="mode">读图方式</h2></div>
 <div class="modes">
 <label class="card"><div class="line"><b data-i="fixed">固定引擎</b><input id="fixed" type="radio" name="mode"></div><span data-i="fixedHelp"></span></label>
 <label class="card"><div class="line"><b data-i="auto">智能自动</b><input id="auto" type="radio" name="mode"></div><span data-i="autoHelp"></span></label>
@@ -43,8 +51,9 @@
 <div class="panel"><div class="line"><h2 data-i="plan">安装清单</h2><b id="free"></b></div>
 <p id="path"></p><p id="scope" class="note"></p>
 <div class="line"><div><b id="amount"></b><p id="selected"></p></div><button class="primary" id="install" disabled data-i="install">安装并验证</button></div>
+</div></details>
 <div id="job" hidden><progress></progress><div class="line"><span id="message"></span><button id="cancel" data-i="cancel">取消</button></div></div>
-<div id="outcome" aria-live="polite"></div></div>
+<div id="outcome" aria-live="polite"></div>
 <details><summary data-i="help">安装、隐私与移除</summary><p data-i="helptext"></p></details>
 </section>
 <section id="prose" hidden><div class="panel"><h2 data-i="sample">检查英文文本</h2><p data-i="textnote"></p>
@@ -88,6 +97,14 @@
 </div></div></section>
 <section id="batches" hidden>
  <div class="panel batchImport">
+  <div class="line" id="jobFiles">
+   <div class="batchButtons">
+    <button id="batchOpenJob" data-i="openJob"></button>
+    <button id="batchSaveJob" data-i="saveJob" hidden></button>
+    <input type="file" id="batchJobFile" accept=".ocrjob" hidden>
+   </div>
+   <small data-i="jobPrivacy"></small>
+  </div>
   <div class="line">
    <select id="batchKind" aria-label="批处理类型 / Input type"><option value="images" data-i="batchImages"></option><option value="text" data-i="batchText"></option></select>
    <span id="batchReader"></span>
@@ -166,6 +183,22 @@
  </div>
 </section>
 <section id="library" hidden>
+ <div class="panel" id="projectBackup">
+  <div class="line"><h2 data-i="archiveTitle"></h2>
+   <div class="rowactions">
+    <button id="saveProject" data-i="saveProject"></button>
+    <button id="openProject" data-i="openProject"></button>
+   </div>
+  </div>
+  <p class="note" data-i="archiveHint"></p>
+  <input id="projectFile" type="file" accept=".json,application/json" hidden>
+  <div id="restorePanel" hidden>
+   <p id="backupSummary"></p>
+   <label for="restoreName" data-i="restoreName"></label><input id="restoreName" maxlength="45">
+   <button id="restoreProject" class="primary" data-i="restoreProject"></button>
+   <button id="closeRestore" data-i="cancel"></button>
+  </div>
+ </div>
  <div class="panel">
   <div class="line"><h2 data-i="dictionary">项目词库</h2><button id="addTerm" class="primary" data-i="addTerm">添加词条</button></div>
   <p class="note" data-i="dictionaryInfo"></p>
@@ -186,7 +219,14 @@
  </div>
  <div class="panel"><div class="line"><h2 data-i="history">学习记录</h2><button class="ghost" id="reload" data-i="reload">刷新</button></div>
   <p class="note" data-i="historyNote"></p>
-  <input id="findLabel" type="search" placeholder="搜索原词、改词或线索 / Search feedback" aria-label="Search feedback">
+  <div class="tools">
+   <input id="findLabel" type="search" placeholder="搜索原词、改词或线索 / Search feedback" aria-label="Search feedback">
+   <select id="labelFilter" aria-label="记录类型 / Feedback type">
+    <option value="all" data-i="allFeedback"></option>
+    <option value="edit" data-i="onlyCorrections"></option>
+    <option value="keep" data-i="onlyKeeps"></option>
+   </select>
+  </div>
   <div id="records"></div><button id="more" data-i="more" hidden></button>
  </div>
  <div class="panel" id="processingHistory"></div>
@@ -194,4 +234,4 @@
 </section>
 
 <footer>Adaptive OCR Corrector <span>·</span> <span data-i="foot">本地运行</span></footer>
-</main><script src="/app.js"></script><script src="/batch.js"></script><script src="/learning.js"></script></html>
+</main><script src="/app.js"></script><script src="/jobs.js"></script><script src="/batch.js"></script><script src="/learning.js"></script></html>

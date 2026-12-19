@@ -1,10 +1,12 @@
-# Adaptive OCR Corrector v1.1.0a10 · Windows x64
+# Adaptive OCR Corrector v1.1.0a11 · Windows x64
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 
 [Earlier RC4 / 旧版 RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
 
 ## Windows 64 位快速开始
+
+首次启动可直接校对文字或预处理图片。若要识别图片，先看“使用现有 OCR”。需要建议时点“帮我选择引擎”，查看下载量后再决定安装。学习记录可在“项目学习”中备份。退出前如需保留批次，暂停后点“保存任务副本”，重启后打开 `.ocrjob`。项目备份和任务副本均为明文。
 
 已有 RapidOCR、EasyOCR 或 Umi-OCR 时，先在“使用现有 OCR”中核对路径，再点“固定使用”。Umi-OCR 需要你已启用的本机 HTTP 服务。未找到环境时，可在原 Python 环境中启动本程序。[复用指南](skills/ocr-context-corrector/references/existing.md)
 
@@ -50,6 +52,8 @@
 如果遇到 Windows 拦截，保留保护设置并核实来源。若引擎文件损坏，退出后将 `local-data` 重命名留存，再打开向导重新安装。更新时解压到新文件夹，先备份自有数据。卸载时先退出，确认没有保存在本文件夹内的自有数据，再移除解压目录。
 
 ## Quick start for Windows x64
+
+Review text or prepare an image immediately. For OCR, select an existing reader or choose **Help me choose** to preview download size. Back up a project under **Learning**. To resume a batch after restarting, pause it, choose **Save progress** and reopen the `.ocrjob` file. Both kinds of backup are unencrypted.
 
 For RapidOCR, EasyOCR and Umi-OCR, check the source under **Use existing OCR** before selecting **Use only**. Umi-OCR requires its local HTTP service. [Reader guide](skills/ocr-context-corrector/references/existing.md#english-guide)
 

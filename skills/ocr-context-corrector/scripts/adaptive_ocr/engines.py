@@ -44,9 +44,13 @@ class _Worker:
         """Read lines and their word rectangles in the same Windows OCR pass."""
         if self.backend != "windows":
             raise ValueError("Word rectangles require Windows OCR")
+        return self._details(frame,self._request(frame, prefix=b"words:"))
+
+    @staticmethod
+    def _details(frame, rows):
         lines, words = [], []
         height, width = frame.shape[:2]
-        for row in self._request(frame, prefix=b"words:"):
+        for row in rows:
             for text, *box in row.pop("words"):
                 words.append(OCRLine(text, tuple(box)))
             lines.append(OCRLine(**row))
@@ -54,11 +58,30 @@ class _Worker:
             raise ValueError("Windows OCR returned an out-of-bounds box")
         return tuple(lines), tuple(words)
 
+    def windows_views(self, frames):
+        """Send the five monochrome views together, preserving order and pixels."""
+        import cv2
+        if self.backend != "windows" or len(frames)!=5:
+            raise ValueError("Expected five Windows OCR views")
+        encoded=[]
+        for frame in frames:
+            ok, png = cv2.imencode(".png",frame)
+            if not ok:
+                raise ValueError("Could not encode OCR view")
+            encoded.append(base64.b64encode(png))
+        rows=self._exchange(b"views:"+b",".join(encoded))
+        if len(rows)!=len(frames):
+            raise ValueError("Incomplete Windows OCR response")
+        return [self._details(frame,group) for frame,group in zip(frames,rows)]
+
     def _request(self, frame, prefix=b""):
         import cv2
         ok, png = cv2.imencode(".png", frame)
         if not ok:
             raise ValueError("Could not encode input image")
+        return self._exchange(prefix + base64.b64encode(png))
+
+    def _exchange(self, body):
         with self.lock:
             if self.process is None:
                 self.process = subprocess.Popen(
@@ -70,7 +93,7 @@ class _Worker:
             watchdog.daemon = True
             watchdog.start()
             try:
-                proc.stdin.write(prefix + base64.b64encode(png) + b"\n")
+                proc.stdin.write(body + b"\n")
                 proc.stdin.flush()
                 line = proc.stdout.readline()
                 if not line:

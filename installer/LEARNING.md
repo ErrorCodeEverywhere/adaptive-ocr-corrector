@@ -1,5 +1,13 @@
 # Project learning / 项目学习
 
+## 项目备份与恢复 / Project backup and restore
+
+在“项目学习”中按改词或保留记录筛选，点击“备份当前项目”下载 JSON。备份含手动词条、仍有效的确认记录、处理方式对照和暂停状态。它不含图片、整段文字、待核记录、其他项目或引擎安装文件。文件含词语、线索和图片指纹，请按敏感资料保管。
+
+点击“打开备份”，先核对项目名和记录数，再输入未使用的项目名并点“恢复为新项目”。不会覆盖已有项目。只接受可信的本程序备份，最大 16 MiB。要保留所有项目和待核记录，请先退出程序，再备份两个数据库。
+
+Under **Learning**, filter confirmed corrections or kept words. **Back up project** downloads the active project’s terms, active confirmations, processing comparisons and pause settings as unencrypted JSON. Keep this file private. It includes words, cues and image fingerprints, but excludes original images, full passages and pending records. Open a trusted backup up to 16 MiB, verify its counts and restore into an unused name. For all projects and pending records, close the app and keep both databases.
+
 [处理方式学习与实测 / Learning processing choices](../skills/ocr-context-corrector/references/processing.md)
 
 [中文说明](#用自己的词校对) · [Evaluation / 测试结果](../benchmarks/learning-rc3.md)
@@ -24,7 +32,7 @@ Under **Learning**, add an intended word and its context cues, such as `LUMEN` w
 
 ![Dictionary and feedback history](guide/library-en.png)
 
-The UI keeps one local, unencrypted SQLite database at `local-data/learning.sqlite3`. Confirmations store the occurrence ID, source, observed spelling, chosen spelling and cues. Undo removes the confirmed label and leaves the original word pending. Text and images are processed locally. The learning database stores only the selected words, cues and manual terms, along with feedback metadata. It excludes the full passage and image. Exported dictionaries can still be sensitive. For a complete backup including confirmations, close the app and use [the database tools](../skills/ocr-context-corrector/references/release.md). Keep your original working folder separate from the ZIP you distribute.
+The UI keeps spelling feedback in a local, unencrypted SQLite database at `local-data/learning.sqlite3`. Confirmations store the occurrence ID, source, observed spelling, chosen spelling and cues. Undo removes the confirmed label and leaves the original word pending. Text and images are processed locally. The learning database stores only the selected words, cues and manual terms, along with feedback metadata. It excludes the full passage and image. Exported dictionaries can still be sensitive. Processing comparisons use a separate file, `local-data/processing.sqlite3`. To back up the spelling database, close the app and use [the database tools](../skills/ocr-context-corrector/references/release.md). Keep your original working folder separate from the ZIP you distribute.
 
 ## 用自己的词校对
 

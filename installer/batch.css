@@ -1,5 +1,8 @@
 nav{flex-wrap:wrap;row-gap:0}
 #batches .line,.batchButtons{flex-wrap:wrap;gap:10px}
+#jobFiles{padding-bottom:13px;margin-bottom:15px;border-bottom:1px solid var(--edge)}
+#jobFiles small{max-width:58%}
+@media(max-width:700px){#jobFiles small{max-width:none}}
 #batches select{width:auto;max-width:100%;margin:0}
 #batchKind{font-weight:600}
 #batchReader{color:var(--teal);font-size:14px}

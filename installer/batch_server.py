@@ -15,8 +15,9 @@ from setup_core import HERE, ROOT, child_env
 
 
 class BatchJob:
-    def __init__(self, installation, options):
+    def __init__(self, installation, options, *, single=False):
         self.data = installation.data
+        self.single=single
         self.project = project_id(options.get("project","default"))
         self.closed_catalog = options.get("closed_catalog",False)
         self.kind = options.get("kind")
@@ -56,7 +57,7 @@ class BatchJob:
 
     def _read(self,data):
         if self.proc is None:
-            cmd=[sys.executable,"-I","-B","-X","utf8",str(HERE/"worker.py"),"batch",
+            cmd=[sys.executable,"-I","-B","-X","utf8",str(HERE/"worker.py"),"single" if self.single else "batch",
                  str(self.data),self.engine,self.project]
             self.proc=subprocess.Popen(cmd,cwd=ROOT,env=child_env(self.data),
                                        stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
