@@ -1,10 +1,12 @@
-# Adaptive OCR Corrector v1.1.0a8 · Windows x64
+# Adaptive OCR Corrector v1.1.0a9 · Windows x64
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 
 [Earlier RC4 / 旧版 RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
 
 ## Windows 64 位快速开始
+
+一次处理多份文件时，进入**批处理**。选择图片或已有文字，再导入文件夹。标准答案可以后补。完成后导出 ZIP，关闭窗口前请确认下载成功。[批处理指南](skills/ocr-context-corrector/references/batch.md)
 
 固定 Windows OCR 后，符合条件的小字区域会用同一引擎额外读取最多 4 次。出现多次读图提示时，展开“模型原始读数”并核对原图。[十字体测试与耗时](benchmarks/windows-multifont.md) 只想保存处理后的图片时，在“图像预处理”选择 Windows 模式。[13 px 实测及限制](benchmarks/windows-13px.md)
 
@@ -46,6 +48,8 @@
 如果遇到 Windows 拦截，保留保护设置并核实来源。若引擎文件损坏，退出后将 `local-data` 重命名留存，再打开向导重新安装。更新时解压到新文件夹，先备份自有数据。卸载时先退出，确认没有保存在本文件夹内的自有数据，再移除解压目录。
 
 ## Quick start for Windows x64
+
+Select **Batch** to process images or existing OCR exports from a folder. Add reference text when available and download the ZIP before closing the window. [Batch guide](skills/ocr-context-corrector/references/batch.md#english-guide)
 
 Fixed Windows OCR can reread a small-text region up to four times. Check the original image and raw reading before using the preview. [Results and timing](benchmarks/windows-multifont.md#english-notes) Use Windows mode in **Prepare PNG** to export the processed image. [13 px results and limits](benchmarks/windows-13px.md#english-notes)
 

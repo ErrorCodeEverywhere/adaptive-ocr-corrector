@@ -10,7 +10,7 @@ For each feature release, rerun the matched OCR benchmark and refresh the top ch
 
 ## Current development preview
 
-**1.1.0a8** adds [position-based Windows OCR review](benchmarks/windows-multifont.md#english-notes) and corrects the height group of tightly spaced text. The top chart identifies the version actually benchmarked. For the next preview run `python installer/bump_version.py` once, then build and test both the package and the documentation. Rebuilding the same preview preserves its version.
+**1.1.0a9** adds [batch processing](skills/ocr-context-corrector/references/batch.md#english-guide), folder input, per-page review, evaluation and result exports. The top chart identifies the version actually benchmarked. For the next preview run `python installer/bump_version.py` once, then build and test both the package and the documentation. Rebuilding the same preview preserves its version.
 
 The early numbers were development milestones. Some appeared in public commits and installable snapshots. The table provides labels for comparing the same artifacts across the documentation. Previous commits, package metadata and recorded measurements retain their original identifiers. The labels do not imply retroactive releases or new measurements.
 
@@ -81,7 +81,7 @@ Before 1.0, increment the middle number for a feature milestone and the last num
 
 ## 中文说明
 
-当前开发预览版为 **1.1.0a8**。每次功能更新用 `python installer/bump_version.py` 递增一次预览号，同步项目标题、安装向导、库和 Skill。原版实测和历史下载链接保留原编号。
+当前开发预览版为 **1.1.0a9**。每次功能更新用 `python installer/bump_version.py` 递增一次预览号，同步项目标题、安装向导、库和 Skill。原版实测和历史下载链接保留原编号。
 
 上表给旧里程碑增加了开发编号，便于查阅。原始提交、旧安装包和实测记录保留原编号，不补发历史版本。2.1 是更早的文字说明，未参加可执行版本对照。E5 是运行选项。0.8.0 与原 4.4.0 的纠错逻辑相同，不重复计算性能提升。
 

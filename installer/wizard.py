@@ -24,10 +24,13 @@ from adaptive_ocr import __version__, parse_ocr_output, postprocess_text, evalua
 from adaptive_ocr.pipeline import MODES
 from adaptive_ocr.selftest import check_installation
 from learning import dispatch, project_id, display_name
+from adaptive_ocr.batch import plan_batch, score_page, export_batch
+from batch_server import BatchJob
 
 FILES = {"/learning.js": ("learning.js", "text/javascript"), "/learning.css": ("learning.css", "text/css"), "/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"),
          "/app.js": ("app.js", "text/javascript")}
 LIMIT = 20*1024*1024
+FILES.update({"/batch.js": ("batch.js","text/javascript"), "/batch.css": ("batch.css","text/css")})
 EXPORT_LIMIT = 2*1024*1024
 
 
@@ -64,6 +67,7 @@ class Session:
         self.last = time.monotonic()
         self.active = ""
         self.busy = False
+        self.batch = None
         self.message = ""
         self.result = None
         self.comparison = None
@@ -85,7 +89,7 @@ class Session:
             saved = self.install.settings()
             sources = {k:self.install.source(k) for k in READERS}
             choices = READERS if sources["native"] else ENGINES
-            return dict(version=__version__, settings=saved,
+            return dict(version=__version__, settings=saved, batch=self.batch is not None,
                         detected={k:dict(kind=v["kind"], path=v["path"], models=v.get("models")) for k,v in sources.items()
                                   if isinstance(v,dict) and "path" in v and "kind" in v},
                         previous=self.install.previous_settings,
@@ -196,7 +200,57 @@ class Session:
             raise ValueError("Unknown processing action")
         return history.snapshot()
 
+    def end_batch(self):
+        with self.lock:
+            if self.batch is not None:
+                self.batch.stopping = True
+                if not self.batch.running:
+                    self.batch.close()
+                    self.batch = None
+                    self.busy = False
+
+    def batch_action(self, action, obj):
+        if action=="batch/plan":
+            names, refs = obj["names"], obj.get("references",[])
+            if not isinstance(names,list) or not isinstance(refs,list):
+                raise ValueError("Invalid file list")
+            return plan_batch(names,kind=obj["kind"],references=refs)
+        if action=="batch/score":
+            return score_page(obj,obj.get("reference"))
+        if action=="batch/export":
+            return export_batch(obj["items"],obj["format"])
+        with self.lock:
+            if action=="batch/open":
+                if self.busy:
+                    raise ValueError("Wait for the current task / 请等当前任务结束")
+                self.batch = BatchJob(self.install,obj)
+                self.busy = True
+                return dict(token=self.batch.token)
+            job=self.batch
+            if not job or obj.get("token")!=job.token:
+                raise ValueError("Batch expired / 批次已结束，请继续或重试")
+            if action=="batch/end":
+                self.end_batch()
+                return {}
+            if action!="batch/item" or job.running or job.stopping:
+                raise ValueError("Batch unavailable / 批次不可用")
+            job.running=True
+        try:
+            try:
+                return job.process(obj["data"],obj.get("extension"))
+            except (ValueError, OSError, TypeError, RuntimeError) as exc:
+                # A bad page is a batch result, not a failure of the session.
+                return dict(status="error",error=str(exc)[:300])
+        finally:
+            with self.lock:
+                job.running=False
+                job.last=time.monotonic()
+                if job.stopping:
+                    self.end_batch()
+
     def route(self, action, obj):
+        if action.startswith("batch/"):
+            return self.batch_action(action,obj)
         if action.startswith("processing/"):
             with self.lock:
                 if self.busy and action != "processing/list":
@@ -211,6 +265,8 @@ class Session:
             return evaluate_stages(stages, obj.get("reference")).to_dict()
         if action.startswith("learning/"):
             with self.lock:
+                if self.batch and action not in ("learning/list","learning/review"):
+                    raise ValueError("Pause the batch before editing / 请先暂停批处理")
                 try:
                     return dispatch(self.install.data,action[9:],obj)
                 except sqlite3.Error as exc:
@@ -301,6 +357,7 @@ class Session:
             self.cancel.set()
         elif action=="quit":
             self.cancel.set()
+            self.end_batch()
             self.finished.set()
         else:
             raise ValueError("Unknown action")
@@ -319,7 +376,7 @@ class Handler(BaseHTTPRequestHandler):
         if mime=="application/json":
             content=json.dumps(content,ensure_ascii=False).encode()
         self.send_response(status)
-        self.send_header("Content-Type",mime if mime=="image/png" else mime+"; charset=utf-8")
+        self.send_header("Content-Type",mime if mime in ("image/png","application/octet-stream") else mime+"; charset=utf-8")
         if plan is not None:
             self.send_header("X-Image-Plan",json.dumps(plan))
         self.send_header("Content-Length",str(len(content)))
@@ -348,7 +405,12 @@ class Handler(BaseHTTPRequestHandler):
         session.last=time.monotonic()
         try:
             n=int(self.headers.get("Content-Length","-1"))
-            if self.path in ("/image","/prepare"):
+            if self.path=="/batch/item":
+                if not 0<n<=LIMIT or self.headers.get_content_type()!="application/octet-stream":
+                    raise ValueError("Empty or oversized file / 文件为空或过大")
+                result=session.route("batch/item",dict(token=self.headers.get("X-Batch"),
+                                     extension=self.headers.get("X-Extension"),data=self.rfile.read(n)))
+            elif self.path in ("/image","/prepare"):
                 if not 0<n<=LIMIT or self.headers.get_content_type()!="image/png":
                     raise ValueError("Choose a PNG up to 20 MB")
                 if self.path=="/prepare":
@@ -361,6 +423,8 @@ class Handler(BaseHTTPRequestHandler):
                 result=session.route(action,(key,self.rfile.read(n),project))
             else:
                 maximum = {"/import-ocr": 3*EXPORT_LIMIT, "/learning/import": 262144,
+                           "/batch/plan": 4*1024*1024, "/batch/score": 400000,
+                           "/batch/export": 64*1024*1024,
                            "/evaluate": 400000}.get(self.path, 80000)
                 if not 0<=n<=maximum or self.headers.get_content_type()!="application/json":
                     raise ValueError("Invalid request")
@@ -368,8 +432,10 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(data,dict):
                     raise ValueError("Expected an object")
                 result=session.route(self.path[1:],data)
+                if self.path=="/batch/export":
+                    return self.respond(result,mime="application/octet-stream")
             return self.respond(result)
-        except (ValueError,TypeError,OSError,RuntimeError) as exc:
+        except (ValueError,TypeError,OSError,RuntimeError,KeyError,OverflowError,AttributeError) as exc:
             return self.respond({"error":str(exc)[:240]},400)
 
 
@@ -397,11 +463,15 @@ def main():
             webbrowser.open(url)
         try:
             while not session.finished.is_set():
+                with session.lock:
+                    if session.batch and not session.batch.running and time.monotonic()-session.batch.last>90:
+                        session.end_batch()
                 if not session.busy and time.monotonic()-session.last>300:
                     break
                 server.handle_request()
         finally:
             session.cancel.set()
+            session.end_batch()
 
 
 if __name__=="__main__":

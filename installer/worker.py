@@ -1,4 +1,4 @@
-"""Private subprocess for a single OCR task. Print only the requested result."""
+"""Private subprocess for a single task or a sequential batch of images."""
 from pathlib import Path
 import json
 import os
@@ -31,7 +31,7 @@ def prepare(data, mode, source, output):
 
 
 def main(action, data, name, config, *paths):
-    from setup_core import Installation, SCRIPTS, PROFILES, PREPARATION, processing_history
+    from setup_core import Installation, SCRIPTS, PREPARATION
     from functools import partial
     installation=Installation(data)
     installation.require_engine(name)
@@ -39,7 +39,6 @@ def main(action, data, name, config, *paths):
     sys.path.insert(0,str(SCRIPTS))
     import cv2
     import numpy as np
-    from adaptive_ocr import OCRRouter, Pipeline
     if action=="probe":
         frame=np.full((110,730,3),255,np.uint8)
         cv2.putText(frame,"Adaptive OCR example",(22,72),cv2.FONT_HERSHEY_SIMPLEX,1.7,(5,5,5),3,cv2.LINE_AA)
@@ -48,6 +47,14 @@ def main(action, data, name, config, *paths):
         source=paths[0]
     else:
         raise ValueError("Unknown action")
+    return read_page(installation, name, config, source, action, partial(open_reader, installation))
+
+
+def read_page(installation, name, config, source, action, acquire):
+    from setup_core import PROFILES, PREPARATION, processing_history
+    from adaptive_ocr import OCRRouter, Pipeline
+    from functools import partial
+    data = installation.data
     choice = None
     if action == "read" and name in PREPARATION and config.get("processing_project"):
         from dataclasses import asdict
@@ -57,7 +64,7 @@ def main(action, data, name, config, *paths):
             from time import perf_counter
             start = perf_counter()
             try:
-                with open_reader(installation, name, config) as reader:
+                with acquire(name, config) as reader:
                     mode = "direct" if choice["method"] == "direct" else history.mode
                     run = Pipeline(reader, preprocessing=mode, correction=False).run(source)
                 if run.reading.strip() and not run.warnings:
@@ -72,11 +79,11 @@ def main(action, data, name, config, *paths):
             raise ValueError("Choose individual engines to install")
         # Factories open only on demand. Never call installation or download
         # methods from the recognition path, even when all readers fail.
-        factories = {PROFILES[k]: partial(open_reader, installation, k)
+        factories = {PROFILES[k]: partial(acquire, k)
                      for k in installation.ready_engines()}
         router = OCRRouter(factories=factories, strategy="adaptive")
     else:
-        router = OCRRouter(factories={PROFILES[name]: partial(open_reader, installation, name, config)},
+        router = OCRRouter(factories={PROFILES[name]: partial(acquire, name, config)},
                            strategy="adaptive")
     with router:
         # The UI applies project-specific corrections in the learning pane.
@@ -91,7 +98,7 @@ def main(action, data, name, config, *paths):
     if action == "compare":
         # The comparison must never replace the regular page preview.
         try:
-            with open_reader(installation, name, config) as reader:
+            with acquire(name, config) as reader:
                 trial = Pipeline(reader, preprocessing=PREPARATION[name], correction=False)
                 pair = trial.evaluate(source, compare_direct=True)
                 from adaptive_ocr.processing import image_profile, sample_id
@@ -104,6 +111,45 @@ def main(action, data, name, config, *paths):
         except (ValueError, RuntimeError, OSError):
             output["comparison_failed"] = True
     return output
+
+
+def batch_loop(data, name, project):
+    """Keep native libraries isolated. Only the current image crosses the pipe."""
+    from contextlib import ExitStack, nullcontext, redirect_stdout
+    from setup_core import Installation, SCRIPTS, VERSION
+    installation = Installation(data)
+    installation.require_engine(name)
+    sys.path.insert(0,str(installation.package_dir("image")))
+    sys.path.insert(0,str(SCRIPTS))
+    from adaptive_ocr.batch import IMAGE_BYTES, decode_image
+    config = (dict(engine=name,version=VERSION,models=str(installation.models))
+              if name=="auto" else installation.config(name))
+    if (data/"processing.sqlite3").is_file():
+        config["processing_project"] = project
+    output = sys.stdout.buffer
+    with redirect_stdout(sys.stderr), ExitStack() as stack:
+        readers = {}
+        def acquire(key, cfg=None):
+            if key not in readers:
+                readers[key] = stack.enter_context(open_reader(installation,key,cfg))
+            return nullcontext(readers[key])
+        while True:
+            header = sys.stdin.buffer.readline(32)
+            if not header:
+                return
+            size = int(header)
+            if not 0 < size <= IMAGE_BYTES:
+                raise ValueError("Invalid frame size")
+            payload = sys.stdin.buffer.read(size)
+            if len(payload)!=size:
+                return
+            try:
+                frame = decode_image(payload)
+                result = read_page(installation,name,config,frame,"read",acquire)
+            except Exception as exc:
+                result = dict(error=type(exc).__name__)
+            output.write((json.dumps(result,ensure_ascii=True)+"\n").encode("ascii"))
+            output.flush()
 
 
 def open_reader(installation, name, config=None):
@@ -167,7 +213,9 @@ def open_reader(installation, name, config=None):
 
 
 if __name__=="__main__":
-    if sys.argv[1]=="unpack":
+    if sys.argv[1]=="batch":
+        batch_loop(Path(sys.argv[2]),sys.argv[3],sys.argv[4])
+    elif sys.argv[1]=="unpack":
         decompress(Path(sys.argv[2]),Path(sys.argv[3]))
     elif sys.argv[1]=="prepare":
         print(json.dumps(prepare(Path(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5])))

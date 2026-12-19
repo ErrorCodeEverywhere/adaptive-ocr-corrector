@@ -2,12 +2,12 @@
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/app.css">
-<link rel="stylesheet" href="/learning.css"><title>Adaptive OCR Corrector</title>
+<link rel="stylesheet" href="/learning.css"><link rel="stylesheet" href="/batch.css"><title>Adaptive OCR Corrector</title>
 <header><div class="bar"><div class="logo"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4H7Q4 4 4 7V12M24 4H29Q32 4 32 7V12M12 32H7Q4 32 4 29V24M24 32H29Q32 32 32 29V24M11 23L17 11H19L25 23M14 19H22"/></svg>Adaptive OCR Corrector<span id="version"></span></div><div class="actions"><button id="language">English</button><button id="quit" data-i="exit">退出</button></div></div></header>
 <main>
 <div id="error" role="alert" hidden></div>
 <section class="intro"><div><h1 data-i="title">配置识别引擎</h1><p data-i="subtitle">先选引擎，再按需下载。已有的文字校对功能可以直接使用。</p></div><div class="status" id="status" role="status"></div></section>
-<nav><button id="setup" data-i="setup">设置</button><button id="prepare" data-i="prepare">图像预处理</button><button id="text" data-i="text">文字校对</button><button id="image" data-i="image">图片识别</button><button id="learn" data-i="learn">项目学习</button></nav>
+<nav><button id="setup" data-i="setup">设置</button><button id="prepare" data-i="prepare">图像预处理</button><button id="text" data-i="text">文字校对</button><button id="image" data-i="image">图片识别</button><button id="batch" data-i="batch">批处理</button><button id="learn" data-i="learn">项目学习</button></nav>
 <div id="projectBar" hidden><label for="project" data-i="project">当前项目</label><select id="project"></select><button id="newProject" data-i="newProject">新建项目</button><span id="count"></span>
 <label id="catalogLine" hidden><input type="checkbox" id="closedCatalog" autocomplete="off"><span data-i="catalogMode">完整名单模式</span><small data-i="catalogHint"></small></label></div>
 <div id="projectForm" hidden><input id="newName" maxlength="45" placeholder="Project name / 项目名" aria-label="Project name / 项目名"><button id="createProject" data-i="create">创建</button><button id="cancelProject" data-i="cancel">取消</button></div>
@@ -78,6 +78,85 @@
 <p id="working" role="status"></p>
 <div id="result" hidden><h3 data-i="output">建议读数</h3><pre id="reading"></pre><p id="notes"></p><div id="imageReview" class="workspace" hidden></div><details><summary data-i="raw">模型原始读数</summary><pre id="original"></pre></details></div>
 </div></div></section>
+<section id="batches" hidden>
+ <div class="panel batchImport">
+  <div class="line">
+   <select id="batchKind" aria-label="批处理类型 / Input type"><option value="images" data-i="batchImages"></option><option value="text" data-i="batchText"></option></select>
+   <span id="batchReader"></span>
+  </div>
+  <div id="batchDrop">
+   <div><strong data-i="batchDrop"></strong><p id="batchTypes"></p></div>
+   <div class="batchButtons"><button id="chooseFiles" data-i="batchFiles"></button><button id="chooseFolder" data-i="batchFolder"></button></div>
+  </div>
+  <input id="batchFiles" type="file" multiple hidden>
+  <input id="batchFolder" type="file" webkitdirectory multiple hidden>
+  <input id="batchRefs" type="file" webkitdirectory multiple hidden>
+  <div class="line batchMeta">
+   <button id="chooseRefs" class="ghost" data-i="batchRefs"></button>
+   <small data-i="pairing"></small>
+  </div>
+  <div class="line"><span id="batchInfo"></span><button class="ghost" id="clearBatch" data-i="clearBatch" hidden></button></div>
+  <div class="line batchActions">
+   <div class="batchButtons"><button class="primary" id="batchStart" disabled data-i="batchGo"></button>
+    <button id="batchPause" hidden data-i="batchPause"></button><button id="batchRetry" hidden data-i="batchRetry"></button>
+   </div>
+   <div class="batchButtons"><select id="batchFormat" aria-label="导出格式 / Export format">
+    <option value="zip" data-i="batchZip"></option><option value="csv" data-i="batchCSV"></option>
+    <option value="json" data-i="batchJSON"></option><option value="txt" data-i="batchTXT"></option>
+   </select><button id="batchExport" disabled data-i="batchExport"></button></div>
+  </div>
+  <div id="batchFeedback" role="status" hidden></div>
+ </div>
+ <div id="batchWork" hidden>
+  <div class="line"><h2 id="batchProgress"></h2><small id="batchCurrent" role="status"></small></div>
+  <progress id="batchBar" value="0" max="1" aria-label="批处理进度 / Progress"></progress>
+  <div id="batchCounts"></div>
+  <p id="batchChanges" hidden></p>
+  <details id="batchReplace" class="panel" hidden>
+   <summary data-i="batchReplace"></summary>
+   <p data-i="replaceHint"></p>
+   <div class="batchButtons">
+    <label><span data-i="findLiteral"></span><input id="batchFind" maxlength="256" autocomplete="off"></label>
+    <label><span data-i="newLiteral"></span><input id="batchWith" maxlength="256" autocomplete="off"></label>
+    <button id="batchApply" data-i="batchApply" disabled></button>
+    <button id="batchUndo" data-i="batchUndo" hidden></button>
+   </div>
+   <div id="batchMatches" role="status"></div>
+  </details>
+  <div class="batchGrid">
+   <div class="panel batchQueue">
+    <div class="line"><h2 data-i="batchQueue"></h2>
+     <select id="batchFilter" aria-label="筛选 / Filter"><option value="all" data-i="batchAll"></option><option value="review" data-i="batchCheck"></option>
+      <option value="error" data-i="batchError"></option><option value="unscored" data-i="batchUnscored"></option></select>
+    </div>
+    <div id="batchList"></div>
+    <div class="line" id="batchPages"><button id="batchPrev">‹</button><small id="batchPage"></small><button id="batchNext">›</button></div>
+   </div>
+   <div class="panel batchReview">
+    <h2 id="batchName"></h2>
+    <p id="batchState"></p>
+    <img id="batchImage" alt="" hidden>
+    <div id="batchEditor" hidden>
+     <details id="batchEvidence"><summary data-i="batchEvidence"></summary>
+      <h3 data-i="raw"></h3><pre id="batchRaw"></pre>
+      <h3 data-i="batchReading"></h3><pre id="batchReading"></pre>
+      <h3 data-i="batchPreview"></h3><pre id="batchPreview"></pre>
+     </details>
+     <label for="batchFinal" data-i="batchFinal"></label>
+     <textarea id="batchFinal" rows="5" maxlength="12000" spellcheck="false"></textarea>
+     <div class="line"><button id="batchRestore" class="ghost" data-i="batchRestore"></button>
+      <button class="primary" id="batchAccept" data-i="batchAccept"></button></div>
+     <small data-i="batchPrivacy"></small>
+     <h3 data-i="batchMetrics"></h3><div id="batchScores" class="evaluation"></div>
+     <details id="batchReference"><summary data-i="batchReference"></summary>
+      <textarea id="batchAnswer" rows="4" aria-label="标准答案 / Reference" maxlength="12000" autocomplete="off" spellcheck="false"></textarea>
+      <button id="batchRescore" data-i="batchRescore"></button>
+     </details>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 <section id="library" hidden>
  <div class="panel">
   <div class="line"><h2 data-i="dictionary">项目词库</h2><button id="addTerm" class="primary" data-i="addTerm">添加词条</button></div>
@@ -107,4 +186,4 @@
 </section>
 
 <footer>Adaptive OCR Corrector <span>·</span> <span data-i="foot">本地运行</span></footer>
-</main><script src="/app.js"></script><script src="/learning.js"></script></html>
+</main><script src="/app.js"></script><script src="/batch.js"></script><script src="/learning.js"></script></html>

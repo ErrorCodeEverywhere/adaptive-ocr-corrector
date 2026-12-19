@@ -6,6 +6,12 @@
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](../skills/ocr-context-corrector/references/adapters.md)
 
+## Batch processing / 批处理
+
+[使用指南 / Batch guide](../skills/ocr-context-corrector/references/batch.md)
+
+The batch worker reuses reader instances until the run finishes or pauses. Files are sent individually to the local service. The desktop queue lives in the browser tab. Export before closing it.
+
 ## Standalone processing
 
 **Prepare PNG** uses only offline image components and exports a new image. **Review text** works without those components. Both leave reader settings alone. [Python and CLI usage](../skills/ocr-context-corrector/references/pipeline.md)

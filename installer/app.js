@@ -115,7 +115,7 @@ async function api(path,payload={},image=false){
 }
 function view(where){
  tab=where
- for(const [name,id]of [['setup','manage'],['prepare','preparation'],['text','prose'],['image','pictures'],['learn','library']]){
+ for(const [name,id]of [['setup','manage'],['prepare','preparation'],['text','prose'],['image','pictures'],['batch','batches'],['learn','library']]){
   $(id).hidden=where!==name;$(name).classList.toggle('current',where===name);$(name).setAttribute('aria-pressed',where===name)
  }
  document.querySelector('h1').textContent=where==='setup'?t('title'):t(where)
@@ -123,6 +123,7 @@ function view(where){
  $('projectBar').hidden=where==='setup'||where==='prepare'
  if($('projectBar').hidden)$('projectForm').hidden=true
  if(window.learnUI)window.learnUI.changed(where)
+ if(window.batchUI&&where==="batch")window.batchUI.refresh()
 }
 async function estimate(){
  const seq=++estimateId,keys=[...chosen]
@@ -198,6 +199,7 @@ function log(text,cls){
  const n=document.createElement('div');n.textContent=text;n.className=cls;$('outcome').append(n)
 }
 function update(s){
+ if(s.batch||window.batchUI?.busy())return
  const was=active
  state=s;active=s.busy
  if(!was&&!active&&!task)return
@@ -247,7 +249,7 @@ async function start(where,body){
  clearTimeout(timer);timer=setTimeout(poll,active?500:60000)
 }
 $('language').onclick=()=>{en=!en;render()}
-for(const n of ['setup','image','prepare','text','learn'])$(n).onclick=()=>view(n)
+for(const n of ['setup','image','prepare','text','batch','learn'])$(n).onclick=()=>view(n)
 $('skip').onclick=()=>view('text')
 $('clear').onclick=()=>{chosen.clear();$('advanced').open=true;render()}
 for(const id of ['fixed','auto'])$(id).onchange=()=>{
@@ -278,7 +280,7 @@ $('rescan').onclick=async()=>{
 }
 $('cancel').onclick=async()=>{try{await api('cancel');$('message').textContent=t('即将停止…','Stopping…')}catch(e){showError(e)}}
 $('quit').onclick=async()=>{
- if(active&&!confirm(t('退出后会在当前步骤完成时停止，是否退出？','Stop after this step and exit?')))return
+ if((active||window.batchUI?.hasWork())&&!confirm(t('退出将停止处理，未导出的结果会丢失。是否退出？','Exit and discard unsaved results?')))return
  closed=true;clearTimeout(timer);try{await api('quit')}catch{}
  sessionStorage.removeItem('ocr-key');document.querySelector('main').textContent=t('本机服务已退出。可以关闭这个标签页。','The local service has closed. You can close this tab.');$('quit').disabled=$('language').disabled=true
 }
@@ -387,7 +389,7 @@ document.addEventListener('paste',e=>{
 })
 async function init(){
  try{
-  state=await api('state');active=state.busy;resetDraft()
+  state=await api('state');active=state.busy&&!state.batch;resetDraft()
   if(active)task=state.active==='auto'?'image':'configure'
   else if(state.ready.length)tab='image'
   if(state.invalidSettings)showError(Error(t('原设置无法读取，请重新选择。','Settings could not be read. Choose your readers again.')))

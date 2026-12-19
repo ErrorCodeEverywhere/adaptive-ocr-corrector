@@ -1,6 +1,6 @@
 """Prepare PNGs, review existing text or run a selected installed reader."""
 import argparse
-from contextlib import nullcontext
+from contextlib import ExitStack, nullcontext
 from dataclasses import asdict
 import json
 from pathlib import Path
@@ -11,6 +11,44 @@ from .image import OCR
 from .local_service import LocalOCRService
 from .ocr_export import OCRExport
 from .pipeline import MODES, Pipeline, preprocess_image
+from .batch import export_batch, run_batch
+from .router import OCRRouter
+
+
+def _batch(args):
+    fmt = args.output.suffix.lower().lstrip(".")
+    if fmt not in ("zip","json","csv","txt"):
+        raise ValueError("Choose a .zip, .json, .csv or .txt output")
+    if args.output.exists() or not args.output.parent.is_dir():
+        raise ValueError("Choose a new output file in an existing directory")
+    if args.engine != "tesseract" and (args.executable or args.language):
+        raise ValueError("Only Tesseract accepts --executable and --language")
+    if args.text_input and args.mode:
+        raise ValueError("Image modes require --engine")
+    with ExitStack() as stack:
+        pipeline = None
+        if not args.text_input:
+            if args.engine == "windows":
+                reader = stack.enter_context(OCR.windows())
+                if not args.mode:
+                    reader = stack.enter_context(OCRRouter({"windows":reader},strategy="adaptive"))
+            else:
+                if not args.executable:
+                    raise ValueError("Supply --executable for native Tesseract")
+                reader = stack.enter_context(OCR.tesseract(args.executable.resolve(), language=args.language))
+            pipeline = Pipeline(reader,preprocessing=args.mode or "auto")
+        rows = run_batch(args.source,pipeline=pipeline,references=args.references,
+                         kind="text" if args.text_input else "images",
+                         progress=lambda i,n,r: print(f"{i}/{n} {r['status']}",file=sys.stderr))
+    content = export_batch(rows,fmt)
+    with args.output.open("xb") as out:
+        out.write(content)
+    failures=sum(r["status"]=="error" for r in rows)
+    print(json.dumps(dict(files=len(rows),failed=failures,
+                          scored=sum(bool(r.get("evaluation",{}).get("reference_chars")) for r in rows),
+                          reference_errors=sum(bool(r["reference_error"]) for r in rows))))
+    if failures:
+        raise SystemExit(1)
 
 
 def _summary(result):
@@ -29,6 +67,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
     steps = parser.add_subparsers(dest="action", required=True)
+    batch = steps.add_parser("batch", help="Review a folder recursively and write a new report")
+    batch.add_argument("source",type=Path)
+    batch.add_argument("output",type=Path,help="New ZIP, JSON, CSV or TXT file")
+    inputs = batch.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--engine", choices=("windows","tesseract"))
+    inputs.add_argument("--text-input", action="store_true",help="Review TXT, JSON and TSV without a reader")
+    batch.add_argument("--references",type=Path,help="Separate UTF-8 answer folder with matching relative paths")
+    batch.add_argument("--mode",choices=MODES)
+    batch.add_argument("--executable",type=Path)
+    batch.add_argument("--language")
     prepare = steps.add_parser("prepare", help="Write a new PNG without starting an OCR engine")
     prepare.add_argument("source", type=Path)
     prepare.add_argument("output", type=Path)
@@ -57,6 +105,8 @@ def main():
         step.add_argument("--text", action="store_true", help="Write only the preview")
     args = parser.parse_args()
     try:
+        if args.action == "batch":
+            return _batch(args)
         compare = getattr(args, "compare_direct", False)
         reference = getattr(args, "reference", None)
         evaluate = compare or reference is not None or getattr(args, "evaluate", False)
