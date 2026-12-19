@@ -1,5 +1,5 @@
 <!-- ocr-chart:start -->
-# Adaptive OCR Corrector v1.1.0a3
+# Adaptive OCR Corrector v1.1.0a4
 
 **[Windows x64 setup and options](#how-to-install)** · [Learning](installer/LEARNING.md) · [Earlier RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
@@ -15,7 +15,7 @@
 
 ## How to install
 
-**One Windows x64 package, two reading modes.** The local preview is `Adaptive-OCR-1.1.0a3-win-x64.zip` with Python included. Extract the ZIP and open `Install.cmd`. The public RC4 links point to the earlier release without these settings. [Installation](START-HERE.md) · [Learning guide](installer/LEARNING.md)
+**One Windows x64 package, two reading modes.** The local preview is `Adaptive-OCR-1.1.0a4-win-x64.zip` with Python included. Extract the ZIP and open `Install.cmd`. The public RC4 links point to the earlier release without these settings. [Installation](START-HERE.md) · [Learning guide](installer/LEARNING.md)
 
 ### OCR Pipeline · Use only the stages you need
 
@@ -26,6 +26,10 @@
 | Connect a configured reader | Settings → Use only → Read PNG | `Pipeline(engine=reader).run(source)` |
 
 Preparation never starts an OCR engine. Text review needs no image dependencies. Pass a callback with `preprocessing=False` to keep its input unchanged. Raw readings and suggestions remain separate. Learning requires explicit confirmation. [Adapters, examples and CLI](skills/ocr-context-corrector/references/pipeline.md)
+
+**Pipeline progress · 3 of 5 milestones complete.** This preview adds third-party exports and local service adapters (step 2). Steps 1 and 3 are also available. Next is stage-level quality and timing analysis. [Plan and examples](skills/ocr-context-corrector/references/adapters.md)
+
+Open Review text to import TXT, JSON or Tesseract TSV without rerunning OCR. The Python and CLI adapters can also call an existing local service on an explicit port.
 
 ### Keep your existing OCR
 
@@ -84,7 +88,7 @@ Open **Review text → Learning example**. Select `MISQ`, enter `MISO`, keep `so
 | Python wheel | Python development | Install the downloaded file with pip in a fresh environment |
 | Agent Skill | Codex and compatible hosts | Extract and copy the entire ocr-context-corrector folder |
 
-**1.1.0a3 · Development preview** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
+**1.1.0a4 · Development preview** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
 
 ### Optional developer setup
 
@@ -95,7 +99,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-Expect `1.1.0a3` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
+Expect `1.1.0a4` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
 
 ~~~sh
 python install_local.py --image

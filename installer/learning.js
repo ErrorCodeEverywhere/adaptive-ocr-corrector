@@ -210,6 +210,7 @@ Object.assign(messages,{
  $('newName').onkeydown=e=>{if(e.key==='Enter')$('createProject').click()}
  $('cancelProject').onclick=()=>{$('projectForm').hidden=true}
  $('learningExample').onclick=()=>{
+  clearImport()
   $('input').value='The soybean MISQ soup is ready.\n我是歌手的粉丝 FUN.\nThe optional arqument is missing.'
   scan('text',$('input').value).then(()=>{
    const r=work.text

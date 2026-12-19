@@ -39,7 +39,19 @@
 <div id="outcome" aria-live="polite"></div></div>
 <details><summary data-i="help">安装、隐私与移除</summary><p data-i="helptext"></p></details>
 </section>
-<section id="prose" hidden><div class="panel"><h2 data-i="sample">检查英文文本</h2><p data-i="textnote"></p><label for="input" data-i="input">输入文字</label><textarea id="input" maxlength="12000" rows="6" spellcheck="false">The optional arqument is missing.</textarea><div class="line"><button id="learningExample" data-i="learnExample">学习示例</button><button id="example" data-i="reset">恢复示例</button><button class="primary" id="review" data-i="review">校对文字</button></div><div id="textReview" class="workspace" hidden></div><div id="corrected" hidden><h3 data-i="suggested">建议文本</h3><pre id="suggestion"></pre><small id="flags"></small></div></div></section>
+<section id="prose" hidden><div class="panel"><h2 data-i="sample">检查英文文本</h2><p data-i="textnote"></p>
+<details id="importOutput">
+ <summary data-i="loadOutput">导入已有 OCR 结果</summary>
+ <p data-i="exportHint"></p>
+ <input type="file" id="ocrExport" aria-label="OCR export / 识别结果" accept=".txt,.json,.tsv">
+ <div id="jsonOptions" hidden>
+  <label for="fieldPath" data-i="fieldPath"></label>
+  <input type="text" maxlength="512" id="fieldPath" spellcheck="false" placeholder="data.0.text">
+ </div>
+ <button id="loadText" data-i="loadText" disabled>载入文字</button>
+</details>
+<div id="loaded" role="status" aria-live="polite"></div>
+<label for="input" data-i="input">输入文字</label><textarea id="input" maxlength="12000" rows="6" spellcheck="false">The optional arqument is missing.</textarea><div class="line"><button id="learningExample" data-i="learnExample">学习示例</button><button id="example" data-i="reset">恢复示例</button><button class="primary" id="review" data-i="review">校对文字</button></div><div id="textReview" class="workspace" hidden></div><div id="corrected" hidden><h3 data-i="suggested">建议文本</h3><pre id="suggestion"></pre><small id="flags"></small></div></div></section>
 <section id="preparation" hidden>
  <div class="panel">
   <div class="line"><h2 data-i="prepareTitle"></h2><small data-i="prepareLimit"></small></div>

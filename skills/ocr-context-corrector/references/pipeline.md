@@ -2,6 +2,8 @@
 
 [中文](#中文使用说明) · [Reader setup / 已有引擎](image.md) · [Review flags / 复核提示](mixed-page.md)
 
+[Import OCR files and use local services / 导入识别文件与接入本机服务](adapters.md)
+
 ## Choose where to start
 
 | You have | Call | What runs |
@@ -96,4 +98,4 @@ python scripts/pipeline.py run input.png --engine windows
 python scripts/pipeline.py run input.png --engine tesseract --executable "C:\Program Files\Tesseract-OCR\tesseract.exe"
 ~~~
 
-`correct -` reads UTF-8 from standard input. `--text` prints only the text preview. Use the default JSON output for audit. The two CLI readers must already exist. For a routed page or an existing Python object use the Python interface. 原生 Tesseract 与 Tesseract.js 是不同引擎。使用现有配置时请勿用陌生程序或下载路径替代原有引擎。
+`correct -` reads UTF-8 from standard input. `--text` prints only the text preview. Use the default JSON output for audit. The selected CLI reader or service must already exist. For a routed page or an existing Python object use the Python interface. 原生 Tesseract 与 Tesseract.js 是不同引擎。使用现有配置时请勿用陌生程序或下载路径替代原有引擎。

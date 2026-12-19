@@ -1,4 +1,6 @@
-# Adaptive OCR Corrector v1.1.0a3 · Windows x64
+# Adaptive OCR Corrector v1.1.0a4 · Windows x64
+
+[导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 
 [Earlier RC4 / 旧版 RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
 

@@ -1,5 +1,7 @@
 # Windows x64 installer / Windows x64 安装向导
 
+[导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](../skills/ocr-context-corrector/references/adapters.md)
+
 ## Standalone processing
 
 **Prepare PNG** uses only offline image components and exports a new image. **Review text** works without those components. Both leave reader settings alone. [Python and CLI usage](../skills/ocr-context-corrector/references/pipeline.md)

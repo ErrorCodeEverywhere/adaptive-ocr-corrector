@@ -8,6 +8,7 @@ from .api import Corrector
 from .english import Finding, review_english
 from .image import ImagePlan, OCR, _frame, _prepare, _warnings, plan_image
 from .router import OCRRouter
+from .ocr_export import OCRExport, parse_ocr_output
 
 
 def _ms(start):
@@ -165,6 +166,8 @@ def _reading(value, extract):
     elif isinstance(value, (tuple, list)) and all(
             isinstance(row, (list,tuple)) and len(row)==3 and isinstance(row[1],str) for row in value):
         text = "\n".join(row[1] for row in value)
+    elif isinstance(value, Mapping) and "text" not in value and ("rec_texts" in value or "lines" in value):
+        text = parse_ocr_output(value).text
     else:
         text = _get(value, "text", None)
     if not isinstance(text, str):
@@ -226,6 +229,14 @@ class Pipeline:
     def correct_text(self, text, *, protected_spans=(), terms=None):
         return postprocess_text(text, corrector=self.corrector, protected_spans=protected_spans, terms=terms)
 
+    def correct_result(self, data, *, format="json", text_path=None, protected_spans=(), terms=None):
+        """Review existing OCR output, preserving metadata without making an OCR call."""
+        start = perf_counter()
+        result = data if isinstance(data, OCRExport) else parse_ocr_output(
+            data, format=format, text_path=text_path)
+        return self._finish(result, None, {"import":_ms(start)}, protected_spans, terms,
+                            extract=None, correct=True)
+
     def _invoke(self, fn, prepared):
         if self.input_format == "path":
             from tempfile import TemporaryDirectory
@@ -285,15 +296,19 @@ class Pipeline:
                     timings["preprocess"] = prepared.elapsed_ms
                 start = perf_counter()
                 result = fn(prepared.image.copy(), mode="direct") if native else self._invoke(fn, prepared)
-        raw, reading = _reading(result, self.extract_text)
         timings["ocr"] = _ms(start)
+        return self._finish(result, plan, timings, protected_spans, terms,
+                            extract=self.extract_text, correct=self.correction)
+
+    def _finish(self, result, plan, timings, protected_spans, terms, *, extract, correct):
+        raw, reading = _reading(result, extract)
         flags = _get(result, "warnings", ()) or ()
         if isinstance(flags, str):
             flags = (flags,)
         flags = tuple(flags) + _warnings(reading)
         review = bool(_get(result, "review_required", False) or not reading.strip() or raw != reading)
         text, findings = reading, ()
-        if self.correction:
+        if correct:
             corrected = self.correct_text(reading, protected_spans=protected_spans, terms=terms)
             text, findings = corrected.text, corrected.findings
             timings.update(corrected.timings_ms)

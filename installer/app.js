@@ -23,6 +23,9 @@ const messages={
 const t=(a,b)=>b===undefined?messages[a][en?1:0]:(en?b:a)
 const size=n=>n>=1e9?(n/1e9).toFixed(2)+' GB':Math.ceil(n/1e6)+' MB'
 Object.assign(messages,{
+ loadOutput:['导入已有 OCR 结果','Import an OCR export'],
+ exportHint:['读取 UTF-8 的 TXT、JSON 或 Tesseract TSV 文件。最多 2 MiB，提取文字不超过 12,000 字符。','UTF-8 TXT, JSON or Tesseract TSV. Up to 2 MiB and 12,000 extracted characters.'],
+ fieldPath:['JSON 文字字段（可选）','JSON text field (optional)'],loadText:['载入文字','Load text'],
  prepare:['图像预处理','Prepare PNG'],prepareIntro:['只处理图片，不调用 OCR。导出的 PNG 可以交给你自己的识别工具。','Prepare an image for your own tool without starting an OCR engine.'],
  prepareTitle:['导出处理后的图片','Export a prepared image'],prepareLimit:['单帧 PNG，最多 20 MB、1,600 万像素','Single-frame PNG, up to 20 MB and 16 million pixels'],
  prepareMode:['处理方式','Processing'],prepareAuto:['自动 · 根据文字大小和边缘留白选择','Auto · based on text height and margins'],
@@ -267,9 +270,42 @@ $('quit').onclick=async()=>{
  closed=true;clearTimeout(timer);try{await api('quit')}catch{}
  sessionStorage.removeItem('ocr-key');document.querySelector('main').textContent=t('本机服务已退出。可以关闭这个标签页。','The local service has closed. You can close this tab.');$('quit').disabled=$('language').disabled=true
 }
-$('example').onclick=()=>{$('input').value='The optional arqument is missing.';window.learnUI.reset('text')}
+let importRevision=0
+function clearImport(){
+ importRevision++
+ $('loaded').textContent=''
+ window.learnUI.reset('text')
+}
+$('loadText').onclick=async()=>{
+ const source=$('ocrExport').files[0]
+ if(!source)return
+ const format={json:'json',tsv:'tsv',txt:'text'}[source.name.split('.').pop().toLowerCase()]
+ if(!format||!source.size||source.size>2097152){showError(Error(t('exportHint')));return}
+ const revision=++importRevision,original=$('input').value
+ const textPath=format==='json'?$('fieldPath').value.trim():null
+ $('loadText').disabled=true;$('error').hidden=true
+ try{
+  const content=new TextDecoder('utf-8',{fatal:true}).decode(await source.arrayBuffer())
+  const out=await api('import-ocr',{format,content,textPath:textPath||null})
+  if(closed||revision!==importRevision||original!==$('input').value||source!==$('ocrExport').files[0])return
+  if(original.trim()&&original!==$('input').defaultValue&&!confirm(t('用导入的文字替换当前输入？','Replace the current input with the imported text?')))return
+  clearImport()
+  $('input').value=out.text
+  $('loaded').textContent=source.name+' · '+out.lines+t(' 行',' lines')+
+    (out.review?t(' · 原始结果需复核',' · Check the original reading'):'')+
+    (out.warnings.length?' · '+out.warnings.join(', '):'')
+  $('input').focus()
+ }catch(e){if(!closed)showError(e)}
+ finally{if(!closed)$('loadText').disabled=!$('ocrExport').files.length}
+}
+$('ocrExport').onchange=()=>{
+ const f=$('ocrExport').files[0]
+ $('loadText').disabled=!f
+ $('jsonOptions').hidden=!f||!f.name.toLowerCase().endsWith('.json')
+}
+$('example').onclick=()=>{$('input').value=$('input').defaultValue;clearImport()}
 $('review').onclick=()=>window.learnUI.scan('text',$('input').value)
-$('input').oninput=()=>window.learnUI.reset('text')
+$('input').oninput=clearImport
 $('goto').onclick=$('change').onclick=()=>{resetDraft();tab='setup';render()}
 function readImage(){
  if(!file||active||submitting)return

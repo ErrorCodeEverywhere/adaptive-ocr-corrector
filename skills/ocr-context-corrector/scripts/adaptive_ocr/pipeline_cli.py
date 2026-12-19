@@ -1,5 +1,6 @@
 """Prepare PNGs, review existing text or run a selected installed reader."""
 import argparse
+from contextlib import nullcontext
 from dataclasses import asdict
 import json
 from pathlib import Path
@@ -7,16 +8,21 @@ import sys
 
 from . import __version__
 from .image import OCR
-from .pipeline import MODES, Pipeline, postprocess_text, preprocess_image
+from .local_service import LocalOCRService
+from .ocr_export import OCRExport
+from .pipeline import MODES, Pipeline, preprocess_image
 
 
 def _summary(result):
-    return {key: value for key, value in (
+    summary = {key: value for key, value in (
         ("raw",result.raw), ("reading",result.reading), ("text",result.text),
         ("review_required",result.review_required), ("warnings",result.warnings),
         ("findings",[asdict(f) for f in result.findings]),
         ("plan",asdict(result.plan) if result.plan else None),
         ("timings_ms",result.timings_ms))}
+    if isinstance(result.recognition, OCRExport) and result.recognition.lines:
+        summary["lines"] = [asdict(line) for line in result.recognition.lines]
+    return summary
 
 
 def main():
@@ -29,15 +35,21 @@ def main():
     prepare.add_argument("--mode", choices=MODES, default="auto")
     correct = steps.add_parser("correct", help="Review UTF-8 text without image dependencies")
     correct.add_argument("source", help="UTF-8 file or - for standard input")
+    correct.add_argument("--format", choices=("text","json","tsv"), default="text")
     correct.add_argument("--protect", type=int, nargs=2, action="append", metavar=("START","END"))
     run = steps.add_parser("run", help="Use an existing reader without setup or fallback")
     run.add_argument("source", type=Path)
-    run.add_argument("--engine", choices=("windows","tesseract"), required=True)
+    run.add_argument("--engine", choices=("windows","tesseract","local"), required=True)
+    run.add_argument("--port", type=int, help="Explicit port on 127.0.0.1")
+    run.add_argument("--path", help="Local service route, default /ocr")
+    run.add_argument("--request-format", choices=("png","base64"))
+    run.add_argument("--response-format", choices=("text","json","tsv"))
     run.add_argument("--executable", type=Path, help="Path to the installed Tesseract executable")
     run.add_argument("--language")
     run.add_argument("--mode", choices=MODES)
     run.add_argument("--no-correction", action="store_true")
     for step in (correct,run):
+        step.add_argument("--text-path", help="Dot-separated JSON field, e.g. data.0.text")
         step.add_argument("--text", action="store_true", help="Write only the preview")
     args = parser.parse_args()
     try:
@@ -47,18 +59,27 @@ def main():
             payload = {"plan":asdict(image.plan), "timings_ms":{"preprocess":image.elapsed_ms}}
         elif args.action == "correct":
             data = sys.stdin.buffer.read() if args.source == "-" else Path(args.source).read_bytes()
-            payload = _summary(postprocess_text(data.decode("utf-8-sig"), protected_spans=args.protect or ()))
+            payload = _summary(Pipeline().correct_result(data, format=args.format, text_path=args.text_path,
+                                                         protected_spans=args.protect or ()))
         else:
-            if args.engine == "tesseract":
+            if args.engine != "local" and any(v is not None for v in (
+                    args.port, args.path, args.request_format, args.response_format, args.text_path)):
+                parser.error("Local service options require --engine local")
+            if args.engine != "tesseract" and (args.executable or args.language):
+                parser.error("--executable and --language require --engine tesseract")
+            if args.engine == "local":
+                reader = nullcontext(LocalOCRService(args.port, path=args.path or "/ocr",
+                    request_format=args.request_format or "png", response_format=args.response_format or "json",
+                    text_path=args.text_path))
+            elif args.engine == "tesseract":
                 if not args.executable:
                     parser.error("Supply --executable for native Tesseract")
                 reader = OCR.tesseract(args.executable.resolve(), language=args.language)
             else:
-                if args.executable or args.language:
-                    parser.error("--executable and --language require --engine tesseract")
                 reader = OCR.windows()
             selected = args.mode or ("windows" if args.engine == "windows" else "auto")
-            with reader, Pipeline(reader, preprocessing=selected, correction=not args.no_correction) as pipe:
+            with reader as engine, Pipeline(engine, preprocessing=selected, correction=not args.no_correction,
+                                            input_format="png" if args.engine=="local" else "bgr") as pipe:
                 payload = _summary(pipe.run(args.source))
         if getattr(args,"text",False):
             sys.stdout.buffer.write(payload["text"].encode("utf8"))

@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 from setup_core import Installation, SCRIPTS, LABELS, ENGINES, READERS, ROOT, VERSION
 from assets import Cancelled
 sys.path.insert(0, str(SCRIPTS))
-from adaptive_ocr import __version__, postprocess_text
+from adaptive_ocr import __version__, parse_ocr_output, postprocess_text
 from adaptive_ocr.pipeline import MODES
 from adaptive_ocr.selftest import check_installation
 from learning import dispatch
@@ -26,6 +26,7 @@ from learning import dispatch
 FILES = {"/learning.js": ("learning.js", "text/javascript"), "/learning.css": ("learning.css", "text/css"), "/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"),
          "/app.js": ("app.js", "text/javascript")}
 LIMIT = 20*1024*1024
+EXPORT_LIMIT = 2*1024*1024
 
 
 def recommend(data):
@@ -161,6 +162,15 @@ class Session:
                     raise ValueError("Learning database unavailable / 无法访问学习数据库") from exc
         if action=="state":
             return self.status()
+        if action == "import-ocr":
+            content = obj.get("content")
+            if not isinstance(content, str) or len(content.encode("utf8")) > EXPORT_LIMIT:
+                raise ValueError("Choose an export up to 2 MiB / 请选择不超过 2 MiB 的文件")
+            doc = parse_ocr_output(content, format=obj.get("format"), text_path=obj.get("textPath"))
+            if not doc.text.strip() or len(doc.text) > 12000 or "\0" in doc.text:
+                raise ValueError("Expected 1–12000 characters / 识别文字须为 1 至 12000 个字符")
+            return dict(text=doc.text, lines=len(doc.lines) or len(doc.text.splitlines()),
+                        review=doc.review_required, warnings=doc.warnings)
         if action == "rescan":
             with self.lock:
                 if self.busy:
@@ -287,7 +297,8 @@ class Handler(BaseHTTPRequestHandler):
                 key=self.headers.get("X-Engine","")
                 result=session.route("image",(key,self.rfile.read(n)))
             else:
-                if not 0<=n<=(262144 if self.path=="/learning/import" else 80000) or self.headers.get_content_type()!="application/json":
+                maximum = {"/import-ocr": 3*EXPORT_LIMIT, "/learning/import": 262144}.get(self.path, 80000)
+                if not 0<=n<=maximum or self.headers.get_content_type()!="application/json":
                     raise ValueError("Invalid request")
                 data=json.loads(self.rfile.read(n))
                 if not isinstance(data,dict):
