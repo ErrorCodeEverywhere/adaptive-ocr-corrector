@@ -8,9 +8,9 @@ For each feature release, rerun the matched OCR benchmark and refresh the top ch
 
 每次功能更新都要按[更新说明](benchmarks/README.md)复测，在中英文 README 最上方同步更新图表，列出原生、仅加 Skill、局部重读和本次最佳组合。保留退化和并列结果。没有复测时明确标出旧数据的版本，不把历史测量当作当前成绩。
 
-## Release candidate
+## Current development preview
 
-**1.0.0rc4 is a prerelease.** See the [candidate scope and compatibility policy](RELEASE.md) and [test results](benchmarks/rc1.md). The six-engine scores are from 0.41.0a1.
+**1.1.0a2** detects compatible existing readers in the single Windows installer. The top chart identifies the version actually benchmarked. For the next preview run `python installer/bump_version.py` once, then build and test both the package and the documentation. Rebuilding the same preview preserves its version.
 
 The early numbers were development milestones. Some appeared in public commits and installable snapshots. The table provides labels for comparing the same artifacts across the documentation. Previous commits, package metadata and recorded measurements retain their original identifiers. The labels do not imply retroactive releases or new measurements.
 
@@ -81,7 +81,7 @@ Before 1.0, increment the middle number for a feature milestone and the last num
 
 ## 中文说明
 
-**1.0.0rc4 是第四个候选版。** 详见[支持范围和兼容政策](RELEASE.md#中文说明)及[回归验证](benchmarks/rc1.md)。六引擎图保留 0.41 的实测成绩。
+当前开发预览版为 **1.1.0a2**。每次功能更新用 `python installer/bump_version.py` 递增一次预览号，同步项目标题、安装向导、库和 Skill。原版实测和历史下载链接保留原编号。
 
 上表给旧里程碑增加了开发编号，便于查阅。原始提交、旧安装包和实测记录保留原编号，不补发历史版本。2.1 是更早的文字说明，未参加可执行版本对照。E5 是运行选项。0.8.0 与原 4.4.0 的纠错逻辑相同，不重复计算性能提升。
 

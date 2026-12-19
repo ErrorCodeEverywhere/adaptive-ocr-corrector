@@ -101,6 +101,8 @@ def main():
                         help="With --value, use GLM-OCR and Tesseract.js. --engine chooses the primary")
     parser.add_argument("--page", action="store_true",
                         help="Split a mixed page and use adaptive routing for each region")
+    parser.add_argument("--review-queue", action="store_true",
+                        help="With --page, print ranked JSON indices and review signals only")
     parser.add_argument("--max-regions", type=int, help="Maximum page regions (1 to 64, default 16)")
     parser.add_argument("--value", action="store_true",
                         help="Check one numeric field against alternate local OCR views")
@@ -114,6 +116,8 @@ def main():
     parser.add_argument("--max-retries", type=int)
     parser.add_argument("--text", action="store_true", help="Print the preview only")
     args = parser.parse_args()
+    if args.review_queue and not args.page:
+        parser.error("--review-queue requires --page")
     from .setup_check import local_paths, setup_report
     if args.local_dir:
         if args.server or args.model_dir or args.port is not None:
@@ -180,6 +184,14 @@ def main():
                 # ExitStack owns the reader. The router only borrows that instance.
                 reader = stack.enter_context(OCRRouter({args.engine: reader}, strategy="adaptive"))
             batch = len(args.image)>1
+            if args.review_queue:
+                from .page_queue import rank_pages
+                pages = (reader.read_page(path, max_regions=args.max_regions or 16,
+                                          smart=args.smart, strict_review=args.strict_review)
+                         for path in args.image)
+                queue = [asdict(row) for row in rank_pages(pages)]
+                sys.stdout.buffer.write((json.dumps(queue) + "\n").encode("utf8"))
+                return
             for index, path in enumerate(args.image):
                 if args.page:
                     result = reader.read_page(path, max_regions=args.max_regions or 16, smart=args.smart,

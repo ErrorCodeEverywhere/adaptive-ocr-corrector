@@ -591,7 +591,12 @@ def update(check=False):
     replay = study25["validate"](json.loads((ROOT/"benchmarks/learning.json").read_text("utf8")))
     package=(ROOT/"pyproject.toml").read_text("utf8")
     match=re.search(r'^version = "([^"]+)"',package,re.M)
-    require(match and match.group(1)=="1.0.0rc4" and prose["version"]==six_live["version"]=="0.41.0a1", "Refresh the measurements for this version")
+    require(match and prose["version"]==six_live["version"]=="0.41.0a1", "Check package and historical measurement versions")
+    current_version = match.group(1)
+    skill_dir = ROOT/"skills/ocr-context-corrector"
+    require(f'__version__ = "{current_version}"' in (skill_dir/"scripts/adaptive_ocr/__init__.py").read_text("utf8")
+            and f'version: "{current_version}"' in (skill_dir/"SKILL.md").read_text("utf8"),
+            "Keep the package, Python library and Skill on the same version")
     notes=ROOT/"benchmarks/model-study.md"
     head,tail=notes.read_text("utf8").split("<!-- shared:start -->")
     _,end=tail.split("<!-- shared:end -->")
@@ -609,7 +614,7 @@ def update(check=False):
         header = header.replace(CHART_END, "\n"+note+"\n"+CHART_END)
         past_header = header.splitlines()[1:-1]
         earlier=holdout["header"](trial,scores24,zh).splitlines()[1:-1]
-        text=study100["header"](six100,zh)+text[text.index(CHART_END)+len(CHART_END):]
+        text=study100["header"](six100,zh,current_version)+text[text.index(CHART_END)+len(CHART_END):]
         for mobile in (False, True):
             tag = "zh-CN" if zh else "en"
             filename = f"ocr-{tag}" + ("-mobile" if mobile else "") + ".svg"

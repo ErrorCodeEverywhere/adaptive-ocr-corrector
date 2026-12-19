@@ -47,18 +47,18 @@ def rate(row):
     return 1 - row["errors"]/row["n"]
 
 
-def header(data, zh):
+def header(data, zh, version):
     tag = "zh-CN" if zh else "en"
     alt = "1.0.0 六引擎英文字符正确率" if zh else "1.0.0 character accuracy across six OCR engines"
     url = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip"
-    button = (f"**[下载完整版 Full Package · Windows x64 · RC4]({url})** · [如何安装](#如何安装) · [项目学习](installer/LEARNING.md#用自己的词校对)"
-              if zh else f"**[Download Full Package · Windows x64 · RC4]({url})** · [How to install](#how-to-install) · [Learning](installer/LEARNING.md)")
+    button = (f"**[Windows x64 安装与选择](#如何安装)** · [项目学习](installer/LEARNING.md#用自己的词校对) · [旧版 RC4 Full Package]({url})"
+              if zh else f"**[Windows x64 setup and options](#how-to-install)** · [Learning](installer/LEARNING.md) · [Earlier RC4 Full Package]({url})")
     windows = data["results"]["windows"]["all"]["full"]["50"]
-    note = (f"**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在 48 张半尺寸图上的字符正确率为 **{rate(windows):.2%}**。开发版在同组调试图上达到 **97.52%**，另测 200 张新图为 **80.85%**。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。"
-            if zh else f"**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **{rate(windows):.2%}** at half size. The development build scored **97.52%** on the same 48 tuning images and **80.85%** on 200 new images. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.")
+    note = (f"**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在 48 张半尺寸图上的字符正确率为 **{rate(windows):.2%}**。开发版在同组调试图上达到 **97.52%**，在 200 张独立渲染的半尺寸英文图上达到 **96.06%**，其中 78 张全对。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。"
+            if zh else f"**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **{rate(windows):.2%}** at half size. The development build scored **97.52%** on the same 48 tuning images and **96.06%** on 200 separately rendered English images at half size. Of these, 78 were exact. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.")
     links = ("[方法、耗时与 Windows 小字测试](benchmarks/six100.md) · [RC1 回归](benchmarks/rc1.md) · [历次结果](#ocr-效果对比)"
              if zh else "[Methods, timings and Windows small text](benchmarks/six100.md) · [RC1 regression](benchmarks/rc1.md) · [Previous results](#ocr-comparison)")
-    return "\n".join(["<!-- ocr-chart:start -->", button, "", "<picture>",
+    return "\n".join(["<!-- ocr-chart:start -->", f"# Adaptive OCR Corrector v{version}", "", button, "", "<picture>",
                       f'  <source media="(max-width: 600px)" srcset="benchmarks/six100-{tag}-mobile.svg">',
                       f'  <img src="benchmarks/six100-{tag}.svg" width="100%" alt="{alt}">',
                       "</picture>", "", note, "", links, "<!-- ocr-chart:end -->"])

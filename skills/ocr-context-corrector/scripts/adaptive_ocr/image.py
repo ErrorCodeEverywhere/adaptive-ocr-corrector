@@ -24,6 +24,7 @@ class ImagePlan:
     source_size: tuple
     edge_space: Optional[int] = None
     center_gutter: bool = False
+    horizontal_scale: Optional[int] = None
 
     def source_box(self, box):
         """Convert a half-open working-image rectangle to source pixel bounds."""
@@ -31,7 +32,8 @@ class ImagePlan:
         box = _box(box)
         def edge(i):
             offset = box[i]-self.padding
-            pixel = (offset + (self.scale-1 if i>=2 else 0))//self.scale
+            factor = (self.horizontal_scale or self.scale) if i%2 == 0 else self.scale
+            pixel = (offset + (factor-1 if i>=2 else 0))//factor
             return min(self.source_size[i%2], max(0,pixel))
         return tuple(edge(i) for i in range(4))
 
@@ -185,6 +187,12 @@ class OCR:
         return cls(windows_ocr(), mode=mode, recognizer=recognizer)
 
     @classmethod
+    def tesseract(cls, executable, *, language=None, mode="auto"):
+        """Use an installed native Tesseract executable, keeping its language data."""
+        from .native_tesseract import NativeTesseract
+        return cls(NativeTesseract(executable, language=language), mode=mode)
+
+    @classmethod
     def tesseract_js(cls, module_dir, language_file, *, mode="auto", recognizer=None):
         """Reuse a local Node worker in a with block. No downloads."""
         from .engines import tesseract_js
@@ -202,7 +210,7 @@ class OCR:
         self.close()
 
     @classmethod
-    def from_local(cls, detection_dir, recognition_dir, *, mode="auto", threads=4):
+    def from_local(cls, detection_dir, recognition_dir, *, mode="auto", threads=4, enable_mkldnn=True):
         """Use trusted PP-OCRv5 mobile directories already present on this machine."""
         if mode not in _MODES or type(threads) is not int or not 1<=threads<=64:
             raise ValueError("Check mode and CPU thread count")
@@ -211,7 +219,7 @@ class OCR:
                        ("inference.json","inference.pdiparams","inference.yml")):
                 raise ValueError("Expected complete local Paddle model directories")
         from paddleocr import PaddleOCR, TextRecognition
-        opts=dict(device="cpu",cpu_threads=threads,enable_mkldnn=True)
+        opts=dict(device="cpu",cpu_threads=threads,enable_mkldnn=enable_mkldnn)
         name="en_PP-OCRv5_mobile_rec"
         engine=PaddleOCR(text_detection_model_name="PP-OCRv5_mobile_det",
                          text_recognition_model_name=name,

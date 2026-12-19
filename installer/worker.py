@@ -19,18 +19,16 @@ def decompress(folder,source):
                 out.write(block)
 
 
-def main(action, data, name, models, *paths):
+def main(action, data, name, config, *paths):
     from setup_core import Installation, SCRIPTS, PROFILES
-    from assets import VISION, trusted_binary, LOCK, matches
+    from functools import partial
     installation=Installation(data)
+    installation.require_engine(name)
     sys.path.insert(0,str(installation.package_dir("image")))
     sys.path.insert(0,str(SCRIPTS))
-    if name=="paddle":
-        sys.path.insert(0,str(installation.package_dir("paddle")))
     import cv2
     import numpy as np
-    from adaptive_ocr import OCR, OCRRouter
-    key=PROFILES[name]
+    from adaptive_ocr import OCRRouter
     if action=="probe":
         frame=np.full((110,730,3),255,np.uint8)
         cv2.putText(frame,"Adaptive OCR example",(22,72),cv2.FONT_HERSHEY_SIMPLEX,1.7,(5,5,5),3,cv2.LINE_AA)
@@ -39,8 +37,48 @@ def main(action, data, name, models, *paths):
         source=paths[0]
     else:
         raise ValueError("Unknown action")
+    if name == "auto":
+        if action != "read":
+            raise ValueError("Choose individual engines to install")
+        # Factories open only on demand. Never call installation or download
+        # methods from the recognition path, even when all readers fail.
+        factories = {PROFILES[k]: partial(open_reader, installation, k)
+                     for k in installation.ready_engines()}
+        router = OCRRouter(factories=factories, strategy="adaptive")
+    else:
+        router = OCRRouter(factories={PROFILES[name]: partial(open_reader, installation, name, config)},
+                           strategy="adaptive")
+    with router:
+        result=router.read_page(source,smart=True)
+        used = list(dict.fromkeys(r.result.primary for r in result.regions if r.result))
+        return dict(text=result.text,raw=result.raw,engine=PROFILES.get(name, "auto"),
+                    used=used,review=result.review_required,warnings=result.warnings)
+
+
+def open_reader(installation, name, config=None):
+    from setup_core import PROFILES, VERSION
+    from assets import VISION, trusted_binary, LOCK, matches, tree_digest
+    from discovery import valid_reference
+    from adaptive_ocr import OCR
+    installation.require_engine(name)
+    config = config or installation.config(name)
+    models = Path(config["models"])
+    source = config.get("source")
+    group = "vision" if name in VISION else name
+    folder = installation.package_dir(group)
+    if source:
+        if not valid_reference(name,source,VERSION):
+            raise ValueError("The original installation is no longer available")
+        if source["kind"] == "portable":
+            folder = Path(source["path"])/"packages"/(group+"-"+VERSION)
+            models = Path(source.get("models") or installation.models)
+            if group in ("tess", "paddle"):
+                expected = json.loads((HERE/"reuse.json").read_bytes())
+                if expected["version"] != VERSION or tree_digest(folder) != expected[group]:
+                    raise ValueError("Existing OCR files have changed. No replacement downloaded.")
+    key = PROFILES[name]
     if name in VISION:
-        app=installation.package_dir("vision")/"llama.exe"
+        app=folder/"llama.exe"
         trusted_binary(app,("Hugging Face",))
         for file,spec in LOCK['models'][name].items():
             if not matches(models/file,spec):
@@ -48,8 +86,12 @@ def main(action, data, name, models, *paths):
         manager=OCR.from_gguf(key,server=app,model_dir=models,mode="direct",timeout=120)
     elif name=="windows":
         manager=OCR.windows()
+    elif name=="native":
+        if not source or not matches(Path(source["path"]), {"sha256":source["sha256"]}):
+            raise ValueError("Tesseract executable changed. Check the original installation.")
+        manager=OCR.tesseract(source["path"])
     elif name=="tess":
-        node=installation.package_dir("tess")
+        node=folder
         if not matches(node/'node.exe',LOCK['node']):
             raise ValueError("Node verification failed")
         trusted_binary(node/'node.exe',("OpenJS Foundation","Node.js Foundation"))
@@ -60,12 +102,17 @@ def main(action, data, name, models, *paths):
         for file,spec in LOCK['models'][name].items():
             if not matches(models/file,spec):
                 raise ValueError("Paddle model verification failed")
+        if source and source["kind"] == "python":
+            from adaptive_ocr.engines import _Worker
+            if not matches(Path(source["path"]), {"sha256":source["sha256"]}):
+                raise ValueError("The selected Python executable changed. Check the environment.")
+            return OCR(_Worker([source["path"], "-I", "-B", "-X", "utf8",
+                                str(HERE/"paddle_environment.py"), str(models)], "paddle"))
+        sys.path.insert(0,str(folder))
         manager=OCR.from_local(models/'PP-OCRv5_mobile_det',models/'en_PP-OCRv5_mobile_rec',threads=4)
     else:
         raise ValueError("Unknown engine")
-    with manager as engine, OCRRouter({key:engine},strategy="adaptive") as router:
-        result=router.read_page(source,smart=True)
-        return dict(text=result.text,raw=result.raw,engine=key,review=result.review_required,warnings=result.warnings)
+    return manager
 
 
 if __name__=="__main__":
@@ -75,7 +122,7 @@ if __name__=="__main__":
         try:
             import contextlib
             with contextlib.redirect_stdout(sys.stderr):
-                r=main(sys.argv[1],Path(sys.argv[2]),sys.argv[3],Path(sys.argv[4]),*sys.argv[5:])
+                r=main(sys.argv[1],Path(sys.argv[2]),sys.argv[3],json.loads(sys.argv[4]),*sys.argv[5:])
             print(json.dumps(r,ensure_ascii=True))
         except Exception as exc:
             import traceback

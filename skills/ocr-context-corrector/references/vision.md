@@ -6,7 +6,7 @@ The default path reads one upright English paragraph per image. For page order, 
 
 ## Install once
 
-From the folder containing `pyproject.toml`, install the image dependencies. Use the **1.0.0rc4** sources or wheel.
+From the folder containing `pyproject.toml`, install the image dependencies. Use the **1.1.0a2** sources or wheel.
 
 ~~~sh
 python -m pip install ".[image]"
@@ -80,7 +80,7 @@ If a trusted llama-server already runs locally, select the **matching** model an
 
 ## 中文说明
 
-1. 在含有 `pyproject.toml` 的 1.0.0rc4 源码目录执行 `python -m pip install ".[image]"`。仅校对已有文本不需要额外安装模型。
+1. 在含有 `pyproject.toml` 的 1.1.0a2 源码目录执行 `python -m pip install ".[image]"`。仅校对已有文本不需要额外安装模型。
 2. Windows 可选用上面的签名单文件版本。若使用传统 llama-server，请保留配套动态库。任选一种模型，下载表中列出的两个 GGUF 文件，放入同一个目录。它们分别负责语言生成和图像输入。软件不会自动下载模型。请自行核对文件来源和哈希。
 3. 把上面的命令改为实际路径。使用 `--server` 和 `--model-dir` 时，工具会启动临时本机进程，结束后自动关闭。处理多张图片时建议使用 Python 的 `with OCR.from_gguf(...)` 复用同一个模型。若已启动可信的本机模型，用 `--port` 替代这两个参数。请确保端口对应的实际模型与 `--engine` 一致。
 4. 默认模式下 GLM 和 Qwen 会先将图片放大两倍，四周各加 32 像素白边。PaddleOCR-VL 保留原尺寸。三个模型都只做整段识别和英文校对。用 `--mode direct` 获取未处理图片的结果。JSON 的 `raw` 是选图后的首次识别。

@@ -214,6 +214,57 @@ class AdaptiveTests(unittest.TestCase):
                 else:
                     self.assertEqual(result.text, body)
 
+    def test_grayscale_strokes_preserve_horizontal_box_scale(self):
+        from adaptive_ocr import OCR
+        from adaptive_ocr.layout import OCRLine
+        import numpy as np
+        frames = []
+
+        class Lines:
+            backend = "windows"
+
+            def read_lines(self, frame):
+                frames.append(frame.shape)
+                return [OCRLine("A small text example", (37, 36, 103, 63))]
+
+        image = np.full((38, 200, 3), 255, np.uint8)
+        for y in (6, 18):
+            image[y:y+6, 8:190:4] = 110
+            image[y:y+6, 9:190:4] = 210
+        with OCRRouter({"windows": OCR(Lines())}, strategy="adaptive") as r:
+            result = r.read(image, kind="text")
+            self.assertEqual(frames, [(216, 1064, 3)])
+            plan = result.readings["windows"].plan
+            self.assertEqual(plan.reason, "windows-monochrome")
+            self.assertEqual(plan.source_box((37, 36, 103, 63)), (1, 1, 15, 8))
+            self.assertIn("check-small-text", result.warnings)
+            self.assertEqual(r.read(255-image, kind="text").readings["windows"].plan.scale, 3)
+
+    def test_dense_rows_and_explicit_numeric_mode(self):
+        import numpy as np
+        from adaptive_ocr import OCR
+        from adaptive_ocr.layout import OCRLine
+
+        class Lines:
+            backend = "windows"
+
+            def read_lines(self, image):
+                return [OCRLine("Separate lines in the crop", (32, 32, 100, 46))]
+
+        # A faint vertical bridge joins two rows in the coarse ink profile.
+        frame = np.full((44, 250, 3), 255, np.uint8)
+        for y in (10, 18):
+            for x in range(9, 238, 6):
+                frame[y:y+6, x:x+3] = [[100, 137, 167], [142, 110, 142], [167, 137, 100]]
+        frame[16:18, 10:12] = 165
+        with OCRRouter({"windows": OCR(Lines())}, strategy="adaptive") as router:
+            result = router.read(frame, kind="text")
+            self.assertEqual(result.readings["windows"].plan.reason, "windows-desktop")
+            self.assertTrue(result.review_required)
+            value = router.read(frame, kind="value")
+            self.assertIsInstance(value.readings["windows"], ValueCheck)
+            self.assertEqual(value.reason, "value:explicit")
+
     def test_weak_columns_are_flagged(self):
         import numpy as np
         img=np.full((90,550,3),255,np.uint8)

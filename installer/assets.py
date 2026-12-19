@@ -45,6 +45,28 @@ def matches(path, spec):
             digest(path, algo) == expected)
 
 
+def tree_digest(root):
+    """Fingerprint regular files and their relative paths before reusing code."""
+    result = hashlib.sha256()
+    for folder, dirs, files in os.walk(root, onerror=_raise_walk_error):
+        for name in dirs + files:
+            p = Path(folder)/name
+            if p.is_symlink() or getattr(p, "is_junction", lambda: False)():
+                raise ValueError("Unexpected link in OCR runtime")
+        dirs.sort()
+        for name in sorted(files):
+            p = Path(folder)/name
+            if not p.is_file():
+                raise ValueError("Expected a regular runtime file")
+            result.update(p.relative_to(root).as_posix().encode("utf8")+b"\0")
+            result.update(bytes.fromhex(digest(p)))
+    return result.hexdigest()
+
+
+def _raise_walk_error(exc):
+    raise exc
+
+
 class HTTPSOnly(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if urlparse(newurl).scheme != "https":

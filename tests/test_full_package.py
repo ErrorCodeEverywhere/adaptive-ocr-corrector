@@ -24,8 +24,8 @@ class PortableSelection(unittest.TestCase):
 
     def test_card_sources_and_model_digests(self):
         self.assertEqual(len(ENGINES), 6)
-        self.assertEqual(set(ENGINES), set(LABELS))
-        self.assertEqual(set(ENGINES), set(PROFILES))
+        self.assertEqual(set(ENGINES) | {"native"}, set(LABELS))
+        self.assertEqual(set(ENGINES) | {"native"}, set(PROFILES))
         refs = ROOT/"skills/ocr-context-corrector/references/vision-models.json"
         for key, entry in json.loads(refs.read_bytes()).items():
             for file, expected in entry["sha256"].items():

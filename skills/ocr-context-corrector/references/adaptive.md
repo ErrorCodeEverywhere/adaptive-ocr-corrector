@@ -33,6 +33,10 @@ For a CPU-only setup with local PaddleOCR installed, specify just the detector a
 adaptive-ocr-image crop.png --engine auto --strategy adaptive --detector models/PP-OCRv5_mobile_det --reader models/en_PP-OCRv5_mobile_rec
 ~~~
 
+## Windows desktop text
+
+For small, light-background crops the Windows reader can select a desktop filter before its usual subpixel checks. `windows-desktop` enlarges both axes 4×. `windows-monochrome` widens grayscale text 5× and enlarges it vertically 4×. Use `plan.source_box()` to map working boxes back to the original. The filter can mistake symbols for letters. Keep the original image and review warnings, especially for code and numerical data.
+
 ## Selection and fallback
 
 | Input | First choice if available | How it is handled |
@@ -58,6 +62,8 @@ Use `kind="text"`, `kind="table"` or `kind="value"` to override the crop type. C
 The original balanced strategy remains the default. This option selects an engine for one region. It does not segment a full page or run all installed models.
 
 ## 中文说明
+
+Windows OCR 会先检查浅底小字的笔画特征。`windows-desktop` 将宽高各放大四倍，`windows-monochrome` 将灰度文字横向放大五倍、纵向放大四倍。请用 `plan.source_box()` 将坐标映射回原图。滤镜可能混淆符号和字母，代码和数值尤其需要核对。
 
 Windows OCR 在自适应正文模式下会检查字形边缘的颜色变化。浅底图像存在规律性的通道偏移、可见行高中位数不超过 8 像素且区域不超过 65,536 像素时，`windows-restored` 使用固定滤镜恢复笔画，再放大到四倍识别。加边后每边最多 4,096 像素。行首有大片笔画未覆盖时可额外重读一次。看到 `windows-prefix-preview` 请核对原图，`raw` 和 `lines` 保留首次读数和坐标。
 

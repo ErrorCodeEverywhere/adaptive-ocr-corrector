@@ -11,9 +11,9 @@ from .values import read_value
 # These are preferences, not a model inventory. Only caller-supplied readers
 # participate. Explicit layout requests are handled in the original router.
 _ORDER = {
-    "text": ("glm-ocr","paddleocr-vl","qwen3-vl","paddle","tesseract-js","windows"),
-    "table": ("glm-ocr","qwen3-vl","paddleocr-vl","paddle","tesseract-js","windows"),
-    "value": ("qwen3-vl","paddle","paddleocr-vl","glm-ocr","tesseract-js","windows"),
+    "text": ("glm-ocr","paddleocr-vl","qwen3-vl","paddle","tesseract","tesseract-js","windows"),
+    "table": ("glm-ocr","qwen3-vl","paddleocr-vl","paddle","tesseract","tesseract-js","windows"),
+    "value": ("qwen3-vl","paddle","paddleocr-vl","glm-ocr","tesseract","tesseract-js","windows"),
 }
 
 
@@ -84,20 +84,13 @@ def _review(reader,frame,first,task,mode):
     return first,None
 
 
-def _subpixel_text(frame, *, restore_detail):
-    """Recover horizontal samples only when channel offsets follow glyph edges."""
-    import cv2
+def _channel_order(blue, green, red, spread):
+    """Return RGB or BGR orientation when channel offsets follow glyph edges."""
     import numpy as np
-
-    h, w = frame.shape[:2]
-    if w < 3:
-        return None
-    blue, green, red = cv2.split(frame.astype(np.float32))
     # On a subpixel-rendered edge the two outer channels bracket green.
     # A solid text colour alone does not reverse direction across a stroke.
     delta = blue - red
     gradient = (green[:, 2:] - green[:, :-2]) * .5
-    spread = np.maximum.reduce((blue, green, red)) - np.minimum.reduce((blue, green, red))
     edges = (np.abs(gradient) >= 12) & (spread[:, 1:-1] <= 96)
     x = gradient[edges]
     y = delta[:, 1:-1][edges]
@@ -109,7 +102,21 @@ def _subpixel_text(frame, *, restore_detail):
     if abs(cross) < .2*energy or cross*cross < .25*energy*float(np.sum(y*y)):
         return None
 
-    left, right = (red, blue) if cross > 0 else (blue, red)
+    return (red, blue) if cross > 0 else (blue, red)
+
+
+def _subpixel_text(frame, *, restore_detail):
+    """Recover horizontal samples only when channel offsets follow glyph edges."""
+    import cv2
+    import numpy as np
+
+    h, w = frame.shape[:2]
+    blue, green, red = cv2.split(frame.astype(np.float32))
+    spread = np.maximum.reduce((blue, green, red)) - np.minimum.reduce((blue, green, red))
+    order = _channel_order(blue, green, red, spread)
+    if order is None:
+        return None
+    left, right = order
     # The learned filter is bounded to small, light-background crops.
     # Leave larger inputs and dark themes on the original 3x path.
     if restore_detail and h*w <= 65536 and 4*max(w, h)+64 <= 4096 and not _dark_background(green):
@@ -166,6 +173,58 @@ def _prefix_preview(reader, frame, height, first):
     lines[i] = other.text
     return replace(first, text="\n".join(lines), review_required=True,
                    warnings=("windows-prefix-preview",))
+
+
+def _desktop_text(reader, frame, height):
+    """Restore light, low-contrast desktop text with little saturated colour."""
+    import cv2
+    import numpy as np
+    from dataclasses import replace
+    from .stroke_filter import restore
+
+    h, w = frame.shape[:2]
+    if h*w > 65536 or w < 8*height or 4*max(h, w)+64 > 4096:
+        return None
+    blue, green, red = cv2.split(frame.astype(np.float32))
+    ink = green < 177
+    if not 64 <= ink.sum() < .35*ink.size or green[ink].mean() < 100:
+        return None
+    # A pair of faint descenders can join two tiny lines into a tall band.
+    # Only override the height if the dense cores are short and separate.
+    if height > 9:
+        counts = ink.sum(axis=1)
+        runs = np.flatnonzero(counts >= .1*counts.max())
+        cores = np.split(runs, np.flatnonzero(np.diff(runs) > 1)+1)
+        if sum(3 <= len(row) <= 9 for row in cores) < 2 or any(len(row)>9 for row in cores):
+            return None
+    spread = np.maximum.reduce((blue, green, red)) - np.minimum.reduce((blue, green, red))
+    if not spread.any():
+        # Widen binary-derived strokes to separate adjacent stems.
+        if height > 8 or 5*w+64 > 4096:
+            return None
+        profile, reason, sx = "mono", "windows-monochrome", 5
+    else:
+        if ink.mean() > .17 or np.count_nonzero(spread > 96) > .001*spread.size:
+            return None
+        # Strong changes across adjacent colour channels favour the
+        # desktop rasterizer. Smoother edges retain the screen filter.
+        edge = (green < 222) & (spread <= 96)
+        if not edge.any() or (height <= 8 and np.mean(np.abs(blue[edge]+red[edge]-2*green[edge])) < 10):
+            return None
+        order = _channel_order(blue, green, red, spread)
+        if order is None:
+            return None
+        red, blue = order
+        profile, reason, sx = "desktop", "windows-desktop", 4
+    try:
+        pixels = restore(blue, green, red, profile=profile)
+    except FileNotFoundError:
+        return None
+    enlarged = cv2.resize(pixels, (w*sx, h*4), interpolation=cv2.INTER_CUBIC)
+    padded = cv2.copyMakeBorder(enlarged, 32, 32, 32, 32, cv2.BORDER_CONSTANT, value=255)
+    reading = reader.read(cv2.cvtColor(padded, cv2.COLOR_GRAY2BGR), mode="direct")
+    plan = ImagePlan("enlarge", "enlarge", reason, height, 4, 32, (w, h), horizontal_scale=sx)
+    return replace(reading, plan=plan)
 
 
 def _windows_small_text(reader, frame, height, *, restore_detail=True):
@@ -230,12 +289,19 @@ def route_adaptive(frame,names,resolve,kind):
         calls.append(key)
         try:
             reader=resolve(key)
-            # Only the built-in Windows text reader needs this preparation.
-            # Keep oversized frames, tables and value retries on the usual path.
-            if (key == "windows" and task == "text" and height is not None and height <= 9
+            # Two joined text lines can look like one tall compact value.
+            # Explicit value requests and actual single lines remain unchanged.
+            joined = (signal == "compact-line" and height is not None and height > 9
+                      and w >= 16*height and len(names) == 1)
+            if (key == "windows" and (task == "text" or joined) and height is not None and height <= 18
                     and isinstance(reader, OCR) and getattr(reader.engine, "backend", None) == "windows"
                     and 3*max(w, h)+64 <= 4096 and (3*w+64)*(3*h+64) <= _LIMIT):
-                first = _windows_small_text(reader, frame, height)
+                first = _desktop_text(reader, frame, height)
+                if first is not None and joined and not _numeric(first.raw):
+                    task, signal = "text", "joined-lines"
+                elif first is None or joined:
+                    first = (_windows_small_text(reader, frame, height) if height <= 9
+                             else reader.read(frame, mode=mode))
             else:
                 first=reader.read(frame,mode=mode)
         except (ValueError, RuntimeError, OSError, ImportError) as exc:
@@ -276,7 +342,8 @@ def route_adaptive(frame,names,resolve,kind):
     if failures:
         flags.append("engine-failed")
     plan = getattr(readings[selected], "plan", None)
-    if getattr(plan, "reason", None) in ("windows-small-text", "windows-subpixel", "windows-restored"):
+    if getattr(plan, "reason", None) in ("windows-small-text", "windows-subpixel", "windows-restored",
+                                        "windows-desktop", "windows-monochrome"):
         flags.append("check-small-text")
     if signal=="uncertain-layout":
         flags.append(signal)

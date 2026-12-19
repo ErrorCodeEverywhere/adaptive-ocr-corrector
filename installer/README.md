@@ -1,5 +1,19 @@
 # Windows x64 installer / Windows x64 安装向导
 
+## Existing readers
+
+The wizard checks local installation records and files. It does not scan the entire disk, import arbitrary projects, start discovered programs during discovery, or probe network endpoints. Review the displayed paths before using a reader. The Windows language check uses the system OCR API. Verification runs a sample only after you confirm the selection.
+
+- Native [Tesseract](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html) uses the local executable and its default language. The wizard checks an absolute `TESSERACT_CMD`, absolute PATH entries, Windows registry install directories and standard Tesseract-OCR locations. It does not edit PATH or language files. Executable changes require revalidation. Only compatible command-line installations with TSV output are supported.
+- For [PaddleOCR](https://www.paddleocr.ai/main/en/version3.x/pipeline_usage/OCR.html), detection checks active venv/Conda and common Python PATH layouts for Python, PaddleOCR 3.x, PaddlePaddle, OpenCV and NumPy. It checks the configured model folder, Paddle cache locations including `~/.paddlex/official_models`, and the environment's models folder. Both `PP-OCRv5_mobile_det` and `en_PP-OCRv5_mobile_rec` must match the pinned files. The original Python interpreter runs in isolated mode with bytecode writes disabled. This adapter uses CPU inference without oneDNN and does not import custom training settings or arbitrary scripts.
+- The wizard looks for compatible `Adaptive-OCR-*` installations beside the app, in nearby engines folders and in common user and program directories. Set `ADAPTIVE_OCR_HOME` or run `Install.cmd --reuse-from "D:\Apps\Adaptive-OCR-old"` to include another location. The previous installation must use compatible dependency records. Reusing files is separate from importing private learning data. Keep the original folder. Missing sources are not replaced during reads.
+
+The offline Windows build includes three hash-checked image wheels. The first check extracts them under the current app's local-data folder. No OCR engine or model is bundled in those wheels. Asset verification can take time, especially for large models and Paddle dependencies.
+
+The same ZIP supports two policies. **Fixed reader** restricts installation and recognition to one saved engine. **Automatic** uses the selected, verified set. The presets are editable shortcuts. Setup suggests a light or CPU-based set using processor count, RAM and disk space. It can suggest local vision when it also detects sufficient NVIDIA memory. Detection is best effort and does not test Vulkan. Verify the download estimate before saving. Only missing selected components are installed. Text review and learning work without an engine.
+
+The wizard stores the policy, allowed readers and immediate reading switch in `local-data/settings.json`. A missing or invalid file returns to Settings without activating readers. Switching mode keeps existing files and feedback. The standalone Python and Skill APIs have their own explicit configuration.
+
 Use the **Full Package** for double-click setup. It runs the embedded Python interpreter from the extracted folder, uses the same library as the Skill and opens a local browser interface bound to 127.0.0.1 on a temporary port. The interface uses a per-session secret. Do not share the console URL. Setup is meant for a personal, trusted computer.
 
 ## Sources
@@ -15,9 +29,19 @@ Use the **Full Package** for double-click setup. It runs the embedded Python int
 
 Use a fresh copy of the Full Package for upgrades. Valid cached downloads can be reused. Setup stages new dependencies privately, verifies the selected assets and publishes an engine's ready status only after real recognition succeeds. A cancelled operation leaves previously verified downloads available. Existing model paths supplied with `--models` are read only. The offline text demo uses the same library as the Skill. Only explicit confirmations, keep decisions and term management update the project database. Exporting a dictionary excludes feedback. See [project learning](LEARNING.md).
 
-Maintainers can build from an audited source tree with `python installer/build_full.py --source PATH_TO_SOURCE_ZIP --python-zip PATH_TO_OFFICIAL_EMBED_ZIP --wheel PATH_TO_BUILT_WHEEL --output NEW_FULL_ZIP`. The builder verifies the pinned runtime digest and matches the wheel against the bundled library. The build does not include local-data, model files, browser sessions or cached user files.
+Maintainers can build from an audited source tree with `python installer/build_full.py --source PATH_TO_SOURCE_ZIP --python-zip PATH_TO_OFFICIAL_EMBED_ZIP --wheel PATH_TO_BUILT_WHEEL --image-cache LOCKED_DOWNLOAD_FOLDER --output NEW_FULL_ZIP`. The cache supplies only the three locked image dependencies. Run `python installer/fingerprints.py LOCKED_DOWNLOAD_FOLDER` to reproduce the trusted runtime hashes in `reuse.json` after a dependency change. Never derive trusted hashes from a discovered user's installation.
 
 ## 中文说明
+
+启动时只检查本地已知位置，不扫描整块硬盘，不探测网络服务，不执行刚发现的外部 OCR。请先核对显示的来源，再点“固定使用”或“沿用上次设置”验证样图。安装包内含校验过的 NumPy、Pillow 和 OpenCV。首次验证时解压到当前应用的私有目录，不改系统 PATH，不向原有环境安装依赖。
+
+- 原生 Tesseract 检查 `TESSERACT_CMD`、PATH 里的绝对路径、注册表和常用安装目录，使用原程序的默认语言和 TSV 输出。程序更新后需重新验证。它和 Tesseract.js 是两个独立选项。
+- PaddleOCR 检查当前虚拟环境、Conda 和 PATH 里的常见 Python 目录，需要已有 PaddleOCR 3.x、PaddlePaddle、NumPy 和 OpenCV。模型从已指定目录、Paddle 缓存、`~/.paddlex/official_models` 或环境的 models 目录查找。目前仅接受校验一致的 `PP-OCRv5_mobile_det` 和 `en_PP-OCRv5_mobile_rec`。用原环境中的 Python 隔离运行，使用 CPU、关闭 oneDNN，不导入自定义脚本和训练参数。
+- 旧版程序会从相邻的 `Adaptive-OCR-*`、附近的 engines 目录和常见用户与程序目录中查找。旧版须使用兼容的依赖清单。非标准位置可选用 `ADAPTIVE_OCR_HOME` 或 `Install.cmd --reuse-from "D:\Apps\Adaptive-OCR-old"`。复用不会迁移私人学习数据库。请保留原安装目录，若移动过请重新检测。
+
+同一安装包内有两种读图方式。固定引擎只允许安装和调用保存的单个引擎。智能自动仅从已勾选并通过验证的引擎中选择。首次建议参考处理器线程数、内存和剩余空间，能检测到 NVIDIA 显存时也会参考显存。推荐不能保证 Vulkan 可用，请以实际验证为准。保存后仅安装缺少的组件。无需图像引擎也能校对文字、管理词库。
+
+向导将模式、允许使用的引擎和自动读取开关保存在 `local-data/settings.json`。配置缺失或损坏时需要重新选择。切换模式保留已安装的文件和反馈。单独调用 Python 库或 Skill 时使用各自的参数。
 
 双击安装需要完整版。项目词库和确认记录的操作见[项目学习](LEARNING.md#用自己的词校对)。程序在解压目录内运行，使用临时端口和会话密钥，只接受当前本机页面的请求。安装器在选择引擎后从上方列出的渠道下载所需文件。校验通过并实际读图成功后才会登记为可用。可复用已校验的缓存，不会改写指定目录中的旧模型。更换版本时建议使用新目录。
 

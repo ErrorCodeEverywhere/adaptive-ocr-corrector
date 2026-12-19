@@ -12,7 +12,7 @@ from .image import OCR, _frame, plan_image
 from .safeguards import lexicon, changes_meaning
 
 
-_LAYOUT = ("paddle", "windows", "tesseract-js")
+_LAYOUT = ("paddle", "windows", "tesseract", "tesseract-js")
 _VISION = ("glm-ocr", "paddleocr-vl", "qwen3-vl")
 _BAD = {"empty-output", "output-truncated", "unexpected-stop", "repeated-output"}
 _WORD = re.compile(r"\b[^\W\d_]{3,40}\b")
@@ -58,12 +58,12 @@ def _choose(names, strategy, kind, small):
     if kind not in ("auto", "text"):
         order = _LAYOUT
     elif strategy == "fast":
-        order = ("glm-ocr", "paddle", "windows", "tesseract-js", "paddleocr-vl", "qwen3-vl")
+        order = ("glm-ocr", "paddle", "windows", "tesseract", "tesseract-js", "paddleocr-vl", "qwen3-vl")
     else:
         # Prefer a paragraph model for tiny text. With no GLM, keep a
         # configured layout pipeline for ordinary English paragraphs.
-        order = (("glm-ocr", "paddleocr-vl", "qwen3-vl", "paddle", "tesseract-js", "windows")
-                 if small else ("glm-ocr", "paddle", "qwen3-vl", "paddleocr-vl", "tesseract-js", "windows"))
+        order = (("glm-ocr", "paddleocr-vl", "qwen3-vl", "paddle", "tesseract", "tesseract-js", "windows")
+                 if small else ("glm-ocr", "paddle", "qwen3-vl", "paddleocr-vl", "tesseract", "tesseract-js", "windows"))
     available = [k for k in order if k in names]
     if not available:
         raise ValueError("This page type needs a configured layout engine")
@@ -233,7 +233,7 @@ def _route(names, read, *, strategy, kind, ink_height):
             # the primary without loading the full PP-OCRv5 pipeline.
             checks = (("paddleocr-vl", "paddle") if strategy == "balanced"
                       else ("paddle", "paddleocr-vl"))
-            for k in (*checks, "glm-ocr", "qwen3-vl", "tesseract-js", "windows"):
+            for k in (*checks, "glm-ocr", "qwen3-vl", "tesseract", "tesseract-js", "windows"):
                 if k not in order or k in calls:
                     continue
                 if ask(k):

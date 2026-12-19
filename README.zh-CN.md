@@ -1,27 +1,51 @@
 <!-- ocr-chart:start -->
-**[下载完整版 Full Package · Windows x64 · RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)** · [如何安装](#如何安装) · [项目学习](installer/LEARNING.md#用自己的词校对)
+# Adaptive OCR Corrector v1.1.0a2
+
+**[Windows x64 安装与选择](#如何安装)** · [项目学习](installer/LEARNING.md#用自己的词校对) · [旧版 RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/six100-zh-CN-mobile.svg">
   <img src="benchmarks/six100-zh-CN.svg" width="100%" alt="1.0.0 六引擎英文字符正确率">
 </picture>
 
-**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在 48 张半尺寸图上的字符正确率为 **39.94%**。开发版在同组调试图上达到 **97.52%**，另测 200 张新图为 **80.85%**。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。
+**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在 48 张半尺寸图上的字符正确率为 **39.94%**。开发版在同组调试图上达到 **97.52%**，在 200 张独立渲染的半尺寸英文图上达到 **96.06%**，其中 78 张全对。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。
 
 [方法、耗时与 Windows 小字测试](benchmarks/six100.md) · [RC1 回归](benchmarks/rc1.md) · [历次结果](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
-# Adaptive OCR Corrector
-
 ## 如何安装
 
-**1.0.0rc4 · 第四个候选版** · [安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对) · [学习实测](benchmarks/learning-rc4.md)
+**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a2-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
 
-1. **下载并解压。** 保存 `01-adaptive-ocr-1.0.0rc4-full-win-x64.zip`，右键选择“全部提取”，打开解压后的 `Adaptive-OCR-1.0.0rc4` 文件夹。完整版内置 Python，无需另装。
-2. **双击 `Install.cmd`。** 保持控制台打开，默认浏览器会显示本机向导。没有自动打开时，复制控制台中的临时地址到本机浏览器。右上角可以切换语言。
-3. **先试文字校对。** 点击“文字校对” → “校对文字”。示例中的 `arqument` 应变为 `argument`。这一步离线可用。
-4. **安装一个图像引擎。** 在“引擎管理”中勾选一个引擎，查看下载量，再点“安装并验证”。若电脑已有英语 OCR 语言包，可先选 **Windows OCR**。首次安装需要联网。等到“已通过样图测试”再继续。
-5. **读第一张图。** 打开“图片识别”，选择已验证的引擎和随包的 [examples/first-page.png](examples/first-page.png)，点击“读取图片”。结果第一行应为 `Adaptive OCR example`。用完点“退出”，下次双击同一个 `Install.cmd`。
+### 优先沿用你已有的 OCR
+
+解压后双击 **Install.cmd**。在“设置 → 使用现有 OCR”核对程序和模型来源，点对应引擎旁的**固定使用**，或点**沿用上次设置**。向导会在本机用样图验证，成功后记住选择。下次打开同一目录即可继续读图。没有检测到时可点“重新检测”。只想处理已有文字，可直接粘贴到“文字校对”，无需启动引擎。
+
+| 现有环境 | 可以复用什么 |
+|---|---|
+| Windows OCR | 系统已启用的英语（美国）OCR 组件 |
+| 原生 Tesseract | 从 `TESSERACT_CMD`、PATH、注册表或常见安装目录发现的 `tesseract.exe`，沿用本机语言数据和 `TESSDATA_PREFIX`。无需安装 Tesseract.js |
+| PaddleOCR 3.x | 可识别的 Windows Python 环境及已匹配的 PP-OCRv5 移动检测、英文识别模型。使用原解释器独立运行 |
+| 以前用过本程序 | 兼容安装目录中已验证的 Tesseract.js、PP-OCRv5、GLM-OCR、Qwen3-VL-2B、PaddleOCR-VL-1.8 文件，以及能够完整复用的引擎选择和自动读取开关 |
+| 其他 OCR 软件或自定义工作流 | 可直接粘贴英文结果，或通过 [Python 接口](skills/ocr-context-corrector/references/image.md)接入已有识别器 |
+
+复用不复制原引擎、模型或学习数据库。请保留原目录。若原文件缺失或不兼容，复用会停止，不会改装另一款引擎。新版 ZIP 内含通用图像库，约 82 MB。不需要在原有 Python 环境里安装依赖。了解[检测范围、兼容条件和非标准路径](installer/README.md#中文说明)。
+
+### 我该下载什么？
+
+| 你的情况 | 选择 | ZIP 之外的预计下载量 |
+|---|---|---:|
+| 已有识别文字，或程序找到了可复用的引擎 | 文字校对，或直接使用已发现的引擎 | 0 MB |
+| 只想使用 Windows 自带引擎 | 固定引擎 → Windows OCR（需系统英语 OCR 语言包） | 0 MB |
+| 只需要一个新引擎 | 固定引擎 → 例如 PP-OCRv5 | 约 166 MB |
+| 希望省空间，又想自动选择 | 智能自动 → 轻量，Windows OCR + Tesseract.js | 约 118 MB |
+| 常用 CPU 读英文文档和截图 | 智能自动 → 常规文档，在轻量组合上加 PP-OCRv5 | 约 284 MB |
+| 有兼容 Vulkan 的显卡，希望使用视觉模型 | 智能自动 → 本地视觉模型，Windows OCR + GLM-OCR + Qwen3-VL-2B | 约 3.73 GB |
+| 想限定可用引擎 | 智能自动 → 自定义允许使用的引擎，可另选 PaddleOCR-VL-1.8 | 按选择估算 |
+
+以上均使用同一个安装包。新安装估算不含系统语言包，已有组件会减少下载量。固定模式不切换引擎。智能自动只在你保存的、已验证的引擎之间选择。仅在设置里确认新组件时才会下载，读图时不会下载。
+
+选取、拖入或粘贴 PNG 即可自动识别。可用[随包示例](examples/first-page.png)试读。若想手动点击“读取图片”，在设置中关闭自动读取。切换模式会保留已安装的组件和项目记录。
 
 ### 让项目记住一个错词
 
@@ -31,7 +55,7 @@
 
 **跨词学习实测**　不导入词库，确认一次双写字母缺失后，360 张针对性样图上 Tesseract.js 直读正确率从 91.693% 升至 91.779%，按需模式持平。另一组完整名单测试中，直读从 RC3 的 96.451% 升至 RC4 的 96.679%。可能出现名单外新词时请关闭完整名单模式。[数据和误改风险](benchmarks/learning-rc4.md)
 
-[Windows ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/adaptive_ocr_corrector-1.0.0rc4-py3-none-any.whl) · [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/ocr-context-corrector-1.0.0rc4-skill.zip)
+[旧版 RC4 Windows ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/adaptive_ocr_corrector-1.0.0rc4-py3-none-any.whl) · [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/ocr-context-corrector-1.0.0rc4-skill.zip)
 
 <details>
 <summary>查看安装和首次读图步骤（RC2 界面）</summary>
@@ -46,11 +70,11 @@
 
 | 下载 | 适用对象 | 使用方式 |
 |---|---|---|
-| **Full Package 完整版** | Windows x64 用户 | 解压后双击 Install.cmd，按需安装引擎 |
+| **Full Package 完整版** | Windows x64 用户 | 解压后双击 Install.cmd，在设置中选固定引擎或智能自动 |
 | Python wheel | Python 开发者 | 在新环境中用 pip 安装该文件 |
 | Agent Skill | Codex 等支持 Skills 的宿主 | 解压并复制整个 ocr-context-corrector 目录 |
 
-**1.0.0rc4 · 第四个候选版** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
+**1.1.0a2 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
 
 ### 开发者安装（可选）
 
@@ -61,7 +85,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-应显示 `1.0.0rc4` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
+应显示 `1.1.0a2` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
 
 ~~~sh
 python install_local.py --image

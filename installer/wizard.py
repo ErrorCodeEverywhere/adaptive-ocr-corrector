@@ -15,7 +15,7 @@ import webbrowser
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from setup_core import Installation, SCRIPTS, LABELS, ENGINES, ROOT, VERSION
+from setup_core import Installation, SCRIPTS, LABELS, ENGINES, READERS, ROOT, VERSION
 from assets import Cancelled
 sys.path.insert(0, str(SCRIPTS))
 from adaptive_ocr import __version__, review_english
@@ -27,8 +27,33 @@ FILES = {"/learning.js": ("learning.js", "text/javascript"), "/learning.css": ("
 LIMIT = 20*1024*1024
 
 
+def recommend(data):
+    """Suggest a starting set. The user must still accept the download plan."""
+    free = shutil.disk_usage(data).free
+    if free < 4_000_000_000 or (os.cpu_count() or 1) < 4:
+        return "light"
+    if os.name == "nt":
+        import ctypes
+        import subprocess
+        # Optional, local-only information. Never require a vendor utility.
+        try:
+            stats = (ctypes.c_uint64 * 8)()
+            stats[0] = ctypes.sizeof(stats)
+            if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stats)) or stats[1] < 8*1024**3:
+                return "light"
+            gpu = Path(os.environ["SystemRoot"])/"System32/nvidia-smi.exe"
+            if stats[1] >= 16*1024**3 and free >= 12_000_000_000 and gpu.is_file():
+                info = subprocess.run([str(gpu), "--query-gpu=memory.total", "--format=csv,noheader,nounits"],
+                                      capture_output=True, timeout=3, creationflags=subprocess.CREATE_NO_WINDOW)
+                if info.returncode == 0 and any(int(v) >= 8000 for v in info.stdout.splitlines()):
+                    return "vision"
+        except (KeyError, OSError, ValueError, subprocess.TimeoutExpired, AttributeError):
+            pass
+    return "balanced"
+
+
 class Session:
-    def __init__(self, data, cache=None, models=None):
+    def __init__(self, data, cache=None, models=None, *, reuse_from=None, discover=True):
         self.lock = threading.RLock()
         self.cancel = threading.Event()
         self.finished = threading.Event()
@@ -40,7 +65,11 @@ class Session:
         self.failures = {}
         self.done = []
         self.core = check_installation()
+        self.recommended = recommend(data)
         self.install = Installation(data, cache, models, self.progress, self.cancel.is_set)
+        self.reuse_from = reuse_from
+        if discover:
+            self.install.discover(reuse_from)
 
     def progress(self, message):
         with self.lock:
@@ -48,23 +77,40 @@ class Session:
 
     def status(self):
         with self.lock:
-            return dict(version=__version__, ok=self.core['ok'], storage=str(self.install.data),
+            saved = self.install.settings()
+            sources = {k:self.install.source(k) for k in READERS}
+            choices = READERS if sources["native"] else ENGINES
+            return dict(version=__version__, settings=saved,
+                        detected={k:dict(kind=v["kind"], path=v["path"], models=v.get("models")) for k,v in sources.items()
+                                  if isinstance(v,dict) and "path" in v and "kind" in v},
+                        previous=self.install.previous_settings,
+                        invalidSettings=saved is None and self.install.preferences.exists(),
+                        recommended=self.recommended,
+                        ok=self.core['ok'], storage=str(self.install.data),
                         free=shutil.disk_usage(self.install.data).free, active=self.active,
-                        ready=[k for k in ENGINES if self.install.is_ready(k)],
-                        sizes={k:self.install.estimate([k]) for k in ENGINES},
+                        ready=self.install.ready_engines(),
+                        reusable=[k for k in choices if self.install.is_ready(k)],
+                        sizes={k:self.install.estimate([k]) for k in choices},
                         busy=self.busy, message=self.message, done=list(self.done),
                         errors=dict(self.failures), result=self.result)
 
     def start(self, keys, image=None):
-        if not isinstance(keys,list) or not keys or any(k not in ENGINES for k in keys):
+        allowed = (*READERS, "auto") if image is not None else READERS
+        if not isinstance(keys,list) or not keys or any(k not in allowed for k in keys):
             raise ValueError("Select at least one OCR engine")
         if len(set(keys)) != len(keys):
             raise ValueError("Duplicate engine")
-        if image is not None and (len(keys)!=1 or not self.install.is_ready(keys[0])):
-            raise ValueError("Select one installed reader")
         with self.lock:
             if self.busy:
                 raise ValueError("A task is already running")
+            if image is not None:
+                self.install.require_engine(keys[0])
+                ready = self.install.ready_engines()
+                if len(keys)!=1 or not ready or (keys[0]!="auto" and keys[0] not in ready):
+                    raise ValueError("Select one installed reader")
+            else:
+                for key in keys:
+                    self.install.require_engine(key)
             self.busy = True
             self.result = None
             self.done, self.failures = [], {}
@@ -114,11 +160,37 @@ class Session:
                     raise ValueError("Learning database unavailable / 无法访问学习数据库") from exc
         if action=="state":
             return self.status()
+        if action == "rescan":
+            with self.lock:
+                if self.busy:
+                    raise ValueError("Wait for the current task / 请等当前任务结束")
+                self.install.discover(self.reuse_from)
+                return self.status()
+        if action == "configure":
+            with self.lock:
+                if self.busy:
+                    raise ValueError("A task is already running")
+                keys = obj.get("engines")
+                if isinstance(keys, list) and "native" in keys and not self.install.source("native"):
+                    raise ValueError("Local Tesseract not found / 未检测到原生 Tesseract")
+                if obj.get("reuseOnly") is True:
+                    if not isinstance(keys, list) or not all(k in READERS and (
+                            self.install.is_ready(k) or self.install.source(k)) for k in keys):
+                        raise ValueError("Reader unavailable. Rescan local readers. / 请重新检测本机引擎")
+                    if self.install.estimate([k for k in keys if not self.install.is_ready(k)]):
+                        raise ValueError("Offline components missing / 缺少离线组件，未下载")
+                config = self.install.save_settings(obj.get("mode"), keys, obj.get("autoRead"))
+                self.result = None
+                self.failures, self.done = {}, []
+                missing = [key for key in config["engines"] if not self.install.is_ready(key)]
+                if missing:
+                    self.start(missing)
+                return self.status()
         if action=="estimate":
             keys=obj.get("engines",[])
-            if not isinstance(keys,list) or any(k not in ENGINES for k in keys):
+            if not isinstance(keys,list) or any(k not in READERS for k in keys):
                 raise ValueError("Invalid engine")
-            return dict(bytes=self.install.estimate(keys))
+            return dict(bytes=self.install.estimate([k for k in keys if not self.install.is_ready(k)]))
         if action=="install":
             self.start(obj.get('engines'))
         elif action=="image":
@@ -167,6 +239,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_GET(self):
+        if self.headers.get("Host") == self.server.host and self.path == "/favicon.ico":
+            return self.respond(b"", 204, "image/x-icon")
         if self.headers.get("Host")!=self.server.host or self.path not in FILES:
             self.respond({},404)
             return
@@ -204,18 +278,20 @@ def main():
     parser.add_argument("--data",type=Path,default=ROOT/"local-data")
     parser.add_argument("--cache",type=Path)
     parser.add_argument("--models",type=Path)
+    parser.add_argument("--reuse-from",type=Path,help="Also check this previous installation or local-data folder")
     parser.add_argument("--no-browser",action="store_true")
     args=parser.parse_args()
     if sys.platform!="win32" or sys.version_info[:2]!=(3,13) or sys.maxsize<2**32:
-        parser.error("Open Install.cmd in the Windows x64 Full Package")
+        parser.error("Open Install.cmd in the Windows x64 package")
     args.data.mkdir(parents=True,exist_ok=True)
     with ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
-        session=server.session=Session(args.data,args.cache,args.models)
+        session=server.session=Session(args.data,args.cache,args.models,reuse_from=args.reuse_from)
         server.timeout=.5
         server.host="127.0.0.1:"+str(server.server_port)
         server.key=secrets.token_urlsafe(32)
         url="http://"+server.host+"/#"+server.key
-        print("Adaptive OCR "+__version__+" | Close with Exit in the setup window.",flush=True)
+        print("Adaptive OCR Corrector v"+__version__+
+              " | Close with Exit in the setup window.",flush=True)
         print(url,flush=True)
         if not args.no_browser:
             webbrowser.open(url)

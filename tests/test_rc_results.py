@@ -23,8 +23,14 @@ class CandidateResults(unittest.TestCase):
         self.assertEqual(rows["all","rc"]["miss"],"5")
 
     def test_candidate_docs(self):
+        import re
+        version = re.search(r'^version = "([^"]+)"', (ROOT/"pyproject.toml").read_text("utf8"), re.M)[1]
         for name in ("README.md","README.zh-CN.md"):
             text=(ROOT/name).read_text("utf8")
+            self.assertEqual(text.splitlines()[1], "# Adaptive OCR Corrector v"+version)
+            self.assertEqual(text.count("# Adaptive OCR Corrector v"),1)
+            self.assertIn(f"Adaptive-OCR-{version}-win-x64.zip", text)
+            self.assertNotIn("installer/LITE.md", text)
             self.assertIn("1.0.0rc4",text[:1700])
             self.assertIn("benchmarks/rc1.md",text[:1700])
             self.assertIn("benchmarks/six100-",text[:500])

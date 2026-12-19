@@ -26,6 +26,25 @@ adaptive-ocr-image page.png --engine auto --page --server bin/llama-server.exe -
 python scripts/image.py page.png --engine auto --page --server bin/llama-server.exe --model-dir models --profiles glm-ocr qwen3-vl
 ~~~
 
+## Prioritize a batch for review / 批量复核顺序
+
+~~~sh
+adaptive-ocr-image a.png b.png c.png --engine windows --page --smart --review-queue
+~~~
+
+This optional mode prints one JSON array after reading the batch. Each entry has a zero-based input `index`, `points`, `reasons`, `review_required` and the original page `warnings`. OCR text and file paths are omitted. Higher scores come first, with ties in input order. Missing readings, conflicts, suspicious symbols and unfamiliar spellings raise priority. Names and technical terms can also raise it. Points are for sorting only. A low score cannot certify a reading.
+
+If you already have page results in Python, reuse them without running OCR again.
+
+~~~python
+from adaptive_ocr import rank_pages
+
+for item in rank_pages(pages):
+    print(item.index, item.reasons, pages[item.index].text)
+~~~
+
+给 `--page` 加上 `--review-queue` 后，程序会先处理整批图片，再按复核优先级输出一个 JSON 数组。每张图保留原有的复核标记和警告。输入编号从 0 开始，同分时按原顺序排列。队列不含原文或路径。专有名词也可能提高分数，低分仍须按需核图。已有识别结果时可直接调用 `rank_pages(pages)`，无需重读图片。
+
 Run the second command from the Skill directory. Both commands return JSON. You can supply several PNGs before the flags. Page mode selects the adaptive strategy for each region. It does not download missing readers or modify the default routing strategy.
 
 ## Reading the output

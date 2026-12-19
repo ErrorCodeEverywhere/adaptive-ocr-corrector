@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id)
 let key=location.hash.slice(1)||sessionStorage.getItem('ocr-key')
 if(key){sessionStorage.setItem('ocr-key',key);history.replaceState(null,'','/')}
 let en=!navigator.language.toLowerCase().startsWith('zh'),tab='setup',state,active=false,task='',timer,chosen=new Set(),estimateId=0,closed=false
-const names={windows:'Windows OCR',tess:'Tesseract.js',paddle:'PP-OCRv5',glm:'GLM-OCR',qwen:'Qwen3-VL-2B',vl:'PaddleOCR-VL-1.8'}
+const names={windows:'Windows OCR',native:'Tesseract',tess:'Tesseract.js',paddle:'PP-OCRv5',glm:'GLM-OCR',qwen:'Qwen3-VL-2B',vl:'PaddleOCR-VL-1.8'}
 const messages={
   exit:['退出','Exit'],title:['配置识别引擎','Set up OCR engines'],subtitle:['文字校对已可用。选择需要的图像引擎，安装后即可在本机读图。','Text review is ready. Choose an engine to read images on this computer.'],
   setup:['引擎管理','Engines'],text:['文字校对','Review text'],image:['图片识别','Read PNG'],choose:['选择引擎','Choose engines'],clear:['清空选择','Clear selection'],
@@ -22,10 +22,77 @@ const messages={
 }
 const t=(a,b)=>b===undefined?messages[a][en?1:0]:(en?b:a)
 const size=n=>n>=1e9?(n/1e9).toFixed(2)+' GB':Math.ceil(n/1e6)+' MB'
+Object.assign(messages,{
+ native:['沿用本机原生程序和语言数据，不安装 Tesseract.js。','Uses the existing executable and language data without installing Tesseract.js.'],
+ rescan:['重新检测','Scan again'],
+ setup:['设置','Settings'],title:['选择读图方式','Choose how to read images'],
+ subtitle:['保存一次，以后直接选图、拖入或粘贴截图。随时可以在这里更改。','Save once, then choose, drop or paste a PNG. You can change these settings anytime.'],
+ mode:['读图方式','Reading mode'],skip:['已有识别结果？直接校对文字','Have OCR text? Review it now'],
+ fixed:['固定引擎','Fixed reader'],fixedHelp:['优先复用现有 OCR，始终使用你指定的引擎。','Reuse your existing OCR and stay with the reader you choose.'],
+ auto:['智能自动','Automatic'],autoHelp:['按图片内容选择引擎，只使用下方允许的组合。','Choose a reader for each region from the set you allow below.'],
+ autoRead:['选图、拖入或粘贴 PNG 后立即识别','Read immediately when I choose, drop or paste a PNG'],
+ light:['轻量','Light'],balanced:['常规文档','Everyday documents'],vision:['本地视觉模型','Local vision'],
+ change:['更改设置','Change settings'],drop:['拖入或粘贴 PNG，也可以点击这里选图','Drop or paste a PNG, or click here to choose one'],
+ missing:['请先在设置中配置图像引擎。','Choose an image reader in Settings first.'],
+ textnote:['可粘贴任意 OCR 输出的英文文字，离线校对并学习，无需下载引擎。','Paste English text from any OCR tool. Review and learning work offline without an image engine.'],
+ plan:['确认设置','Confirm settings'],requirements:['只下载你确认的组件。识别时不会安装新引擎，已验证的文件会复用。','Setup downloads only the components you confirm. Reading an image never installs an engine. Verified components are reused.']
+})
+const bundles={light:['windows','tess'],balanced:['windows','tess','paddle'],vision:['windows','glm','qwen']}
+let mode='auto',autoRead=true,file=null,imageURL=null,submitting=false
+function available(){
+ return [...new Set([...state.reusable,...Object.keys(state.detected)])]
+}
+function existingPlan(){
+ const availableKeys=available()
+ if(state.previous&&state.previous.engines.every(k=>availableKeys.includes(k)))return state.previous
+ const first=availableKeys.includes('native')?'native':availableKeys[0]
+ return first?{mode:'fixed',engines:[first],autoRead:true}:null
+}
+function resetDraft(){
+ const saved=state.settings||existingPlan()
+ mode=saved?.mode||'auto'
+ autoRead=saved?.autoRead??true
+ chosen=new Set(saved?.engines||bundles[state.recommended])
+ $('advanced').open=mode==='fixed'||!!saved
+}
+function showDetected(){
+ const keys=available()
+ const preferred=existingPlan()
+ $('rescan').disabled=active||submitting
+ $('foundTitle').textContent=keys.length?t('使用现有 OCR','Use existing OCR'):t('未检测到可复用的引擎','No compatible reader found')
+ $('foundHint').textContent=keys.length
+  ?t('核对来源后直接验证。保留原文件和配置，失败时不会下载替代品。','Check the source before use. Original files stay in place. Failed checks never trigger a replacement download.')
+  :t('可以先校对已有文字，或在下方选择需要的引擎。','You can still review existing text or choose a reader below.')
+ $('foundList').replaceChildren()
+ for(const id of keys){
+  const row=document.createElement('div'),title=document.createElement('b'),path=document.createElement('small')
+  row.className='foundRow';title.textContent=names[id]
+  const source=state.detected[id]
+  path.textContent=state.reusable.includes(id)&&!source?t('本机已验证','Verified in this installation'):
+   [source?.path,id==='tess'?null:source?.models].filter(Boolean).join(' · ')
+  const use=document.createElement('button')
+  use.type='button';use.className='useExisting';use.id='use-'+id
+  use.textContent=t('固定使用','Use only')
+  use.setAttribute('aria-label',use.textContent+' '+names[id])
+  use.disabled=active||submitting
+  use.onclick=()=>{
+   if(active||submitting)return
+   $('outcome').replaceChildren();$('result').hidden=true
+   start('configure',{mode:'fixed',engines:[id],autoRead,reuseOnly:true})
+  }
+  row.append(title,path,use);$('foundList').append(row)
+ }
+ $('reuse').hidden=!state.previous||!preferred||!!state.settings||mode!==preferred.mode||chosen.size!==preferred.engines.length||!preferred.engines.every(k=>chosen.has(k))
+ $('reuse').disabled=active||submitting
+ if(preferred)$('reuse').textContent=t('沿用上次设置 · ','Use previous settings · ')+preferred.engines.map(k=>names[k]).join(' + ')
+}
+function profile(){
+ return state.settings?.mode==='auto'?'auto':state.settings?.engines[0]
+}
 function showError(e){$('error').textContent=e.message||String(e);$('error').hidden=false}
 async function api(path,payload={},image=false){
  const headers={'X-Setup':key,'Content-Type':image?'image/png':'application/json'}
- if(image)headers['X-Engine']=$('profile').value
+ if(image)headers['X-Engine']=profile()
  const res=await fetch('/'+path,{method:'POST',headers,body:image?payload:JSON.stringify(payload),credentials:'omit'})
  const json=await res.json()
  if(!res.ok)throw Error(json.error||'Local setup unavailable')
@@ -43,14 +110,29 @@ function view(where){
  if(window.learnUI)window.learnUI.changed(where)
 }
 async function estimate(){
- const seq=++estimateId,keys=Array.from(chosen)
- $('install').disabled=active||!keys.length
+ const seq=++estimateId,keys=[...chosen]
+ const missing=keys.filter(k=>!state.reusable.includes(k))
+ $('install').disabled=true
+ $('install').textContent=missing.length?(missing.every(k=>state.detected[k])?t('验证并复用','Verify and reuse'):t('保存并安装','Save and install')):t('保存设置','Save settings')
  $('clear').disabled=active||!keys.length
  $('selected').textContent=keys.map(k=>names[k]).join(' · ')||t('尚未选择引擎','No engine selected')
+ $('amount').textContent='…'
  try{
   const obj=await api('estimate',{engines:keys})
-  if(seq===estimateId)$('amount').textContent=t('预计下载 ','Estimated download ')+size(obj.bytes)
- }catch(e){if(!closed)showError(e)}
+  if(seq!==estimateId)return
+  $('amount').textContent=obj.bytes?t('预计下载 ','Estimated download ')+size(obj.bytes):t('无需下载','No download')
+  $('install').disabled=active||submitting||!keys.length
+ }catch(e){if(!closed&&seq===estimateId)showError(e)}
+}
+function card(id,title,detail,radio,checked,action,info){
+ const item=document.createElement('label'),line=document.createElement('div'),b=document.createElement('b')
+ const input=document.createElement('input'),desc=document.createElement('span')
+ item.className='card';line.className='line';b.textContent=title
+ input.type=radio?'radio':'checkbox';input.name=radio||id;input.id=id;input.checked=checked
+ input.disabled=active||submitting;input.onchange=()=>action(input.checked)
+ desc.textContent=detail;line.append(b,input);item.append(line,desc)
+ if(info){const small=document.createElement('small');small.textContent=info;item.append(small)}
+ return item
 }
 function render(){
  document.documentElement.lang=en?'en':'zh-CN'
@@ -58,75 +140,121 @@ function render(){
  for(const node of document.querySelectorAll('[data-i]'))node.textContent=t(node.dataset.i)
  view(tab)
  if(!state)return
- $('status').textContent=t('文字自检通过','Text check passed')
- $('version').textContent=state.version
+ $('version').textContent='v'+state.version
+ showDetected()
+ document.title='Adaptive OCR Corrector '+$('version').textContent
+ $('status').textContent=state.ok?t('文字自检通过','Text check passed'):t('文字自检失败','Text check failed')
  $('free').textContent=t('剩余 ','Free ')+size(state.free)
  $('path').textContent=state.storage
- $('scope').textContent=t('仅安装到此目录，不修改系统 Python 或 PATH。视觉模型需要较大空间，首次验证需等待模型加载。','Private installation. System Python and PATH stay unchanged. Large models take extra time to load.')
+ $('scope').textContent=t('已安装的其他引擎和学习记录将保留。只使用本次保存的选择。','Other installed readers and learning records are kept. Only the saved selection is used.')
+ const fixed=mode==='fixed'
+ for(const id of ['fixed','auto','autoRead'])$(id).disabled=active||submitting
+ $('fixed').checked=fixed;$('auto').checked=!fixed;$('autoRead').checked=autoRead
+ $('choice').textContent=fixed?t('选择一个引擎','Choose one reader'):t('选择安装组合','Choose a reader set')
+ $('presets').hidden=fixed
+ $('presets').replaceChildren()
+ for(const [id,keys] of Object.entries(bundles)){
+  const checked=chosen.size===keys.length&&keys.every(k=>chosen.has(k))
+  $('presets').append(card('bundle-'+id,t(id),keys.map(k=>names[k]).join(' + '),'bundle',checked,
+    ()=>{chosen=new Set(keys);render()},state.recommended===id?t('本机建议','Suggested for this PC'):''))
+ }
+ $('custom').textContent=fixed?t('支持的引擎','Supported readers'):t('自定义允许使用的引擎','Customize allowed readers')
  $('cards').replaceChildren()
  for(const [id,name] of Object.entries(names)){
-  const card=document.createElement('label'),line=document.createElement('div'),title=document.createElement('b'),toggle=document.createElement('input'),desc=document.createElement('span'),info=document.createElement('small')
-  card.className='card';line.className='line';title.textContent=name;desc.textContent=t(id);toggle.type='checkbox';toggle.id='pick-'+id;toggle.checked=chosen.has(id);toggle.disabled=active
-  toggle.onchange=()=>{if(toggle.checked)chosen.add(id);else chosen.delete(id);estimate()}
-  info.textContent=state.ready.includes(id)?t('已验证 · 可重新检查','Verified · check again'):(state.sizes[id]?t('约 ','About ')+size(state.sizes[id]):t('文件已缓存','Files cached'))
-  line.append(title,toggle);card.append(line,desc,info);$('cards').append(card)
+  if(id==='native'&&!state.detected.native&&!chosen.has('native'))continue
+  const info=state.reusable.includes(id)?t('已验证 · 可复用','Verified · reusable'):state.detected[id]?t('已检测到 · 原地复用','Detected · reuse in place'):id==='native'?t('未找到，请重新检测','Not found. Scan again.'):(state.sizes[id]?t('约 ','About ')+size(state.sizes[id]):t('文件已缓存','Files cached'))
+  $('cards').append(card('pick-'+id,name,t(id),fixed?'single':null,chosen.has(id),checked=>{
+   if(fixed)chosen.clear()
+   if(checked)chosen.add(id);else chosen.delete(id)
+   render()
+  },info))
  }
- const previous=$('profile').value
- $('profile').replaceChildren(...state.ready.map(k=>new Option(names[k],k)))
- if(state.ready.includes(previous))$('profile').value=previous
- $('reader').hidden=!state.ready.length;$('missing').hidden=$('goto').hidden=!!state.ready.length
- $('read').disabled=active||!$('file').files.length
- $('file').disabled=active;$('profile').disabled=active
+ const ready=state.ready.length>0
+ $('profile').textContent=profile()==='auto'?t('智能自动 · ','Auto · ')+state.ready.map(k=>names[k]).join(' / '):names[profile()]||''
+ $('reader').hidden=!ready;$('missing').hidden=$('goto').hidden=ready
+ $('read').disabled=active||submitting||!file
+ $('file').disabled=active||submitting
  estimate()
 }
 function log(text,cls){
  const n=document.createElement('div');n.textContent=text;n.className=cls;$('outcome').append(n)
 }
 function update(s){
- state=s;const was=active;active=s.busy
- if(!was&&!active&&task==='')return
+ const was=active
+ state=s;active=s.busy
+ if(!was&&!active&&!task)return
  $('job').hidden=!active||task==='image'
  $('message').textContent=(names[s.active]||'')+'  '+s.message
  if(task==='image'&&active)$('working').textContent=t('正在本机读取，请等待…','Reading locally…')
- if(was!==active)render()
- if(active)return
- if(task==='install'){
-  $('outcome').replaceChildren()
-  for(const id of s.done){chosen.delete(id);log(names[id]+t(' 已通过样图测试',' passed the image test'),'ok')}
-  if(s.message==='cancelled')log(t('已取消。已核验的缓存可复用。','Cancelled. Verified downloads can be reused.'),'ok')
+ if(active){if(!was){render();if(task==='configure')$('job').scrollIntoView({block:'nearest'})}return}
+ if(task==='configure'){
+  resetDraft()
+  for(const id of s.done)log(names[id]+t(' 已通过样图测试',' passed the image test'),'ok')
+  if(s.message==='cancelled')log(t('已取消，可重新保存设置以重试。','Cancelled. Save again to retry.'),'ok')
+  else if(!Object.keys(s.errors).length&&s.ready.length)tab='image'
+  else if(s.ready.length)log(t('其他已验证引擎可在图片识别中使用。','Other verified readers are available in Read PNG.'),'ok')
  }
  for(const [id,error]of Object.entries(s.errors)){
-  let msg=names[id]+' · '+error
-  if(id==='windows')msg+=t('。请在 Windows 语言设置中确认英语 OCR 组件已安装。',' Check the Windows English OCR language feature.')
+  let msg=(names[id]||t('auto'))+' · '+error
+  if(id==='windows')msg+=t('。请确认已安装 Windows 英语 OCR 组件。',' Check the Windows English OCR language feature.')
   if(task==='image')showError(Error(msg));else log(msg,'fail')
  }
  if(task==='image'){
   $('working').textContent=''
   if(s.result){
    $('result').hidden=false;window.learnUI.scan('image',s.result.text);$('reading').textContent=s.result.text;$('original').textContent=s.result.raw
-   $('notes').textContent=s.result.review?t('需复核 · ','Check · ')+s.result.warnings.join(', '):t('未触发提醒，请核对原图。','No warning. Compare with the original.')
+   const used=(s.result.used||[]).join(', ')
+   $('notes').textContent=(used?used+' · ':'')+(s.result.review?t('需复核 · ','Check · ')+s.result.warnings.join(', '):t('未触发提醒，请核对原图。','No warning. Compare with the original.'))
   }
  }
+ if(task==='configure'&&Object.keys(s.errors).length)$('outcome').scrollIntoView({block:'nearest'})
  task='';render()
 }
 async function poll(){
  if(closed)return
  try{update(await api('state'))}catch(e){if(!closed)showError(e);return}
- timer=setTimeout(poll,active?600:10000)
+ timer=setTimeout(poll,active?600:60000)
 }
 async function start(where,body){
- clearTimeout(timer);$('error').hidden=true
- $('install').disabled=$('read').disabled=true
+ if(active||submitting)return
+ clearTimeout(timer);$('error').hidden=true;submitting=true
+ $('install').disabled=$('read').disabled=$('file').disabled=true
  try{
   const s=await api(where,body,where==='image')
-  task=where;active=true;update(s);render()
- }catch(e){showError(e);active=false;task='';render()}
- clearTimeout(timer);timer=setTimeout(poll,500)
+  task=where;submitting=false;update(s)
+ }catch(e){showError(e);submitting=false;active=false;task='';render()}
+ clearTimeout(timer);timer=setTimeout(poll,active?500:60000)
 }
 $('language').onclick=()=>{en=!en;render()}
 for(const n of ['setup','image','text','learn'])$(n).onclick=()=>view(n)
-$('clear').onclick=()=>{chosen.clear();render()}
-$('install').onclick=()=>{if(chosen.size&&!active){$('outcome').replaceChildren();start('install',{engines:[...chosen]})}}
+$('skip').onclick=()=>view('text')
+$('clear').onclick=()=>{chosen.clear();$('advanced').open=true;render()}
+for(const id of ['fixed','auto'])$(id).onchange=()=>{
+ mode=id
+ if(state.settings?.mode===mode)chosen=new Set(state.settings.engines)
+ else chosen=new Set(mode==='fixed'?[state.ready[0]||available()[0]||'windows']:available().length?available():bundles[state.recommended])
+ $('advanced').open=mode==='fixed'
+ render()
+}
+$('autoRead').onchange=()=>{autoRead=$('autoRead').checked}
+$('install').onclick=()=>{
+ if(active||submitting||!chosen.size)return
+ $('outcome').replaceChildren()
+ $('result').hidden=true
+ start('configure',{mode,engines:[...chosen],autoRead,reuseOnly:[...chosen].every(k=>available().includes(k))})
+}
+$('reuse').onclick=()=>{
+ const plan=existingPlan()
+ if(!plan||active||submitting)return
+ $('outcome').replaceChildren()
+ start('configure',{...plan,autoRead,reuseOnly:true})
+}
+$('rescan').onclick=async()=>{
+ if(active||submitting)return
+ $('rescan').disabled=true
+ try{state=await api('rescan');resetDraft();render()}catch(e){showError(e)}
+ finally{$('rescan').disabled=false}
+}
 $('cancel').onclick=async()=>{try{await api('cancel');$('message').textContent=t('即将停止…','Stopping…')}catch(e){showError(e)}}
 $('quit').onclick=async()=>{
  if(active&&!confirm(t('退出后会在当前步骤完成时停止，是否退出？','Stop after this step and exit?')))return
@@ -136,18 +264,35 @@ $('quit').onclick=async()=>{
 $('example').onclick=()=>{$('input').value='The optional arqument is missing.';window.learnUI.reset('text')}
 $('review').onclick=()=>window.learnUI.scan('text',$('input').value)
 $('input').oninput=()=>window.learnUI.reset('text')
-$('goto').onclick=()=>view('setup')
-$('profile').onchange=()=>{$('result').hidden=true;window.learnUI.reset('image')}
-let imageURL
-$('file').onchange=()=>{
- const f=$('file').files[0];$('result').hidden=true;window.learnUI.reset('image')
- if(imageURL)URL.revokeObjectURL(imageURL)
- $('preview').hidden=true;$('read').disabled=true
- if(!f)return
- if(f.size>20971520||f.type!=='image/png'){showError(Error(t('选择 20 MB 以内的 PNG。','Select a PNG up to 20 MB.')));return}
- $('error').hidden=true;imageURL=URL.createObjectURL(f);$('preview').src=imageURL;$('preview').hidden=false;$('read').disabled=active
+$('goto').onclick=$('change').onclick=()=>{resetDraft();tab='setup';render()}
+function readImage(){
+ if(!file||active||submitting)return
+ $('result').hidden=true;window.learnUI.reset('image')
+ start('image',file)
 }
-$('read').onclick=()=>{const f=$('file').files[0];if(f&&!active){$('result').hidden=true;window.learnUI.reset('image');start('image',f)}}
+function pick(f){
+ if(!f||active||submitting||!state.ready.length)return
+ $('result').hidden=true;window.learnUI.reset('image')
+ if(imageURL)URL.revokeObjectURL(imageURL)
+ file=null;$('preview').hidden=true;$('read').disabled=true
+ if(f.size>20971520||f.type!=='image/png'){showError(Error(t('选择 20 MB 以内的 PNG。','Select a PNG up to 20 MB.')));return}
+ file=f;$('error').hidden=true;imageURL=URL.createObjectURL(f);$('preview').src=imageURL;$('preview').hidden=false;$('read').disabled=false
+ if(state.settings.autoRead)readImage()
+}
+$('file').onchange=()=>{pick($('file').files[0]);$('file').value=''}
+$('read').onclick=readImage
+$('pictures').ondragover=e=>{e.preventDefault();$('drop').classList.add('dragging')}
+$('pictures').ondragleave=()=>$('drop').classList.remove('dragging')
+$('pictures').ondrop=e=>{e.preventDefault();$('drop').classList.remove('dragging');pick(e.dataTransfer.files[0])}
+document.addEventListener('paste',e=>{
+ if(tab==='image'&&e.clipboardData.files.length){e.preventDefault();pick(e.clipboardData.files[0])}
+})
 async function init(){
- try{state=await api('state');active=state.busy;if(active)task='install';render();poll()}catch(e){showError(e)}
+ try{
+  state=await api('state');active=state.busy;resetDraft()
+  if(active)task=state.active==='auto'?'image':'configure'
+  else if(state.ready.length)tab='image'
+  if(state.invalidSettings)showError(Error(t('原设置无法读取，请重新选择。','Settings could not be read. Choose your readers again.')))
+  render();poll()
+ }catch(e){showError(e)}
 }

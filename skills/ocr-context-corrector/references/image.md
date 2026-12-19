@@ -4,6 +4,22 @@ This preview reads one upright PNG region or one uint8 BGR array. It does not op
 
 [Optional local vision models · 本地视觉模型](vision.md)
 
+## Keep an existing reader / 沿用已有引擎
+
+Pass an initialized predictor to `OCR(existing_predictor)` when its `predict(input=...)` returns one Paddle-compatible result with `rec_boxes`, `rec_texts` and `rec_scores`. A custom adapter can instead implement `read_lines(bgr_frame)` and return `OCRLine` objects in working-image coordinates. No engine discovery or installation is needed in either case.
+
+~~~python
+from adaptive_ocr import OCR
+
+with OCR.tesseract(r"C:\Program Files\Tesseract-OCR\tesseract.exe") as reader:
+    result = reader.read("page.png")
+    print(result.raw, result.text)
+~~~
+
+The native Tesseract adapter passes a PNG on stdin and reads TSV on stdout. An optional `language="eng+deu"` selects existing language data. See the [Tesseract CLI](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html). No language files are fetched.
+
+若已有配置好的 Python 实例，可用 `OCR(existing_predictor)` 复用符合上述输出格式的预测器，或提供返回 `OCRLine` 的 `read_lines` 适配器。原生 Tesseract 通过标准输入输出传递 PNG 和 TSV；传入 `language` 时只使用已安装的语言包。只有文字结果时可直接使用 `review_english(text)` 或项目词库的 `correct_text(text)`。
+
 ## Windows OCR and Tesseract.js · 两种单引擎用法
 
 Install the Python image extras from the project folder. Choose one local engine. Windows needs Windows PowerShell 5.1 and the en-US OCR language pack. Tesseract.js needs Node.js, the installed npm package and local English data. Only load trusted packages. Installation can require a network connection. Recognition uses local files.

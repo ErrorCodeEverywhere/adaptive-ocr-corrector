@@ -7,11 +7,13 @@ from functools import lru_cache
 from pathlib import Path
 
 
-@lru_cache(maxsize=1)
-def _layers():
+@lru_cache(maxsize=3)
+def _layers(profile):
     import numpy as np
 
-    with np.load(Path(__file__).with_suffix(".npz"), allow_pickle=False) as data:
+    filenames = {"screen": "stroke_filter.npz", "desktop": "desktop_strokes.npz",
+                 "mono": "mono_strokes.npz"}
+    with np.load(Path(__file__).with_name(filenames[profile]), allow_pickle=False) as data:
         layers = []
         for i in range(5):
             bias = data[f"b{i}"]
@@ -20,7 +22,7 @@ def _layers():
         return layers
 
 
-def restore(blue, green, red):
+def restore(blue, green, red, *, profile="screen"):
     """Take float32 colour planes in display order and return a 2x uint8 crop."""
     import numpy as np
     from numpy.lib.stride_tricks import sliding_window_view
@@ -28,7 +30,7 @@ def restore(blue, green, red):
     height, width = green.shape
     # Ink level and two signed differences retain edge offsets.
     x = np.stack((255-green, 2*(green-red), 2*(green-blue)), axis=2) / 255
-    layers = _layers()
+    layers = _layers(profile)
     for i, (weights, bias) in enumerate(layers):
         padded = np.pad(x, ((1, 1), (1, 1), (0, 0)))
         windows = sliding_window_view(padded, (3, 3), axis=(0, 1))

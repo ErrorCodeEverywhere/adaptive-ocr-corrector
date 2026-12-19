@@ -1,16 +1,16 @@
-# Adaptive OCR Corrector 1.0.0rc4
+# Adaptive OCR Corrector 1.1.0a2
 
 [中文说明](#中文说明) · [Setup and backup guide](skills/ocr-context-corrector/references/release.md) · [RC1 results](benchmarks/rc1.md) · [Version history](VERSIONING.md)
 
-This fourth candidate adds [cross-word learning](installer/LEARNING.md). A verified missing double letter can help with other lowercase English words near the same cue. Complete list mode extends matching to your project dictionary. Keep it off for ordinary text or incomplete lists. See [measurements and risks](benchmarks/learning-rc4.md). The Windows Full Package includes Python. Optional OCR engines are installed separately. The reader comparison still reports 0.41 results.
+This preview detects compatible local OCR installations, preserves reader settings and supports automatic routing. It retains [cross-word learning](installer/LEARNING.md). A verified missing double letter can help with other lowercase English words near the same cue. Complete list mode extends matching to your project dictionary. Keep it off for ordinary text or incomplete lists. See [measurements and risks](benchmarks/learning-rc4.md). The Windows Full Package includes Python. Optional OCR engines are installed separately. The comparison chart shows the earlier 1.0.0 handoff measurements.
 
 ## What to install
 
 - **Full Package** on Windows x64 bundles the application and a portable Python runtime. Double-click `Install.cmd` after extraction. The optional model files remain separate.
 
 - For the standalone Agent Skill, extract its ZIP and run `python scripts/context.py --self-test`.
-- For a text-only wheel, create a fresh virtual environment. Run `python -m pip install --no-index ./adaptive_ocr_corrector-1.0.0rc4-py3-none-any.whl` inside it, then `python -m adaptive_ocr --self-test`.
-- For a source checkout, run `python install_local.py` or `python install_local.py --image`. To install offline from a wheel in the parent folder, run `python install_local.py --offline --wheel ../adaptive_ocr_corrector-1.0.0rc4-py3-none-any.whl`. The installer creates its own .venv and refuses to replace an existing one. It uses UTF-8 for captured logs and child processes so non-ASCII directory names remain readable.
+- For a text-only wheel, create a fresh virtual environment. Run `python -m pip install --no-index ./adaptive_ocr_corrector-1.1.0a2-py3-none-any.whl` inside it, then `python -m adaptive_ocr --self-test`.
+- For a source checkout, run `python install_local.py` or `python install_local.py --image`. To install offline from a wheel in the parent folder, run `python install_local.py --offline --wheel ../adaptive_ocr_corrector-1.1.0a2-py3-none-any.whl`. The installer creates its own .venv and refuses to replace an existing one. It uses UTF-8 for captured logs and child processes so non-ASCII directory names remain readable.
 - For an upgrade, keep the previous environment available. Before testing with saved labels, [take a snapshot and restore a trial copy](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading). This candidate needs no schema rewrite.
 
 ## Proposed compatibility boundary
@@ -42,7 +42,7 @@ Review the RC results including formula markup, collect an independent installat
 
 ## 中文说明
 
-第四个候选版支持[跨词学习](installer/LEARNING.md#rc4-跨词建议)。默认模式可以根据已确认的双写字母漏识记录，为同一关键词附近的其他英文词提供建议。只在名单完整时开启完整名单模式。[查看实测效果与误改风险](benchmarks/learning-rc4.md)。Windows 完整版内置 Python，引擎按需安装。六引擎图保留 0.41 的实测。
+此开发预览版可检测并复用兼容的本机 OCR，记住读图设置并支持自动选择，保留[跨词学习](installer/LEARNING.md#rc4-跨词建议)。默认模式可以根据已确认的双写字母漏识记录，为同一关键词附近的其他英文词提供建议。只在名单完整时开启完整名单模式。[查看实测效果与误改风险](benchmarks/learning-rc4.md)。Windows 完整版内置 Python，引擎按需安装。六引擎图保留 1.0.0 验收包的实测。
 
 1.x 拟承诺兼容的范围是英文文本校对、词条建议、反馈学习与撤回、相应的 Python 接口、命令行和 JSON 字段。具体名称见上表。字段 `raw` 始终保留原文，Python 的 `text` 对应字段 JSON 的 `value`。建议展示后再确认，待核项保留原文，保护项不进入学习记录。文本偏移按原始 Python 字符串的左闭右开区间计算。
 

@@ -9,6 +9,7 @@ import sys
 import tempfile
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from discovery import valid_reference
 
 from assets import (BASE, HERE, LOCK, VISION, Cancelled, cached, digest, identity, matches,
                     safe_child, transfer, trusted_binary, unpack_npm, unpack_wheel)
@@ -16,14 +17,29 @@ from assets import (BASE, HERE, LOCK, VISION, Cancelled, cached, digest, identit
 ROOT = HERE.parent
 SCRIPTS = ROOT/"skills/ocr-context-corrector/scripts"
 ENGINES = ("windows", "tess", "paddle", "glm", "qwen", "vl")
-LABELS = dict(windows="Windows OCR", tess="Tesseract.js", paddle="PP-OCRv5",
+READERS = ENGINES + ("native",)
+LABELS = dict(windows="Windows OCR", native="Tesseract", tess="Tesseract.js", paddle="PP-OCRv5",
               glm="GLM-OCR", qwen="Qwen3-VL-2B", vl="PaddleOCR-VL-1.8")
-PROFILES = dict(windows="windows", tess="tesseract-js", paddle="paddle", glm="glm-ocr",
+PROFILES = dict(windows="windows", native="tesseract", tess="tesseract-js", paddle="paddle", glm="glm-ocr",
                 qwen="qwen3-vl", vl="paddleocr-vl")
 VERSION = digest(HERE/"downloads.json")[:12]
 
 
+def validate_settings(mode, keys, auto_read):
+    if mode not in ("fixed", "auto") or type(auto_read) is not bool:
+        raise ValueError("Invalid mode / 请选择使用方式")
+    if (not isinstance(keys, list) or any(k not in READERS for k in keys)
+            or len(keys) != len(set(keys))):
+        raise ValueError("Invalid engine selection / 引擎选择无效")
+    if ((mode == "fixed" and len(keys) != 1)
+            or (mode == "auto" and not keys)):
+        raise ValueError("Check the selected engines / 请核对所选引擎")
+    return dict(mode=mode, engines=list(keys), autoRead=auto_read)
+
+
 def components(engine):
+    if engine == "native":
+        return ["image"]
     if engine not in ENGINES:
         raise ValueError("Unknown engine")
     return ["image"] + (["vision"] if engine in VISION else
@@ -68,13 +84,94 @@ class Installation:
         self.cancelled = cancelled or (lambda: False)
         self.state = self.data/"state"/VERSION
         self.models = self.data/"models"
+        self.preferences = self.data/"settings.json"
+        self.sources = {}
+        self.previous_settings = None
+
+    def discover(self, extra=None):
+        from discovery import scan
+        self.sources, self.previous_settings = scan(self, ROOT, VERSION, extra)
+
+    def source(self, key):
+        """Preserve a saved binding even if the original drive is offline."""
+        record = self.state/(key+".json")
+        if record.is_file():
+            try:
+                cfg = json.loads(record.read_bytes())
+                if cfg.get("engine") == key and "source" not in cfg and self.is_ready(key):
+                    return None
+                if cfg.get("engine") == key and "source" in cfg:
+                    saved = cfg["source"]
+                    found = self.sources.get(key)
+                    if found and (not valid_reference(key, saved, VERSION) or
+                                  (found.get("path") == saved.get("path") and
+                                   found.get("sha256") != saved.get("sha256"))):
+                        return found
+                    return saved
+            except (OSError, ValueError, AttributeError):
+                pass
+        return self.sources.get(key)
+
+    def settings(self):
+        try:
+            value = json.loads(self.preferences.read_bytes())
+            return validate_settings(value["mode"], value["engines"], value["autoRead"])
+        except FileNotFoundError:
+            return None
+        except (ValueError, KeyError, TypeError):
+            # Never expand permissions when a partial or stale file is read.
+            return None
+
+    def save_settings(self, mode, keys, auto_read):
+        value = validate_settings(mode, keys, auto_read)
+        self.data.mkdir(exist_ok=True, parents=True)
+        with tempfile.NamedTemporaryFile(dir=self.data, delete=False, mode="w", encoding="utf8") as out:
+            json.dump(value, out)
+            temp = Path(out.name)
+        try:
+            temp.replace(self.preferences)
+        finally:
+            temp.unlink(missing_ok=True)
+        return value
+
+    def require_engine(self, key):
+        saved = self.settings()
+        if not saved or not ((key == "auto" and saved["mode"] == "auto")
+                             or key in saved["engines"]):
+            raise ValueError("Choose this reader in Settings first / 请先在设置中选择该引擎")
+
+    def ready_engines(self):
+        saved = self.settings()
+        return [key for key in saved["engines"] if self.is_ready(key)] if saved else []
+
+    def config(self, key):
+        self.require_engine(key)
+        if key not in READERS or not self.is_ready(key):
+            raise ValueError("Reader is not installed / 请先安装所选引擎")
+        cfg = json.loads((self.state/(key+".json")).read_bytes())
+        if cfg.get("engine") != key or cfg.get("version") != VERSION:
+            raise ValueError("Wrong engine configuration")
+        return cfg
 
     def is_ready(self, key):
+        if key not in READERS:
+            return False
         record=self.state/(key+".json")
-        if not record.is_file() or not all(self.package_dir(g).is_dir() for g in components(key)):
+        if not record.is_file() or not self.package_dir("image").is_dir():
             return False
         try:
             cfg=json.loads(record.read_bytes())
+            if cfg["engine"] != key or cfg["version"] != VERSION:
+                return False
+            if "source" in cfg:
+                found = self.sources.get(key)
+                saved = cfg["source"]
+                if not valid_reference(key, saved, VERSION):
+                    return False
+                return not (found and found.get("path") == saved.get("path")
+                            and found.get("sha256") != saved.get("sha256"))
+            if key == "native" or not all(self.package_dir(g).is_dir() for g in components(key)):
+                return False
             models=Path(cfg["models"])
             return (cfg["engine"]==key and cfg["version"]==VERSION and
                     all((models/n).is_file() and (models/n).stat().st_size==e["size"]
@@ -100,16 +197,22 @@ class Installation:
         return self.existing
 
     def estimate(self, keys):
-        groups = set(g for k in keys for g in components(k))
+        keys = list(keys)
+        if any(k not in READERS for k in keys):
+            raise ValueError("Unknown engine")
+        groups = {g for k in keys for g in (["image"] if self.source(k) else components(k))}
         size = 0
         for g in groups:
             if self.package_dir(g).is_dir():
                 continue
             size += sum(item["size"] for item in packages(g).values()
-                        if not (self.cache/identity(item)[1]).is_file())
+                        if not (self.cache/identity(item)[1]).is_file()
+                        and not (HERE/"offline"/identity(item)[1]).is_file())
             if g=="vision":
                 size += 16_000_000
         for k in set(keys):
+            if self.source(k):
+                continue
             available=self._available_models(k)
             for name, entry in LOCK["models"].get(k,{}).items():
                 if not any((d/name).is_file() and (d/name).stat().st_size==entry["size"]
@@ -120,6 +223,13 @@ class Installation:
 
     def _asset(self, k, spec):
         self.check_cancel()
+        portable = HERE/"offline"/identity(spec)[1]
+        if portable.is_file():
+            if not matches(portable, spec):
+                raise ValueError("Damaged offline component. Extract a fresh copy.")
+            return portable
+        if k in BASE and (HERE/"offline").is_dir():
+            raise ValueError("Missing offline image component. Extract a fresh copy.")
         self.progress("Download / 下载  "+k)
         return cached(self.cache,spec,lambda a,b:None,self.cancelled)
 
@@ -223,9 +333,20 @@ class Installation:
         return self.models
 
     def install(self,key):
+        self.require_engine(key)
         if os.name!="nt" or sys.version_info[:2]!=(3,13) or sys.maxsize<2**32:
             raise ValueError("Use the bundled Windows x64 Python 3.13 runtime")
-        groups=components(key)
+        source = self.source(key)
+        if key == "native" and not source:
+            raise ValueError("Local Tesseract not found / 未找到已安装的 Tesseract")
+        if source and not valid_reference(key,source,VERSION):
+            raise ValueError("Existing reader offline. No replacement was downloaded. / 原引擎不可用，未下载替代品。")
+        if source and not self.package_dir("image").is_dir():
+            for spec in packages("image").values():
+                filename = identity(spec)[1]
+                if not any(matches(base/filename, spec) for base in (HERE/"offline", self.cache)):
+                    raise ValueError("Offline image libraries missing. No download started. / 缺少离线图像库，未发起下载。")
+        groups = ["image"] if source else components(key)
         self.data.mkdir(parents=True,exist_ok=True)
         needed=self.estimate([key])
         # Allow additional room for expanded libraries and staging files.
@@ -235,10 +356,12 @@ class Installation:
             raise ValueError("Insufficient free space / 磁盘剩余空间不足")
         for group in groups:
             self._component(group)
-        models=self._model_folder(key)
+        models = Path(source.get("models") or self.models) if source else self._model_folder(key)
         self.check_cancel()
         self.progress("Verifying OCR / 实际读图验证  "+LABELS[key])
         config={"engine":key,"models":str(models),"version":VERSION}
+        if source:
+            config["source"] = source
         probe=self.worker("probe",config)
         if "adaptive" not in probe["text"].lower() and "example" not in probe["text"].lower():
             raise ValueError("Unexpected OCR self-test result")
@@ -252,9 +375,10 @@ class Installation:
 
     def worker(self,action,config,image=None):
         key=config["engine"]
-        if key not in ENGINES or config["version"]!=VERSION:
+        self.require_engine(key)
+        if (key == "auto" and action != "read") or config["version"]!=VERSION:
             raise ValueError("Unknown or stale OCR configuration")
-        cmd=[sys.executable,"-I","-B","-X","utf8",str(HERE/"worker.py"),action,str(self.data),key,config["models"]]
+        cmd=[sys.executable,"-I","-B","-X","utf8",str(HERE/"worker.py"),action,str(self.data),key,json.dumps(config)]
         if image:
             cmd.append(str(image))
         r=run(cmd,cwd=ROOT,timeout=240,env=child_env(self.data))
@@ -264,8 +388,11 @@ class Installation:
         return json.loads(r.stdout)
 
     def recognize(self,key,image):
-        components(key)
-        cfg=json.loads((self.state/(key+".json")).read_bytes())
-        if cfg.get("engine")!=key:
-            raise ValueError("Wrong engine")
+        self.require_engine(key)
+        if key == "auto":
+            if not self.ready_engines():
+                raise ValueError("Install at least one reader / 请先安装一个引擎")
+            cfg = dict(engine=key, version=VERSION, models=str(self.models))
+        else:
+            cfg = self.config(key)
         return self.worker("read",cfg,image)

@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 if not exist "%~dp0runtime\python.exe" (
-  echo Please extract the Windows x64 Full Package into a writable folder first.
+  echo Please extract the Windows x64 package into a writable folder first.
   echo For the Python source package see README.md.
   pause
   exit /b 1

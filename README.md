@@ -1,27 +1,51 @@
 <!-- ocr-chart:start -->
-**[Download Full Package · Windows x64 · RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)** · [How to install](#how-to-install) · [Learning](installer/LEARNING.md)
+# Adaptive OCR Corrector v1.1.0a2
+
+**[Windows x64 setup and options](#how-to-install)** · [Learning](installer/LEARNING.md) · [Earlier RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
 <picture>
   <source media="(max-width: 600px)" srcset="benchmarks/six100-en-mobile.svg">
   <img src="benchmarks/six100-en.svg" width="100%" alt="1.0.0 character accuracy across six OCR engines">
 </picture>
 
-**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **39.94%** at half size. The development build scored **97.52%** on the same 48 tuning images and **80.85%** on 200 new images. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.
+**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **39.94%** at half size. The development build scored **97.52%** on the same 48 tuning images and **96.06%** on 200 separately rendered English images at half size. Of these, 78 were exact. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.
 
 [Methods, timings and Windows small text](benchmarks/six100.md) · [RC1 regression](benchmarks/rc1.md) · [Previous results](#ocr-comparison)
 <!-- ocr-chart:end -->
 
-# Adaptive OCR Corrector
-
 ## How to install
 
-**1.0.0rc4 · Release candidate** · [Install](START-HERE.md) · [Learning guide](installer/LEARNING.md) · [Learning results](benchmarks/learning-rc4.md)
+**One Windows x64 package, two reading modes.** The local preview is `Adaptive-OCR-1.1.0a2-win-x64.zip` with Python included. Extract the ZIP and open `Install.cmd`. The public RC4 links point to the earlier release without these settings. [Installation](START-HERE.md) · [Learning guide](installer/LEARNING.md)
 
-1. **Extract the ZIP.** Save `01-adaptive-ocr-1.0.0rc4-full-win-x64.zip`, right-click it and choose **Extract All**. Open the extracted `Adaptive-OCR-1.0.0rc4` folder. Python is included.
-2. **Double-click `Install.cmd`.** Leave the console open. The wizard opens in your default browser on this computer. If it does not open, paste the temporary address from the console into your browser. Switch languages in the upper-right corner.
-3. **Try offline text review.** Select **Review text** and run the sample. Check that `arqument` becomes `argument`. This step needs no downloads.
-4. **Install one image reader.** Open **Engines**, select an engine, check the download size and choose **Install and verify**. Start with **Windows OCR** if the English OCR language pack is installed. Initial setup needs internet access. Wait for the image test to pass.
-5. **Read your first image.** Open **Read PNG**, pick the verified engine and choose [examples/first-page.png](examples/first-page.png) from the extracted folder. Click **Read image**. The first line should say `Adaptive OCR example`. Choose **Exit** when done. Reopen `Install.cmd` next time.
+### Keep your existing OCR
+
+Extract the ZIP and open **Install.cmd**. In **Settings → Use existing OCR**, check the source and choose **Use only** next to a reader or **Use previous settings**. A local sample verifies the reader before use. Reopen the same folder to keep the selection. Choose **Scan again** after changing an installation. For existing text, paste the English output into **Review text** without starting an image reader.
+
+| Already installed | What the app can reuse |
+|---|---|
+| Windows OCR | The system's English (US) OCR capability |
+| Native Tesseract | An installed `tesseract.exe` found via `TESSERACT_CMD`, PATH, registry or common installation folders. Keeps local data and `TESSDATA_PREFIX`. No Tesseract.js installation |
+| PaddleOCR 3.x | A compatible Windows Python environment with matching PP-OCRv5 mobile detection and English recognition models, run in its own process |
+| An earlier copy of this app | Verified Tesseract.js, PP-OCRv5, GLM-OCR, Qwen3-VL-2B and PaddleOCR-VL-1.8 files. Compatible reader preferences and the immediate reading switch can be reused together |
+| Other OCR tools or custom pipelines | Paste English output or connect an existing reader through [Python](skills/ocr-context-corrector/references/image.md) |
+
+Keep the original installation available. Reuse references it in place without copying its engines, models or learning database. If verification fails, reuse stops without downloading a replacement. The approximately 82 MB ZIP includes the common image libraries. See [detection scope, compatibility and custom locations](installer/README.md).
+
+### Which download do I need?
+
+| Your workflow | Choose in Settings | Estimated download beyond the ZIP |
+|---|---|---:|
+| Existing text or a detected reader | Review text or use a detected reader | 0 MB |
+| Windows OCR only | Fixed reader → Windows OCR with the English OCR language feature | 0 MB |
+| One new reader | Fixed reader → for example, PP-OCRv5 | 166 MB |
+| Save disk space | Automatic → Light, Windows OCR + Tesseract.js | 118 MB |
+| English documents and screenshots on a CPU | Automatic → Everyday documents, adding PP-OCRv5 | 284 MB |
+| Local models on a Vulkan-capable GPU | Automatic → Local vision, Windows OCR + GLM-OCR + Qwen3-VL-2B | 3.73 GB |
+| Choose your own set | Automatic → Customize allowed readers, including PaddleOCR-VL-1.8 | Based on selection |
+
+All options use the same ZIP. Estimates exclude Windows language features and decrease with reuse. Fixed reader never switches engines. Automatic routes only among selected, verified readers. New downloads require confirmation in Settings. Reading an image never installs an engine.
+
+Select, drop or paste a PNG in **Read PNG**. Try the [included example](examples/first-page.png). Disable immediate reading in Settings to use the manual button. Changing modes keeps existing components and learning records.
 
 ### Teach a spelling
 
@@ -31,7 +55,7 @@ Open **Review text → Learning example**. Select `MISQ`, enter `MISO`, keep `so
 
 **Cross-word learning.** With one confirmed missing double letter and no custom terms, Tesseract.js direct improved from 91.693% to 91.779% on 360 targeted images. Smart mode tied. On a separate complete roster, direct improved from 96.451% (RC3) to 96.679% (RC4). Leave complete list mode off for unknown names. [Data and failure cases](benchmarks/learning-rc4.md)
 
-[Windows ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/adaptive_ocr_corrector-1.0.0rc4-py3-none-any.whl) · [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/ocr-context-corrector-1.0.0rc4-skill.zip)
+[Previous RC4 Windows ZIP](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [Python wheel](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/adaptive_ocr_corrector-1.0.0rc4-py3-none-any.whl) · [Agent Skill](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/ocr-context-corrector-1.0.0rc4-skill.zip)
 
 <details>
 <summary>See engine selection and the sample reading (RC2 interface)</summary>
@@ -50,7 +74,7 @@ Open **Review text → Learning example**. Select `MISQ`, enter `MISO`, keep `so
 | Python wheel | Python development | Install the downloaded file with pip in a fresh environment |
 | Agent Skill | Codex and compatible hosts | Extract and copy the entire ocr-context-corrector folder |
 
-**1.0.0rc4 · Release candidate** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
+**1.1.0a2 · Development preview** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
 
 ### Optional developer setup
 
@@ -61,7 +85,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-Expect `1.0.0rc4` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
+Expect `1.1.0a2` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
 
 ~~~sh
 python install_local.py --image
