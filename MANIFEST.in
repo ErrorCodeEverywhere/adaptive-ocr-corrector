@@ -10,5 +10,5 @@ recursive-include skills/ocr-context-corrector *.py *.md *.txt *.json *.cjs *.ps
 recursive-include tests *.py *.md
 global-exclude *.pyc *.pyo *.gguf *.db *.sqlite*
 
-include START-HERE.md Install.cmd
+include START-HERE.md BETA.md Install.cmd
 recursive-include installer *.py *.html *.css *.js *.json *.md *.png

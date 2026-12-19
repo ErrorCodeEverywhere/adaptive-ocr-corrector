@@ -26,7 +26,7 @@ Install.cmd --reuse-from "D:\OCR tools\my-env"
 
 - RapidOCR 优先检查显式指定的目录、包内 `models` 和环境下的 `models`。可识别完整的 PP-OCRv6 small/medium、部分 v5/v4 mobile/server 和老版 v4 infer 文件组合。适配器显式传入本地 ONNX 路径，实际兼容性以样图验证为准。
 - EasyOCR 检查 `EASYOCR_MODEL_DIR`、`EASYOCR_MODULE_PATH` 或 `MODULE_PATH` 下的模型目录，以及默认 `~/.EasyOCR/model`。需要 `craft_mlt_25k.pth` 和 `english_g2.pth`、`zh_sim_g2.pth`、`zh_tra_g1.pth` 之一。使用 [EasyOCR Reader 的离线选项](https://www.jaided.ai/easyocr/documentation/) 禁止自动下载。
-- Umi-OCR 支持 `UMI_OCR_HOME`、`UMI_OCR_PORT`、PATH、常见安装目录以及已运行的 `Umi-OCR.exe` 所在目录。检查 [UmiOCR-data/.settings](https://github.com/hiroi-sora/Umi-OCR/blob/main/docs/README_CLI.md) 中常见的 HTTP 端口字段。未识别端口时使用默认 1224。只在用户选择后调用 [本机参数与识别接口](https://github.com/hiroi-sora/Umi-OCR/blob/main/docs/http/api_ocr.md)，先检查参数响应，再将 PNG 发到该端口。建议将 Umi-OCR 设为仅本机访问。
+- Umi-OCR 支持 `UMI_OCR_HOME`、`UMI_OCR_PORT`、PATH、常见安装目录以及已运行的 `Umi-OCR.exe` 所在目录。优先读取 Umi-OCR 2.1.5 的 `UmiOCR-data/.pre_settings` 中的 `server_port`，再检查 [UmiOCR-data/.settings](https://github.com/hiroi-sora/Umi-OCR/blob/main/docs/README_CLI.md) 中常见的 HTTP 端口字段。未识别端口时使用默认 1224。只在用户选择后调用 [本机参数与识别接口](https://github.com/hiroi-sora/Umi-OCR/blob/main/docs/http/api_ocr.md)，先检查参数响应，再将 PNG 发到该端口。建议将 Umi-OCR 设为仅本机访问。
 
 ### 使用边界
 

@@ -1,5 +1,6 @@
 """Read local installation metadata only. Discovery never imports a candidate."""
 from itertools import islice
+import json
 import os
 from pathlib import Path
 import re
@@ -278,8 +279,18 @@ def find_umi(root,env,extra=None):
         if directory.name.lower()=="umi-ocr.exe":
             directory=directory.parent
         settings=directory/"UmiOCR-data/.settings"
-        if not (directory/"Umi-OCR.exe").is_file() and not settings.is_file():
+        pre=directory/"UmiOCR-data/.pre_settings"
+        if not (directory/"Umi-OCR.exe").is_file() and not settings.is_file() and not pre.is_file():
             continue
+        # Umi-OCR v2.1.5 starts its HTTP listener from this JSON file.
+        # The INI setting can lag behind the port actually chosen at startup.
+        if pre.is_file():
+            try:
+                port=json.loads(_small(pre))["server_port"]
+                if type(port) is int and 1<=port<=65535:
+                    return umi_source(port,directory)
+            except (ValueError,KeyError,TypeError,RecursionError):
+                pass
         content=_small(settings)
         match=re.search(r"(?im)^\s*(?:http|server|httpserver)[.\\/_-]*port\s*=\s*(\d{1,5})\s*$",content)
         if not match:

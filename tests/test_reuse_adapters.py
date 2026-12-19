@@ -145,6 +145,12 @@ class Discovery(unittest.TestCase):
             self.assertEqual(find_umi(self.root/"app",self.env)["port"],3124)
             self.file(settings,"http.port=6124")
             self.assertEqual(find_umi(self.root/"app",self.env)["port"],6124)
+            pre=folder/"UmiOCR-data/.pre_settings"
+            self.file(pre,json.dumps({"server_port":43159,"last_pid":999}))
+            self.assertEqual(find_umi(self.root/"app",self.env)["port"],43159)
+            for value in ("{","null",'{"server_port":false}','{"server_port":65536}'):
+                self.file(pre,value)
+                self.assertEqual(find_umi(self.root/"app",self.env)["port"],6124)
             self.assertEqual(find_umi(self.root,dict(UMI_OCR_PORT="1333"))["port"],1333)
         self.assertFalse(valid_reference("umi",dict(umi_source(1224),path="http://example.com"),VERSION))
         self.assertRaises(ValueError,umi_source,65536)

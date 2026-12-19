@@ -21,7 +21,7 @@ For text-only review omit `--image`. Installation uses pip and may require inter
 For a local text-only install with the matching wheel, copy the wheel next to the script and use:
 
 ~~~sh
-python install_local.py --offline --wheel adaptive_ocr_corrector-1.1.0a11-py3-none-any.whl
+python install_local.py --offline --wheel adaptive_ocr_corrector-1.1.0b1-py3-none-any.whl
 ~~~
 
 Adding `--image` offline requires compatible dependency wheels in the same folder.

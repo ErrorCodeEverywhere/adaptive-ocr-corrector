@@ -1,4 +1,8 @@
-# Adaptive OCR Corrector 1.1.0a11
+# Adaptive OCR Corrector 1.1.0b1
+
+**Beta candidate · 本地候选版，尚未发布**。 [验收范围、已知限制及回退步骤 / Candidate checks and rollback](BETA.md)
+
+This build pauses an interrupted batch instead of marking subsequent pages as failed. Umi-OCR port discovery now checks its startup settings first. The public RC4 download is an earlier release.
 
 [Windows OCR 同图速度对照 / Windows OCR paired timings](benchmarks/windows-speed.md)
 
@@ -25,8 +29,8 @@ The [OCR Pipeline](skills/ocr-context-corrector/references/pipeline.md) lets you
 - **Full Package** on Windows x64 bundles the application and a portable Python runtime. Double-click `Install.cmd` after extraction. The optional model files remain separate.
 
 - For the standalone Agent Skill, extract its ZIP and run `python scripts/context.py --self-test`.
-- For a text-only wheel, create a fresh virtual environment. Run `python -m pip install --no-index ./adaptive_ocr_corrector-1.1.0a11-py3-none-any.whl` inside it, then `python -m adaptive_ocr --self-test`.
-- For a source checkout, run `python install_local.py` or `python install_local.py --image`. To install offline from a wheel in the parent folder, run `python install_local.py --offline --wheel ../adaptive_ocr_corrector-1.1.0a11-py3-none-any.whl`. The installer creates its own .venv and refuses to replace an existing one. It uses UTF-8 for captured logs and child processes so non-ASCII directory names remain readable.
+- For a text-only wheel, create a fresh virtual environment. Run `python -m pip install --no-index ./adaptive_ocr_corrector-1.1.0b1-py3-none-any.whl` inside it, then `python -m adaptive_ocr --self-test`.
+- For a source checkout, run `python install_local.py` or `python install_local.py --image`. To install offline from a wheel in the parent folder, run `python install_local.py --offline --wheel ../adaptive_ocr_corrector-1.1.0b1-py3-none-any.whl`. The installer creates its own .venv and refuses to replace an existing one. It uses UTF-8 for captured logs and child processes so non-ASCII directory names remain readable.
 - For an upgrade, keep the previous environment available. Before testing with saved labels, [take a snapshot and restore a trial copy](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading). This candidate needs no schema rewrite.
 
 ## Proposed compatibility boundary

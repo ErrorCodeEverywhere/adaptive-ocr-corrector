@@ -1,5 +1,5 @@
 <!-- ocr-chart:start -->
-# Adaptive OCR Corrector v1.1.0a11
+# Adaptive OCR Corrector v1.1.0b1
 
 **[Windows x64 安装与选择](#如何安装)** · [项目学习](installer/LEARNING.md#用自己的词校对) · [旧版 RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
@@ -17,7 +17,9 @@
 
 ## 如何安装
 
-**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a11-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
+**一个 Windows x64 安装包，两种读图方式。** 本地 Beta 候选包为 `Adaptive-OCR-1.1.0b1-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
+
+**1.1.0b1 试用**。Windows OCR 对 400 张图片连续运行 33 轮，13,200 次读数均与历史结果一致。[安装、升级和稳定性测试](BETA.md) · [学习备份](installer/LEARNING.md) · [任务续跑](skills/ocr-context-corrector/references/batch.md)。批处理会话中断时会暂停，单个坏文件仍单独标记。已实测 EasyOCR 英文模型和 Umi-OCR Rapid 本机服务。
 
 **小字复读提速**。同图复测两批十字体样本，中位耗时分别从 152.23 降至 **68.91 毫秒**、从 143.42 降至 **64.02 毫秒**。1,682 张回归图的读数、首读行框和复核标记均保持一致。[完整对照及适用范围](benchmarks/windows-speed.md)
 
@@ -103,7 +105,7 @@
 | Python wheel | Python 开发者 | 在新环境中用 pip 安装该文件 |
 | Agent Skill | Codex 等支持 Skills 的宿主 | 解压并复制整个 ocr-context-corrector 目录 |
 
-**1.1.0a11 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
+**1.1.0b1 · Beta 候选版** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
 
 ### 开发者安装（可选）
 
@@ -114,7 +116,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-应显示 `1.1.0a11` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
+应显示 `1.1.0b1` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
 
 ~~~sh
 python install_local.py --image

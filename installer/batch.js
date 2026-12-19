@@ -228,12 +228,24 @@ Object.assign(messages,{
  async function read(r){
   const max=kind()==='images'?20*1024**2:2*1024**2
   if(!r.file.size||r.file.size>max)throw Error(t('文件为空或超出大小限制','Empty or oversized file'))
-  const response=await fetch('/batch/item',{method:'POST',headers:{'X-Setup':key,'X-Batch':token,
-    'X-Extension':ext(r.data.name),'Content-Type':'application/octet-stream'},body:r.file,credentials:'omit'})
-  const data=await response.json()
-  if(!response.ok||data.status==='error')throw Error(data.error)
-  r.data={...data,name:r.data.name}
-  await measure(r)
+  // Per-page errors are normal results. Losing the local session instead
+  // leaves this page pending and stops the queue before any later files run.
+  let data
+  try{
+   const response=await fetch('/batch/item',{method:'POST',headers:{'X-Setup':key,'X-Batch':token,
+     'X-Extension':ext(r.data.name),'Content-Type':'application/octet-stream'},body:r.file,credentials:'omit'})
+   data=await response.json()
+   if(!response.ok)throw Error(data.error)
+  }catch(e){
+   throw Object.assign(Error(e.message),{disconnected:true})
+  }
+  if(data.status==='error')throw Error(data.error)
+  const next={...r,data:{...data,name:r.data.name}}
+  try{await measure(next)}catch(e){
+   if(e instanceof TypeError)throw Object.assign(Error(e.message),{disconnected:true})
+   throw e
+  }
+  Object.assign(r,next)
  }
  async function process(retry=false){
   if(busy||active||submitting)return
@@ -250,15 +262,22 @@ Object.assign(messages,{
   try{
    token=(await api('batch/open',selected)).token
    settings=selected
+   let lastDraw=0
    for(const r of items){
     if(stop||closed)break
     $b('Current').textContent=r.data.name
     try{await read(r)}
     catch(e){
+     if(e.disconnected||closed){
+      stop=true
+      note(t('任务已暂停，未完成的文件可继续处理。','Run paused. Unfinished pages are still queued. ')+e.message,true)
+      break
+     }
      r.data={name:r.data.name,status:'error',error:e.message||String(e)}
     }
     dirty=true
-    summary()
+    // Bound full-list rescans when thousands of tiny text files finish.
+    if(performance.now()-lastDraw>=150){summary();lastDraw=performance.now()}
     if(current===r)detail()
    }
    $b('Current').textContent=stop?t('已暂停，完成的结果可以导出。','Paused. Completed results can be exported.'):t('本轮处理结束','Run complete')

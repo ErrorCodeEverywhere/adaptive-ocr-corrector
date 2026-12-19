@@ -1,10 +1,12 @@
-# Adaptive OCR Corrector v1.1.0a11 · Windows x64
+# Adaptive OCR Corrector v1.1.0b1 · Windows x64
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 
 [Earlier RC4 / 旧版 RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
 
 ## Windows 64 位快速开始
+
+[首次试用、升级和回退说明](BETA.md) · [English upgrade notes](BETA.md#english-notes)
 
 首次启动可直接校对文字或预处理图片。若要识别图片，先看“使用现有 OCR”。需要建议时点“帮我选择引擎”，查看下载量后再决定安装。学习记录可在“项目学习”中备份。退出前如需保留批次，暂停后点“保存任务副本”，重启后打开 `.ocrjob`。项目备份和任务副本均为明文。
 
