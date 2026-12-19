@@ -1,5 +1,7 @@
 # Project learning / 项目学习
 
+[处理方式学习与实测 / Learning processing choices](../skills/ocr-context-corrector/references/processing.md)
+
 [中文说明](#用自己的词校对) · [Evaluation / 测试结果](../benchmarks/learning-rc3.md)
 
 ## Teach a spelling

@@ -25,6 +25,17 @@ PROFILES = dict(windows="windows", native="tesseract", tess="tesseract-js", padd
 VERSION = digest(HERE/"downloads.json")[:12]
 
 
+PREPARATION = {"windows":"windows", "native":"enlarge", "tess":"enlarge", "paddle":"enlarge"}
+
+
+def processing_history(data, project, name):
+    from adaptive_ocr import ProcessingHistory
+    if name not in PREPARATION:
+        raise ValueError("Choose a supported fixed reader / 请选择支持的固定引擎")
+    return ProcessingHistory(data/"processing.sqlite3", project=project,
+                             reader=name+"-page-v1", mode=PREPARATION[name])
+
+
 def validate_settings(mode, keys, auto_read):
     if mode not in ("fixed", "auto") or type(auto_read) is not bool:
         raise ValueError("Invalid mode / 请选择使用方式")

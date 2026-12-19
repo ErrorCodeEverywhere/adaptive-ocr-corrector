@@ -2,7 +2,7 @@
 
 ## 当前进度
 
-本地预览已完成前四步。第 3 步随第 1 步提前交付。下一步是根据已确认的反馈选择处理方式。
+开发预览已实现全部五项。第 3 步随第 1 步提前交付。支持范围和实际测量见下表。
 
 | 步骤 | 目标 | 当前状态与验收依据 |
 |---|---|---|
@@ -10,7 +10,7 @@
 | 2 | 第三方 OCR 接入 | 已完成首批接入。Windows 导入 TXT、JSON、TSV，Python 和命令行支持文件及显式指定的本机服务。 |
 | 3 | 独立图像预处理与文字后处理 | 已完成。两者均可脱离 OCR 单独运行。 |
 | 4 | 各阶段质量与耗时评估 | 已完成。[对照实测](evaluation.md)覆盖原图、预处理、页面读数、文字校对和项目预览。 |
-| 5 | 根据确认反馈改进处理选择 | 待开发。已有项目词库及撤回能力，尚未按反馈自动选择处理流程。 |
+| 5 | 根据确认反馈改进处理选择 | 已实现。[处理方式学习](processing.md)支持固定引擎，记录按项目和引擎隔离，可暂停、撤回。 |
 
 ## 已经有识别结果
 
@@ -60,7 +60,7 @@ Use `python scripts/pipeline.py` in the Skill directory instead of `adaptive-ocr
 
 ## English notes
 
-Four of five milestones are complete. [Stage evaluation](evaluation.md#english-guide) measures changes, errors and time. The next step is to use confirmed feedback to choose processing options.
+All five milestones are implemented in this preview. Use [stage evaluation](evaluation.md#english-guide) and [confirmed comparisons](processing.md#english-guide) to select processing methods with a fixed reader.
 
 **Files.** Choose **Review text → Import an OCR export**. Load a UTF-8 TXT, JSON or Tesseract TSV file, then review the text. The Windows app accepts up to 2 MiB and 12,000 extracted characters. No reader is required. Python also accepts decoded JSON via `parse_ocr_output` and `Pipeline.correct_result`. Supply one page at a time. JSON supports a text field, a string array, line records, aligned Paddle-style arrays and EasyOCR-style triples. Use a dot-separated path such as `data.0.body` for a nested result. Line metadata remains in `result.recognition.lines` and the original decoded payload in `result.recognition.payload`.
 

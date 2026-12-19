@@ -14,7 +14,7 @@ Object.assign(messages,{
  transferNote:['JSON 只包含手动词条，导入时合并。同名冲突会取消整次导入。','JSON contains only manual terms. Import merges entries and stops on any conflict.'],
  history:['学习记录','Learning history'],reload:['刷新','Refresh'],more:['更多记录','More records'],
  historyNote:['撤回后，该确认不再参与建议，原词保留为待核记录。其他词条也可能支持同一建议。','Undo withdraws this example. The original word stays pending. Other rules may still support the same suggestion.'],
- privacy:['保存在哪里？','Local storage'],privacyNote:['仅明确记住的原词、目标词、线索以及手动词条保存在本机明文数据库中。不会写入整段原文或图片。备份时请同时保护所有项目的记录。','This local, unencrypted database holds saved words, cues and dictionary entries. It does not store the full passage or image. Backups cover all projects.']
+ privacy:['保存在哪里？','Local storage'],privacyNote:['词库与确认记录保存在本机明文数据库中。处理方式对照另存到 processing.sqlite3，含项目、图片指纹、字高分组、错误统计和时间，不保存图片或原文。','Local databases are unencrypted. processing.sqlite3 stores project and reader IDs, image fingerprints, size groups, counts and timestamps. No images or passages are stored.']
 })
 ;(()=>{
  const work={text:null,image:null}
@@ -108,6 +108,69 @@ Object.assign(messages,{
    draw(which)
   }catch(e){if(work[which]===item)problem(e)}
  }
+ let strategyRequest=0
+ async function processing(action='list',fields={},reader=comparable.includes(profile())?profile():'windows'){
+  const ticket=++strategyRequest,here=project,root=$('processingHistory')
+  if(action==='list')root.replaceChildren()
+  try{
+   const data=await api('processing/'+action,{...fields,project:here,reader})
+   if(here!==project||ticket!==strategyRequest)return
+   const line=el('div',undefined,'line')
+   const select=el('select')
+   select.setAttribute('aria-label',t('查看引擎的学习记录','Reader history'))
+   for(const key of comparable)select.append(new Option(names[key],key))
+   select.value=reader
+   select.onchange=()=>processing('list',{},select.value)
+   line.append(el('h2',t('处理方式学习','Processing history')),
+    btn(data.paused?t('恢复使用','Resume'):t('暂停使用','Pause'),()=>processing('pause',{value:!data.paused},reader),'toggleProcessing'))
+   root.replaceChildren(line,el('p',t('仅用于固定引擎。此列表只切换记录视图。暂停后，读图沿用默认页面流程，历史记录保留。撤回从下次读图起生效。',
+    'Fixed readers only. This list changes the history view without switching readers. Pausing restores the page workflow and keeps your records. Undo takes effect on the next read.')),select)
+   root.append(el('small',t('当前项目已确认 ','Confirmed in this project · ')+data.records.length+' · '+(data.paused?t('已暂停','Paused'):t('已启用','Enabled'))))
+   for(const x of data.records){
+    const row=el('div',undefined,'entry'),info=el('div')
+    info.append(el('strong',x.created+' UTC · '+x.profile+' px'),
+     el('p',t('字符数 ','Characters ')+x.chars+t(' · 错误数 · 页面 ',' · Errors · Page ')+x.baseline+
+      t(' / 直读 ',' / Direct ')+x.direct+t(' / 预处理 ',' / Prepared ')+x.prepared))
+    row.append(info,btn(t('撤回对照','Undo comparison'),()=>{
+     if(here===project&&confirm(t('撤回这一条对照记录？','Undo this comparison?')))processing('undo',{id:x.id},reader)
+    },'undoProcessing'))
+    root.append(row)
+   }
+  }catch(e){if(here===project)root.replaceChildren(el('p',e.message,'fail'))}
+ }
+ function processingNote(c){
+  const reasons={paused:t('已暂停','Paused'),insufficient:t('样本不足','Insufficient examples'),
+   unsupported:t('版面不适用','Unsupported layout'),tie:t('效果相同','Tied results'),
+   unavailable:t('无法读取记录','History unavailable'),fallback:t('候选读数需复核','Candidate needs review'),
+   'no-consensus':t('未达到切换条件','Insufficient evidence')}
+  if(c.method==='default')return t('采用默认页面流程 · ','Default page workflow · ')+reasons[c.reason]
+  return (c.method==='direct'?t('按反馈直读原图','Direct read from feedback'):t('按反馈预处理','Preparation from feedback'))+
+   ' · '+c.wins+'/'+c.examples+t(' 张对照图错误更少，请核对本次结果。',' comparisons improved. Check this reading.')
+ }
+ function confirmTrial(item,body,reference,chars){
+  const page=item.page,trial=page.trial
+  if(!trial||trial.project!==project||chars<20){
+   body.append(el('p',t('仅支持当前项目的单块正文，请核对至少 20 个非空白字符。',
+    'Use one text block in the current project and verify at least 20 non-space characters.')))
+   return
+  }
+  body.append(el('p',t('核对标准答案后，可记住三种读法的错误数。至少 3 张相似图片有改善、没有退步且总增益达到 0.5 个百分点才会切换。只保存统计、图片指纹和项目等信息，可在“项目学习”中撤回。',
+   'Save error counts for all three methods only after checking the reference. Switching requires at least three wins, no losses and a gain of 0.5 percentage points. Only counts, image fingerprint and project metadata are saved. Undo under Learning.')))
+  const message=el('p')
+  const save=btn(t('确认对照并学习','Confirm comparison & learn'),async()=>{
+   if(work.image!==item||project!==trial.project)return
+   save.disabled=true
+   try{
+    const result=await api('processing/confirm',{project,reader:trial.reader,id:trial.id,reference})
+    delete page.trial
+    save.remove()
+    message.textContent=t('已记录。同类图片共 ','Saved. Similar examples · ')+result.records.filter(x=>x.profile===trial.profile).length
+    message.className='ok'
+    if(tab==='learn')processing()
+   }catch(e){message.textContent=e.message;message.className='fail';save.disabled=false}
+  },'confirmTrial')
+  body.append(save,message)
+ }
  function evaluation(item){
   const r=item.data,page=item.page
   const box=el('details',undefined,'evaluation'),body=el('div',undefined,'scores')
@@ -160,6 +223,7 @@ Object.assign(messages,{
     body.append(tableFor(report))
     if(reference)body.append(el('p',t('标准答案字数 ','Reference characters ')+report.reference_chars+
      t(' · 按字符编辑距离评分，忽略空白，保留大小写和标点。',' · Edit distance ignores whitespace and keeps case and punctuation.')))
+    if(reference&&pair)confirmTrial(item,body,reference,report.reference_chars)
    }catch(e){body.replaceChildren(el('p',e.message,'fail'))}
    finally{button.disabled=false}
   })
@@ -175,6 +239,7 @@ Object.assign(messages,{
   if(!item?.data)return
   const image=which==='image',root=$(which+'Review'),r=item.data,chars=Array.from(r.input)
   root.hidden=false;root.replaceChildren()
+  if(item.page?.processing)root.append(el('p',processingNote(item.page.processing),'processChoice'))
   const heading=el('div',undefined,'line'),copy=btn(t('复制预览','Copy preview'),async()=>{
    try{await navigator.clipboard.writeText(preview);note(t('已复制','Copied'))}catch{note(t('请手动选中预览复制','Select the preview and copy it manually.'),true)}
   })
@@ -247,6 +312,7 @@ Object.assign(messages,{
    $('editor').hidden=true;$('projectForm').hidden=true
    $('findTerm').value=$('findLabel').value='';pageSize=30
    note('');viewTerms();await refresh(true)
+   if(tab==='learn')processing()
   }catch(e){problem(e)}
  }
  async function change(action,data,msg,rev,choice){
@@ -265,6 +331,7 @@ Object.assign(messages,{
    }
    viewTerms();note(msg)
    await refresh(switched||action==='undo')
+   if(switched&&tab==='learn')processing()
    if(choice&&work[choice.which]?.input===choice.item.input){
     const updated=work[choice.which]
     if(updated.data&&updated.data.words[choice.i]?.value!==choice.actual)updated.local.set(choice.i,choice.actual)
@@ -316,7 +383,8 @@ Object.assign(messages,{
     await change('import',{terms:obj.terms},t('导入成功','Import complete'),rev)
   }catch(e){problem(e)}
  }
- window.learnUI={scan,reset,changed:()=>{
+ window.learnUI={scan,reset,project:()=>project,changed:()=>{
+  if(tab==='learn')processing()
   if(library)viewTerms()
   for(const part of ['text','image']){
    const container=$(part+'Review')

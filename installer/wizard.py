@@ -12,16 +12,18 @@ import tempfile
 import threading
 import time
 import webbrowser
+from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from setup_core import Installation, SCRIPTS, LABELS, ENGINES, READERS, ROOT, VERSION
+from setup_core import PREPARATION, processing_history
 from assets import Cancelled
 sys.path.insert(0, str(SCRIPTS))
 from adaptive_ocr import __version__, parse_ocr_output, postprocess_text, evaluate_stages
 from adaptive_ocr.pipeline import MODES
 from adaptive_ocr.selftest import check_installation
-from learning import dispatch
+from learning import dispatch, project_id, display_name
 
 FILES = {"/learning.js": ("learning.js", "text/javascript"), "/learning.css": ("learning.css", "text/css"), "/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"),
          "/app.js": ("app.js", "text/javascript")}
@@ -64,6 +66,7 @@ class Session:
         self.busy = False
         self.message = ""
         self.result = None
+        self.comparison = None
         self.failures = {}
         self.done = []
         self.core = check_installation()
@@ -96,9 +99,9 @@ class Session:
                         busy=self.busy, message=self.message, done=list(self.done),
                         errors=dict(self.failures), result=self.result)
 
-    def start(self, keys, image=None, *, compare=False):
-        if compare and (keys != ["windows"] or image is None):
-            raise ValueError("Comparison requires fixed Windows OCR")
+    def start(self, keys, image=None, *, compare=False, project="default"):
+        if compare and (not isinstance(keys,list) or len(keys)!=1 or keys[0] not in PREPARATION or image is None):
+            raise ValueError("Comparison requires a supported fixed reader")
         allowed = (*READERS, "auto") if image is not None else READERS
         if not isinstance(keys,list) or not keys or any(k not in allowed for k in keys):
             raise ValueError("Select at least one OCR engine")
@@ -110,6 +113,8 @@ class Session:
             if image is not None:
                 self.install.require_engine(keys[0])
                 ready = self.install.ready_engines()
+                if compare and (self.install.settings() or {}).get("mode") != "fixed":
+                    raise ValueError("Comparison requires a fixed reader")
                 if len(keys)!=1 or not ready or (keys[0]!="auto" and keys[0] not in ready):
                     raise ValueError("Select one installed reader")
             else:
@@ -117,12 +122,13 @@ class Session:
                     self.install.require_engine(key)
             self.busy = True
             self.result = None
+            self.comparison = None
             self.done, self.failures = [], {}
             self.cancel.clear()
             self.message = ""
-            threading.Thread(target=self._run,args=(keys,image,compare),daemon=False).start()
+            threading.Thread(target=self._run,args=(keys,image,compare,project),daemon=False).start()
 
-    def _run(self, keys, image, compare=False):
+    def _run(self, keys, image, compare=False, project="default"):
         try:
             for key in keys:
                 if self.cancel.is_set():
@@ -139,9 +145,18 @@ class Session:
                             file.write_bytes(image)
                             if compare:
                                 result=self.install.worker("compare",self.install.config(key),file)
+                            elif key in PREPARATION and (self.install.data/"processing.sqlite3").is_file():
+                                cfg = dict(self.install.config(key), processing_project=project)
+                                result=self.install.worker("read",cfg,file)
                             else:
                                 result=self.install.recognize(key,file)
                             with self.lock:
+                                sample = result.pop("sample", None)
+                                if compare and sample:
+                                    token = secrets.token_hex(16)
+                                    self.comparison = (token, project, key, sample)
+                                    result["trial"] = dict(id=token, project=display_name(project),
+                                                           profile=sample["profile"], reader=key)
                                 self.result = result
                     with self.lock:
                         self.done.append(key)
@@ -158,7 +173,38 @@ class Session:
                 self.message="cancelled" if self.cancel.is_set() else ""
                 self.last=time.monotonic()
 
+    def processing(self, action, obj):
+        project = project_id(obj.get("project","default"))
+        reader = obj.get("reader","windows")
+        history = processing_history(self.install.data, project, reader)
+        if action == "confirm":
+            if (not self.comparison or not self.result or
+                    self.comparison[:3] != (obj.get("id"),project,reader)):
+                raise ValueError("Repeat comparison in this project / 请在当前项目重新对照")
+            # Only accept the readings generated by this session. The browser supplies no scores.
+            pair = self.result["pair"]
+            history._record(**self.comparison[3], baseline=self.result["text"],
+                            direct=pair["direct"], prepared=pair["prepared"],
+                            reference=obj.get("reference"))
+            self.comparison = None
+            self.result.pop("trial",None)
+        elif action == "undo":
+            history.retract(obj.get("id"))
+        elif action == "pause":
+            history.pause(obj.get("value"))
+        elif action != "list":
+            raise ValueError("Unknown processing action")
+        return history.snapshot()
+
     def route(self, action, obj):
+        if action.startswith("processing/"):
+            with self.lock:
+                if self.busy and action != "processing/list":
+                    raise ValueError("Wait for OCR / 请等识别结束")
+                try:
+                    return self.processing(action[11:],obj)
+                except sqlite3.Error as exc:
+                    raise ValueError("Cannot access processing history / 无法访问处理记录") from exc
         if action == "evaluate":
             keys = ("direct", "prepared") if "direct" in obj else ("raw", "reading", "general", "project")
             stages = {k: obj[k] for k in keys if k in obj}
@@ -214,7 +260,8 @@ class Session:
         if action=="install":
             self.start(obj.get('engines'))
         elif action in ("image","prepare","compare"):
-            engine, obj = obj
+            project = project_id(obj[2]) if len(obj)==3 else "default"
+            engine, obj = obj[:2]
             if not 24 <= len(obj) <= LIMIT or not obj.startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("PNG required")
             width,height=(int.from_bytes(obj[i:i+4],"big") for i in (16,20))
@@ -239,7 +286,9 @@ class Session:
                         self.busy=False
                         self.last=time.monotonic()
             if action == "compare":
-                self.start([engine],obj,compare=True)
+                self.start([engine],obj,compare=True,project=project)
+            elif engine in PREPARATION:
+                self.start([engine],obj,project=project)
             else:
                 self.start([engine],obj)
         elif action=="text":
@@ -308,7 +357,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.respond(data,mime="image/png",plan=plan)
                 key=self.headers.get("X-Engine","")
                 action = "compare" if self.headers.get("X-Compare-Direct") == "1" else "image"
-                result=session.route(action,(key,self.rfile.read(n)))
+                project = unquote(self.headers.get("X-Project","default"), errors="strict")
+                result=session.route(action,(key,self.rfile.read(n),project))
             else:
                 maximum = {"/import-ocr": 3*EXPORT_LIMIT, "/learning/import": 262144,
                            "/evaluate": 400000}.get(self.path, 80000)

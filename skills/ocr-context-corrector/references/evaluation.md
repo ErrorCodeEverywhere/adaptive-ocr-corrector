@@ -8,7 +8,7 @@
 2. 展开“阶段评估”，点击“评估各阶段”。留空标准答案可查看耗时和改动量。要看正确率，粘贴一份独立核对过的原文，再评分。每份文字最多 12,000 个字符。
 3. 查看“修复”和“新增错误”。例如，标准答案是 `abc`，识别从 `xbc` 变成 `abx`，前后都错一个字符，但修复和新增各为 1。每一行只和同一张表的上一行比较。
 
-固定使用 Windows OCR 时，可以在选图前勾选“下次对照原图与预处理效果”。这会额外用同一引擎直读原图和预处理图片各一次，下一次自动取消。对照结果单列，正常的页面读数保持不变。智能自动模式可能在不同区域使用不同引擎，因此不提供此对照。
+固定使用 Windows OCR、原生 Tesseract、Tesseract.js 或 PP-OCRv5 时，可以在选图前勾选“下次对照原图与预处理效果”。这会额外用同一引擎直读原图和预处理图片各一次，下一次自动取消。对照结果单列，正常的页面读数保持不变。如需保存错误统计，另见[处理方式学习](processing.md)。智能自动模式可能在不同区域使用不同引擎，因此不提供此对照。
 
 **项目预览**与通用校对使用同一份输入。两者之差包含词库、已确认反馈和项目保护规则的影响。临时手改不计入自动预览。请在学习这条样本前评估，避免用同一条答案训练和验收。标准答案仅用于本机评分，不发给引擎，不写入项目记录。
 
@@ -53,7 +53,7 @@
 
 Open **Stage evaluation** after reading a PNG or reviewing text. Leave the reference blank for edit counts and timings. Paste independently verified text to measure errors, fixes, new errors and changes in percentage points. Each passage is limited to 12,000 characters. The reference stays on this computer and never enters OCR or learning. Temporary manual changes are excluded.
 
-With fixed Windows OCR, opt in before choosing a PNG for two additional passes on the original and prepared image. The page workflow runs separately. The tables above show a regression run on three groups of 48 existing screenshots and 200 previously tested half-size images. The complete workflow scored 97.52% and 96.06% on the two half-size groups. Only 6/48 and 78/200 pages matched exactly after normalization. At 75%, preprocessing alone made 17 fewer errors than the page workflow.
+With a [supported fixed reader](processing.md#english-guide), opt in before choosing a PNG for two additional passes on the original and prepared image. The page workflow runs separately. The tables above show a regression run on three groups of 48 existing screenshots and 200 previously tested half-size images. The complete workflow scored 97.52% and 96.06% on the two half-size groups. Only 6/48 and 78/200 pages matched exactly after normalization. At 75%, preprocessing alone made 17 fewer errors than the page workflow.
 
 ~~~python
 from adaptive_ocr import OCR, Pipeline, evaluate_stages

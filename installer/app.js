@@ -41,7 +41,7 @@ Object.assign(messages,{
  auto:['智能自动','Automatic'],autoHelp:['按图片内容选择引擎，只使用下方允许的组合。','Choose a reader for each region from the set you allow below.'],
  autoRead:['选图、拖入或粘贴 PNG 后立即识别','Read immediately when I choose, drop or paste a PNG'],
  light:['轻量','Light'],balanced:['常规文档','Everyday documents'],vision:['本地视觉模型','Local vision'],
- compareDirect:['下次对照原图与预处理效果（Windows OCR 额外读取两次）','Compare original and prepared images on the next read (two extra Windows OCR passes)'],
+ compareDirect:['下次对照原图与预处理效果（当前引擎额外读取两次）','Compare original and prepared images on the next read (two extra passes with this reader)'],
  change:['更改设置','Change settings'],drop:['拖入或粘贴 PNG，也可以点击这里选图','Drop or paste a PNG, or click here to choose one'],
  missing:['请先在设置中配置图像引擎。','Choose an image reader in Settings first.'],
  textnote:['可粘贴任意 OCR 输出的英文文字，离线校对并学习，无需下载引擎。','Paste English text from any OCR tool. Review and learning work offline without an image engine.'],
@@ -96,6 +96,7 @@ function showDetected(){
  $('reuse').disabled=active||submitting
  if(preferred)$('reuse').textContent=t('沿用上次设置 · ','Use previous settings · ')+preferred.engines.map(k=>names[k]).join(' + ')
 }
+const comparable=['windows','native','tess','paddle']
 function profile(){
  return state.settings?.mode==='auto'?'auto':state.settings?.engines[0]
 }
@@ -103,7 +104,8 @@ function showError(e){$('error').textContent=e.message||String(e);$('error').hid
 async function api(path,payload={},image=false){
  const headers={'X-Setup':key,'Content-Type':image?'image/png':'application/json'}
  if(image)headers['X-Engine']=profile()
- if(image&&profile()==='windows'&&$('compareDirect').checked){
+ if(image&&comparable.includes(profile()))headers['X-Project']=encodeURIComponent(window.learnUI.project())
+ if(image&&comparable.includes(profile())&&$('compareDirect').checked){
   headers['X-Compare-Direct']='1';$('compareDirect').checked=false
  }
  const res=await fetch('/'+path,{method:'POST',headers,body:image?payload:JSON.stringify(payload),credentials:'omit'})
@@ -185,7 +187,7 @@ function render(){
  const ready=state.ready.length>0
  $('profile').textContent=profile()==='auto'?t('智能自动 · ','Auto · ')+state.ready.map(k=>names[k]).join(' / '):names[profile()]||''
  $('reader').hidden=!ready;$('missing').hidden=$('goto').hidden=ready
- $('compareOption').hidden=profile()!=='windows'
+ $('compareOption').hidden=!comparable.includes(profile())
  if($('compareOption').hidden)$('compareDirect').checked=false
  $('compareDirect').disabled=active||submitting
  $('read').disabled=active||submitting||!file

@@ -31,7 +31,7 @@ def prepare(data, mode, source, output):
 
 
 def main(action, data, name, config, *paths):
-    from setup_core import Installation, SCRIPTS, PROFILES
+    from setup_core import Installation, SCRIPTS, PROFILES, PREPARATION, processing_history
     from functools import partial
     installation=Installation(data)
     installation.require_engine(name)
@@ -44,10 +44,29 @@ def main(action, data, name, config, *paths):
         frame=np.full((110,730,3),255,np.uint8)
         cv2.putText(frame,"Adaptive OCR example",(22,72),cv2.FONT_HERSHEY_SIMPLEX,1.7,(5,5,5),3,cv2.LINE_AA)
         source=frame
-    elif action=="read" or (action=="compare" and name=="windows"):
+    elif action=="read" or (action=="compare" and name in PREPARATION):
         source=paths[0]
     else:
         raise ValueError("Unknown action")
+    choice = None
+    if action == "read" and name in PREPARATION and config.get("processing_project"):
+        from dataclasses import asdict
+        history = processing_history(data, config["processing_project"], name)
+        choice = asdict(history.choose(source))
+        if choice["method"] != "default":
+            from time import perf_counter
+            start = perf_counter()
+            try:
+                with open_reader(installation, name, config) as reader:
+                    mode = "direct" if choice["method"] == "direct" else history.mode
+                    run = Pipeline(reader, preprocessing=mode, correction=False).run(source)
+                if run.reading.strip() and not run.warnings:
+                    return dict(text=run.reading, raw=run.raw, engine=PROFILES[name], used=[PROFILES[name]],
+                                review=True, warnings=["check-learned-reading"], processing=choice,
+                                page_ms=(perf_counter()-start)*1000)
+            except (ValueError, RuntimeError, OSError):
+                pass
+            choice.update(method="default", reason="fallback")
     if name == "auto":
         if action != "read":
             raise ValueError("Choose individual engines to install")
@@ -67,14 +86,21 @@ def main(action, data, name, config, *paths):
         output = dict(text=result.text,raw=result.raw,engine=PROFILES.get(name, "auto"),
                       used=used,review=result.review_required,warnings=result.warnings,
                       page_ms=run.timings_ms["ocr"])
+    if choice:
+        output["processing"] = choice
     if action == "compare":
         # The comparison must never replace the regular page preview.
         try:
             with open_reader(installation, name, config) as reader:
-                trial = Pipeline(reader, preprocessing="windows", correction=False)
+                trial = Pipeline(reader, preprocessing=PREPARATION[name], correction=False)
                 pair = trial.evaluate(source, compare_direct=True)
-                output["pair"] = dict(direct=pair.direct.raw, prepared=pair.result.raw,
+                from adaptive_ocr.processing import image_profile, sample_id
+                output["pair"] = dict(direct=pair.direct.reading, prepared=pair.result.reading,
                                       times=pair.report.timings_ms)
+                if result.decision == "single" and result.text.strip():
+                    profile = image_profile(source)
+                    if profile:
+                        output["sample"] = dict(profile=profile, fingerprint=sample_id(source))
         except (ValueError, RuntimeError, OSError):
             output["comparison_failed"] = True
     return output

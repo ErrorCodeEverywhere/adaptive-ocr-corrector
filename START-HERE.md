@@ -1,4 +1,4 @@
-# Adaptive OCR Corrector v1.1.0a5 · Windows x64
+# Adaptive OCR Corrector v1.1.0a6 · Windows x64
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 
@@ -6,7 +6,7 @@
 
 ## Windows 64 位快速开始
 
-校对或读图后，展开**阶段评估**。填入标准答案可以检查哪些阶段减少或增加了错误。固定使用 Windows OCR 时，选图前勾选原图对照可单独测量预处理效果。[查看实测](skills/ocr-context-corrector/references/evaluation.md)
+校对或读图后，展开**阶段评估**。填入标准答案可以检查哪些阶段减少或增加了错误。固定使用 Windows OCR、原生 Tesseract、Tesseract.js 或 PP-OCRv5 时，选图前可勾选原图对照。只有点击“确认对照并学习”才会记录效果。可在“项目学习”中暂停或撤回。升级前另行备份 local-data/processing.sqlite3。[操作与实测](skills/ocr-context-corrector/references/processing.md)
 
 只需图像优化时，直接打开**图像预处理**并保存 PNG。只需文字校对时，直接粘贴已有结果。这两项都不要求安装 OCR。[Pipeline 示例](skills/ocr-context-corrector/references/pipeline.md#中文使用说明)
 
@@ -45,7 +45,7 @@
 
 ## Quick start for Windows x64
 
-Open **Stage evaluation** after a review. Supply reference text to see which stages fixed or introduced errors. With fixed Windows OCR, opt in before choosing a PNG to compare direct and prepared reads. [Results](skills/ocr-context-corrector/references/evaluation.md#english-guide)
+Open **Stage evaluation** after a review. Supply reference text to see which stages fixed or introduced errors. In supported fixed modes, opt in before choosing a PNG to compare methods. Only **Confirm comparison & learn** records results. Pause or undo under **Learning**. Back up local-data/processing.sqlite3 before upgrading. [Guide](skills/ocr-context-corrector/references/processing.md#english-guide)
 
 Open **Prepare PNG** to save a processed image or **Review text** to paste existing OCR output. Neither step needs a reader. [Pipeline examples](skills/ocr-context-corrector/references/pipeline.md)
 
