@@ -37,6 +37,20 @@ class _Worker:
         with self.lock:
             self._stop()
 
+    def _start(self):
+        if self.process is None:
+            self.process = subprocess.Popen(
+                self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return self.process
+
+    def start_windows(self):
+        """Overlap WinRT startup with decoding a submitted image. Send no pixels."""
+        if self.backend != "windows":
+            raise ValueError("Only the Windows OCR worker supports early startup")
+        with self.lock:
+            self._start()
+
     def read_lines(self, frame):
         return tuple(OCRLine(**row) for row in self._request(frame))
 
@@ -83,11 +97,7 @@ class _Worker:
 
     def _exchange(self, body):
         with self.lock:
-            if self.process is None:
-                self.process = subprocess.Popen(
-                    self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            proc = self.process
+            proc = self._start()
             # Bound startup, write and response time, even if the helper stops reading.
             watchdog = threading.Timer(120, proc.kill)
             watchdog.daemon = True

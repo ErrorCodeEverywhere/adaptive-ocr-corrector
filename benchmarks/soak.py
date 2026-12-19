@@ -23,7 +23,7 @@ def fingerprint(row):
                              ensure_ascii=True).encode("ascii")).digest()
 
 
-def exercise(session, files, *, passes, seconds, report):
+def exercise(session, files, *, passes, seconds, report, pages=0, idle=0):
     """Exercise a single long-lived batch. A clean image must follow each bad one."""
     token=session.route("batch/open",dict(kind="images",engine="windows"))["token"]
     def read(data):
@@ -33,7 +33,7 @@ def exercise(session, files, *, passes, seconds, report):
     iteration=total=errors=drift=bad=0
     first_worker=None
     try:
-        while iteration<passes or time.monotonic()-start<seconds:
+        while iteration<passes or total<pages or time.monotonic()-start<seconds:
             iteration+=1
             indices=list(range(len(files)))
             random.Random(173681+iteration).shuffle(indices)
@@ -64,11 +64,15 @@ def exercise(session, files, *, passes, seconds, report):
                        median_ms=round(statistics.median(timings),2))
             print(json.dumps(entry),file=report,flush=True)
             print(json.dumps(entry),flush=True)
+            if errors or drift:
+                raise RuntimeError("One or more pages failed or changed")
         data=files[0].read_bytes()
         check=read(data)
         if (check["status"]!="ok" or (sha256(data).digest(),fingerprint(check))!=expected.get(0)
                 or errors or drift or session.batch.proc is not first_worker):
             raise RuntimeError("One or more pages failed or changed")
+        if idle:
+            time.sleep(idle)
     finally:
         session.route("batch/end",dict(token=token))
 
@@ -79,9 +83,11 @@ def main():
     parser.add_argument("report",type=Path)
     parser.add_argument("--passes",type=int,default=2)
     parser.add_argument("--minutes",type=int,default=0)
+    parser.add_argument("--pages",type=int,default=0,help="Minimum valid reads, rounded up to full passes")
+    parser.add_argument("--idle",type=int,default=0,help="Seconds to leave the worker idle before closing")
     args=parser.parse_args()
-    if args.passes<1 or args.minutes<0:
-        parser.error("Choose a positive pass count and nonnegative duration")
+    if args.passes<1 or min(args.minutes,args.pages,args.idle)<0:
+        parser.error("Choose positive passes and nonnegative minutes, pages and idle time")
     if sys.platform!="win32" or sys.version_info[:2]!=(3,13):
         parser.error("Use the extracted Windows package runtime")
     sys.path.insert(0,str(ROOT/"installer"))
@@ -98,7 +104,8 @@ def main():
         if install.estimate(["windows"]):
             parser.error("Expected an offline Windows package")
         install.install("windows")
-        exercise(session,files,passes=args.passes,seconds=args.minutes*60,report=output)
+        exercise(session,files,passes=args.passes,seconds=args.minutes*60,report=output,
+                 pages=args.pages,idle=args.idle)
 
 
 if __name__=="__main__":

@@ -31,7 +31,8 @@ const batchJobs=(()=>{
     ensure(['ocr','import','review'].includes(key)&&Number.isFinite(ms)&&ms>=0)
     row.timings_ms[key]=ms
    }
-   if(data.processing){
+   if(data.processing===null)row.processing=null
+   else if(data.processing){
     const {method,reason,examples,wins,saved_errors}=data.processing
     ensure(text(method,40)&&text(reason,100)&&[examples,wins,saved_errors].every(Number.isSafeInteger))
     row.processing={method,reason,examples,wins,saved_errors}

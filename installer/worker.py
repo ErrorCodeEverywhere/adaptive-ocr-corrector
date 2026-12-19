@@ -147,6 +147,13 @@ def batch_loop(data, name, project, *, single=False):
                     config["processing_project"] = project
                 else:
                     config.pop("processing_project",None)
+                if name=="windows" and not readers:
+                    # Only the explicitly selected Windows reader can start
+                    # here. Importing image libraries can overlap WinRT startup.
+                    with acquire(name,config) as reader:
+                        start=getattr(reader.engine,"start_windows",None)
+                        if callable(start):
+                            start()
                 frame = _pipeline_frame(payload) if single else decode_image(payload)
                 result = read_page(installation,name,config,frame,"read",acquire)
             except Exception as exc:

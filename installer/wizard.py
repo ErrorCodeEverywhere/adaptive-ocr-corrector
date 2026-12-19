@@ -448,6 +448,18 @@ class Session:
         return self.status()
 
 
+def read_export_rows(stream, size):
+    """Never buffer a whole batch request or read beyond its HTTP boundary."""
+    if not 0<size<=64*1024*1024:
+        raise ValueError("Invalid batch export size")
+    while size:
+        line=stream.readline(size)
+        if not line or not line.endswith(b"\n"):
+            raise ValueError("Incomplete batch export")
+        size-=len(line)
+        yield json.loads(line)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):
         pass
@@ -489,6 +501,9 @@ class Handler(BaseHTTPRequestHandler):
         session.last=time.monotonic()
         try:
             n=int(self.headers.get("Content-Length","-1"))
+            if self.path=="/batch/export" and self.headers.get_content_type()=="application/x-ndjson":
+                result=export_batch(read_export_rows(self.rfile,n),self.headers.get("X-Export-Format"))
+                return self.respond(result,mime="application/octet-stream")
             if self.path=="/batch/item":
                 if not 0<n<=LIMIT or self.headers.get_content_type()!="application/octet-stream":
                     raise ValueError("Empty or oversized file / 文件为空或过大")

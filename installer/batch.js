@@ -396,8 +396,18 @@ Object.assign(messages,{
   if(format==='txt'&&!rows.some(completed)){note(t('没有可导出的文字。','No completed pages to export.'),true);return}
   freeze(true);note()
   try{
-   const response=await fetch('/batch/export',{method:'POST',headers:{'X-Setup':key,'Content-Type':'application/json'},
-    body:JSON.stringify({items:rows.map(r=>r.data),format}),credentials:'omit'})
+   // Small chunks avoid constructing a single oversized UTF-16 string.
+   const parts=[]
+   let part=''
+   for(const row of rows){
+    part+=JSON.stringify(row.data)+'\n'
+    if(part.length>=256*1024){parts.push(new Blob([part]));part=''}
+   }
+   if(part)parts.push(new Blob([part]))
+   const body=new Blob(parts,{type:'application/x-ndjson'})
+   if(body.size>64*1024**2)throw Error(t('导出数据超过 64 MiB，请保留任务副本并拆分批次。','Export exceeds 64 MiB. Save progress and split the batch.'))
+   const response=await fetch('/batch/export',{method:'POST',headers:{'X-Setup':key,'X-Export-Format':format},
+    body,credentials:'omit'})
    if(!response.ok)throw Error((await response.json()).error)
    const url=URL.createObjectURL(await response.blob()),link=el('a')
    link.href=url;link.download='Adaptive-OCR-'+state.version+'-'+Date.now()+'.'+format

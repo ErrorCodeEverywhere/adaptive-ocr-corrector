@@ -1,4 +1,4 @@
-# Adaptive OCR Corrector v1.1.0b1 · Windows x64
+# Adaptive OCR Corrector v1.1.0b2 · Windows x64
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 

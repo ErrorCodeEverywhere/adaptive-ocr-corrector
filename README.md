@@ -1,5 +1,5 @@
 <!-- ocr-chart:start -->
-# Adaptive OCR Corrector v1.1.0b1
+# Adaptive OCR Corrector v1.1.0b2
 
 **[Windows x64 setup and options](#how-to-install)** · [Learning](installer/LEARNING.md) · [Earlier RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
@@ -17,9 +17,9 @@
 
 ## How to install
 
-**One Windows x64 package, two reading modes.** The local Beta candidate is `Adaptive-OCR-1.1.0b1-win-x64.zip` with Python included. Extract the ZIP and open `Install.cmd`. The public RC4 links point to the earlier release without these settings. [Installation](START-HERE.md) · [Learning guide](installer/LEARNING.md)
+**One Windows x64 package, two reading modes.** The local Beta candidate is `Adaptive-OCR-1.1.0b2-win-x64.zip` with Python included. Extract the ZIP and open `Install.cmd`. The public RC4 links point to the earlier release without these settings. [Installation](START-HERE.md) · [Learning guide](installer/LEARNING.md)
 
-**Testing 1.1.0b1.** In 33 passes over 400 images, all 13,200 Windows OCR reads matched the earlier output. [Upgrade and stability guide](BETA.md#english-notes) · [Learning backups](installer/LEARNING.md) · [Resume a batch](skills/ocr-context-corrector/references/batch.md#english-guide). A lost local session pauses the queue. Individual bad files are reported separately. EasyOCR English and Umi-OCR Rapid were tested locally.
+**Beta stability.** Each of the b1 and b2 builds completed 100,000 Windows OCR reads over more than two hours using 400 repeated images. All outputs matched the baseline. The median first Windows OCR read took 1.32 s, down from 1.86 s in 12 paired trials. A 10,100-file text batch resumed after an interruption. All 10,000 valid files matched the expected output and 100 malformed files were flagged. [Stability results and limits](benchmarks/beta-deep.md#english-notes) · [Upgrade guide](BETA.md#english-notes) · [Learning backups](installer/LEARNING.md) · [Resume a batch](skills/ocr-context-corrector/references/batch.md#english-guide)
 
 **Faster small-text review.** On the same two 200-image sets, median times fell from 152.23 to **68.91 ms** and from 143.42 to **64.02 ms**. All 1,682 regression images retained their readings, first-pass line boxes and review flags. [Paired timings and limits](benchmarks/windows-speed.md#english-notes)
 
@@ -105,7 +105,7 @@ Open **Review text → Learning example**. Select `MISQ`, enter `MISO`, keep `so
 | Python wheel | Python development | Install the downloaded file with pip in a fresh environment |
 | Agent Skill | Codex and compatible hosts | Extract and copy the entire ocr-context-corrector folder |
 
-**1.1.0b1 · Beta candidate** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
+**1.1.0b2 · Beta candidate** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
 
 ### Optional developer setup
 
@@ -116,7 +116,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-Expect `1.1.0b1` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
+Expect `1.1.0b2` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
 
 ~~~sh
 python install_local.py --image

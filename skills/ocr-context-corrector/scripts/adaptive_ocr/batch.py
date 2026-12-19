@@ -194,37 +194,32 @@ def _cell(value):
     return value
 
 
-def _csv(rows):
-    buf=StringIO(newline="")
-    writer=csv.writer(buf,quoting=csv.QUOTE_ALL)
-    writer.writerow(["index","file","status","engines","project","review_required","confirmed",
+_HEADER = ["index","file","status","engines","project","review_required","confirmed",
                      "reference_chars","raw_errors","reading_errors","preview_errors","final_errors",
                      "raw_accuracy_pct","reading_accuracy_pct","preview_accuracy_pct","final_accuracy_pct",
                      "preview_fixed","preview_introduced","final_fixed","final_introduced","change_pp",
-                     "elapsed_ms","warnings","reference_error","error"])
-    for i,row in enumerate(rows,1):
-        evaluation=row.get("evaluation") or {}
-        scores={s["stage"]:s for s in evaluation.get("stages",[])}
-        values=[i,row["name"],row["status"],", ".join(row.get("engines",[])),row.get("project"),
-                row.get("review_required"),row.get("confirmed"),evaluation.get("reference_chars")]
-        values.extend(scores.get(stage,{}).get("errors") for stage in STAGES)
-        values.extend(scores.get(stage,{}).get("accuracy_pct") for stage in STAGES)
-        for stage in ("preview","final"):
-            values.extend(scores.get(stage,{}).get(k) for k in ("fixed","introduced"))
-        n=evaluation.get("reference_chars")
-        values.append(100*(scores["raw"]["errors"]-scores["final"]["errors"])/n if n else None)
-        values.extend([round(sum(row["timings_ms"].values()),3) if row.get("timings_ms") else None,
-                       ", ".join(row.get("warnings",[])),row.get("reference_error"),row.get("error")])
-        writer.writerow([_cell(v) for v in values])
-    return buf.getvalue().encode("utf-8-sig")
+                     "elapsed_ms","warnings","reference_error","error"]
 
 
-def export_batch(rows, format="zip"):
-    """Return an archive, JSON, CSV or a combined UTF-8 text file in memory."""
-    from . import __version__
-    if not rows or format not in ("zip","json","csv","txt"):
-        raise ValueError("Choose results and an export format")
-    items=[]
+def _csv_row(i,row):
+    evaluation=row.get("evaluation") or {}
+    scores={s["stage"]:s for s in evaluation.get("stages",[])}
+    values=[i,row["name"],row["status"],", ".join(row.get("engines",[])),row.get("project"),
+            row.get("review_required"),row.get("confirmed"),evaluation.get("reference_chars")]
+    values.extend(scores.get(stage,{}).get("errors") for stage in STAGES)
+    values.extend(scores.get(stage,{}).get("accuracy_pct") for stage in STAGES)
+    for stage in ("preview","final"):
+        values.extend(scores.get(stage,{}).get(k) for k in ("fixed","introduced"))
+    n=evaluation.get("reference_chars")
+    values.append(100*(scores["raw"]["errors"]-scores["final"]["errors"])/n if n else None)
+    values.extend([round(sum(row["timings_ms"].values()),3) if row.get("timings_ms") else None,
+                   ", ".join(row.get("warnings",[])),row.get("reference_error"),row.get("error")])
+    return [_cell(v) for v in values]
+
+
+def _pages(rows):
+    """Validate one row at a time. Never transfer a file, draft or reference."""
+    seen=False
     for row in rows:
         if not isinstance(row,Mapping) or row.get("status") not in ("ok","error","pending"):
             raise ValueError("Invalid batch result")
@@ -233,22 +228,55 @@ def export_batch(rows, format="zip"):
               "project","engines","processing","timings_ms","evaluation","reference_error","error") if k in row}
         if item["status"]=="ok" and not all(isinstance(item.get(k),str) for k in STAGES):
             raise ValueError("Missing page text")
-        items.append(item)
-    if format=="csv":
-        return _csv(items)
+        seen=True
+        yield item
+    if not seen:
+        raise ValueError("Choose results and an export format")
+
+
+def _write_results(out, items, version, report=None, pages=None):
+    """Bound temporary JSON to one page. Write the same JSON inside or outside a ZIP."""
+    out.write(('{\n  "version": '+json.dumps(version)+',\n  "items": [\n').encode("utf8"))
+    for i,item in enumerate(items,1):
+        if i>1:
+            out.write(b",\n")
+        data=json.dumps(item,ensure_ascii=False,allow_nan=False,indent=2)
+        out.write(("    "+data.replace("\n","\n    ")).encode("utf8"))
+        if report is not None:
+            report.writerow(_csv_row(i,item))
+            if item["status"]=="ok":
+                stem=re.sub(r"[^\w.-]","_",PurePosixPath(item["name"]).stem)[:80]
+                pages.append((f"text/{i:04d}-{stem}.txt",item["final"]))
+    out.write(b"\n  ]\n}")
+
+
+def export_batch(rows, format="zip"):
+    """Export an iterable in one pass, preserving page order and failed rows."""
+    from . import __version__
+    items=_pages(rows)
     if format=="txt":
         return "\n\n".join(f"--- {r['name']} ---\n{r['final']}" for r in items
                            if r["status"]=="ok").encode("utf-8")
-    payload=json.dumps(dict(version=__version__,items=items),ensure_ascii=False,allow_nan=False,
-                       indent=2).encode("utf-8")
     if format=="json":
-        return payload
-    buf=BytesIO()
-    with ZipFile(buf,"w",ZIP_DEFLATED) as archive:
-        archive.writestr("results.json",payload)
-        archive.writestr("report.csv",_csv(items))
-        for i,row in enumerate(items,1):
-            if row["status"]=="ok":
-                stem=re.sub(r"[^\w.-]","_",PurePosixPath(row["name"]).stem)[:80]
-                archive.writestr(f"text/{i:04d}-{stem}.txt",row["final"].encode("utf8"))
-    return buf.getvalue()
+        out=BytesIO()
+        _write_results(out,items,__version__)
+        return out.getvalue()
+    if format not in ("zip","csv"):
+        raise ValueError("Choose results and an export format")
+    table=StringIO(newline="")
+    report=csv.writer(table,quoting=csv.QUOTE_ALL)
+    report.writerow(_HEADER)
+    if format=="csv":
+        report.writerows(_csv_row(i,row) for i,row in enumerate(items,1))
+        return table.getvalue().encode("utf-8-sig")
+    # ZipFile can write only one member at a time. Keep only the final texts
+    # and CSV until the compressed JSON member has been closed.
+    pages=[]
+    out=BytesIO()
+    with ZipFile(out,"w",ZIP_DEFLATED) as archive:
+        with archive.open("results.json","w") as target:
+            _write_results(target,items,__version__,report,pages)
+        archive.writestr("report.csv",table.getvalue().encode("utf-8-sig"))
+        for name,value in pages:
+            archive.writestr(name,value.encode("utf8"))
+    return out.getvalue()

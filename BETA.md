@@ -1,4 +1,6 @@
-# Adaptive OCR Corrector 1.1.0b1 · Beta 候选版
+# Adaptive OCR Corrector · Beta 试用与回退
+
+[新版深度稳定性验收 / Extended stability tests](benchmarks/beta-deep.md) · 以下测试数据保留 1.1.0b1 原始记录。The figures below describe the original 1.1.0b1 run.
 
 [English notes](#english-notes) · [安装](START-HERE.md) · [批处理](skills/ocr-context-corrector/references/batch.md) · [复用 OCR](skills/ocr-context-corrector/references/existing.md)
 
