@@ -18,6 +18,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from setup_core import Installation, SCRIPTS, LABELS, ENGINES, READERS, ROOT, VERSION
 from setup_core import PREPARATION, processing_history
+from existing import REUSE, umi_source
+from discovery import valid_reference
 from assets import Cancelled
 sys.path.insert(0, str(SCRIPTS))
 from adaptive_ocr import __version__, parse_ocr_output, postprocess_text, evaluate_stages
@@ -71,6 +73,7 @@ class Session:
         self.message = ""
         self.result = None
         self.comparison = None
+        self.pending_reader = None
         self.failures = {}
         self.done = []
         self.core = check_installation()
@@ -88,9 +91,15 @@ class Session:
         with self.lock:
             saved = self.install.settings()
             sources = {k:self.install.source(k) for k in READERS}
-            choices = READERS if sources["native"] else ENGINES
+            choices = [key for key in READERS if key in ENGINES or sources[key]]
+            def describe(v):
+                return {k:v.get(k) for k in ("kind","path","models","library","package",
+                                              "files","languages","location","port")}
             return dict(version=__version__, settings=saved, batch=self.batch is not None,
-                        detected={k:dict(kind=v["kind"], path=v["path"], models=v.get("models")) for k,v in sources.items()
+                        alternatives={k:[describe(v) for v in options]
+                                      for k,options in self.install.alternatives.items()},
+                        incomplete=self.install.incomplete,
+                        detected={k:describe(v) for k,v in sources.items()
                                   if isinstance(v,dict) and "path" in v and "kind" in v},
                         previous=self.install.previous_settings,
                         invalidSettings=saved is None and self.install.preferences.exists(),
@@ -172,6 +181,18 @@ class Session:
                         self.failures[key]=str(exc)[:400] or type(exc).__name__
         finally:
             with self.lock:
+                if self.pending_reader is not None:
+                    previous, proposed, existed = self.pending_reader
+                    self.pending_reader = None
+                    self.install.selected_sources.clear()
+                    if (self.failures or self.cancel.is_set()) and self.install.settings()==proposed:
+                        try:
+                            if previous:
+                                self.install.save_settings(previous["mode"],previous["engines"],previous["autoRead"])
+                            elif not existed:
+                                self.install.preferences.unlink(missing_ok=True)
+                        except OSError:
+                            self.failures[key]="Could not restore previous settings / 无法恢复上次设置"
                 self.busy=False
                 self.active=""
                 self.message="cancelled" if self.cancel.is_set() else ""
@@ -248,6 +269,47 @@ class Session:
                 if job.stopping:
                     self.end_batch()
 
+    def configure(self, obj):
+        from setup_core import validate_settings
+        keys=obj.get("engines")
+        requested=validate_settings(obj.get("mode"),keys,obj.get("autoRead"))
+        previous=self.install.settings()
+        existed=self.install.preferences.exists()
+        if existed and previous is None and any(k in REUSE for k in keys):
+            raise ValueError("Repair invalid settings before binding an existing reader")
+        if "port" in obj:
+            if keys!=["umi"] or requested["mode"]!="fixed":
+                raise ValueError("A local port requires fixed Umi-OCR")
+            self.install.selected_sources["umi"]=umi_source(obj["port"])
+        if "option" in obj:
+            options=self.install.alternatives.get(keys[0],[])
+            index=obj["option"]
+            if (requested["mode"]!="fixed" or type(index) is not int or
+                    not 0<=index<len(options) or keys[0] not in ("easyocr","rapidocr")):
+                raise ValueError("Scan for existing readers again / 请重新检测")
+            self.install.selected_sources[keys[0]]=options[index]
+        for k in keys:
+            if k in (*REUSE,"native"):
+                source=self.install.source(k)
+                if not source or not valid_reference(k,source,VERSION):
+                    raise ValueError("Existing OCR unavailable / 未找到可用的本机引擎，请重新检测")
+        missing=[k for k in keys if not self.install.is_ready(k) or k in self.install.selected_sources]
+        if obj.get("reuseOnly") is True:
+            if not all(self.install.source(k) for k in missing):
+                raise ValueError("Reader unavailable. Rescan local readers. / 请重新检测本机引擎")
+            if self.install.estimate(missing):
+                raise ValueError("Offline components missing / 缺少离线组件，未下载")
+        self.install.save_settings(requested["mode"],keys,requested["autoRead"])
+        self.result = None
+        self.failures, self.done = {}, []
+        if missing:
+            if any(k in REUSE for k in keys):
+                self.pending_reader = (previous,requested,existed)
+            self.start(missing)
+        else:
+            self.install.selected_sources.clear()
+        return self.status()
+
     def route(self, action, obj):
         if action.startswith("batch/"):
             return self.batch_action(action,obj)
@@ -292,22 +354,11 @@ class Session:
             with self.lock:
                 if self.busy:
                     raise ValueError("A task is already running")
-                keys = obj.get("engines")
-                if isinstance(keys, list) and "native" in keys and not self.install.source("native"):
-                    raise ValueError("Local Tesseract not found / 未检测到原生 Tesseract")
-                if obj.get("reuseOnly") is True:
-                    if not isinstance(keys, list) or not all(k in READERS and (
-                            self.install.is_ready(k) or self.install.source(k)) for k in keys):
-                        raise ValueError("Reader unavailable. Rescan local readers. / 请重新检测本机引擎")
-                    if self.install.estimate([k for k in keys if not self.install.is_ready(k)]):
-                        raise ValueError("Offline components missing / 缺少离线组件，未下载")
-                config = self.install.save_settings(obj.get("mode"), keys, obj.get("autoRead"))
-                self.result = None
-                self.failures, self.done = {}, []
-                missing = [key for key in config["engines"] if not self.install.is_ready(key)]
-                if missing:
-                    self.start(missing)
-                return self.status()
+                try:
+                    return self.configure(obj)
+                except Exception:
+                    self.install.selected_sources.clear()
+                    raise
         if action=="estimate":
             keys=obj.get("engines",[])
             if not isinstance(keys,list) or any(k not in READERS for k in keys):

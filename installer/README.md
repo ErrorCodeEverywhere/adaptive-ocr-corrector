@@ -18,6 +18,8 @@ The batch worker reuses reader instances until the run finishes or pauses. Files
 
 ## Existing readers
 
+[RapidOCR, EasyOCR, Umi-OCR and Python environments / 使用已有 OCR 环境](../skills/ocr-context-corrector/references/existing.md)
+
 The wizard checks local installation records and files. It does not scan the entire disk, import arbitrary projects, start discovered programs during discovery, or probe network endpoints. Review the displayed paths before using a reader. The Windows language check uses the system OCR API. Verification runs a sample only after you confirm the selection.
 
 - Native [Tesseract](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html) uses the local executable and its default language. The wizard checks an absolute `TESSERACT_CMD`, absolute PATH entries, Windows registry install directories and standard Tesseract-OCR locations. It does not edit PATH or language files. Executable changes require revalidation. Only compatible command-line installations with TSV output are supported.

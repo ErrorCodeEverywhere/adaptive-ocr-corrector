@@ -126,6 +126,13 @@ def parse_ocr_output(data, *, format="json", text_path=None):
             except (json.JSONDecodeError, RecursionError) as exc:
                 raise ValueError("Invalid OCR JSON / 无效的 OCR JSON") from exc
         value = data if text_path is None else _select(data,text_path)
+        if (text_path is None and isinstance(value, Mapping) and "code" in value
+                and "data" in value and not any(k in value for k in ("text","lines","rec_texts"))):
+            if value["code"]==101:
+                value=""
+            elif value["code"]==100 and isinstance(value["data"],list) and all(
+                    isinstance(x,Mapping) and "box" in x and "text" in x for x in value["data"]):
+                value=value["data"]
         for obj in ((data,) if value is data else (data,value)):
             if isinstance(obj, Mapping):
                 flags = obj.get("warnings", ())

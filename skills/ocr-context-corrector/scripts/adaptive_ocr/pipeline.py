@@ -167,6 +167,12 @@ def _get(value, name, default):
 def _reading(value, extract):
     if extract is not None:
         text = extract(value)
+    elif hasattr(value,"txts") or (isinstance(value,tuple) and len(value)==2 and
+            (value[0] is None or (isinstance(value[0],list) and
+             (not value[0] or (isinstance(value[0][0],(list,tuple)) and len(value[0][0])==3)))) and
+            (value[1] is None or isinstance(value[1],(float,int,list,tuple)))):
+        from .external import rapid_rows
+        text = "\n".join(entry[1] for entry in rapid_rows(value))
     elif isinstance(value, str):
         text = value
     elif isinstance(value, (tuple, list)) and all(isinstance(line, str) for line in value):

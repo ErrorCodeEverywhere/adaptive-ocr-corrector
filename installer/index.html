@@ -17,6 +17,14 @@
   <div class="line"><h2 id="foundTitle"></h2><button class="ghost" id="rescan" data-i="rescan"></button></div>
   <p id="foundHint"></p>
   <div id="foundList"></div>
+  <p id="incompleteReaders" class="note" hidden></p>
+  <details id="localReaders">
+   <summary data-i="localReaders"></summary>
+   <p data-i="localNotice"></p>
+   <div class="line"><label for="umiPort" data-i="umiPort"></label><input id="umiPort" type="number" min="1" max="65535" step="1" required value="1224">
+    <button id="connectUmi" data-i="connectUmi"></button></div>
+   <p data-i="pythonHint"></p>
+  </details>
   <button id="reuse" class="primary" hidden></button>
 </div>
 <div class="panel">

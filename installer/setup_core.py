@@ -10,6 +10,7 @@ import tempfile
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from discovery import valid_reference
+from existing import REUSE, hashes
 
 from assets import (BASE, HERE, LOCK, VISION, Cancelled, cached, digest, identity, matches,
                     safe_child, transfer, trusted_binary, unpack_npm, unpack_wheel)
@@ -17,15 +18,16 @@ from assets import (BASE, HERE, LOCK, VISION, Cancelled, cached, digest, identit
 ROOT = HERE.parent
 SCRIPTS = ROOT/"skills/ocr-context-corrector/scripts"
 ENGINES = ("windows", "tess", "paddle", "glm", "qwen", "vl")
-READERS = ENGINES + ("native",)
-LABELS = dict(windows="Windows OCR", native="Tesseract", tess="Tesseract.js", paddle="PP-OCRv5",
+READERS = ENGINES + ("native",) + REUSE
+LABELS = dict(rapidocr="RapidOCR",easyocr="EasyOCR",umi="Umi-OCR",windows="Windows OCR", native="Tesseract", tess="Tesseract.js", paddle="PP-OCRv5",
               glm="GLM-OCR", qwen="Qwen3-VL-2B", vl="PaddleOCR-VL-1.8")
-PROFILES = dict(windows="windows", native="tesseract", tess="tesseract-js", paddle="paddle", glm="glm-ocr",
+PROFILES = dict(rapidocr="rapidocr",easyocr="easyocr",umi="umi-ocr",windows="windows", native="tesseract", tess="tesseract-js", paddle="paddle", glm="glm-ocr",
                 qwen="qwen3-vl", vl="paddleocr-vl")
 VERSION = digest(HERE/"downloads.json")[:12]
 
 
-PREPARATION = {"windows":"windows", "native":"enlarge", "tess":"enlarge", "paddle":"enlarge"}
+PREPARATION = {"windows":"windows", "native":"enlarge", "tess":"enlarge", "paddle":"enlarge",
+               **{key:"enlarge" for key in REUSE}}
 
 
 def processing_history(data, project, name):
@@ -49,7 +51,7 @@ def validate_settings(mode, keys, auto_read):
 
 
 def components(engine):
-    if engine == "native":
+    if engine == "native" or engine in REUSE:
         return ["image"]
     if engine not in ENGINES:
         raise ValueError("Unknown engine")
@@ -97,14 +99,28 @@ class Installation:
         self.models = self.data/"models"
         self.preferences = self.data/"settings.json"
         self.sources = {}
+        self.alternatives = {}
+        self.incomplete = []
+        self.selected_sources = {}
         self.previous_settings = None
 
     def discover(self, extra=None):
         from discovery import scan
+        from existing import find_umi, running_umi
+        self.selected_sources.clear()
         self.sources, self.previous_settings = scan(self, ROOT, VERSION, extra)
+        if "umi" not in self.sources:
+            location=running_umi()
+            if location:
+                candidate=find_umi(ROOT,os.environ,location)
+                if candidate:
+                    self.sources["umi"]=candidate
+                    self.alternatives["umi"]=[candidate]
 
     def source(self, key):
         """Preserve a saved binding even if the original drive is offline."""
+        if key in self.selected_sources:
+            return self.selected_sources[key]
         record = self.state/(key+".json")
         if record.is_file():
             try:
@@ -179,9 +195,12 @@ class Installation:
                 saved = cfg["source"]
                 if not valid_reference(key, saved, VERSION):
                     return False
+                if key in REUSE:
+                    pick=self.selected_sources.get(key)
+                    return not pick or all(saved.get(k)==v for k,v in pick.items())
                 return not (found and found.get("path") == saved.get("path")
                             and found.get("sha256") != saved.get("sha256"))
-            if key == "native" or not all(self.package_dir(g).is_dir() for g in components(key)):
+            if key in (*REUSE,"native") or not all(self.package_dir(g).is_dir() for g in components(key)):
                 return False
             models=Path(cfg["models"])
             return (cfg["engine"]==key and cfg["version"]==VERSION and
@@ -362,8 +381,8 @@ class Installation:
         if os.name!="nt" or sys.version_info[:2]!=(3,13) or sys.maxsize<2**32:
             raise ValueError("Use the bundled Windows x64 Python 3.13 runtime")
         source = self.source(key)
-        if key == "native" and not source:
-            raise ValueError("Local Tesseract not found / 未找到已安装的 Tesseract")
+        if key in (*REUSE,"native") and not source:
+            raise ValueError("Existing reader not found / 未找到可复用的引擎")
         if source and not valid_reference(key,source,VERSION):
             raise ValueError("Existing reader offline. No replacement was downloaded. / 原引擎不可用，未下载替代品。")
         if source and not self.package_dir("image").is_dir():
@@ -386,6 +405,10 @@ class Installation:
         self.progress("Verifying OCR / 实际读图验证  "+LABELS[key])
         config={"engine":key,"models":str(models),"version":VERSION}
         if source:
+            if source["kind"]=="external-python":
+                source=dict(source,hashes=hashes(source))
+                if source["hashes"][0]!=source["sha256"]:
+                    raise ValueError("Python changed since discovery. Scan again. / 解释器已变化，请重新检测")
             config["source"] = source
         probe=self.worker("probe",config)
         if "adaptive" not in probe["text"].lower() and "example" not in probe["text"].lower():

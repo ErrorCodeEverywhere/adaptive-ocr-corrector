@@ -1,5 +1,5 @@
 <!-- ocr-chart:start -->
-# Adaptive OCR Corrector v1.1.0a9
+# Adaptive OCR Corrector v1.1.0a10
 
 **[Windows x64 setup and options](#how-to-install)** · [Learning](installer/LEARNING.md) · [Earlier RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
@@ -17,7 +17,7 @@
 
 ## How to install
 
-**One Windows x64 package, two reading modes.** The local preview is `Adaptive-OCR-1.1.0a9-win-x64.zip` with Python included. Extract the ZIP and open `Install.cmd`. The public RC4 links point to the earlier release without these settings. [Installation](START-HERE.md) · [Learning guide](installer/LEARNING.md)
+**One Windows x64 package, two reading modes.** The local preview is `Adaptive-OCR-1.1.0a10-win-x64.zip` with Python included. Extract the ZIP and open `Install.cmd`. The public RC4 links point to the earlier release without these settings. [Installation](START-HERE.md) · [Learning guide](installer/LEARNING.md)
 
 ### Batch processing
 
@@ -43,11 +43,16 @@ Extract the ZIP and open **Install.cmd**. In **Settings → Use existing OCR**, 
 
 | Already installed | What the app can reuse |
 |---|---|
+| RapidOCR | Existing Python, ONNX Runtime, and local detection, orientation and recognition weights |
+| EasyOCR | Installed Python environment and compatible CRAFT and English or Chinese recognition weights, with downloads disabled |
+| Umi-OCR v2 | An existing local HTTP service, including a custom port |
 | Windows OCR | The system's English (US) OCR capability |
 | Native Tesseract | An installed `tesseract.exe` found via `TESSERACT_CMD`, PATH, registry or common installation folders. Keeps local data and `TESSDATA_PREFIX`. No Tesseract.js installation |
 | PaddleOCR 3.x | A compatible Windows Python environment with matching PP-OCRv5 mobile detection and English recognition models, run in its own process |
 | An earlier copy of this app | Verified Tesseract.js, PP-OCRv5, GLM-OCR, Qwen3-VL-2B and PaddleOCR-VL-1.8 files. Compatible reader preferences and the immediate reading switch can be reused together |
 | Other OCR tools or custom pipelines | Paste English output or connect an existing reader through [Python](skills/ocr-context-corrector/references/image.md) |
+
+If there are several Python environments, choose a source next to the reader. Verify the paths first. [Reader requirements, model folders and ports](skills/ocr-context-corrector/references/existing.md#english-guide)
 
 Keep the original installation available. Reuse references it in place without copying its engines, models or learning database. If verification fails, reuse stops without downloading a replacement. The approximately 82 MB ZIP includes the common image libraries. See [detection scope, compatibility and custom locations](installer/README.md).
 
@@ -94,7 +99,7 @@ Open **Review text → Learning example**. Select `MISQ`, enter `MISO`, keep `so
 | Python wheel | Python development | Install the downloaded file with pip in a fresh environment |
 | Agent Skill | Codex and compatible hosts | Extract and copy the entire ocr-context-corrector folder |
 
-**1.1.0a9 · Development preview** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
+**1.1.0a10 · Development preview** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
 
 ### Optional developer setup
 
@@ -105,7 +110,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-Expect `1.1.0a9` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
+Expect `1.1.0a10` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
 
 ~~~sh
 python install_local.py --image

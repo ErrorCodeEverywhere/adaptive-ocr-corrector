@@ -12,7 +12,8 @@ from .image import OCR, _frame, plan_image
 from .safeguards import lexicon, changes_meaning
 
 
-_LAYOUT = ("paddle", "windows", "tesseract", "tesseract-js")
+_EXISTING = ("rapidocr", "easyocr", "umi-ocr")
+_LAYOUT = ("paddle", "windows", "tesseract", "tesseract-js", *_EXISTING)
 _VISION = ("glm-ocr", "paddleocr-vl", "qwen3-vl")
 _BAD = {"empty-output", "output-truncated", "unexpected-stop", "repeated-output"}
 _WORD = re.compile(r"\b[^\W\d_]{3,40}\b")
@@ -64,6 +65,8 @@ def _choose(names, strategy, kind, small):
         # configured layout pipeline for ordinary English paragraphs.
         order = (("glm-ocr", "paddleocr-vl", "qwen3-vl", "paddle", "tesseract", "tesseract-js", "windows")
                  if small else ("glm-ocr", "paddle", "qwen3-vl", "paddleocr-vl", "tesseract", "tesseract-js", "windows"))
+    if kind in ("auto","text"):
+        order = (*order, *_EXISTING)
     available = [k for k in order if k in names]
     if not available:
         raise ValueError("This page type needs a configured layout engine")
@@ -233,7 +236,7 @@ def _route(names, read, *, strategy, kind, ink_height):
             # the primary without loading the full PP-OCRv5 pipeline.
             checks = (("paddleocr-vl", "paddle") if strategy == "balanced"
                       else ("paddle", "paddleocr-vl"))
-            for k in (*checks, "glm-ocr", "qwen3-vl", "tesseract", "tesseract-js", "windows"):
+            for k in (*checks, "glm-ocr", "qwen3-vl", "tesseract", "tesseract-js", "windows", *_EXISTING):
                 if k not in order or k in calls:
                     continue
                 if ask(k):

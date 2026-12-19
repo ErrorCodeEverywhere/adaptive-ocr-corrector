@@ -192,6 +192,24 @@ class OCR:
         return cls(windows_ocr(), mode=mode, recognizer=recognizer)
 
     @classmethod
+    def rapidocr(cls, reader, *, mode="auto"):
+        """Wrap an existing RapidOCR instance without creating or closing it."""
+        from .external import ExistingReader
+        return cls(ExistingReader("rapidocr", reader), mode=mode)
+
+    @classmethod
+    def easyocr(cls, reader, *, mode="auto"):
+        """Wrap an existing EasyOCR Reader without changing its configuration."""
+        from .external import ExistingReader
+        return cls(ExistingReader("easyocr", reader), mode=mode)
+
+    @classmethod
+    def umi(cls, port=1224, *, timeout=30, mode="auto"):
+        """Use a trusted local Umi-OCR API. No external host or automatic launch."""
+        from .external import UmiReader
+        return cls(UmiReader(port,timeout=timeout),mode=mode)
+
+    @classmethod
     def tesseract(cls, executable, *, language=None, mode="auto"):
         """Use an installed native Tesseract executable, keeping its language data."""
         from .native_tesseract import NativeTesseract

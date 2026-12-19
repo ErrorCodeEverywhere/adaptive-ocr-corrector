@@ -63,7 +63,7 @@ adaptive-ocr-pipeline batch ocr_exports report.csv --text-input
 adaptive-ocr-pipeline batch images report.json --engine tesseract --executable "D:\OCR\tesseract.exe"
 ~~~
 
-From an extracted Skill use `python scripts/pipeline.py` in place of `adaptive-ocr-pipeline`. Output must be a new file. Keep it outside the input tree to avoid importing an old report in future runs. Windows OCR uses the adaptive page workflow unless a preparation mode is specified. The CLI reports counts on stdout and progress on stderr. Exit 1 indicates a partial run with failed files after the report was written. Inspect the summary for reference errors. The desktop app applies the chosen project, while the CLI uses general correction. For project-specific Python review, supply your configured corrector to the pipeline.
+From an extracted Skill use `python scripts/pipeline.py` in place of `adaptive-ocr-pipeline`. Output must be a new file. Keep it outside the input tree to avoid importing an old report in future runs. Windows OCR uses the adaptive page workflow unless a preparation mode is specified. To use a trusted Umi-OCR v2 service, choose `--engine umi --port 1224` or specify the configured local port. The CLI reports counts on stdout and progress on stderr. Exit 1 indicates a partial run with failed files after the report was written. Inspect the summary for reference errors. The desktop app applies the chosen project, while the CLI uses general correction. For project-specific Python review, supply your configured corrector to the pipeline.
 
 ## English guide
 

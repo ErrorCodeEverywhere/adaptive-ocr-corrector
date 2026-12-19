@@ -75,7 +75,7 @@ def find_native(env):
             continue
 
 
-def find_paddle(env, models):
+def find_paddle(env, models, extra_prefixes=()):
     """Match an active Windows Python environment and complete local mobile models."""
     roots = [models]
     for key in ("PADDLE_PDX_CACHE_HOME", "PADDLE_HOME"):
@@ -84,6 +84,7 @@ def find_paddle(env, models):
             roots.extend((base/"official_models", base))
     roots.append(Path.home()/".paddlex/official_models")
     prefixes = [local_path(env.get(key)) for key in ("VIRTUAL_ENV", "CONDA_PREFIX")]
+    prefixes.extend(extra_prefixes)
     for part in env.get("PATH", "").split(os.pathsep):
         folder = local_path(part.strip('"'))
         if folder and folder.name.lower() == "scripts":
@@ -161,6 +162,9 @@ def valid_reference(key, source, version):
     if not isinstance(source, dict):
         return False
     kind = source.get("kind")
+    if key in ("rapidocr","easyocr","umi"):
+        from existing import valid_external
+        return valid_external(key,source)
     if kind == "system":
         return key == "windows" and os.name == "nt"
     path = local_path(source.get("path"))
@@ -201,9 +205,20 @@ def scan(installation, root, version, extra=None):
     native = find_native(os.environ)
     if native:
         candidates["native"] = native
-    paddle = find_paddle(os.environ, installation.existing)
+    from existing import python_roots, python_options, find_umi
+    roots=list(python_roots(root,os.environ,extra))
+    paddle = find_paddle(os.environ, installation.existing, roots)
     if paddle:
         candidates["paddle"] = paddle
+    alternatives, missing = python_options(roots, os.environ)
+    umi=find_umi(root,os.environ,extra)
+    if umi:
+        alternatives["umi"]=[umi]
+    installation.alternatives=alternatives
+    installation.incomplete=missing
+    for key,options in alternatives.items():
+        if options:
+            candidates[key]=options[0]
     for data in data_roots(root, installation.data, os.environ, extra):
         try:
             if not (data/"state"/version).is_dir():

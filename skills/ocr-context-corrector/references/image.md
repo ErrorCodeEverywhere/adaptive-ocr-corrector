@@ -6,6 +6,8 @@ This preview reads one upright PNG region or one uint8 BGR array. It does not op
 
 ## Keep an existing reader / 沿用已有引擎
 
+[RapidOCR, EasyOCR, Umi-OCR and Python environments / 复用已有环境](existing.md)
+
 Pass an initialized predictor to `OCR(existing_predictor)` when its `predict(input=...)` returns one Paddle-compatible result with `rec_boxes`, `rec_texts` and `rec_scores`. A custom adapter can instead implement `read_lines(bgr_frame)` and return `OCRLine` objects in working-image coordinates. No engine discovery or installation is needed in either case.
 
 ~~~python

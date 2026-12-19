@@ -4,8 +4,8 @@
 
 ## 在 Windows 上使用
 
-1. 在设置中固定使用已有的 Windows OCR、Tesseract.js、原生 Tesseract 或 PP-OCRv5。选择要学习的项目。智能自动和视觉模型保留原有流程。
-2. 选图前勾选“下次对照原图与预处理效果”。程序会运行默认页面流程，再用同一引擎额外识别原图和预处理图各一次。下次读图时此选项自动取消。Windows OCR 使用小字预处理，其他三种引擎使用两倍放大加边。
+1. 在设置中固定使用已有的 Windows OCR、Tesseract.js、原生 Tesseract、PP-OCRv5 或[已验证的 RapidOCR、EasyOCR、Umi-OCR](existing.md)。选择要学习的项目。智能自动和视觉模型保留原有流程。
+2. 选图前勾选“下次对照原图与预处理效果”。程序会运行默认页面流程，再用同一引擎额外识别原图和预处理图各一次。下次读图时此选项自动取消。Windows OCR 使用小字预处理，其他受支持的引擎使用两倍放大加边。
 3. 在“阶段评估”粘贴独立核对过的标准答案，至少 20 个非空白字符。点击“评估各阶段”只看结果。确认原文无误后再点“确认对照并学习”。只比较文字校对前的页面读数、原图直读和预处理读数。单词纠错和手动改字不会改变处理方式。
 4. 日常读图无需再勾选对照。可在“项目学习 → 处理方式学习”按引擎查看每条记录、暂停、恢复或撤回。这里切换记录列表不会改变所选 OCR。要改正一份已确认的答案，先撤回记录，再对照同一张图。
 
@@ -43,7 +43,7 @@ Python 单引擎基线是 `Pipeline(OCR.windows())` 的默认模式，桌面基�
 
 Small connected components can reveal short lines joined by faint strokes. This affects the height group used for new reads. Older records keep their stored group. The desktop Windows OCR page workflow can add up to four same-reader passes on small text. [Measurements](../../../benchmarks/windows-multifont.md#english-notes)
 
-In fixed mode, select Windows OCR, native Tesseract, Tesseract.js or PP-OCRv5. Opt in before picking a PNG to run two additional passes with the same reader. Under **Stage evaluation**, supply an independently checked reference with at least 20 non-space characters. Scoring alone saves nothing. **Confirm comparison & learn** records the three error counts before spelling review. Under **Learning → Processing history**, pause or resume a reader and undo individual examples. Automatic mode and vision readers keep their existing behavior.
+In fixed mode, select Windows OCR, native Tesseract, Tesseract.js, PP-OCRv5 or a [compatible existing reader](existing.md#english-guide). Opt in before picking a PNG to run two additional passes with the same reader. Under **Stage evaluation**, supply an independently checked reference with at least 20 non-space characters. Scoring alone saves nothing. **Confirm comparison & learn** records the three error counts before spelling review. Under **Learning → Processing history**, pause or resume a reader and undo individual examples. Automatic mode and vision readers keep their existing behavior.
 
 Choices are scoped to a project, reader, preparation mode and ink-height range. A candidate needs three distinct wins, no losses and a pooled gain of at least 0.5 percentage points against the default. If eligible methods tie, the default stays in use. The desktop app retries with its usual page workflow on a failed, empty or flagged candidate. The local unencrypted database stores identifiers, timestamps, pixel fingerprints and counts. No images or passages are stored.
 

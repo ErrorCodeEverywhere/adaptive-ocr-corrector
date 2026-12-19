@@ -1,10 +1,12 @@
-# Adaptive OCR Corrector v1.1.0a9 · Windows x64
+# Adaptive OCR Corrector v1.1.0a10 · Windows x64
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 
 [Earlier RC4 / 旧版 RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
 
 ## Windows 64 位快速开始
+
+已有 RapidOCR、EasyOCR 或 Umi-OCR 时，先在“使用现有 OCR”中核对路径，再点“固定使用”。Umi-OCR 需要你已启用的本机 HTTP 服务。未找到环境时，可在原 Python 环境中启动本程序。[复用指南](skills/ocr-context-corrector/references/existing.md)
 
 一次处理多份文件时，进入**批处理**。选择图片或已有文字，再导入文件夹。标准答案可以后补。完成后导出 ZIP，关闭窗口前请确认下载成功。[批处理指南](skills/ocr-context-corrector/references/batch.md)
 
@@ -48,6 +50,8 @@
 如果遇到 Windows 拦截，保留保护设置并核实来源。若引擎文件损坏，退出后将 `local-data` 重命名留存，再打开向导重新安装。更新时解压到新文件夹，先备份自有数据。卸载时先退出，确认没有保存在本文件夹内的自有数据，再移除解压目录。
 
 ## Quick start for Windows x64
+
+For RapidOCR, EasyOCR and Umi-OCR, check the source under **Use existing OCR** before selecting **Use only**. Umi-OCR requires its local HTTP service. [Reader guide](skills/ocr-context-corrector/references/existing.md#english-guide)
 
 Select **Batch** to process images or existing OCR exports from a folder. Add reference text when available and download the ZIP before closing the window. [Batch guide](skills/ocr-context-corrector/references/batch.md#english-guide)
 

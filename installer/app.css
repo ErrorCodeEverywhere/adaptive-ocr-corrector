@@ -16,6 +16,12 @@
 .foundRow{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--edge);padding:7px 0}
 .useExisting{font-size:13px;padding:5px 11px;color:var(--teal);border-color:#91b9ad;font-weight:600}
 .foundRow small{overflow-wrap:anywhere}
+.foundRow small select{max-width:100%;font-size:13px;padding:5px 8px;margin:4px 0}
+#localReaders{margin-top:10px;padding:12px 14px;border-radius:10px;background:#f2f8f7}
+#localReaders .line{flex-wrap:wrap;justify-content:flex-start;margin-top:12px}
+#umiPort{max-width:110px}
+#localReaders p{font-size:14px}
+#incompleteReaders{margin:10px 0;color:#914611}
 #foundList{margin:12px 0 4px}
 #reuse{margin-top:8px;max-width:100%;overflow-wrap:anywhere}
 @media(max-width:630px){.foundRow{grid-template-columns:1fr auto;gap:4px}.foundRow small{grid-area:2/1/3/3}.useExisting{grid-area:1/2}}

@@ -12,7 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"installer"))
 import assets
-from setup_core import Installation, ENGINES, LABELS, PROFILES, VERSION
+from setup_core import Installation, ENGINES, READERS, LABELS, PROFILES, VERSION
 from wizard import Session, FILES
 
 class PortableSelection(unittest.TestCase):
@@ -24,8 +24,13 @@ class PortableSelection(unittest.TestCase):
 
     def test_card_sources_and_model_digests(self):
         self.assertEqual(len(ENGINES), 6)
-        self.assertEqual(set(ENGINES) | {"native"}, set(LABELS))
-        self.assertEqual(set(ENGINES) | {"native"}, set(PROFILES))
+        self.assertEqual(set(ENGINES) | {"native","rapidocr","easyocr","umi"},set(READERS))
+        self.assertEqual(set(READERS),set(LABELS))
+        self.assertEqual(set(READERS),set(PROFILES))
+        self.assertEqual(len(set(PROFILES.values())),len(READERS))
+        for reader in ("rapidocr","easyocr","umi"):
+            self.assertNotIn(reader,ENGINES)
+            self.assertNotIn(reader,assets.LOCK["models"])
         refs = ROOT/"skills/ocr-context-corrector/references/vision-models.json"
         for key, entry in json.loads(refs.read_bytes()).items():
             for file, expected in entry["sha256"].items():

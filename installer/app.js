@@ -3,7 +3,8 @@ const $=id=>document.getElementById(id)
 let key=location.hash.slice(1)||sessionStorage.getItem('ocr-key')
 if(key){sessionStorage.setItem('ocr-key',key);history.replaceState(null,'','/')}
 let en=!navigator.language.toLowerCase().startsWith('zh'),tab='setup',state,active=false,task='',timer,chosen=new Set(),estimateId=0,closed=false
-const names={windows:'Windows OCR',native:'Tesseract',tess:'Tesseract.js',paddle:'PP-OCRv5',glm:'GLM-OCR',qwen:'Qwen3-VL-2B',vl:'PaddleOCR-VL-1.8'}
+const reuseOnlyReaders=['native','rapidocr','easyocr','umi']
+const names={rapidocr:'RapidOCR',easyocr:'EasyOCR',umi:'Umi-OCR',windows:'Windows OCR',native:'Tesseract',tess:'Tesseract.js',paddle:'PP-OCRv5',glm:'GLM-OCR',qwen:'Qwen3-VL-2B',vl:'PaddleOCR-VL-1.8'}
 const messages={
   exit:['退出','Exit'],title:['配置识别引擎','Set up OCR engines'],subtitle:['文字校对已可用。选择需要的图像引擎，安装后即可在本机读图。','Text review is ready. Choose an engine to read images on this computer.'],
   setup:['引擎管理','Engines'],text:['文字校对','Review text'],image:['图片识别','Read PNG'],choose:['选择引擎','Choose engines'],clear:['清空选择','Clear selection'],
@@ -33,6 +34,13 @@ Object.assign(messages,{
  prepareEnlarge:['放大两倍并加白边','Enlarge 2× with a white border'],preparePad:['只加白边','Add a white border'],prepareDirect:['原尺寸 · 透明背景转白色','Original size · composite on white'],
  applyPrepare:['预处理','Prepare image'],sourceImage:['原图','Original'],preparedImage:['处理后','Prepared'],savePrepared:['保存 PNG','Save PNG'],
  native:['沿用本机原生程序和语言数据，不安装 Tesseract.js。','Uses the existing executable and language data without installing Tesseract.js.'],
+ rapidocr:['使用已有 Python 环境和本地 ONNX 模型。','Reuse an existing Python environment and local ONNX models.'],
+ easyocr:['使用已有的 EasyOCR 和本地权重，关闭自动下载。','Use installed EasyOCR weights with downloads disabled.'],
+ umi:['使用正在运行的本机 Umi-OCR 服务。','Use a running local Umi-OCR service.'],
+ localReaders:['其他 Python 环境与 Umi-OCR 端口','Other Python environments and Umi-OCR ports'],
+ localNotice:['只连接本机 127.0.0.1。请先启动你信任的 Umi-OCR 并开启 HTTP 服务，确认它使用本地模型。验证会发送内置样图。','Only 127.0.0.1 is supported. Start a trusted Umi-OCR instance with HTTP enabled and local models selected. Verification sends a sample image.'],
+ umiPort:['Umi-OCR 本机端口','Umi-OCR local port'],connectUmi:['验证并固定使用','Verify and use only'],
+ pythonHint:['未列出 Python 引擎时，请在原环境中启动 Install.cmd，或使用 --reuse-from 指定环境目录。核对解释器、软件包和模型来源后再使用。','If a Python reader is missing, start Install.cmd from its environment or pass the environment directory with --reuse-from. Verify the interpreter, package and model locations before use.'],
  rescan:['重新检测','Scan again'],
  setup:['设置','Settings'],title:['选择读图方式','Choose how to read images'],
  subtitle:['保存一次，以后直接选图、拖入或粘贴截图。随时可以在这里更改。','Save once, then choose, drop or paste a PNG. You can change these settings anytime.'],
@@ -71,15 +79,34 @@ function showDetected(){
  $('rescan').disabled=active||submitting
  $('foundTitle').textContent=keys.length?t('使用现有 OCR','Use existing OCR'):t('未检测到可复用的引擎','No compatible reader found')
  $('foundHint').textContent=keys.length
-  ?t('核对来源后直接验证。保留原文件和配置，失败时不会下载替代品。','Check the source before use. Original files stay in place. Failed checks never trigger a replacement download.')
+  ?t('选择后才运行对应的本机程序或连接本机服务。请先核对来源。验证失败时不会下载替代品。','Check the source before running an installed reader or connecting to a local service. Verification never downloads replacements.')
   :t('可以先校对已有文字，或在下方选择需要的引擎。','You can still review existing text or choose a reader below.')
  $('foundList').replaceChildren()
+ $('connectUmi').disabled=$('umiPort').disabled=active||submitting
+ const missing=state.incomplete||[]
+ $('incompleteReaders').hidden=!missing.length
+ $('incompleteReaders').textContent=missing.map(k=>names[k]).join(' / ')+t(' · 找到软件包，但缺少兼容的本地依赖或模型。未下载。',' · Package found, but compatible dependencies or weights are missing. Nothing downloaded.')
+ if(state.detected.umi?.port&&!$('umiPort').dataset.edited)$('umiPort').value=state.detected.umi.port
  for(const id of keys){
   const row=document.createElement('div'),title=document.createElement('b'),path=document.createElement('small')
   row.className='foundRow';title.textContent=names[id]
-  const source=state.detected[id]
-  path.textContent=state.reusable.includes(id)&&!source?t('本机已验证','Verified in this installation'):
-   [source?.path,id==='tess'?null:source?.models].filter(Boolean).join(' · ')
+  const source=state.detected[id],options=state.alternatives?.[id]||[]
+  const describe=v=>[v?.path,v?.library,id==='tess'?null:v?.models,v?.files?.rec,v?.languages?.join('+'),v?.location].filter(Boolean).join(' · ')
+  path.textContent=!source?t('本机已验证','Verified in this installation'):describe(source)
+  let picker=null
+  if(options.length&&['rapidocr','easyocr'].includes(id)){
+   const match=options.findIndex(v=>describe(v)===describe(source))
+   if(options.length>1||match===-1){
+    picker=document.createElement('select')
+    picker.setAttribute('aria-label',names[id]+t(' 来源',' source'))
+    if(match<0)picker.add(new Option(t('已保存的来源','Saved source'),'-1'))
+    options.forEach((v,i)=>picker.add(new Option((i+1)+' · '+v.package+' · '+v.files.rec+' · '+v.path,String(i))))
+    picker.value=String(match)
+    const detail=document.createElement('span')
+    picker.onchange=()=>{detail.textContent=describe(options[Number(picker.value)]||source)}
+    picker.onchange();path.replaceChildren(picker,detail)
+   }
+  }
   const use=document.createElement('button')
   use.type='button';use.className='useExisting';use.id='use-'+id
   use.textContent=t('固定使用','Use only')
@@ -88,7 +115,7 @@ function showDetected(){
   use.onclick=()=>{
    if(active||submitting)return
    $('outcome').replaceChildren();$('result').hidden=true
-   start('configure',{mode:'fixed',engines:[id],autoRead,reuseOnly:true})
+   start('configure',{mode:'fixed',engines:[id],autoRead,reuseOnly:true,...(picker&&Number(picker.value)>=0?{option:Number(picker.value)}:{})})
   }
   row.append(title,path,use);$('foundList').append(row)
  }
@@ -96,7 +123,13 @@ function showDetected(){
  $('reuse').disabled=active||submitting
  if(preferred)$('reuse').textContent=t('沿用上次设置 · ','Use previous settings · ')+preferred.engines.map(k=>names[k]).join(' + ')
 }
-const comparable=['windows','native','tess','paddle']
+$('umiPort').oninput=()=>{$('umiPort').dataset.edited='1'}
+$('connectUmi').onclick=()=>{
+ if(active||submitting||!$('umiPort').reportValidity())return
+ $('outcome').replaceChildren();$('result').hidden=true
+ start('configure',{mode:'fixed',engines:['umi'],autoRead,reuseOnly:true,port:Number($('umiPort').value)})
+}
+const comparable=['windows','native','tess','paddle','rapidocr','easyocr','umi']
 function profile(){
  return state.settings?.mode==='auto'?'auto':state.settings?.engines[0]
 }
@@ -177,8 +210,8 @@ function render(){
  $('custom').textContent=fixed?t('支持的引擎','Supported readers'):t('自定义允许使用的引擎','Customize allowed readers')
  $('cards').replaceChildren()
  for(const [id,name] of Object.entries(names)){
-  if(id==='native'&&!state.detected.native&&!chosen.has('native'))continue
-  const info=state.reusable.includes(id)?t('已验证 · 可复用','Verified · reusable'):state.detected[id]?t('已检测到 · 原地复用','Detected · reuse in place'):id==='native'?t('未找到，请重新检测','Not found. Scan again.'):(state.sizes[id]?t('约 ','About ')+size(state.sizes[id]):t('文件已缓存','Files cached'))
+  if(reuseOnlyReaders.includes(id)&&!state.detected[id]&&!chosen.has(id))continue
+  const info=state.reusable.includes(id)?t('已验证 · 可复用','Verified · reusable'):state.detected[id]?t('已检测到 · 原地复用','Detected · reuse in place'):reuseOnlyReaders.includes(id)?t('未找到，请重新检测','Not found. Scan again.'):(state.sizes[id]?t('约 ','About ')+size(state.sizes[id]):t('文件已缓存','Files cached'))
   $('cards').append(card('pick-'+id,name,t(id),fixed?'single':null,chosen.has(id),checked=>{
    if(fixed)chosen.clear()
    if(checked)chosen.add(id);else chosen.delete(id)
@@ -216,6 +249,8 @@ function update(s){
  }
  for(const [id,error]of Object.entries(s.errors)){
   let msg=(names[id]||t('auto'))+' · '+error
+  if(id==='umi')msg+=t('。请确认 Umi-OCR 正在运行，并检查全局设置中的 HTTP 服务和端口。',' Check that Umi-OCR is running and verify HTTP and port settings.')
+  if(id==='rapidocr'||id==='easyocr')msg+=t('。请检查原 Python 环境、依赖与本地模型，再重新检测。未下载模型。',' Check the Python environment, dependencies and model files, then scan again. No model downloaded.')
   if(id==='windows')msg+=t('。请确认已安装 Windows 英语 OCR 组件。',' Check the Windows English OCR language feature.')
   if(task==='image')showError(Error(msg));else log(msg,'fail')
  }

@@ -23,6 +23,8 @@ def _batch(args):
         raise ValueError("Choose a new output file in an existing directory")
     if args.engine != "tesseract" and (args.executable or args.language):
         raise ValueError("Only Tesseract accepts --executable and --language")
+    if args.engine != "umi" and args.port is not None:
+        raise ValueError("Only Umi-OCR accepts a batch port")
     if args.text_input and args.mode:
         raise ValueError("Image modes require --engine")
     with ExitStack() as stack:
@@ -32,6 +34,8 @@ def _batch(args):
                 reader = stack.enter_context(OCR.windows())
                 if not args.mode:
                     reader = stack.enter_context(OCRRouter({"windows":reader},strategy="adaptive"))
+            elif args.engine=="umi":
+                reader=stack.enter_context(OCR.umi(1224 if args.port is None else args.port))
             else:
                 if not args.executable:
                     raise ValueError("Supply --executable for native Tesseract")
@@ -71,7 +75,8 @@ def main():
     batch.add_argument("source",type=Path)
     batch.add_argument("output",type=Path,help="New ZIP, JSON, CSV or TXT file")
     inputs = batch.add_mutually_exclusive_group(required=True)
-    inputs.add_argument("--engine", choices=("windows","tesseract"))
+    inputs.add_argument("--engine", choices=("windows","tesseract","umi"))
+    batch.add_argument("--port",type=int,help="Local Umi-OCR port (default 1224)")
     inputs.add_argument("--text-input", action="store_true",help="Review TXT, JSON and TSV without a reader")
     batch.add_argument("--references",type=Path,help="Separate UTF-8 answer folder with matching relative paths")
     batch.add_argument("--mode",choices=MODES)
@@ -87,7 +92,7 @@ def main():
     correct.add_argument("--protect", type=int, nargs=2, action="append", metavar=("START","END"))
     run = steps.add_parser("run", help="Use an existing reader without setup or fallback")
     run.add_argument("source", type=Path)
-    run.add_argument("--engine", choices=("windows","tesseract","local"), required=True)
+    run.add_argument("--engine", choices=("windows","tesseract","local","umi"), required=True)
     run.add_argument("--port", type=int, help="Explicit port on 127.0.0.1")
     run.add_argument("--path", help="Local service route, default /ocr")
     run.add_argument("--request-format", choices=("png","base64"))
@@ -127,7 +132,8 @@ def main():
                 payload = _summary(Pipeline().correct_result(data, **options))
         else:
             if args.engine != "local" and any(v is not None for v in (
-                    args.port, args.path, args.request_format, args.response_format, args.text_path)):
+                    args.port if args.engine!="umi" else None, args.path, args.request_format,
+                    args.response_format, args.text_path)):
                 parser.error("Local service options require --engine local")
             if args.engine != "tesseract" and (args.executable or args.language):
                 parser.error("--executable and --language require --engine tesseract")
@@ -135,6 +141,8 @@ def main():
                 reader = nullcontext(LocalOCRService(args.port, path=args.path or "/ocr",
                     request_format=args.request_format or "png", response_format=args.response_format or "json",
                     text_path=args.text_path))
+            elif args.engine=="umi":
+                reader = OCR.umi(1224 if args.port is None else args.port)
             elif args.engine == "tesseract":
                 if not args.executable:
                     parser.error("Supply --executable for native Tesseract")

@@ -367,7 +367,8 @@ def route_adaptive(frame,names,resolve,kind):
     if kind not in ("auto","text","table","value"):
         raise ValueError("Unknown adaptive crop type")
     task,height,signal=_classify(frame,kind)
-    order=[e for e in _ORDER[task] if e in names]
+    from .router import _EXISTING
+    order=[e for e in (*_ORDER[task], *_EXISTING) if e in names]
     if not order:
         raise ValueError("Configure at least one local reader")
     h,w=frame.shape[:2]

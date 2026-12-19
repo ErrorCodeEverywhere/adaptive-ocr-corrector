@@ -174,6 +174,17 @@ def open_reader(installation, name, config=None):
                 if expected["version"] != VERSION or tree_digest(folder) != expected[group]:
                     raise ValueError("Existing OCR files have changed. No replacement downloaded.")
     key = PROFILES[name]
+    if name in ("rapidocr","easyocr"):
+        from existing import hashes
+        from adaptive_ocr.engines import _Worker
+        if not source or source.get("hashes")!=hashes(source):
+            raise ValueError("Local Python or OCR weights changed. Verify the original reader again.")
+        return OCR(_Worker([source["path"],"-I","-S","-B","-X","utf8",
+                            str(HERE/"python_reader.py"),json.dumps(source)],key))
+    if name=="umi":
+        if not source:
+            raise ValueError("Missing Umi-OCR port")
+        return OCR.umi(source["port"])
     if name in VISION:
         app=folder/"llama.exe"
         trusted_binary(app,("Hugging Face",))

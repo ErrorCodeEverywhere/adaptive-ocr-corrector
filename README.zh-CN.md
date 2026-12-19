@@ -1,5 +1,5 @@
 <!-- ocr-chart:start -->
-# Adaptive OCR Corrector v1.1.0a9
+# Adaptive OCR Corrector v1.1.0a10
 
 **[Windows x64 安装与选择](#如何安装)** · [项目学习](installer/LEARNING.md#用自己的词校对) · [旧版 RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
@@ -17,7 +17,7 @@
 
 ## 如何安装
 
-**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a9-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
+**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a10-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
 
 ### 批量处理与校对
 
@@ -43,11 +43,16 @@
 
 | 现有环境 | 可以复用什么 |
 |---|---|
+| RapidOCR | 复用 Windows Python 环境、ONNX Runtime 和本机检测、方向及识别模型 |
+| EasyOCR | 复用已安装环境和兼容的 CRAFT、英文或中文权重，关闭模型下载 |
+| Umi-OCR v2 | 连接已开启的本机 HTTP 服务，可沿用原端口，无需复制引擎 |
 | Windows OCR | 系统已启用的英语（美国）OCR 组件 |
 | 原生 Tesseract | 从 `TESSERACT_CMD`、PATH、注册表或常见安装目录发现的 `tesseract.exe`，沿用本机语言数据和 `TESSDATA_PREFIX`。无需安装 Tesseract.js |
 | PaddleOCR 3.x | 可识别的 Windows Python 环境及已匹配的 PP-OCRv5 移动检测、英文识别模型。使用原解释器独立运行 |
 | 以前用过本程序 | 兼容安装目录中已验证的 Tesseract.js、PP-OCRv5、GLM-OCR、Qwen3-VL-2B、PaddleOCR-VL-1.8 文件，以及能够完整复用的引擎选择和自动读取开关 |
 | 其他 OCR 软件或自定义工作流 | 可直接粘贴英文结果，或通过 [Python 接口](skills/ocr-context-corrector/references/image.md)接入已有识别器 |
+
+有多个 Python 环境时，可在对应引擎旁选择来源。请先核对程序与模型路径。[检测条件、模型目录和端口设置](skills/ocr-context-corrector/references/existing.md)
 
 复用不复制原引擎、模型或学习数据库。请保留原目录。若原文件缺失或不兼容，复用会停止，不会改装另一款引擎。新版 ZIP 内含通用图像库，约 82 MB。不需要在原有 Python 环境里安装依赖。了解[检测范围、兼容条件和非标准路径](installer/README.md#中文说明)。
 
@@ -94,7 +99,7 @@
 | Python wheel | Python 开发者 | 在新环境中用 pip 安装该文件 |
 | Agent Skill | Codex 等支持 Skills 的宿主 | 解压并复制整个 ocr-context-corrector 目录 |
 
-**1.1.0a9 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
+**1.1.0a10 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
 
 ### 开发者安装（可选）
 
@@ -105,7 +110,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-应显示 `1.1.0a9` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
+应显示 `1.1.0a10` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
 
 ~~~sh
 python install_local.py --image
