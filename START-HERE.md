@@ -1,4 +1,4 @@
-# Adaptive OCR Corrector v1.1.0a7 · Windows x64
+# Adaptive OCR Corrector v1.1.0a8 · Windows x64
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 
@@ -6,7 +6,7 @@
 
 ## Windows 64 位快速开始
 
-固定 Windows OCR 后，程序会自动识别并增强浅底小字中的细弱笔画。只想保存处理后的图片时，在“图像预处理”选择 Windows 模式。[13 px 实测及限制](benchmarks/windows-13px.md)
+固定 Windows OCR 后，符合条件的小字区域会用同一引擎额外读取最多 4 次。出现多次读图提示时，展开“模型原始读数”并核对原图。[十字体测试与耗时](benchmarks/windows-multifont.md) 只想保存处理后的图片时，在“图像预处理”选择 Windows 模式。[13 px 实测及限制](benchmarks/windows-13px.md)
 
 校对或读图后，展开**阶段评估**。填入标准答案可以检查哪些阶段减少或增加了错误。固定使用 Windows OCR、原生 Tesseract、Tesseract.js 或 PP-OCRv5 时，选图前可勾选原图对照。只有点击“确认对照并学习”才会记录效果。可在“项目学习”中暂停或撤回。升级前另行备份 local-data/processing.sqlite3。[操作与实测](skills/ocr-context-corrector/references/processing.md)
 
@@ -47,7 +47,7 @@
 
 ## Quick start for Windows x64
 
-Fixed Windows OCR automatically detects faint grayscale strokes. Use Windows mode in **Prepare PNG** to export the processed image. [13 px results and limits](benchmarks/windows-13px.md#english-notes)
+Fixed Windows OCR can reread a small-text region up to four times. Check the original image and raw reading before using the preview. [Results and timing](benchmarks/windows-multifont.md#english-notes) Use Windows mode in **Prepare PNG** to export the processed image. [13 px results and limits](benchmarks/windows-13px.md#english-notes)
 
 Open **Stage evaluation** after a review. Supply reference text to see which stages fixed or introduced errors. In supported fixed modes, opt in before choosing a PNG to compare methods. Only **Confirm comparison & learn** records results. Pause or undo under **Learning**. Back up local-data/processing.sqlite3 before upgrading. [Guide](skills/ocr-context-corrector/references/processing.md#english-guide)
 

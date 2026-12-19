@@ -19,6 +19,8 @@ $engine=[Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalizat
 if(!$engine){throw 'English OCR missing'}
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 while ($null -ne ($encoded = [Console]::ReadLine())) {
+    $details = $encoded.StartsWith("words:")
+    if ($details) { $encoded = $encoded.Substring(6) }
     $memory = [Windows.Storage.Streams.InMemoryRandomAccessStream]::new()
     $stream = $null
     $pixels = $null
@@ -38,18 +40,24 @@ while ($null -ne ($encoded = [Console]::ReadLine())) {
             if ([string]::IsNullOrWhiteSpace($line.Text)) { continue }
             $left = $top = 1e6
             $right = $bottom = 0.0
+            if ($details) { $tokens = [Collections.Generic.List[object]]::new() }
             foreach ($word in $line.Words) {
                 $r = $word.BoundingRect
+                if ($details -and ![string]::IsNullOrWhiteSpace($word.Text)) {
+                    $tokens.Add(@($word.Text, [int]$r.X, [int]$r.Y, [int]($r.X+$r.Width), [int]($r.Y+$r.Height)))
+                }
                 $left = [Math]::Min($left, [double]$r.X)
                 $top = [Math]::Min($top, [double]$r.Y)
                 $right = [Math]::Max($right, [double]($r.X + $r.Width))
                 $bottom = [Math]::Max($bottom, [double]($r.Y + $r.Height))
             }
-            [PSCustomObject]@{
+            $row = @{
                 text = $line.Text
                 box = @([int]$left, [int]$top, [int]$right, [int]$bottom)
                 score = $null
             }
+            if ($details) { $row.words = $tokens.ToArray() }
+            [PSCustomObject]$row
         })
         [Console]::WriteLine((ConvertTo-Json -InputObject $lines -Depth 5 -Compress))
     } finally {

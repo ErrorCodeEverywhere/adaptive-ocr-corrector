@@ -223,6 +223,9 @@ function update(s){
    $('result').hidden=false;window.learnUI.scan('image',s.result.text,new Map(),s.result);$('reading').textContent=s.result.text;$('original').textContent=s.result.raw
    const used=(s.result.used||[]).join(', ')
    $('notes').textContent=(used?used+' · ':'')+(s.result.review?t('需复核 · ','Check · ')+s.result.warnings.join(', '):t('未触发提醒，请核对原图。','No warning. Compare with the original.'))
+   if(s.result.warnings.includes('windows-word-preview')){
+    $('notes').textContent+=t('。Windows OCR 已对照多种清晰度的读数。请按原图核对补出的词、编号和符号。',' Windows OCR compared several views. Verify recovered words, IDs and symbols against the image.')
+   }
   }
  }
  if(task==='configure'&&Object.keys(s.errors).length)$('outcome').scrollIntoView({block:'nearest'})

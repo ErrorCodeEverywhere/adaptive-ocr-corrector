@@ -446,6 +446,8 @@ def read_page(router,source,*,max_regions=16,protected_boxes=(),smart=False):
             crop = frame[y:v,x:u]
             if "check-small-text" in result.warnings:
                 warnings.append("check-small-text")
+            if "windows-word-preview" in result.warnings:
+                warnings.append("windows-word-preview")
             preview, flags = page_preview(crop, preview)
             if not preview and decision in ("split-columns", "split-narrow"):
                 caption = _blank_caption(router, crop, result)

@@ -1,5 +1,5 @@
 <!-- ocr-chart:start -->
-# Adaptive OCR Corrector v1.1.0a7
+# Adaptive OCR Corrector v1.1.0a8
 
 **[Windows x64 setup and options](#how-to-install)** · [Learning](installer/LEARNING.md) · [Earlier RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
@@ -8,16 +8,16 @@
   <img src="benchmarks/six100-en.svg" width="100%" alt="1.0.0 character accuracy across six OCR engines">
 </picture>
 
-**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **39.94%** at half size. The development build scored **97.52%** on the same 48 tuning images and **96.06%** on 200 separately rendered English images at half size. Of these, 78 were exact. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.
+**1.0.0 handoff tested on 17 December 2026.** Windows OCR scored **39.94%** at half size. Version 1.1.0a8 scored **97.52%** on the same 48 tuning images and **96.99%** on 200 other half-size regression images, with 84 exact matches. The download above is 1.0.0rc4. The tested 1.0.0 build is unreleased.
 
 [Methods, timings and Windows small text](benchmarks/six100.md) · [RC1 regression](benchmarks/rc1.md) · [Previous results](#ocr-comparison)
 <!-- ocr-chart:end -->
 
-**Pre-beta test · 13 px English text at 50% scale.** Windows OCR reached **96.05%** and **96.93%** character accuracy on two unseen sets of Segoe UI grayscale images. The 10-font GDI+ set scored **91.87%**, below the 95% target. [Paired results, regressions and learning tests](benchmarks/windows-13px.md#english-notes)
+**Pre-beta test · 13 px English text at 50% scale.** Windows OCR improved from 91.87% to **95.45%** on the previous 10-font GDI+ set. Two new sets of 200 images reached **95.58%** and **95.87%**. Eligible regions take up to four additional passes with the same reader. [Per-font results, costs and feedback tests](benchmarks/windows-multifont.md#english-notes)
 
 ## How to install
 
-**One Windows x64 package, two reading modes.** The local preview is `Adaptive-OCR-1.1.0a7-win-x64.zip` with Python included. Extract the ZIP and open `Install.cmd`. The public RC4 links point to the earlier release without these settings. [Installation](START-HERE.md) · [Learning guide](installer/LEARNING.md)
+**One Windows x64 package, two reading modes.** The local preview is `Adaptive-OCR-1.1.0a8-win-x64.zip` with Python included. Extract the ZIP and open `Install.cmd`. The public RC4 links point to the earlier release without these settings. [Installation](START-HERE.md) · [Learning guide](installer/LEARNING.md)
 
 ### OCR Pipeline · Use only the stages you need
 
@@ -90,7 +90,7 @@ Open **Review text → Learning example**. Select `MISQ`, enter `MISO`, keep `so
 | Python wheel | Python development | Install the downloaded file with pip in a fresh environment |
 | Agent Skill | Codex and compatible hosts | Extract and copy the entire ocr-context-corrector folder |
 
-**1.1.0a7 · Development preview** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
+**1.1.0a8 · Development preview** · [Release scope](RELEASE.md) · [Back up feedback](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading)
 
 ### Optional developer setup
 
@@ -101,7 +101,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-Expect `1.1.0a7` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
+Expect `1.1.0a8` and `"ok": true`. See the [offline installation guide](skills/ocr-context-corrector/references/start.md) or run the following command to create an isolated environment, install image dependencies and test the installation.
 
 ~~~sh
 python install_local.py --image

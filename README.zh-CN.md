@@ -1,5 +1,5 @@
 <!-- ocr-chart:start -->
-# Adaptive OCR Corrector v1.1.0a7
+# Adaptive OCR Corrector v1.1.0a8
 
 **[Windows x64 安装与选择](#如何安装)** · [项目学习](installer/LEARNING.md#用自己的词校对) · [旧版 RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
@@ -8,16 +8,16 @@
   <img src="benchmarks/six100-zh-CN.svg" width="100%" alt="1.0.0 六引擎英文字符正确率">
 </picture>
 
-**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在 48 张半尺寸图上的字符正确率为 **39.94%**。开发版在同组调试图上达到 **97.52%**，在 200 张独立渲染的半尺寸英文图上达到 **96.06%**，其中 78 张全对。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。
+**1.0.0 验收包实测** · 2026 年 12 月 17 日。Windows OCR 在 48 张半尺寸图上的字符正确率为 **39.94%**。1.1.0a8 在同组调试图上达到 **97.52%**，在另 200 张半尺寸英文回归图上达到 **96.99%**，其中 84 张全对。1.0.0 尚未发布，上方下载链接指向 1.0.0rc4。
 
 [方法、耗时与 Windows 小字测试](benchmarks/six100.md) · [RC1 回归](benchmarks/rc1.md) · [历次结果](#ocr-效果对比)
 <!-- ocr-chart:end -->
 
-**Beta 前测试 · 13 px 英文小字缩至 50%**。固定 Windows OCR 后，两批新 Segoe UI 灰度图的字符正确率分别为 **96.05%** 和 **96.93%**。GDI+ 十字体组为 **91.87%**，仍低于 95% 目标。[查看逐组对照、误改和学习验证](benchmarks/windows-13px.md)
+**Beta 前测试 · 13 px 英文小字缩至 50%**。固定 Windows OCR 后，原 GDI+ 十字体组的字符正确率从 91.87% 提高到 **95.45%**，两批各 200 张新图分别达到 **95.58%** 和 **95.87%**。小字区域最多增加 4 次同引擎复读。各字体表现仍有差异。[分字体结果、耗时及学习验证](benchmarks/windows-multifont.md)
 
 ## 如何安装
 
-**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a7-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
+**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a8-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
 
 ### OCR Pipeline · 只用你需要的步骤
 
@@ -90,7 +90,7 @@
 | Python wheel | Python 开发者 | 在新环境中用 pip 安装该文件 |
 | Agent Skill | Codex 等支持 Skills 的宿主 | 解压并复制整个 ocr-context-corrector 目录 |
 
-**1.1.0a7 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
+**1.1.0a8 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
 
 ### 开发者安装（可选）
 
@@ -101,7 +101,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-应显示 `1.1.0a7` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
+应显示 `1.1.0a8` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
 
 ~~~sh
 python install_local.py --image

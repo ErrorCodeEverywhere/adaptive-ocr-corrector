@@ -1,18 +1,19 @@
-"""Local 2x stroke reconstruction for small subpixel-rendered text.
+"""Local stroke reconstruction for small text.
 
-The filter predicts four grayscale pixels per input pixel, never characters.
+The filters predict grayscale patches, never characters.
 It uses synthetic training data and has no mutable or per-user state.
 """
 from functools import lru_cache
 from pathlib import Path
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=5)
 def _layers(profile):
     import numpy as np
 
     filenames = {"screen": "stroke_filter.npz", "desktop": "desktop_strokes.npz",
-                 "mono": "mono_strokes.npz", "faint": "faint_strokes.npz"}
+                 "mono": "mono_strokes.npz", "faint": "faint_strokes.npz",
+                 "review": "review_strokes.npz"}
     with np.load(Path(__file__).with_name(filenames[profile]), allow_pickle=False) as data:
         layers = []
         for i in range(5):
@@ -23,7 +24,7 @@ def _layers(profile):
 
 
 def restore(blue, green, red, *, profile="screen"):
-    """Take float32 colour planes in display order and return a 2x uint8 crop."""
+    """Return a 2x uint8 crop, or a 4x float ink map for alternate views."""
     import numpy as np
     from numpy.lib.stride_tricks import sliding_window_view
 
@@ -45,5 +46,7 @@ def restore(blue, green, red, *, profile="screen"):
         x += bias
         if i + 1 < len(layers):
             np.maximum(x, 0, out=x)
+    if profile == "review":
+        return x.reshape(height, width, 4, 4).transpose(0, 2, 1, 3).reshape(height*4, width*4)
     ink = x.reshape(height, width, 2, 2).transpose(0, 2, 1, 3)
     return np.clip(255-255*ink.reshape(height*2, width*2), 0, 255).astype(np.uint8)

@@ -27,6 +27,38 @@ def _dark_background(gray):
     return bool(below > gray.size)
 
 
+def _joined_text_height(green, height):
+    """Separate small rows bridged by faint descenders from one tall label."""
+    import cv2
+    import numpy as np
+    if not height or height <= 9 or green.size > 65536 or green.shape[1] < 12*height:
+        return None
+    ink = green < 177
+    if not 64 <= ink.sum() < .18*ink.size or green[ink].mean() < 100:
+        return None
+    counts = ink.sum(axis=1)
+    if not _short_cores(counts):
+        # An unusually short final line can be much fainter than the first.
+        # Check both a sparse tail and a dense bridge between two rows.
+        for threshold in (max(4, .04*counts.max()), .25*counts.max()):
+            runs = np.flatnonzero(counts >= threshold)
+            lengths = [len(x) for x in np.split(runs, np.flatnonzero(np.diff(runs)>1)+1)]
+            if max(lengths) <= 8 and sum(n>=3 for n in lengths) >= 2:
+                break
+        else:
+            return None
+    # A large capital can have two dense horizontal bars. Require evidence
+    # of many separate, short components before changing the height group.
+    stats = cv2.connectedComponentsWithStats(ink.astype(np.uint8))[2][1:]
+    sizes = stats[stats[:,cv2.CC_STAT_AREA] >= 3, cv2.CC_STAT_HEIGHT]
+    if len(sizes) < 16 or np.count_nonzero(sizes > 9) > .1*len(sizes):
+        return None
+    estimate = float(np.percentile(sizes, 80))
+    if 3 <= estimate <= 8 and green.shape[1] >= 24*estimate:
+        return estimate
+    return None
+
+
 def _classify(frame,kind):
     """Classify the crop before loading a model. Compact text is provisional."""
     import cv2
@@ -47,6 +79,10 @@ def _classify(frame,kind):
         occupied = np.flatnonzero(ink.any(axis=0))
         if np.count_nonzero(np.diff(occupied)>max(6,1.5*height)) >= 2:
             return "table",height,"weak-columns"
+    if not dark and height and height > 9:
+        separated = _joined_text_height(frame[:,:,1], height)
+        if separated is not None:
+            return "text",separated,"joined-lines"
     if bands and len(bands)<=2:
         left=min(b[0] for b in bands)
         right=max(b[2] for b in bands)
@@ -189,7 +225,7 @@ def _short_cores(counts):
     return False
 
 
-def _desktop_input(frame, height):
+def _desktop_input(frame, height, *, details=False):
     """Prepare low-contrast desktop strokes without starting a reader."""
     import cv2
     import numpy as np
@@ -249,15 +285,27 @@ def _desktop_input(frame, height):
     enlarged = cv2.resize(pixels, (w*sx, h*4), interpolation=cv2.INTER_CUBIC)
     padded = cv2.copyMakeBorder(enlarged, 32, 32, 32, 32, cv2.BORDER_CONSTANT, value=255)
     plan = ImagePlan("enlarge", "enlarge", reason, height, 4, 32, (w, h), horizontal_scale=sx)
-    return cv2.cvtColor(padded, cv2.COLOR_GRAY2BGR), plan
+    prepared = cv2.cvtColor(padded, cv2.COLOR_GRAY2BGR)
+    return (prepared, plan, pixels) if details else (prepared, plan)
 
 
 def _desktop_text(reader, frame, height):
     from dataclasses import replace
-    prepared = _desktop_input(frame, height)
+    prepared = _desktop_input(frame, height, details=True)
     if prepared is None:
         return None
-    pixels, plan = prepared
+    pixels, plan, restored = prepared
+    if (plan.reason in ("windows-monochrome", "windows-desktop")
+            and 4 <= height <= 7 and frame.shape[0]*frame.shape[1] <= 24000
+            and 5*max(frame.shape[:2])+64 <= 4096
+            and callable(getattr(reader.engine, "windows_details", None))):
+        from .windows_preview import review_words
+        try:
+            return review_words(reader.engine, frame, pixels, plan, restored)
+        except (KeyError, TypeError, ValueError, OSError, RuntimeError):
+            # A missing optional asset or unavailable detailed response should
+            # never prevent the usual first pass.
+            pass
     return replace(reader.read(pixels, mode="direct"), plan=plan)
 
 

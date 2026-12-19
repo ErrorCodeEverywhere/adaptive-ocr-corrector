@@ -38,6 +38,23 @@ class _Worker:
             self._stop()
 
     def read_lines(self, frame):
+        return tuple(OCRLine(**row) for row in self._request(frame))
+
+    def windows_details(self, frame):
+        """Read lines and their word rectangles in the same Windows OCR pass."""
+        if self.backend != "windows":
+            raise ValueError("Word rectangles require Windows OCR")
+        lines, words = [], []
+        height, width = frame.shape[:2]
+        for row in self._request(frame, prefix=b"words:"):
+            for text, *box in row.pop("words"):
+                words.append(OCRLine(text, tuple(box)))
+            lines.append(OCRLine(**row))
+        if any(line.box[2] > width or line.box[3] > height for line in lines + words):
+            raise ValueError("Windows OCR returned an out-of-bounds box")
+        return tuple(lines), tuple(words)
+
+    def _request(self, frame, prefix=b""):
         import cv2
         ok, png = cv2.imencode(".png", frame)
         if not ok:
@@ -53,7 +70,7 @@ class _Worker:
             watchdog.daemon = True
             watchdog.start()
             try:
-                proc.stdin.write(base64.b64encode(png) + b"\n")
+                proc.stdin.write(prefix + base64.b64encode(png) + b"\n")
                 proc.stdin.flush()
                 line = proc.stdout.readline()
                 if not line:
@@ -61,7 +78,7 @@ class _Worker:
                 rows = json.loads(line.decode("utf-8-sig"))
                 if not isinstance(rows, list):
                     raise ValueError("Expected an array of OCR lines")
-                return tuple(OCRLine(**row) for row in rows)
+                return rows
             except BaseException:
                 self._stop()
                 raise

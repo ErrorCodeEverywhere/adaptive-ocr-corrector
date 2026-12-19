@@ -9,6 +9,10 @@
 3. 在“阶段评估”粘贴独立核对过的标准答案，至少 20 个非空白字符。点击“评估各阶段”只看结果。确认原文无误后再点“确认对照并学习”。只比较文字校对前的页面读数、原图直读和预处理读数。单词纠错和手动改字不会改变处理方式。
 4. 日常读图无需再勾选对照。可在“项目学习 → 处理方式学习”按引擎查看每条记录、暂停、恢复或撤回。这里切换记录列表不会改变所选 OCR。要改正一份已确认的答案，先撤回记录，再对照同一张图。
 
+## 小字与粘连行
+
+1.1.0a8 会检查相邻小字行是否被少量笔画连在一起，并使用分开的行高查找历史记录。原有记录保留原分组。若早期确认的图片本身分错组，可撤回后重新确认。Windows 桌面默认页面流程可用同一引擎额外复读最多四次，独立预处理和单次直读保持原有调用方式。原图对照选项仍会另外增加两次识别。[多字体实测](../../../benchmarks/windows-multifont.md)
+
 ## 何时切换
 
 同一个项目、引擎和处理模式分开统计。程序在识别前按正文笔画所在行的估计墨迹高度分组，界限为 9、12 和 18 像素。这是读入图片中的高度，与缩放前字号可能不同。程序跳过检测出的多栏、表格、暗底、独立短数值及其他不适合的版面。
@@ -36,6 +40,8 @@
 Python 单引擎基线是 `Pipeline(OCR.windows())` 的默认模式，桌面基线是固定 Windows OCR 的自适应页面流程。13、16 px 的单引擎均选择了预处理，20 px 有 7 张选择预处理，11 张保留默认。20 px 的单引擎选择比始终预处理少错 14 个字符。桌面流程在三档均未触发切换，正确率持平。此小样本试验不能代表其他字体、引擎或真实文档的收益。历史网页截图及独立组另见[回归实测](evaluation.md)。
 
 ## English guide
+
+Small connected components can reveal short lines joined by faint strokes. This affects the height group used for new reads. Older records keep their stored group. The desktop Windows OCR page workflow can add up to four same-reader passes on small text. [Measurements](../../../benchmarks/windows-multifont.md#english-notes)
 
 In fixed mode, select Windows OCR, native Tesseract, Tesseract.js or PP-OCRv5. Opt in before picking a PNG to run two additional passes with the same reader. Under **Stage evaluation**, supply an independently checked reference with at least 20 non-space characters. Scoring alone saves nothing. **Confirm comparison & learn** records the three error counts before spelling review. Under **Learning → Processing history**, pause or resume a reader and undo individual examples. Automatic mode and vision readers keep their existing behavior.
 
