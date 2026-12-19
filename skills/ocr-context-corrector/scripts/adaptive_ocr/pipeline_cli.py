@@ -48,19 +48,33 @@ def main():
     run.add_argument("--language")
     run.add_argument("--mode", choices=MODES)
     run.add_argument("--no-correction", action="store_true")
+    run.add_argument("--compare-direct", action="store_true",
+                     help="Also send the original image to the same reader for comparison")
     for step in (correct,run):
+        step.add_argument("--evaluate", action="store_true", help="Include stage changes and timing")
+        step.add_argument("--reference", type=Path, help="Score against a UTF-8 reference file")
         step.add_argument("--text-path", help="Dot-separated JSON field, e.g. data.0.text")
         step.add_argument("--text", action="store_true", help="Write only the preview")
     args = parser.parse_args()
     try:
+        compare = getattr(args, "compare_direct", False)
+        reference = getattr(args, "reference", None)
+        evaluate = compare or reference is not None or getattr(args, "evaluate", False)
+        if evaluate and args.text:
+            parser.error("Evaluation requires JSON output. Omit --text")
+        if reference is not None:
+            reference = reference.read_text(encoding="utf-8-sig")
         if args.action == "prepare":
             image = preprocess_image(args.source, mode=args.mode)
             image.save(args.output)
             payload = {"plan":asdict(image.plan), "timings_ms":{"preprocess":image.elapsed_ms}}
         elif args.action == "correct":
             data = sys.stdin.buffer.read() if args.source == "-" else Path(args.source).read_bytes()
-            payload = _summary(Pipeline().correct_result(data, format=args.format, text_path=args.text_path,
-                                                         protected_spans=args.protect or ()))
+            options = dict(format=args.format, text_path=args.text_path, protected_spans=args.protect or ())
+            if evaluate:
+                measured = Pipeline().evaluate_result(data, reference, **options)
+            else:
+                payload = _summary(Pipeline().correct_result(data, **options))
         else:
             if args.engine != "local" and any(v is not None for v in (
                     args.port, args.path, args.request_format, args.response_format, args.text_path)):
@@ -80,7 +94,13 @@ def main():
             selected = args.mode or ("windows" if args.engine == "windows" else "auto")
             with reader as engine, Pipeline(engine, preprocessing=selected, correction=not args.no_correction,
                                             input_format="png" if args.engine=="local" else "bgr") as pipe:
-                payload = _summary(pipe.run(args.source))
+                if evaluate:
+                    measured = pipe.evaluate(args.source, reference, compare_direct=compare)
+                else:
+                    payload = _summary(pipe.run(args.source))
+        if evaluate:
+            payload = _summary(measured.result)
+            payload["evaluation"] = measured.report.to_dict()
         if getattr(args,"text",False):
             sys.stdout.buffer.write(payload["text"].encode("utf8"))
         else:

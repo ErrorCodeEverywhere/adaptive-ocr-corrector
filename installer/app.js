@@ -41,6 +41,7 @@ Object.assign(messages,{
  auto:['智能自动','Automatic'],autoHelp:['按图片内容选择引擎，只使用下方允许的组合。','Choose a reader for each region from the set you allow below.'],
  autoRead:['选图、拖入或粘贴 PNG 后立即识别','Read immediately when I choose, drop or paste a PNG'],
  light:['轻量','Light'],balanced:['常规文档','Everyday documents'],vision:['本地视觉模型','Local vision'],
+ compareDirect:['下次对照原图与预处理效果（Windows OCR 额外读取两次）','Compare original and prepared images on the next read (two extra Windows OCR passes)'],
  change:['更改设置','Change settings'],drop:['拖入或粘贴 PNG，也可以点击这里选图','Drop or paste a PNG, or click here to choose one'],
  missing:['请先在设置中配置图像引擎。','Choose an image reader in Settings first.'],
  textnote:['可粘贴任意 OCR 输出的英文文字，离线校对并学习，无需下载引擎。','Paste English text from any OCR tool. Review and learning work offline without an image engine.'],
@@ -102,6 +103,9 @@ function showError(e){$('error').textContent=e.message||String(e);$('error').hid
 async function api(path,payload={},image=false){
  const headers={'X-Setup':key,'Content-Type':image?'image/png':'application/json'}
  if(image)headers['X-Engine']=profile()
+ if(image&&profile()==='windows'&&$('compareDirect').checked){
+  headers['X-Compare-Direct']='1';$('compareDirect').checked=false
+ }
  const res=await fetch('/'+path,{method:'POST',headers,body:image?payload:JSON.stringify(payload),credentials:'omit'})
  const json=await res.json()
  if(!res.ok)throw Error(json.error||'Local setup unavailable')
@@ -181,6 +185,9 @@ function render(){
  const ready=state.ready.length>0
  $('profile').textContent=profile()==='auto'?t('智能自动 · ','Auto · ')+state.ready.map(k=>names[k]).join(' / '):names[profile()]||''
  $('reader').hidden=!ready;$('missing').hidden=$('goto').hidden=ready
+ $('compareOption').hidden=profile()!=='windows'
+ if($('compareOption').hidden)$('compareDirect').checked=false
+ $('compareDirect').disabled=active||submitting
  $('read').disabled=active||submitting||!file
  $('file').disabled=active||submitting
  estimate()
@@ -211,7 +218,7 @@ function update(s){
  if(task==='image'){
   $('working').textContent=''
   if(s.result){
-   $('result').hidden=false;window.learnUI.scan('image',s.result.text);$('reading').textContent=s.result.text;$('original').textContent=s.result.raw
+   $('result').hidden=false;window.learnUI.scan('image',s.result.text,new Map(),s.result);$('reading').textContent=s.result.text;$('original').textContent=s.result.raw
    const used=(s.result.used||[]).join(', ')
    $('notes').textContent=(used?used+' · ':'')+(s.result.review?t('需复核 · ','Check · ')+s.result.warnings.join(', '):t('未触发提醒，请核对原图。','No warning. Compare with the original.'))
   }

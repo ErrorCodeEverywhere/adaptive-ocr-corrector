@@ -44,7 +44,7 @@ def main(action, data, name, config, *paths):
         frame=np.full((110,730,3),255,np.uint8)
         cv2.putText(frame,"Adaptive OCR example",(22,72),cv2.FONT_HERSHEY_SIMPLEX,1.7,(5,5,5),3,cv2.LINE_AA)
         source=frame
-    elif action=="read":
+    elif action=="read" or (action=="compare" and name=="windows"):
         source=paths[0]
     else:
         raise ValueError("Unknown action")
@@ -61,10 +61,23 @@ def main(action, data, name, config, *paths):
                            strategy="adaptive")
     with router:
         # The UI applies project-specific corrections in the learning pane.
-        result = Pipeline(router, correction=False).run(source).recognition
+        run = Pipeline(router, correction=False).run(source)
+        result = run.recognition
         used = list(dict.fromkeys(r.result.primary for r in result.regions if r.result))
-        return dict(text=result.text,raw=result.raw,engine=PROFILES.get(name, "auto"),
-                    used=used,review=result.review_required,warnings=result.warnings)
+        output = dict(text=result.text,raw=result.raw,engine=PROFILES.get(name, "auto"),
+                      used=used,review=result.review_required,warnings=result.warnings,
+                      page_ms=run.timings_ms["ocr"])
+    if action == "compare":
+        # The comparison must never replace the regular page preview.
+        try:
+            with open_reader(installation, name, config) as reader:
+                trial = Pipeline(reader, preprocessing="windows", correction=False)
+                pair = trial.evaluate(source, compare_direct=True)
+                output["pair"] = dict(direct=pair.direct.raw, prepared=pair.result.raw,
+                                      times=pair.report.timings_ms)
+        except (ValueError, RuntimeError, OSError):
+            output["comparison_failed"] = True
+    return output
 
 
 def open_reader(installation, name, config=None):

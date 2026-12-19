@@ -1,4 +1,6 @@
-# Adaptive OCR Corrector 1.1.0a4
+# Adaptive OCR Corrector 1.1.0a5
+
+[阶段评估与实测 / Stage evaluation and results](./skills/ocr-context-corrector/references/evaluation.md)
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 
@@ -11,8 +13,8 @@ The [OCR Pipeline](skills/ocr-context-corrector/references/pipeline.md) lets you
 - **Full Package** on Windows x64 bundles the application and a portable Python runtime. Double-click `Install.cmd` after extraction. The optional model files remain separate.
 
 - For the standalone Agent Skill, extract its ZIP and run `python scripts/context.py --self-test`.
-- For a text-only wheel, create a fresh virtual environment. Run `python -m pip install --no-index ./adaptive_ocr_corrector-1.1.0a4-py3-none-any.whl` inside it, then `python -m adaptive_ocr --self-test`.
-- For a source checkout, run `python install_local.py` or `python install_local.py --image`. To install offline from a wheel in the parent folder, run `python install_local.py --offline --wheel ../adaptive_ocr_corrector-1.1.0a4-py3-none-any.whl`. The installer creates its own .venv and refuses to replace an existing one. It uses UTF-8 for captured logs and child processes so non-ASCII directory names remain readable.
+- For a text-only wheel, create a fresh virtual environment. Run `python -m pip install --no-index ./adaptive_ocr_corrector-1.1.0a5-py3-none-any.whl` inside it, then `python -m adaptive_ocr --self-test`.
+- For a source checkout, run `python install_local.py` or `python install_local.py --image`. To install offline from a wheel in the parent folder, run `python install_local.py --offline --wheel ../adaptive_ocr_corrector-1.1.0a5-py3-none-any.whl`. The installer creates its own .venv and refuses to replace an existing one. It uses UTF-8 for captured logs and child processes so non-ASCII directory names remain readable.
 - For an upgrade, keep the previous environment available. Before testing with saved labels, [take a snapshot and restore a trial copy](skills/ocr-context-corrector/references/release.md#back-up-before-upgrading). This candidate needs no schema rewrite.
 
 ## Proposed compatibility boundary

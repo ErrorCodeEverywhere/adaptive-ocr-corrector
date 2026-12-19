@@ -6,6 +6,7 @@ from typing import Mapping, Optional
 
 from .api import Corrector
 from .english import Finding, review_english
+from .evaluation import Evaluation, evaluate_stages, _reference
 from .image import ImagePlan, OCR, _frame, _prepare, _warnings, plan_image
 from .router import OCRRouter
 from .ocr_export import OCRExport, parse_ocr_output
@@ -52,6 +53,13 @@ class PipelineResult:
     timings_ms: dict
     plan: Optional[ImagePlan] = None
     recognition: object = field(default=None, repr=False)
+
+
+@dataclass(frozen=True)
+class EvaluatedResult:
+    result: PipelineResult = field(repr=False)
+    report: Evaluation
+    direct: Optional[PipelineResult] = field(default=None, repr=False)
 
 
 MODES = ("auto", "direct", "pad", "enlarge", "windows")
@@ -236,6 +244,53 @@ class Pipeline:
             data, format=format, text_path=text_path)
         return self._finish(result, None, {"import":_ms(start)}, protected_spans, terms,
                             extract=None, correct=True)
+
+    def evaluate(self, source, reference=None, *, compare_direct=False, protected_spans=(),
+                 terms=None, strict_review=False):
+        """Run once. Only an explicit comparison sends the original image to the same reader again."""
+        _reference(reference)
+        if type(compare_direct) is not bool:
+            raise TypeError("compare_direct must be a boolean")
+        if compare_direct:
+            if (isinstance(self.engine, OCRRouter) or isinstance(source, PreparedImage)
+                    or self.preprocessing in (False, "direct")):
+                raise ValueError("Direct comparison requires an original image and one preprocessing reader")
+            source = _pipeline_frame(source)
+        spans = tuple(protected_spans)
+        result = self.run(source, protected_spans=spans, terms=terms, strict_review=strict_review)
+        direct = None
+        if compare_direct:
+            baseline = Pipeline(self.engine, preprocessing="direct", correction=False,
+                                input_format=self.input_format, extract_text=self.extract_text)
+            direct = baseline.run(source)
+        return self._evaluate(result, reference, spans, terms, direct)
+
+    def evaluate_result(self, data, reference=None, *, format="json", text_path=None,
+                        protected_spans=(), terms=None):
+        """Score an existing OCR export without reading an image or updating a project."""
+        spans = tuple(protected_spans)
+        result = self.correct_result(data, format=format, text_path=text_path,
+                                     protected_spans=spans, terms=terms)
+        return self._evaluate(result, reference, spans, terms)
+
+    def _evaluate(self, result, reference, spans, terms, direct=None):
+        stages = {}
+        timings = dict(result.timings_ms)
+        if direct is not None:
+            stages["direct"] = direct.raw
+            timings["direct_ocr"] = direct.timings_ms["ocr"]
+        stages["raw"] = result.raw
+        if result.reading != result.raw:
+            stages["reading"] = result.reading
+        if "postprocess" in timings:
+            if self.corrector is None:
+                stages["general"] = result.text
+            else:
+                general = postprocess_text(result.reading, protected_spans=spans, terms=terms)
+                stages["general"] = general.text
+                stages["project"] = result.text
+                timings["general_only"] = general.timings_ms["postprocess"]
+        return EvaluatedResult(result, evaluate_stages(stages, reference, timings_ms=timings), direct)
 
     def _invoke(self, fn, prepared):
         if self.input_format == "path":

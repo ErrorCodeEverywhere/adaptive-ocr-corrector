@@ -67,3 +67,12 @@
  .decision .rowactions button{font-size:13px;padding:9px 3px}
  #prose .line{flex-wrap:wrap;gap:7px}
 }
+
+.evaluation{margin-top:18px;border-top:1px solid var(--edge);padding-top:14px}
+.evaluation summary{font-weight:600}
+.evaluation .scores{overflow-x:auto;margin-top:10px}
+.evaluation table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+.evaluation :is(th,td){padding:9px;text-align:right;border-bottom:1px solid var(--edge)}
+.evaluation th{background:#eff6f5;color:var(--text)}
+.evaluation :is(th,td):first-child{text-align:left}
+.evaluation .regression{color:#9a3708;font-weight:700}

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+from time import perf_counter
 import unicodedata
 from uuid import uuid4
 
@@ -189,10 +190,12 @@ def _needs_check(raw, target, context):
 def review(path,key,text,closed_catalog=False):
     if not isinstance(text,str) or not 1<=len(text)<=12000:
         raise ValueError("Use 1–12000 characters / 请输入 1 至 12000 个字符")
+    start = perf_counter()
     tokens=list(tokenize(text,[]))
     eligible=[(i,t) for i,t in enumerate(tokens) if not t.blocked and valid(t.value)]
     fields=[dict(id="t-"+str(i),raw=t.value,context=neighbors(tokens,text,i,1)) for i,t in eligible]
-    general={f.start:f for f in postprocess_text(text).findings}
+    baseline = postprocess_text(text)
+    general = {f.start:f for f in baseline.findings}
     # Keep learned labels and the review revision on the same SQLite snapshot.
     db = (sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)
           if path.is_file() else sqlite3.connect(":memory:"))
@@ -254,7 +257,9 @@ def review(path,key,text,closed_catalog=False):
         segments.extend([text[last:token.start], value])
         last=token.end
     segments.append(text[last:])
-    return dict(input=text,preview="".join(segments),words=output,revision=revision)
+    return dict(input=text,preview="".join(segments),words=output,revision=revision,
+                general=baseline.text, general_ms=baseline.timings_ms["postprocess"],
+                review_ms=(perf_counter()-start)*1000)
 
 
 def dispatch(data,action,payload):

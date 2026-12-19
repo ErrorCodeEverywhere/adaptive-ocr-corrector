@@ -85,13 +85,19 @@ Object.assign(messages,{
   $('word').focus()
  }
  function reset(which){
-  work[which]=null;$(which+'Review').hidden=true
+  work[which]=null;$(which+'Review').hidden=true;$(which+'Review').replaceChildren()
   if(which==='text')$('corrected').hidden=true
  }
- async function scan(which,input,local=new Map()){
-  if(!input.trim()){reset(which);return}
-  const item=work[which]={input,local,choice:null},startProject=project
+ async function scan(which,input,local=new Map(),page=null){
+  if(!input.trim()&&!page){reset(which);return}
+  const item=work[which]={input,local,page,choice:null},startProject=project
   $(which+'Review').hidden=true
+  $(which+'Review').replaceChildren()
+  if(page&&!input.trim()){
+   item.data={input,words:[]}
+   draw(which)
+   return
+  }
   if(which==='text')$('corrected').hidden=true
   try{
    const r=await call('review',{text:input,closed_catalog:$('closedCatalog').checked})
@@ -101,6 +107,68 @@ Object.assign(messages,{
    item.choice=first<0?null:first
    draw(which)
   }catch(e){if(work[which]===item)problem(e)}
+ }
+ function evaluation(item){
+  const r=item.data,page=item.page
+  const box=el('details',undefined,'evaluation'),body=el('div',undefined,'scores')
+  const label=el('label',t('标准答案（可选）','Reference text (optional)')),ref=el('textarea')
+  ref.rows=2;ref.maxLength=12000;ref.spellcheck=false;ref.autocomplete='off';ref.value=item.reference||''
+  ref.placeholder=t('留空只看改动量和耗时','Leave blank for edit counts and timings only')
+  ref.oninput=()=>{item.reference=ref.value;body.replaceChildren()}
+  label.append(ref)
+  const times=[]
+  if(page)times.push(t('整页识别','Page OCR')+' '+page.page_ms.toFixed(2)+' ms')
+  if(r.general_ms!=null)times.push(t('通用校对','General')+' '+r.general_ms.toFixed(2)+' ms',
+   t('校对总计（含通用）','Full review incl. general')+' '+r.review_ms.toFixed(2)+' ms')
+  const names={direct:t('原图直读','Direct'),prepared:t('预处理后','Prepared'),raw:t('页面原文','Raw page'),reading:page?t('页面读数','Page reading'):t('原文','Input'),
+   general:t('通用校对','General'),project:t('项目预览','Project')}
+  const button=btn(t('评估各阶段','Evaluate stages'),async()=>{
+   const reference=ref.value.trim()||null
+   const data={reading:r.input,reference}
+   if(page)data.raw=page.raw
+   if(r.general!=null)Object.assign(data,{general:r.general,project:r.preview})
+   button.disabled=true
+   function tableFor(report){
+    const table=el('table'),head=el('tr')
+    const titles=[t('阶段','Stage'),t('改动','Edits')]
+    if(reference)titles.push(t('错误','Errors'),t('修复','Fixed'),t('新增错误','New errors'),t('字符正确率','Accuracy'),t('变化（百分点）','Change (pp)'))
+    for(const name of titles)head.append(el('th',name))
+    table.append(head)
+    for(const s of report.stages){
+     const row=el('tr'),values=[names[s.stage],s.changes]
+     if(reference)values.push(s.errors,s.fixed,s.introduced,s.accuracy_pct.toFixed(2)+'%',
+      s.delta_pp==null?null:(s.delta_pp>0?'+':'')+s.delta_pp.toFixed(2))
+     for(const value of values)row.append(el('td',value??'—'))
+     if(s.introduced>0)row.cells[4].className='regression'
+     table.append(row)
+    }
+    return table
+   }
+   try{
+    const report=await api('evaluate',data)
+    const pair=page?.pair
+    const comparison=pair&&await api('evaluate',{direct:pair.direct,prepared:pair.prepared,reference})
+    if((ref.value.trim()||null)!==reference)return
+    body.replaceChildren()
+    if(comparison){
+     const ms=pair.times
+     body.append(el('h3',t('单独预处理对照','Preprocessing comparison')),
+      el('p',t('直读','Direct')+' '+ms.direct_ocr.toFixed(2)+' ms · '+t('预处理','Preparation')+' '+
+       ms.preprocess.toFixed(2)+' ms · '+t('处理后识别','Prepared OCR')+' '+ms.ocr.toFixed(2)+' ms'),
+      tableFor(comparison),el('h3',t('完整页面流程','Full page workflow')))
+    }
+    body.append(tableFor(report))
+    if(reference)body.append(el('p',t('标准答案字数 ','Reference characters ')+report.reference_chars+
+     t(' · 按字符编辑距离评分，忽略空白，保留大小写和标点。',' · Edit distance ignores whitespace and keeps case and punctuation.')))
+   }catch(e){body.replaceChildren(el('p',e.message,'fail'))}
+   finally{button.disabled=false}
+  })
+  box.append(el('summary',t('阶段评估','Stage evaluation')),el('p',times.join(' · ')),
+   el('p',t('逐行与上一行比较。只评估自动预览，排除手动修改。标准答案仅在本机评分，不保存或学习。',
+   'Each row compares with the previous row. Manual edits are excluded. Reference text stays local and is never saved or learned.')),
+   label,button,body)
+  if(page?.comparison_failed)box.append(el('p',t('额外对照失败，页面结果已保留。','Comparison failed. Page results are still available.'),'fail'))
+  return box
  }
  function draw(which){
   const item=work[which]
@@ -163,9 +231,10 @@ Object.assign(messages,{
   const hint=changed+t(' 处预览变化 · 原文保留',changed===1?' preview change · original retained':' preview changes · original retained')
   if(image){root.append(el('h3',t('项目校对预览','Project preview')),holder,el('small',hint))}
   else{$('flags').textContent=hint;$('corrected').hidden=false}
+  root.append(evaluation(item))
  }
  async function refresh(resetLocal=false){
-  await Promise.all(Object.entries(work).map(([k,r])=>r?scan(k,r.input,resetLocal?new Map():r.local):null))
+  await Promise.all(Object.entries(work).map(([k,r])=>r?scan(k,r.input,resetLocal?new Map():r.local,r.page):null))
  }
  async function load(name){
   if(changing){viewTerms();return}

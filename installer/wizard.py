@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 from setup_core import Installation, SCRIPTS, LABELS, ENGINES, READERS, ROOT, VERSION
 from assets import Cancelled
 sys.path.insert(0, str(SCRIPTS))
-from adaptive_ocr import __version__, parse_ocr_output, postprocess_text
+from adaptive_ocr import __version__, parse_ocr_output, postprocess_text, evaluate_stages
 from adaptive_ocr.pipeline import MODES
 from adaptive_ocr.selftest import check_installation
 from learning import dispatch
@@ -96,7 +96,9 @@ class Session:
                         busy=self.busy, message=self.message, done=list(self.done),
                         errors=dict(self.failures), result=self.result)
 
-    def start(self, keys, image=None):
+    def start(self, keys, image=None, *, compare=False):
+        if compare and (keys != ["windows"] or image is None):
+            raise ValueError("Comparison requires fixed Windows OCR")
         allowed = (*READERS, "auto") if image is not None else READERS
         if not isinstance(keys,list) or not keys or any(k not in allowed for k in keys):
             raise ValueError("Select at least one OCR engine")
@@ -118,9 +120,9 @@ class Session:
             self.done, self.failures = [], {}
             self.cancel.clear()
             self.message = ""
-            threading.Thread(target=self._run,args=(keys,image),daemon=False).start()
+            threading.Thread(target=self._run,args=(keys,image,compare),daemon=False).start()
 
-    def _run(self, keys, image):
+    def _run(self, keys, image, compare=False):
         try:
             for key in keys:
                 if self.cancel.is_set():
@@ -135,7 +137,10 @@ class Session:
                         with tempfile.TemporaryDirectory(dir=self.install.data) as tmp:
                             file=Path(tmp)/"input.png"
                             file.write_bytes(image)
-                            result=self.install.recognize(key,file)
+                            if compare:
+                                result=self.install.worker("compare",self.install.config(key),file)
+                            else:
+                                result=self.install.recognize(key,file)
                             with self.lock:
                                 self.result = result
                     with self.lock:
@@ -154,6 +159,10 @@ class Session:
                 self.last=time.monotonic()
 
     def route(self, action, obj):
+        if action == "evaluate":
+            keys = ("direct", "prepared") if "direct" in obj else ("raw", "reading", "general", "project")
+            stages = {k: obj[k] for k in keys if k in obj}
+            return evaluate_stages(stages, obj.get("reference")).to_dict()
         if action.startswith("learning/"):
             with self.lock:
                 try:
@@ -204,7 +213,7 @@ class Session:
             return dict(bytes=self.install.estimate([k for k in keys if not self.install.is_ready(k)]))
         if action=="install":
             self.start(obj.get('engines'))
-        elif action in ("image","prepare"):
+        elif action in ("image","prepare","compare"):
             engine, obj = obj
             if not 24 <= len(obj) <= LIMIT or not obj.startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("PNG required")
@@ -229,7 +238,10 @@ class Session:
                     with self.lock:
                         self.busy=False
                         self.last=time.monotonic()
-            self.start([engine],obj)
+            if action == "compare":
+                self.start([engine],obj,compare=True)
+            else:
+                self.start([engine],obj)
         elif action=="text":
             t=obj.get("text")
             if not isinstance(t,str) or not 0<len(t)<=12000:
@@ -295,9 +307,11 @@ class Handler(BaseHTTPRequestHandler):
                     plan, data=session.route("prepare",(mode,self.rfile.read(n)))
                     return self.respond(data,mime="image/png",plan=plan)
                 key=self.headers.get("X-Engine","")
-                result=session.route("image",(key,self.rfile.read(n)))
+                action = "compare" if self.headers.get("X-Compare-Direct") == "1" else "image"
+                result=session.route(action,(key,self.rfile.read(n)))
             else:
-                maximum = {"/import-ocr": 3*EXPORT_LIMIT, "/learning/import": 262144}.get(self.path, 80000)
+                maximum = {"/import-ocr": 3*EXPORT_LIMIT, "/learning/import": 262144,
+                           "/evaluate": 400000}.get(self.path, 80000)
                 if not 0<=n<=maximum or self.headers.get_content_type()!="application/json":
                     raise ValueError("Invalid request")
                 data=json.loads(self.rfile.read(n))

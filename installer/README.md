@@ -1,5 +1,7 @@
 # Windows x64 installer / Windows x64 安装向导
 
+[阶段评估与实测 / Stage evaluation and results](../skills/ocr-context-corrector/references/evaluation.md)
+
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](../skills/ocr-context-corrector/references/adapters.md)
 
 ## Standalone processing

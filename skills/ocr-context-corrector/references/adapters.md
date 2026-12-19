@@ -2,14 +2,14 @@
 
 ## 当前进度
 
-1.1.0a4 开发预览已完成第 2 步的首批接入方式。第 3 步随第 1 步提前交付，下一项是第 4 步。下面的状态以本地代码和测试为准，GitHub 的已推送版本可能不同。
+本地预览已完成前四步。第 3 步随第 1 步提前交付。下一步是根据已确认的反馈选择处理方式。
 
 | 步骤 | 目标 | 当前状态与验收依据 |
 |---|---|---|
 | 1 | 统一 OCR Pipeline | 已完成。现有引擎、回调和路由器共用 `Pipeline`，保留原读数。 |
-| 2 | 第三方 OCR 接入 | 本轮完成。Windows 导入 TXT、JSON、TSV，Python 和命令行支持文件及显式指定的本机服务。 |
+| 2 | 第三方 OCR 接入 | 已完成首批接入。Windows 导入 TXT、JSON、TSV，Python 和命令行支持文件及显式指定的本机服务。 |
 | 3 | 独立图像预处理与文字后处理 | 已完成。两者均可脱离 OCR 单独运行。 |
-| 4 | 各阶段质量与耗时评估 | 下一步。已有耗时和校对证据，仍需按阶段对照参考答案、误改和速度。 |
+| 4 | 各阶段质量与耗时评估 | 已完成。[对照实测](evaluation.md)覆盖原图、预处理、页面读数、文字校对和项目预览。 |
 | 5 | 根据确认反馈改进处理选择 | 待开发。已有项目词库及撤回能力，尚未按反馈自动选择处理流程。 |
 
 ## 已经有识别结果
@@ -60,8 +60,8 @@ Use `python scripts/pipeline.py` in the Skill directory instead of `adaptive-ocr
 
 ## English notes
 
-Three milestones are available in this preview. The shared pipeline and its independent stages shipped together in the previous development build. This build adds external OCR results and a local service adapter. Stage-level quality reporting comes next, followed by learning pipeline choices from confirmed feedback.
+Four of five milestones are complete. [Stage evaluation](evaluation.md#english-guide) measures changes, errors and time. The next step is to use confirmed feedback to choose processing options.
 
 **Files.** Choose **Review text → Import an OCR export**. Load a UTF-8 TXT, JSON or Tesseract TSV file, then review the text. The Windows app accepts up to 2 MiB and 12,000 extracted characters. No reader is required. Python also accepts decoded JSON via `parse_ocr_output` and `Pipeline.correct_result`. Supply one page at a time. JSON supports a text field, a string array, line records, aligned Paddle-style arrays and EasyOCR-style triples. Use a dot-separated path such as `data.0.body` for a nested result. Line metadata remains in `result.recognition.lines` and the original decoded payload in `result.recognition.payload`.
 
-**Local services.** The Python and CLI adapters send one POST to a trusted service on an explicit IPv4 loopback port. The request is either PNG bytes or JSON with an `image` field containing Base64. Responses can be JSON, UTF-8 text or Tesseract TSV. No proxy, automatic discovery, redirects or fallback. Check what the receiving service does with images before sending sensitive content. The default socket timeout is 30 seconds and the response limit is 2 MiB. Use your own callable for authentication or a different protocol.
+**Local services.** The Python and CLI adapters normally send one POST (two with an explicit direct comparison) to a trusted service on an explicit IPv4 loopback port. The request is either PNG bytes or JSON with an `image` field containing Base64. Responses can be JSON, UTF-8 text or Tesseract TSV. No proxy, automatic discovery, redirects or fallback. Check what the receiving service does with images before sending sensitive content. The default socket timeout is 30 seconds and the response limit is 2 MiB. Use your own callable for authentication or a different protocol.
