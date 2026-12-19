@@ -7,13 +7,14 @@ import json
 import sys
 
 before = list(sys.path)
-from adaptive_ocr import Corrector, __version__
+from adaptive_ocr import Corrector, Pipeline, __version__
 
 import adaptive_ocr
 for filename in ("tesseract.cjs", "windows.ps1", "stroke_filter.npz", "desktop_strokes.npz", "mono_strokes.npz"):
     assert Path(adaptive_ocr.__file__).with_name(filename).is_file()
 assert sys.path == before
 assert __version__ == importlib.metadata.version("adaptive-ocr-corrector")
+assert Pipeline().correct_text("The optional arqument is missing.").text == "The optional argument is missing."
 with Corrector("test") as model:
     assert model.correct("HOM", context="火腿").text == "HAM"
     assert model.correct("FUN", context="乐趣").text == "FUN"

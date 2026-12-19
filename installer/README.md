@@ -1,5 +1,9 @@
 # Windows x64 installer / Windows x64 安装向导
 
+## Standalone processing
+
+**Prepare PNG** uses only offline image components and exports a new image. **Review text** works without those components. Both leave reader settings alone. [Python and CLI usage](../skills/ocr-context-corrector/references/pipeline.md)
+
 ## Existing readers
 
 The wizard checks local installation records and files. It does not scan the entire disk, import arbitrary projects, start discovered programs during discovery, or probe network endpoints. Review the displayed paths before using a reader. The Windows language check uses the system OCR API. Verification runs a sample only after you confirm the selection.
@@ -32,6 +36,8 @@ Use a fresh copy of the Full Package for upgrades. Valid cached downloads can be
 Maintainers can build from an audited source tree with `python installer/build_full.py --source PATH_TO_SOURCE_ZIP --python-zip PATH_TO_OFFICIAL_EMBED_ZIP --wheel PATH_TO_BUILT_WHEEL --image-cache LOCKED_DOWNLOAD_FOLDER --output NEW_FULL_ZIP`. The cache supplies only the three locked image dependencies. Run `python installer/fingerprints.py LOCKED_DOWNLOAD_FOLDER` to reproduce the trusted runtime hashes in `reuse.json` after a dependency change. Never derive trusted hashes from a discovered user's installation.
 
 ## 中文说明
+
+**图像预处理**可直接导出 PNG，不启动引擎。首次使用只会解压随包的图像库。**文字校对**不依赖图像库或 OCR。两个入口都保留当前引擎设置。
 
 启动时只检查本地已知位置，不扫描整块硬盘，不探测网络服务，不执行刚发现的外部 OCR。请先核对显示的来源，再点“固定使用”或“沿用上次设置”验证样图。安装包内含校验过的 NumPy、Pillow 和 OpenCV。首次验证时解压到当前应用的私有目录，不改系统 PATH，不向原有环境安装依赖。
 

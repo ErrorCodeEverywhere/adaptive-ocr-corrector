@@ -51,7 +51,7 @@ class Contract(unittest.TestCase):
             self.assertEqual(text[f.start:f.end], f.raw)
 
     def test_script_versions_and_offline_smoke(self):
-        for name in ("context","english","image","layout","match_fields","active","project","document","joint","database"):
+        for name in ("context","english","image","layout","match_fields","active","project","document","joint","database","pipeline"):
             cmd=[sys.executable,"-I","-B",str(SCRIPTS/(name+".py"))]
             self.assertEqual(subprocess.check_output(cmd+["--version"]).decode().strip(), __version__)
         result=json.loads(subprocess.check_output([sys.executable,"-I","-B",str(SCRIPTS/"context.py"),"--self-test"]))

@@ -10,7 +10,7 @@ import sqlite3
 import unicodedata
 from uuid import uuid4
 
-from adaptive_ocr import review_english
+from adaptive_ocr import postprocess_text
 from adaptive_ocr.context import SCHEMA, SEEDS, is_protected, process, slug, vocabulary
 from adaptive_ocr.safeguards import changes_meaning, lexicon
 from adaptive_ocr.passage import neighbors, tokenize
@@ -192,7 +192,7 @@ def review(path,key,text,closed_catalog=False):
     tokens=list(tokenize(text,[]))
     eligible=[(i,t) for i,t in enumerate(tokens) if not t.blocked and valid(t.value)]
     fields=[dict(id="t-"+str(i),raw=t.value,context=neighbors(tokens,text,i,1)) for i,t in eligible]
-    general={f.start:f for f in review_english(text).findings}
+    general={f.start:f for f in postprocess_text(text).findings}
     # Keep learned labels and the review revision on the same SQLite snapshot.
     db = (sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)
           if path.is_file() else sqlite3.connect(":memory:"))

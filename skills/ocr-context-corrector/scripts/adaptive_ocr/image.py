@@ -125,17 +125,22 @@ def _frame(source):
     if isinstance(source,(str,os.PathLike)):
         from PIL import Image
         with Image.open(Path(source),formats=["PNG"]) as img:
-            if img.width*img.height>_LIMIT or getattr(img,"n_frames",1)!=1:
-                raise ValueError("Use a single PNG frame of at most 16 million pixels")
-            # Composite transparent screenshots on white before converting to BGR.
-            rgba=img.convert("RGBA")
-            paper=Image.new("RGB",img.size,"white")
-            paper.paste(rgba,mask=rgba.getchannel("A"))
-            return np.array(paper)[:,:,::-1].copy()
+            return _pil_frame(img)
     if (not isinstance(source,np.ndarray) or source.ndim!=3 or source.shape[2]!=3
             or source.dtype!=np.uint8 or not 0 < source.shape[0]*source.shape[1] <= _LIMIT):
         raise ValueError("Supply a local PNG path or a uint8 BGR image")
     return np.ascontiguousarray(source)
+
+
+def _pil_frame(img):
+    import numpy as np
+    from PIL import Image
+    if not 0 < img.width*img.height <= _LIMIT or getattr(img,"n_frames",1)!=1:
+        raise ValueError("Use one frame of at most 16 million pixels")
+    rgba=img.convert("RGBA")
+    paper=Image.new("RGB",img.size,"white")
+    paper.paste(rgba,mask=rgba.getchannel("A"))
+    return np.array(paper)[:,:,::-1].copy()
 
 
 def _prepare(frame,plan):

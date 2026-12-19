@@ -18,7 +18,8 @@ sys.path.insert(0, str(HERE))
 from setup_core import Installation, SCRIPTS, LABELS, ENGINES, READERS, ROOT, VERSION
 from assets import Cancelled
 sys.path.insert(0, str(SCRIPTS))
-from adaptive_ocr import __version__, review_english
+from adaptive_ocr import __version__, postprocess_text
+from adaptive_ocr.pipeline import MODES
 from adaptive_ocr.selftest import check_installation
 from learning import dispatch
 
@@ -193,19 +194,37 @@ class Session:
             return dict(bytes=self.install.estimate([k for k in keys if not self.install.is_ready(k)]))
         if action=="install":
             self.start(obj.get('engines'))
-        elif action=="image":
+        elif action in ("image","prepare"):
             engine, obj = obj
-            if len(obj)<24 or not obj.startswith(b"\x89PNG\r\n\x1a\n"):
+            if not 24 <= len(obj) <= LIMIT or not obj.startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("PNG required")
             width,height=(int.from_bytes(obj[i:i+4],"big") for i in (16,20))
             if not 0 < width*height <= 16_000_000:
                 raise ValueError("Image must contain at most 16 million pixels")
+            if action == "prepare":
+                if engine not in MODES:
+                    raise ValueError("Unknown preprocessing mode")
+                with self.lock:
+                    if self.busy:
+                        raise ValueError("Wait for the current task / 请等当前任务结束")
+                    self.busy = True
+                    self.cancel.clear()
+                try:
+                    with tempfile.TemporaryDirectory(dir=self.install.data) as tmp:
+                        source, output = Path(tmp)/"input.png", Path(tmp)/"prepared.png"
+                        source.write_bytes(obj)
+                        plan = self.install.preprocess(engine, source, output)
+                        return plan, output.read_bytes()
+                finally:
+                    with self.lock:
+                        self.busy=False
+                        self.last=time.monotonic()
             self.start([engine],obj)
         elif action=="text":
             t=obj.get("text")
             if not isinstance(t,str) or not 0<len(t)<=12000:
                 raise ValueError("Use 1 to 12000 characters")
-            r=review_english(t)
+            r=postprocess_text(t)
             return dict(raw=r.raw,text=r.text,flags=len(r.findings))
         elif action=="cancel":
             self.cancel.set()
@@ -225,11 +244,13 @@ class Handler(BaseHTTPRequestHandler):
         super().setup()
         self.connection.settimeout(12)
 
-    def respond(self,content,status=200,mime="application/json"):
+    def respond(self,content,status=200,mime="application/json",plan=None):
         if mime=="application/json":
             content=json.dumps(content,ensure_ascii=False).encode()
         self.send_response(status)
-        self.send_header("Content-Type",mime+"; charset=utf-8")
+        self.send_header("Content-Type",mime if mime=="image/png" else mime+"; charset=utf-8")
+        if plan is not None:
+            self.send_header("X-Image-Plan",json.dumps(plan))
         self.send_header("Content-Length",str(len(content)))
         self.send_header("Cache-Control","no-store")
         self.send_header("Referrer-Policy","no-referrer")
@@ -256,9 +277,13 @@ class Handler(BaseHTTPRequestHandler):
         session.last=time.monotonic()
         try:
             n=int(self.headers.get("Content-Length","-1"))
-            if self.path=="/image":
+            if self.path in ("/image","/prepare"):
                 if not 0<n<=LIMIT or self.headers.get_content_type()!="image/png":
                     raise ValueError("Choose a PNG up to 20 MB")
+                if self.path=="/prepare":
+                    mode=self.headers.get("X-Mode","auto")
+                    plan, data=session.route("prepare",(mode,self.rfile.read(n)))
+                    return self.respond(data,mime="image/png",plan=plan)
                 key=self.headers.get("X-Engine","")
                 result=session.route("image",(key,self.rfile.read(n)))
             else:

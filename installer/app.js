@@ -23,6 +23,12 @@ const messages={
 const t=(a,b)=>b===undefined?messages[a][en?1:0]:(en?b:a)
 const size=n=>n>=1e9?(n/1e9).toFixed(2)+' GB':Math.ceil(n/1e6)+' MB'
 Object.assign(messages,{
+ prepare:['图像预处理','Prepare PNG'],prepareIntro:['只处理图片，不调用 OCR。导出的 PNG 可以交给你自己的识别工具。','Prepare an image for your own tool without starting an OCR engine.'],
+ prepareTitle:['导出处理后的图片','Export a prepared image'],prepareLimit:['单帧 PNG，最多 20 MB、1,600 万像素','Single-frame PNG, up to 20 MB and 16 million pixels'],
+ prepareMode:['处理方式','Processing'],prepareAuto:['自动 · 根据文字大小和边缘留白选择','Auto · based on text height and margins'],
+ prepareWindows:['Windows OCR 小字优化 · 单块英文','Small English text for Windows OCR · one block'],
+ prepareEnlarge:['放大两倍并加白边','Enlarge 2× with a white border'],preparePad:['只加白边','Add a white border'],prepareDirect:['原尺寸 · 透明背景转白色','Original size · composite on white'],
+ applyPrepare:['预处理','Prepare image'],sourceImage:['原图','Original'],preparedImage:['处理后','Prepared'],savePrepared:['保存 PNG','Save PNG'],
  native:['沿用本机原生程序和语言数据，不安装 Tesseract.js。','Uses the existing executable and language data without installing Tesseract.js.'],
  rescan:['重新检测','Scan again'],
  setup:['设置','Settings'],title:['选择读图方式','Choose how to read images'],
@@ -100,13 +106,13 @@ async function api(path,payload={},image=false){
 }
 function view(where){
  tab=where
- for(const [name,id]of [['setup','manage'],['text','prose'],['image','pictures'],['learn','library']]){
+ for(const [name,id]of [['setup','manage'],['prepare','preparation'],['text','prose'],['image','pictures'],['learn','library']]){
   $(id).hidden=where!==name;$(name).classList.toggle('current',where===name);$(name).setAttribute('aria-pressed',where===name)
  }
  document.querySelector('h1').textContent=where==='setup'?t('title'):t(where)
  document.querySelector('.intro p').textContent=where==='setup'?t('subtitle'):t(where+'Intro')
- $('projectBar').hidden=where==='setup'
- if(where==='setup')$('projectForm').hidden=true
+ $('projectBar').hidden=where==='setup'||where==='prepare'
+ if($('projectBar').hidden)$('projectForm').hidden=true
  if(window.learnUI)window.learnUI.changed(where)
 }
 async function estimate(){
@@ -226,7 +232,7 @@ async function start(where,body){
  clearTimeout(timer);timer=setTimeout(poll,active?500:60000)
 }
 $('language').onclick=()=>{en=!en;render()}
-for(const n of ['setup','image','text','learn'])$(n).onclick=()=>view(n)
+for(const n of ['setup','image','prepare','text','learn'])$(n).onclick=()=>view(n)
 $('skip').onclick=()=>view('text')
 $('clear').onclick=()=>{chosen.clear();$('advanced').open=true;render()}
 for(const id of ['fixed','auto'])$(id).onchange=()=>{
@@ -284,8 +290,52 @@ $('read').onclick=readImage
 $('pictures').ondragover=e=>{e.preventDefault();$('drop').classList.add('dragging')}
 $('pictures').ondragleave=()=>$('drop').classList.remove('dragging')
 $('pictures').ondrop=e=>{e.preventDefault();$('drop').classList.remove('dragging');pick(e.dataTransfer.files[0])}
+let sourceFile,sourceURL,outputURL,preparing=false
+function clearPrepared(){
+ $('compareImages').hidden=true;$('prepareStatus').textContent=''
+ if(outputURL)URL.revokeObjectURL(outputURL)
+ outputURL=null;$('savePrepared').removeAttribute('href')
+}
+function selectSource(f){
+ if(!f||preparing)return
+ clearPrepared()
+ if(sourceURL)URL.revokeObjectURL(sourceURL)
+ sourceFile=null;$('applyPrepare').disabled=true
+ if(f.type!=='image/png'||!f.size||f.size>20971520){showError(Error(t('请选择 20 MB 以内的 PNG','Select a PNG up to 20 MB')));return}
+ $('error').hidden=true;sourceFile=f;sourceURL=URL.createObjectURL(f)
+ $('sourceView').src=sourceURL;$('applyPrepare').disabled=false
+ $('prepareStatus').textContent=f.name
+}
+$('prepareFile').onchange=()=>selectSource($('prepareFile').files[0])
+$('prepareMode').onchange=clearPrepared
+$('preparation').ondragover=e=>e.preventDefault()
+$('preparation').ondrop=e=>{e.preventDefault();selectSource(e.dataTransfer.files[0])}
+$('applyPrepare').onclick=async()=>{
+ if(preparing||!sourceFile)return
+ if(active||submitting){showError(Error(t('请先等待当前任务结束','Wait for the current task.')));return}
+ preparing=true;clearPrepared();$('error').hidden=true
+ $('applyPrepare').disabled=$('prepareMode').disabled=$('prepareFile').disabled=true
+ $('prepareStatus').textContent=t('正在本机处理…','Preparing locally…')
+ try{
+  const response=await fetch('/prepare',{method:'POST',credentials:'omit',body:sourceFile,
+   headers:{'X-Setup':key,'Content-Type':'image/png','X-Mode':$('prepareMode').value}})
+  if(!response.ok)throw Error((await response.json()).error)
+  const plan=JSON.parse(response.headers.get('X-Image-Plan'))
+  const blob=await response.blob()
+  if(closed)return
+  outputURL=URL.createObjectURL(blob);$('outputView').src=outputURL
+  $('savePrepared').href=outputURL
+  $('savePrepared').download=sourceFile.name.replace(/\.png$/i,'')+'-prepared.png'
+  const [w,h]=plan.source_size
+  $('prepareStatus').textContent=w+' × '+h+' → '+(w*(plan.horizontal_scale||plan.scale)+2*plan.padding)+' × '+(h*plan.scale+2*plan.padding)+' px'
+  $('compareImages').hidden=false
+ }catch(e){if(!closed){$('prepareStatus').textContent='';showError(e)}}
+ finally{preparing=false;if(!closed)$('applyPrepare').disabled=$('prepareMode').disabled=$('prepareFile').disabled=false}
+}
 document.addEventListener('paste',e=>{
- if(tab==='image'&&e.clipboardData.files.length){e.preventDefault();pick(e.clipboardData.files[0])}
+ if((tab==='image'||tab==='prepare')&&e.clipboardData.files.length){
+  e.preventDefault();(tab==='image'?pick:selectSource)(e.clipboardData.files[0])
+ }
 })
 async function init(){
  try{

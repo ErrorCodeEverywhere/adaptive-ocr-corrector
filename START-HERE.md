@@ -1,8 +1,10 @@
-# Adaptive OCR Corrector v1.1.0a2 · Windows x64
+# Adaptive OCR Corrector v1.1.0a3 · Windows x64
 
 [Earlier RC4 / 旧版 RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
 
 ## Windows 64 位快速开始
+
+只需图像优化时，直接打开**图像预处理**并保存 PNG。只需文字校对时，直接粘贴已有结果。这两项都不要求安装 OCR。[Pipeline 示例](skills/ocr-context-corrector/references/pipeline.md#中文使用说明)
 
 当前预览版只需一个 ZIP。[按用途选择组件](README.zh-CN.md#如何安装)。下方旧版截图仅供参考。
 
@@ -38,6 +40,8 @@
 如果遇到 Windows 拦截，保留保护设置并核实来源。若引擎文件损坏，退出后将 `local-data` 重命名留存，再打开向导重新安装。更新时解压到新文件夹，先备份自有数据。卸载时先退出，确认没有保存在本文件夹内的自有数据，再移除解压目录。
 
 ## Quick start for Windows x64
+
+Open **Prepare PNG** to save a processed image or **Review text** to paste existing OCR output. Neither step needs a reader. [Pipeline examples](skills/ocr-context-corrector/references/pipeline.md)
 
 Use one ZIP. [Choose components by workflow](README.md#how-to-install). Screenshots below show the earlier interface.
 

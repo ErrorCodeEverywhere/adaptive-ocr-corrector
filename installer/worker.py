@@ -19,6 +19,17 @@ def decompress(folder,source):
                 out.write(block)
 
 
+def prepare(data, mode, source, output):
+    from dataclasses import asdict
+    from setup_core import Installation, SCRIPTS
+    sys.path.insert(0, str(Installation(data).package_dir("image")))
+    sys.path.insert(0, str(SCRIPTS))
+    from adaptive_ocr import preprocess_image
+    prepared = preprocess_image(source, mode=mode)
+    prepared.save(output)
+    return asdict(prepared.plan)
+
+
 def main(action, data, name, config, *paths):
     from setup_core import Installation, SCRIPTS, PROFILES
     from functools import partial
@@ -28,7 +39,7 @@ def main(action, data, name, config, *paths):
     sys.path.insert(0,str(SCRIPTS))
     import cv2
     import numpy as np
-    from adaptive_ocr import OCRRouter
+    from adaptive_ocr import OCRRouter, Pipeline
     if action=="probe":
         frame=np.full((110,730,3),255,np.uint8)
         cv2.putText(frame,"Adaptive OCR example",(22,72),cv2.FONT_HERSHEY_SIMPLEX,1.7,(5,5,5),3,cv2.LINE_AA)
@@ -49,7 +60,8 @@ def main(action, data, name, config, *paths):
         router = OCRRouter(factories={PROFILES[name]: partial(open_reader, installation, name, config)},
                            strategy="adaptive")
     with router:
-        result=router.read_page(source,smart=True)
+        # The UI applies project-specific corrections in the learning pane.
+        result = Pipeline(router, correction=False).run(source).recognition
         used = list(dict.fromkeys(r.result.primary for r in result.regions if r.result))
         return dict(text=result.text,raw=result.raw,engine=PROFILES.get(name, "auto"),
                     used=used,review=result.review_required,warnings=result.warnings)
@@ -118,6 +130,8 @@ def open_reader(installation, name, config=None):
 if __name__=="__main__":
     if sys.argv[1]=="unpack":
         decompress(Path(sys.argv[2]),Path(sys.argv[3]))
+    elif sys.argv[1]=="prepare":
+        print(json.dumps(prepare(Path(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5])))
     else:
         try:
             import contextlib

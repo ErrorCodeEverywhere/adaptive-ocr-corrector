@@ -7,7 +7,7 @@
 <main>
 <div id="error" role="alert" hidden></div>
 <section class="intro"><div><h1 data-i="title">配置识别引擎</h1><p data-i="subtitle">先选引擎，再按需下载。已有的文字校对功能可以直接使用。</p></div><div class="status" id="status" role="status"></div></section>
-<nav><button id="setup" data-i="setup">设置</button><button id="text" data-i="text">文字校对</button><button id="image" data-i="image">图片识别</button><button id="learn" data-i="learn">项目学习</button></nav>
+<nav><button id="setup" data-i="setup">设置</button><button id="prepare" data-i="prepare">图像预处理</button><button id="text" data-i="text">文字校对</button><button id="image" data-i="image">图片识别</button><button id="learn" data-i="learn">项目学习</button></nav>
 <div id="projectBar" hidden><label for="project" data-i="project">当前项目</label><select id="project"></select><button id="newProject" data-i="newProject">新建项目</button><span id="count"></span>
 <label id="catalogLine" hidden><input type="checkbox" id="closedCatalog" autocomplete="off"><span data-i="catalogMode">完整名单模式</span><small data-i="catalogHint"></small></label></div>
 <div id="projectForm" hidden><input id="newName" maxlength="45" placeholder="Project name / 项目名" aria-label="Project name / 项目名"><button id="createProject" data-i="create">创建</button><button id="cancelProject" data-i="cancel">取消</button></div>
@@ -40,6 +40,23 @@
 <details><summary data-i="help">安装、隐私与移除</summary><p data-i="helptext"></p></details>
 </section>
 <section id="prose" hidden><div class="panel"><h2 data-i="sample">检查英文文本</h2><p data-i="textnote"></p><label for="input" data-i="input">输入文字</label><textarea id="input" maxlength="12000" rows="6" spellcheck="false">The optional arqument is missing.</textarea><div class="line"><button id="learningExample" data-i="learnExample">学习示例</button><button id="example" data-i="reset">恢复示例</button><button class="primary" id="review" data-i="review">校对文字</button></div><div id="textReview" class="workspace" hidden></div><div id="corrected" hidden><h3 data-i="suggested">建议文本</h3><pre id="suggestion"></pre><small id="flags"></small></div></div></section>
+<section id="preparation" hidden>
+ <div class="panel">
+  <div class="line"><h2 data-i="prepareTitle"></h2><small data-i="prepareLimit"></small></div>
+  <label for="prepareFile" id="prepareDrop" data-i="drop"></label>
+  <input id="prepareFile" type="file" accept="image/png">
+  <label for="prepareMode" data-i="prepareMode"></label>
+  <select id="prepareMode"><option value="auto" data-i="prepareAuto"></option><option value="windows" data-i="prepareWindows"></option><option value="enlarge" data-i="prepareEnlarge"></option><option value="pad" data-i="preparePad"></option><option value="direct" data-i="prepareDirect"></option></select>
+  <div class="line"><button id="applyPrepare" class="primary" disabled data-i="applyPrepare"></button><span role="status" id="prepareStatus"></span></div>
+ </div>
+ <div class="panel" id="compareImages" hidden>
+  <div class="imagePair">
+   <div><h3 data-i="sourceImage"></h3><img id="sourceView" alt=""></div>
+   <div><h3 data-i="preparedImage"></h3><img id="outputView" alt=""></div>
+  </div>
+  <a id="savePrepared" download="prepared.png" data-i="savePrepared"></a>
+ </div>
+</section>
 <section id="pictures" hidden><div class="panel"><h2 data-i="localpng">读取本机 PNG 图片</h2><p data-i="pngnote"></p>
 <p id="missing" data-i="missing"></p><button id="goto" data-i="setup">设置</button>
 <div id="reader"><div class="line"><b id="profile"></b><button id="change" class="ghost" data-i="change">更改设置</button></div>

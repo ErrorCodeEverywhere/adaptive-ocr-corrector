@@ -20,7 +20,7 @@ from .engine import tesseract_confidence
 from .context import run
 from .semantic import LocalE5
 
-__version__ = "1.1.0a2"
+__version__ = "1.1.0a3"
 from .table import TableCell, TableResult
 
 from .values import ValueCheck, audit_value, quantity_spans
@@ -29,5 +29,6 @@ from .cross import ValueComparison, compare_values
 
 from .mixed_page import MixedPage, PageRegion
 from .page_queue import PageReview, rank_pages
+from .pipeline import Pipeline, PipelineResult, PreparedImage, preprocess_image, postprocess_text
 
-__all__ = ["PageReview", "rank_pages", "MixedPage", "PageRegion", "ValueComparison", "compare_values", "ValueCheck", "audit_value", "quantity_spans", "TableCell", "TableResult", "OCRRouter", "RoutedResult", "VisionResult", "OCR", "ImagePlan", "ImageResult", "plan_image", "EnglishResult", "Finding", "review_english", "PythonResult", "review_python", "PageResult", "review_page", "review_paddle_page", "OCRLine", "RetryRequest", "RetryDecision", "LayoutResult", "ink_bands", "review_layout", "paddle_lines", "review_paddle", "ReviewItem", "ProjectContext", "ProjectEdit", "ProjectResult", "review_joint", "recognize_joint", "JointResult", "EngineText", "ChineseBert", "segment_chinese", "review_document", "DocumentResult", "tesseract_confidence", "LocalE5", "Corrector", "Result", "TextResult", "match_fields", "run", "__version__"]
+__all__ = ["Pipeline", "PipelineResult", "PreparedImage", "preprocess_image", "postprocess_text", "PageReview", "rank_pages", "MixedPage", "PageRegion", "ValueComparison", "compare_values", "ValueCheck", "audit_value", "quantity_spans", "TableCell", "TableResult", "OCRRouter", "RoutedResult", "VisionResult", "OCR", "ImagePlan", "ImageResult", "plan_image", "EnglishResult", "Finding", "review_english", "PythonResult", "review_python", "PageResult", "review_page", "review_paddle_page", "OCRLine", "RetryRequest", "RetryDecision", "LayoutResult", "ink_bands", "review_layout", "paddle_lines", "review_paddle", "ReviewItem", "ProjectContext", "ProjectEdit", "ProjectResult", "review_joint", "recognize_joint", "JointResult", "EngineText", "ChineseBert", "segment_chinese", "review_document", "DocumentResult", "tesseract_confidence", "LocalE5", "Corrector", "Result", "TextResult", "match_fields", "run", "__version__"]

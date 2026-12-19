@@ -332,6 +332,20 @@ class Installation:
                 transfer(spec,target,status,self.cancelled)
         return self.models
 
+    def preprocess(self, mode, source, output):
+        """Only extract bundled image wheels. Never enter reader setup or discovery."""
+        if not self.package_dir("image").is_dir():
+            for spec in packages("image").values():
+                if not matches(HERE/"offline"/identity(spec)[1], spec):
+                    raise ValueError("Offline image libraries missing / 安装包缺少离线图像库")
+            self._component("image")
+        cmd = [sys.executable, "-I", "-B", "-X", "utf8", str(HERE/"worker.py"),
+               "prepare", str(self.data), mode, str(source), str(output)]
+        result = run(cmd, cwd=ROOT, timeout=90, env=child_env(self.data))
+        if result.returncode:
+            raise ValueError("Cannot prepare PNG. Check the image and output size. / 请检查图片和放大后的尺寸")
+        return json.loads(result.stdout)
+
     def install(self,key):
         self.require_engine(key)
         if os.name!="nt" or sys.version_info[:2]!=(3,13) or sys.maxsize<2**32:

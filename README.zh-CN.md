@@ -1,5 +1,5 @@
 <!-- ocr-chart:start -->
-# Adaptive OCR Corrector v1.1.0a2
+# Adaptive OCR Corrector v1.1.0a3
 
 **[Windows x64 安装与选择](#如何安装)** · [项目学习](installer/LEARNING.md#用自己的词校对) · [旧版 RC4 Full Package](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip)
 
@@ -15,7 +15,17 @@
 
 ## 如何安装
 
-**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a2-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
+**一个 Windows x64 安装包，两种读图方式。** 本地预览包为 `Adaptive-OCR-1.1.0a3-win-x64.zip`，内置 Python。解压后打开 `Install.cmd`。当前 GitHub 下载链接仍为旧版 RC4，不含本页介绍的新设置。[安装步骤](START-HERE.md) · [学习图文教程](installer/LEARNING.md#用自己的词校对)
+
+### OCR Pipeline · 只用你需要的步骤
+
+| 你已有的工作流 | Windows 界面 | Python |
+|---|---|---|
+| 已有识别软件，只需要改善输入图片 | 图像预处理 → 保存 PNG | `preprocess_image(source)` |
+| 已有识别结果，只需要修正文字 | 文字校对 → 粘贴结果 | `postprocess_text(text)` |
+| 已有配置好的引擎，希望串起整个流程 | 设置 → 固定使用 → 图片识别 | `Pipeline(engine=reader).run(source)` |
+
+预处理不启动 OCR。校对文字无需图像依赖。Python 可直接接入已有函数，识别和校对分别保存原始读数与预览。已有图片处理逻辑时可用 `preprocessing=False`，不会更换引擎或自动保存反馈。[接入示例与命令行](skills/ocr-context-corrector/references/pipeline.md#中文使用说明)
 
 ### 优先沿用你已有的 OCR
 
@@ -74,7 +84,7 @@
 | Python wheel | Python 开发者 | 在新环境中用 pip 安装该文件 |
 | Agent Skill | Codex 等支持 Skills 的宿主 | 解压并复制整个 ocr-context-corrector 目录 |
 
-**1.1.0a2 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
+**1.1.0a3 · 开发预览** · [兼容范围](RELEASE.md#中文说明) · [升级前备份](skills/ocr-context-corrector/references/release.md#升级和恢复)
 
 ### 开发者安装（可选）
 
@@ -85,7 +95,7 @@ python skills/ocr-context-corrector/scripts/context.py --version
 python skills/ocr-context-corrector/scripts/context.py --self-test
 ~~~
 
-应显示 `1.1.0a2` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
+应显示 `1.1.0a3` 和 `"ok": true`。正式使用前请查看[图像依赖和离线安装说明](skills/ocr-context-corrector/references/start.md#中文说明)。如需图像处理，运行以下命令创建独立环境，安装依赖并自检。
 
 ~~~sh
 python install_local.py --image

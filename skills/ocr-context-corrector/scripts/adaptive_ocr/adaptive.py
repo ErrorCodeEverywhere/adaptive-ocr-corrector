@@ -175,11 +175,10 @@ def _prefix_preview(reader, frame, height, first):
                    warnings=("windows-prefix-preview",))
 
 
-def _desktop_text(reader, frame, height):
-    """Restore light, low-contrast desktop text with little saturated colour."""
+def _desktop_input(frame, height):
+    """Prepare low-contrast desktop strokes without starting a reader."""
     import cv2
     import numpy as np
-    from dataclasses import replace
     from .stroke_filter import restore
 
     h, w = frame.shape[:2]
@@ -222,34 +221,41 @@ def _desktop_text(reader, frame, height):
         return None
     enlarged = cv2.resize(pixels, (w*sx, h*4), interpolation=cv2.INTER_CUBIC)
     padded = cv2.copyMakeBorder(enlarged, 32, 32, 32, 32, cv2.BORDER_CONSTANT, value=255)
-    reading = reader.read(cv2.cvtColor(padded, cv2.COLOR_GRAY2BGR), mode="direct")
     plan = ImagePlan("enlarge", "enlarge", reason, height, 4, 32, (w, h), horizontal_scale=sx)
-    return replace(reading, plan=plan)
+    return cv2.cvtColor(padded, cv2.COLOR_GRAY2BGR), plan
 
 
-def _windows_small_text(reader, frame, height, *, restore_detail=True):
-    """Prepare tiny text, keeping the first pass in working coordinates."""
+def _desktop_text(reader, frame, height):
+    from dataclasses import replace
+    prepared = _desktop_input(frame, height)
+    if prepared is None:
+        return None
+    pixels, plan = prepared
+    return replace(reader.read(pixels, mode="direct"), plan=plan)
+
+
+def _small_text_input(frame, height, *, restore_detail=True):
+    """Return a special working image and its geometry, or defer to ordinary 2x."""
     import cv2
     import numpy as np
-    from dataclasses import replace
 
     h, w = frame.shape[:2]
     # Do not replace the ordinary 2x pass on a single readable line.
     if height > 8:
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         if len(ink_bands(gray.tobytes(), w, h, dark=_dark_background(gray))) < 2:
-            return reader.read(frame, mode="enlarge")
+            return None
     subpixel = _subpixel_text(frame, restore_detail=restore_detail and height <= 8)
     scale = 3
     if subpixel is None:
         if height > 8:
-            return reader.read(frame, mode="enlarge")
+            return None
         # Sharpening sparse strokes at the eight-pixel boundary can break them.
         if height == 8:
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             ink = gray > 78 if _dark_background(gray) else gray < 177
             if np.count_nonzero(ink) * 8 < ink.size:
-                return reader.read(frame, mode="enlarge")
+                return None
         reason = "windows-small-text"
         large = cv2.resize(frame, (3*w, 3*h), interpolation=cv2.INTER_CUBIC)
         blur = cv2.GaussianBlur(large, (0, 0), 1)
@@ -265,10 +271,18 @@ def _windows_small_text(reader, frame, height, *, restore_detail=True):
         sharp = cv2.cvtColor(cv2.addWeighted(subpixel, 2.5, blur, -1.5, 0), cv2.COLOR_GRAY2BGR)
     padded = cv2.copyMakeBorder(sharp, 32, 32, 32, 32, cv2.BORDER_CONSTANT,
                                 value=(255, 255, 255))
-    result = reader.read(padded, mode="direct")
     plan = ImagePlan("enlarge", "enlarge", reason, height, scale, 32, (w, h))
-    first = replace(result, plan=plan)
-    if reason == "windows-restored" and first.lines:
+    return padded, plan
+
+
+def _windows_small_text(reader, frame, height, *, restore_detail=True):
+    from dataclasses import replace
+    prepared = _small_text_input(frame, height, restore_detail=restore_detail)
+    if prepared is None:
+        return reader.read(frame, mode="enlarge")
+    pixels, plan = prepared
+    first = replace(reader.read(pixels, mode="direct"), plan=plan)
+    if plan.reason == "windows-restored" and first.lines:
         return _prefix_preview(reader, frame, height, first)
     return first
 
