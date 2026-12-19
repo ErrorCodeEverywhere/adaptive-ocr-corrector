@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adaptive-ocr-corrector"
-version = "1.1.0a6"
+version = "1.1.0a7"
 description = "Review OCR text with local vocabulary, catalog matching and verified corrections."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -41,4 +41,4 @@ packages = ["adaptive_ocr"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-adaptive_ocr = ["tesseract.cjs", "windows.ps1", "stroke_filter.npz", "desktop_strokes.npz", "mono_strokes.npz", "han-shapes.txt", "han-terms.txt", "jieba-LICENSE.txt", "english.txt", "CMU-LICENSE.txt", "cmudict-package-LICENSE.txt"]
+adaptive_ocr = ["tesseract.cjs", "windows.ps1", "stroke_filter.npz", "desktop_strokes.npz", "mono_strokes.npz", "faint_strokes.npz", "han-shapes.txt", "han-terms.txt", "jieba-LICENSE.txt", "english.txt", "CMU-LICENSE.txt", "cmudict-package-LICENSE.txt"]

@@ -175,6 +175,20 @@ def _prefix_preview(reader, frame, height, first):
                    warnings=("windows-prefix-preview",))
 
 
+def _short_cores(counts):
+    """Look for short text rows even when the last line has very little ink."""
+    import numpy as np
+    peak = counts.max()
+    for threshold in (.1*peak, max(4, .05*peak)):
+        rows = np.flatnonzero(counts >= threshold)
+        cores = np.split(rows, np.flatnonzero(np.diff(rows) > 1)+1)
+        if any(len(row)>9 for row in cores):
+            return False
+        if sum(len(row)>=3 for row in cores) >= 2:
+            return True
+    return False
+
+
 def _desktop_input(frame, height):
     """Prepare low-contrast desktop strokes without starting a reader."""
     import cv2
@@ -186,22 +200,34 @@ def _desktop_input(frame, height):
         return None
     blue, green, red = cv2.split(frame.astype(np.float32))
     ink = green < 177
-    if not 64 <= ink.sum() < .35*ink.size or green[ink].mean() < 100:
+    count = ink.sum()
+    if not 64 <= count < .35*ink.size:
+        return None
+    mean_ink = green[ink].mean()
+    if mean_ink < 100:
         return None
     # A pair of faint descenders can join two tiny lines into a tall band.
     # Only override the height if the dense cores are short and separate.
-    if height > 9:
-        counts = ink.sum(axis=1)
-        runs = np.flatnonzero(counts >= .1*counts.max())
-        cores = np.split(runs, np.flatnonzero(np.diff(runs) > 1)+1)
-        if sum(3 <= len(row) <= 9 for row in cores) < 2 or any(len(row)>9 for row in cores):
-            return None
+    if height > 9 and not _short_cores(ink.sum(axis=1)):
+        return None
     spread = np.maximum.reduce((blue, green, red)) - np.minimum.reduce((blue, green, red))
     if not spread.any():
         # Widen binary-derived strokes to separate adjacent stems.
         if height > 8 or 5*w+64 > 4096:
             return None
         profile, reason, sx = "mono", "windows-monochrome", 5
+        # Faint antialiased strokes have few dark cores. The wider binary
+        # reconstruction tends to join adjacent letters in these crops.
+        if (height <= 7 and mean_ink >= 145
+                and np.count_nonzero(green < 95) < .03*count
+                and np.count_nonzero(np.bincount(frame[:,:,1][ink])) >= 32):
+            try:
+                pixels = restore(blue, green, red, profile="faint")
+            except FileNotFoundError:
+                pass  # Partial install. Keep the previous monochrome path.
+            else:
+                pixels = np.clip(255 - (255 - pixels.astype(np.float32))*1.1, 0, 255).astype(np.uint8)
+                profile, reason, sx = "faint", "windows-faint", 4
     else:
         if ink.mean() > .17 or np.count_nonzero(spread > 96) > .001*spread.size:
             return None
@@ -215,10 +241,11 @@ def _desktop_input(frame, height):
             return None
         red, blue = order
         profile, reason, sx = "desktop", "windows-desktop", 4
-    try:
-        pixels = restore(blue, green, red, profile=profile)
-    except FileNotFoundError:
-        return None
+    if profile != "faint":
+        try:
+            pixels = restore(blue, green, red, profile=profile)
+        except FileNotFoundError:
+            return None
     enlarged = cv2.resize(pixels, (w*sx, h*4), interpolation=cv2.INTER_CUBIC)
     padded = cv2.copyMakeBorder(enlarged, 32, 32, 32, 32, cv2.BORDER_CONSTANT, value=255)
     plan = ImagePlan("enlarge", "enlarge", reason, height, 4, 32, (w, h), horizontal_scale=sx)
@@ -357,7 +384,7 @@ def route_adaptive(frame,names,resolve,kind):
         flags.append("engine-failed")
     plan = getattr(readings[selected], "plan", None)
     if getattr(plan, "reason", None) in ("windows-small-text", "windows-subpixel", "windows-restored",
-                                        "windows-desktop", "windows-monochrome"):
+                                        "windows-desktop", "windows-monochrome", "windows-faint"):
         flags.append("check-small-text")
     if signal=="uncertain-layout":
         flags.append(signal)

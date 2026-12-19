@@ -7,12 +7,12 @@ from functools import lru_cache
 from pathlib import Path
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=4)
 def _layers(profile):
     import numpy as np
 
     filenames = {"screen": "stroke_filter.npz", "desktop": "desktop_strokes.npz",
-                 "mono": "mono_strokes.npz"}
+                 "mono": "mono_strokes.npz", "faint": "faint_strokes.npz"}
     with np.load(Path(__file__).with_name(filenames[profile]), allow_pickle=False) as data:
         layers = []
         for i in range(5):

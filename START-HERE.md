@@ -1,10 +1,12 @@
-# Adaptive OCR Corrector v1.1.0a6 · Windows x64
+# Adaptive OCR Corrector v1.1.0a7 · Windows x64
 
 [导入已有 OCR 文件与本地服务接入 / Import OCR exports and use a local service](./skills/ocr-context-corrector/references/adapters.md)
 
 [Earlier RC4 / 旧版 RC4](https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.0.0rc4/01-adaptive-ocr-1.0.0rc4-full-win-x64.zip) · [项目学习图文教程](installer/LEARNING.md#用自己的词校对) · [Learning guide](installer/LEARNING.md) · [English](#quick-start-for-windows-x64)
 
 ## Windows 64 位快速开始
+
+固定 Windows OCR 后，程序会自动识别并增强浅底小字中的细弱笔画。只想保存处理后的图片时，在“图像预处理”选择 Windows 模式。[13 px 实测及限制](benchmarks/windows-13px.md)
 
 校对或读图后，展开**阶段评估**。填入标准答案可以检查哪些阶段减少或增加了错误。固定使用 Windows OCR、原生 Tesseract、Tesseract.js 或 PP-OCRv5 时，选图前可勾选原图对照。只有点击“确认对照并学习”才会记录效果。可在“项目学习”中暂停或撤回。升级前另行备份 local-data/processing.sqlite3。[操作与实测](skills/ocr-context-corrector/references/processing.md)
 
@@ -44,6 +46,8 @@
 如果遇到 Windows 拦截，保留保护设置并核实来源。若引擎文件损坏，退出后将 `local-data` 重命名留存，再打开向导重新安装。更新时解压到新文件夹，先备份自有数据。卸载时先退出，确认没有保存在本文件夹内的自有数据，再移除解压目录。
 
 ## Quick start for Windows x64
+
+Fixed Windows OCR automatically detects faint grayscale strokes. Use Windows mode in **Prepare PNG** to export the processed image. [13 px results and limits](benchmarks/windows-13px.md#english-notes)
 
 Open **Stage evaluation** after a review. Supply reference text to see which stages fixed or introduced errors. In supported fixed modes, opt in before choosing a PNG to compare methods. Only **Confirm comparison & learn** records results. Pause or undo under **Learning**. Back up local-data/processing.sqlite3 before upgrading. [Guide](skills/ocr-context-corrector/references/processing.md#english-guide)
 

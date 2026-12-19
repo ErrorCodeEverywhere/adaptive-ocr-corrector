@@ -23,7 +23,7 @@
 
 本机 `local-data/processing.sqlite3` 保存项目、引擎、处理方式、暂停状态、像素指纹、字高组、字符及错误数、记录编号和时间。不会保存图片、文件名、识别全文或标准答案。相同图片可以通过指纹关联。备份时请一并保护这个明文数据库和 `learning.sqlite3`。更换引擎模型或语言后，建议换项目重新积累对照。
 
-## Windows OCR 小字试验
+## Windows OCR 小字试验（1.1.0a6 历史基线）
 
 每档用 Segoe UI 按原始字号渲染三行英文，再把宽高各缩至 50%。每档 6 张校准图用已知原文模拟明确确认，其余 18 张只评测。校准和评测使用不同句子，评测组内复用句子并轮换行序。每档评测共 1,887 个非空白字符。评分在文字校对之前进行。
 
@@ -41,7 +41,7 @@ In fixed mode, select Windows OCR, native Tesseract, Tesseract.js or PP-OCRv5. O
 
 Choices are scoped to a project, reader, preparation mode and ink-height range. A candidate needs three distinct wins, no losses and a pooled gain of at least 0.5 percentage points against the default. If eligible methods tie, the default stays in use. The desktop app retries with its usual page workflow on a failed, empty or flagged candidate. The local unencrypted database stores identifiers, timestamps, pixel fingerprints and counts. No images or passages are stored.
 
-The table compares default single-reader Python, unconditional preparation, learned single-reader selection, default desktop routing and learned desktop selection. Each size used six simulated confirmations and 18 held-out images with repeated sentences within the test group. The desktop workflow never switched on these images. The single-reader result beat unconditional preparation only at 20 px.
+The table reports the earlier 1.1.0a6 baseline. It compares default single-reader Python, unconditional preparation, learned single-reader selection, default desktop routing and learned desktop selection. Each size used six simulated confirmations and 18 held-out images with repeated sentences within the test group. The desktop workflow never switched on these images. The single-reader result beat unconditional preparation only at 20 px.
 
 ## Python
 
