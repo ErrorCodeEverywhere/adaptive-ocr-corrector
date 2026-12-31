@@ -10,6 +10,30 @@ ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "skills/ocr-context-corrector/scripts/adaptive_ocr"
 
 
+
+def check_download_targets(case, filename, text):
+    """Allow only the four release files named on the two 1.1.0 landing pages."""
+    from pathlib import Path
+    name = Path(filename).name
+    if name not in ("README.md", "README.zh-CN.md"):
+        case.assertNotIn("releases/download/", text)
+        return
+    project = "https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector"
+    prefix = project + "/releases/download/v1.1.0/"
+    assets = {
+        "win": "Adaptive-OCR-1.1.0-Setup-x64.exe",
+        "wheel": "adaptive_ocr_corrector-1.1.0-py3-none-any.whl",
+        "source": "adaptive-ocr-corrector-1.1.0-source.zip",
+        "hashes": "SHA256SUMS.txt",
+    }
+    found = [line for line in text.splitlines() if "releases/download/" in line]
+    case.assertCountEqual(found, [f"[{key}]: {prefix}{file}" for key, file in assets.items()])
+    case.assertIn("[release]: " + project + "/releases/tag/v1.1.0", text.splitlines())
+    for key in [*assets, "release"]:
+        case.assertIn(f"][{key}]", text)
+    case.assertNotIn("untagged-", text)
+
+
 class DistributionTests(unittest.TestCase):
     def test_notices_and_license(self):
         self.assertEqual((ROOT / "THIRD-PARTY.md").read_bytes(), (LIB / "THIRD-PARTY.md").read_bytes())
@@ -22,7 +46,7 @@ class DistributionTests(unittest.TestCase):
     def test_source_only_entry_points(self):
         for filename in ("README.md", "README.zh-CN.md", "START-HERE.md", "RELEASE.md"):
             doc = (ROOT / filename).read_text("utf8")
-            self.assertNotIn("releases/download/", doc)
+            check_download_targets(self, filename, doc)
             for target in re.findall(r"\]\(([^)\s]+)\)", doc):
                 path = target.split("#")[0]
                 if path and ":" not in path:

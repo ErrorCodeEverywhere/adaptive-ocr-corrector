@@ -143,7 +143,8 @@ class VerifiedDownloads(unittest.TestCase):
             self.assertIn("START-HERE.md", text)
             self.assertIn("MITNC-1.0", text)
             self.assertNotIn("-trial.zip", text)
-            self.assertNotIn("releases/download/",text)
+            from test_source_distribution import check_download_targets
+            check_download_targets(self, file, text)
             self.assertNotIn("Local candidate",text)
             self.assertNotIn("本地候选版",text)
         guide=(ROOT/"START-HERE.md").read_text("utf8")

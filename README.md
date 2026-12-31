@@ -2,11 +2,13 @@
 
 **Your OCR engine reads the page.** Adaptive OCR Corrector can enlarge small print, split columns and ask the engine to reread individual regions. It keeps the original reading so you can check each correction. You can also import text for review.
 
-**1.1.0** · Full edition · Active development has ended · Python 3.9+ · [简体中文](README.zh-CN.md)
+**1.1.0** · Full edition · Active development has ended · [简体中文](README.zh-CN.md)
 
-[Windows x64](WINDOWS-START.md) · [Python quickstart](#quickstart) · [Results by size](#results-by-size) · [Correction example](#correction-example) · [Integration](#integration) · [License](#license)
+**[Download for Windows x64][win]** (32.15 MB, unsigned) · [Python wheel][wheel] · [Source ZIP][source] · [SHA-256][hashes] · [All files][release]
 
-> Working with a single screenshot or a few lines of copied text? Try [Adaptive OCR Corrector Lite](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite). [Compare editions](#choose-an-edition)
+[Windows setup](WINDOWS-START.md) · [Python quickstart](#quickstart) · [Results by size](#results-by-size) · [Correction example](#correction-example) · [Integration](#integration) · [License](#license)
+
+> Use the full edition for batches and multi-column pages. For a screenshot or a few lines of text, try [Adaptive OCR Corrector Lite](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite). [Compare editions](#choose-an-edition)
 
 <picture>
   <source media="(max-width: 620px)" srcset="figures/engines-all-mobile.svg">
@@ -68,20 +70,24 @@ This [separate test](benchmarks/beta22.md) compared two small-text filters on co
 
 ## Choose an edition
 
-| What you want to do | Start with | How it helps |
+| What you need | Choose | How to get started |
 |---|---|---|
-| Read a software screenshot | [Lite 1.0.0](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite) | Compare readings before and after enhancement or export a PNG. |
-| Review a few lines of copied text | [Lite 1.0.0](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite) | Check suggestions against a personal dictionary and apply selected edits. |
-| Read columns or process a folder | [Full 1.1.0](#quickstart) | Reread individual regions and save progress on a batch. |
-| Check project terminology and IDs | [Full 1.1.0](#quickstart) | Keep separate dictionaries and compare candidate readings with the original. |
+| Windows without Python setup | [Full 1.1.0](#quickstart) | Download the portable x64 installer. It includes Python. |
+| Multi-column pages or batches | [Full 1.1.0](#quickstart) | Reread regions, keep project dictionaries and save batch progress. |
+| Screenshot or short text | [Lite 1.0.0](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite) | Compare the two readings or apply edits from a personal dictionary. |
+| macOS or Linux desktop | [Lite 1.0.0](https://github.com/ErrorCodeEverywhere/adaptive-ocr-lite) | Follow the steps for your OS with Python 3.9+ and Tk. |
 
-Lite has a desktop app for Windows, macOS and Linux. The full edition offers a portable Windows x64 installer. Both have Python APIs and can prepare images or review existing text on their own. Reading text from an image requires a compatible OCR engine. Lite measures phrase matches on screenshots. The full edition’s main chart measures character scores on pages. The samples and metrics differ, so the percentages cannot be compared directly.
+**Both editions** can export a prepared image or review existing text. Both have a Python API. Reading text from images requires a compatible OCR engine.
+
+**Reading the charts.** Lite counts phrase matches in screenshots. The full edition scores characters on whole pages. The samples and metrics differ, so the percentages cannot tell you which edition is more accurate.
 
 ## Quickstart
 
-**Windows x64** · In the 1.1.0 release assets, choose `Adaptive-OCR-1.1.0-Setup-x64.exe`. It includes Python. Text review works offline. Image preparation needs three additional components (65.44 MB), and recognition needs a compatible OCR engine. The portable installer is unsigned. [Check the download and install](WINDOWS-START.md).
+**Windows x64** · Download [`Adaptive-OCR-1.1.0-Setup-x64.exe`][win] and compare its hash with [SHA256SUMS.txt][hashes]. The installer is unsigned. Install into a new folder, then double-click `Install.cmd` to review text offline. [Setup and removal](WINDOWS-START.md)
 
-**Python** · The source ZIP and the wheel are separate from the Windows installer. Use the commands below to run from source.
+**Image tools** · Download three components (65.44 MB total) during setup or import the [listed files](IMAGE-FILES.txt) locally. Recognition also needs a compatible OCR engine.
+
+**Python 3.9+** · For the [wheel][wheel], run `python -m pip install ./adaptive_ocr_corrector-1.1.0-py3-none-any.whl` in the download folder, then `adaptive-ocr --self-test`. To install from source, unpack the [source ZIP][source] and open the folder containing `pyproject.toml`.
 
 ### Check text without an OCR engine
 
@@ -355,3 +361,9 @@ python -I tests/installed_smoke.py
 Original project material uses the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), a source-available license. Section 2 excludes Anthropic and the other parties it defines. Redistribution must preserve the notices and pass the exclusion on to derivative works. See Section 2(c) for independent use of tools.
 
 Earlier copies distributed under MIT retain their original license. Third-party libraries, models and dictionaries retain their own terms. See the [CMU dictionary notice](skills/ocr-context-corrector/scripts/adaptive_ocr/CMU-LICENSE.txt), [cmudict package notice](skills/ocr-context-corrector/scripts/adaptive_ocr/cmudict-package-LICENSE.txt), [Jieba license](skills/ocr-context-corrector/scripts/adaptive_ocr/jieba-LICENSE.txt) and [CC0 paper examples](examples/papers/README.md).
+
+[release]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/tag/v1.1.0
+[wheel]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.1.0/adaptive_ocr_corrector-1.1.0-py3-none-any.whl
+[source]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.1.0/adaptive-ocr-corrector-1.1.0-source.zip
+[hashes]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.1.0/SHA256SUMS.txt
+[win]: https://github.com/ErrorCodeEverywhere/adaptive-ocr-corrector/releases/download/v1.1.0/Adaptive-OCR-1.1.0-Setup-x64.exe

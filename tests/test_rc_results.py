@@ -36,6 +36,7 @@ class CandidateResults(unittest.TestCase):
             self.assertIn("figures/engines-all.svg", text[:1200])
             self.assertIn("RELEASE.md", text)
             self.assertNotIn("installer/LITE.md", text)
-            self.assertNotIn("releases/download/",text)
+            from test_source_distribution import check_download_targets
+            check_download_targets(self, name, text)
             self.assertNotIn("-win-x64.zip",text)
             self.assertNotIn("0.37.0a1",text[:2800])

@@ -22,7 +22,8 @@ class LearningEvidenceTests(unittest.TestCase):
         for f in ("README.md","README.zh-CN.md","START-HERE.md"):
             text=(ROOT/f).read_text('utf8')
             self.assertIn("installer/LEARNING.md",text)
-            self.assertNotIn("releases/download/",text)
+            from test_source_distribution import check_download_targets
+            check_download_targets(self, f, text)
             self.assertIn("python -m pip install .",text)
             self.assertIn("adaptive-ocr --self-test",text)
         for name in ("review-en","review-zh-CN","library-en","library-zh-CN"):
