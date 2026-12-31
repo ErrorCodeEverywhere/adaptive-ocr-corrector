@@ -1,0 +1,12 @@
+{
+  "paddle": "#66CDFF",
+  "windows": "#FFAA70",
+  "tess": "#C5A4FF",
+  "glm": "#A9ED76",
+  "qwen": "#FF93C5",
+  "vl": "#FFE571",
+  "gemini": "#5BE7CE",
+  "fast": "#66CDFF",
+  "balanced": "#FFAA70",
+  "accurate": "#C5A4FF"
+}

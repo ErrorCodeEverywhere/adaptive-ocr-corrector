@@ -1,0 +1,145 @@
+engine,scale_percent_or_pooled,method,inputs,reference_characters,edits,character_score_percent,exact_inputs,improved_vs_engine,worse_vs_engine,exact_to_wrong_vs_engine,wrong_to_exact_vs_engine,empty
+Windows OCR,pooled,Engine alone,144,28956,10222,64.698163,9,0,0,0,0,30
+Windows OCR,pooled,Engine with 2x enlargement only,144,28956,6208,78.560575,31,110,10,2,24,0
+Windows OCR,pooled,Engine then English text review only,144,28956,10219,64.708523,9,2,0,0,0,30
+Windows OCR,pooled,Adaptive OCR b22 Python smart page,144,28956,541,98.131648,41,118,7,2,34,0
+Windows OCR,pooled,Adaptive OCR b22 Skill smart page,144,28956,541,98.131648,41,118,7,2,34,0
+Windows OCR,pooled,Engine with Adaptive OCR b22 and English review,144,28956,541,98.131648,41,118,7,2,34,0
+Windows OCR,100,Engine alone,48,9652,214,97.782843,7,0,0,0,0,0
+Windows OCR,100,Engine with 2x enlargement only,48,9652,200,97.927891,19,25,4,2,14,0
+Windows OCR,100,Engine then English text review only,48,9652,213,97.793203,7,1,0,0,0,0
+Windows OCR,100,Adaptive OCR b22 Python smart page,48,9652,169,98.249068,20,27,5,1,14,0
+Windows OCR,100,Adaptive OCR b22 Skill smart page,48,9652,169,98.249068,20,27,5,1,14,0
+Windows OCR,100,Engine with Adaptive OCR b22 and English review,48,9652,169,98.249068,20,27,5,1,14,0
+Windows OCR,75,Engine alone,48,9652,747,92.260671,2,0,0,0,0,0
+Windows OCR,75,Engine with 2x enlargement only,48,9652,390,95.959387,12,37,6,0,10,0
+Windows OCR,75,Engine then English text review only,48,9652,745,92.281392,2,1,0,0,0,0
+Windows OCR,75,Adaptive OCR b22 Python smart page,48,9652,133,98.622047,15,43,2,1,14,0
+Windows OCR,75,Adaptive OCR b22 Skill smart page,48,9652,133,98.622047,15,43,2,1,14,0
+Windows OCR,75,Engine with Adaptive OCR b22 and English review,48,9652,133,98.622047,15,43,2,1,14,0
+Windows OCR,50,Engine alone,48,9652,9261,4.050974,0,0,0,0,0,30
+Windows OCR,50,Engine with 2x enlargement only,48,9652,5618,41.794447,0,48,0,0,0,0
+Windows OCR,50,Engine then English text review only,48,9652,9261,4.050974,0,0,0,0,0,30
+Windows OCR,50,Adaptive OCR b22 Python smart page,48,9652,239,97.523829,6,48,0,0,6,0
+Windows OCR,50,Adaptive OCR b22 Skill smart page,48,9652,239,97.523829,6,48,0,0,6,0
+Windows OCR,50,Engine with Adaptive OCR b22 and English review,48,9652,239,97.523829,6,48,0,0,6,0
+Tesseract.js,pooled,Engine alone,144,28956,10329,64.328637,12,0,0,0,0,0
+Tesseract.js,pooled,Engine with 2x enlargement only,144,28956,4628,84.017129,42,100,7,0,30,0
+Tesseract.js,pooled,Engine then English text review only,144,28956,10328,64.33209,12,1,0,0,0,0
+Tesseract.js,pooled,Adaptive OCR b22 Python smart page,144,28956,1261,95.645117,70,128,4,0,58,0
+Tesseract.js,pooled,Adaptive OCR b22 Skill smart page,144,28956,1261,95.645117,70,128,4,0,58,0
+Tesseract.js,pooled,Engine with Adaptive OCR b22 and English review,144,28956,1261,95.645117,70,128,4,0,58,0
+Tesseract.js,100,Engine alone,48,9652,1275,86.790303,9,0,0,0,0,0
+Tesseract.js,100,Engine with 2x enlargement only,48,9652,1249,87.059677,22,19,4,0,13,0
+Tesseract.js,100,Engine then English text review only,48,9652,1275,86.790303,9,0,0,0,0,0
+Tesseract.js,100,Adaptive OCR b22 Python smart page,48,9652,143,98.518442,36,37,2,0,27,0
+Tesseract.js,100,Adaptive OCR b22 Skill smart page,48,9652,143,98.518442,36,37,2,0,27,0
+Tesseract.js,100,Engine with Adaptive OCR b22 and English review,48,9652,143,98.518442,36,37,2,0,27,0
+Tesseract.js,75,Engine alone,48,9652,1440,85.080812,3,0,0,0,0,0
+Tesseract.js,75,Engine with 2x enlargement only,48,9652,1333,86.189391,20,34,3,0,17,0
+Tesseract.js,75,Engine then English text review only,48,9652,1439,85.091173,3,1,0,0,0,0
+Tesseract.js,75,Adaptive OCR b22 Python smart page,48,9652,194,97.990054,33,43,2,0,30,0
+Tesseract.js,75,Adaptive OCR b22 Skill smart page,48,9652,194,97.990054,33,43,2,0,30,0
+Tesseract.js,75,Engine with Adaptive OCR b22 and English review,48,9652,194,97.990054,33,43,2,0,30,0
+Tesseract.js,50,Engine alone,48,9652,7614,21.114795,0,0,0,0,0,0
+Tesseract.js,50,Engine with 2x enlargement only,48,9652,2046,78.802321,0,47,0,0,0,0
+Tesseract.js,50,Engine then English text review only,48,9652,7614,21.114795,0,0,0,0,0,0
+Tesseract.js,50,Adaptive OCR b22 Python smart page,48,9652,924,90.426855,1,48,0,0,1,0
+Tesseract.js,50,Adaptive OCR b22 Skill smart page,48,9652,924,90.426855,1,48,0,0,1,0
+Tesseract.js,50,Engine with Adaptive OCR b22 and English review,48,9652,924,90.426855,1,48,0,0,1,0
+PP-OCRv5,pooled,Engine alone,144,28956,4653,83.930792,30,0,0,0,0,0
+PP-OCRv5,pooled,Engine with 2x enlargement only,144,28956,4360,84.942672,36,18,22,3,9,0
+PP-OCRv5,pooled,Engine then English text review only,144,28956,4652,83.934245,30,1,0,0,0,0
+PP-OCRv5,pooled,Adaptive OCR b22 Python smart page,144,28956,563,98.055671,68,90,16,2,40,0
+PP-OCRv5,pooled,Adaptive OCR b22 Skill smart page,144,28956,563,98.055671,68,90,16,2,40,0
+PP-OCRv5,pooled,Engine with Adaptive OCR b22 and English review,144,28956,561,98.062578,68,90,16,2,40,0
+PP-OCRv5,100,Engine alone,48,9652,1286,86.676337,14,0,0,0,0,0
+PP-OCRv5,100,Engine with 2x enlargement only,48,9652,1288,86.655615,16,4,6,1,3,0
+PP-OCRv5,100,Engine then English text review only,48,9652,1286,86.676337,14,0,0,0,0,0
+PP-OCRv5,100,Adaptive OCR b22 Python smart page,48,9652,187,98.062578,26,26,4,1,13,0
+PP-OCRv5,100,Adaptive OCR b22 Skill smart page,48,9652,187,98.062578,26,26,4,1,13,0
+PP-OCRv5,100,Engine with Adaptive OCR b22 and English review,48,9652,187,98.062578,26,26,4,1,13,0
+PP-OCRv5,75,Engine alone,48,9652,1454,84.935765,12,0,0,0,0,0
+PP-OCRv5,75,Engine with 2x enlargement only,48,9652,1283,86.707418,16,7,0,0,4,0
+PP-OCRv5,75,Engine then English text review only,48,9652,1454,84.935765,12,0,0,0,0,0
+PP-OCRv5,75,Adaptive OCR b22 Python smart page,48,9652,123,98.725653,27,31,2,0,15,0
+PP-OCRv5,75,Adaptive OCR b22 Skill smart page,48,9652,123,98.725653,27,31,2,0,15,0
+PP-OCRv5,75,Engine with Adaptive OCR b22 and English review,48,9652,123,98.725653,27,31,2,0,15,0
+PP-OCRv5,50,Engine alone,48,9652,1913,80.180274,4,0,0,0,0,0
+PP-OCRv5,50,Engine with 2x enlargement only,48,9652,1789,81.464981,4,7,16,2,2,0
+PP-OCRv5,50,Engine then English text review only,48,9652,1912,80.190634,4,1,0,0,0,0
+PP-OCRv5,50,Adaptive OCR b22 Python smart page,48,9652,253,97.378782,15,33,10,1,12,0
+PP-OCRv5,50,Adaptive OCR b22 Skill smart page,48,9652,253,97.378782,15,33,10,1,12,0
+PP-OCRv5,50,Engine with Adaptive OCR b22 and English review,48,9652,251,97.399503,15,33,10,1,12,0
+GLM-OCR,pooled,Engine alone,144,28956,6441,77.755906,43,0,0,0,0,0
+GLM-OCR,pooled,Engine with 2x enlargement only,144,28956,1091,96.232214,65,55,11,3,25,0
+GLM-OCR,pooled,Engine then English text review only,144,28956,6441,77.755906,43,0,0,0,0,0
+GLM-OCR,pooled,Adaptive OCR b22 Python smart page,144,28956,437,98.490814,99,90,6,0,56,0
+GLM-OCR,pooled,Adaptive OCR b22 Skill smart page,144,28956,437,98.490814,99,90,6,0,56,0
+GLM-OCR,pooled,Engine with Adaptive OCR b22 and English review,144,28956,437,98.490814,99,90,6,0,56,0
+GLM-OCR,100,Engine alone,48,9652,400,95.855781,22,0,0,0,0,0
+GLM-OCR,100,Engine with 2x enlargement only,48,9652,254,97.368421,26,10,1,0,4,0
+GLM-OCR,100,Engine then English text review only,48,9652,400,95.855781,22,0,0,0,0,0
+GLM-OCR,100,Adaptive OCR b22 Python smart page,48,9652,159,98.352673,35,22,2,0,13,0
+GLM-OCR,100,Adaptive OCR b22 Skill smart page,48,9652,159,98.352673,35,22,2,0,13,0
+GLM-OCR,100,Engine with Adaptive OCR b22 and English review,48,9652,159,98.352673,35,22,2,0,13,0
+GLM-OCR,75,Engine alone,48,9652,341,96.467053,19,0,0,0,0,0
+GLM-OCR,75,Engine with 2x enlargement only,48,9652,402,95.83506,21,12,4,2,4,0
+GLM-OCR,75,Engine then English text review only,48,9652,341,96.467053,19,0,0,0,0,0
+GLM-OCR,75,Adaptive OCR b22 Python smart page,48,9652,102,98.943224,33,25,2,0,14,0
+GLM-OCR,75,Adaptive OCR b22 Skill smart page,48,9652,102,98.943224,33,25,2,0,14,0
+GLM-OCR,75,Engine with Adaptive OCR b22 and English review,48,9652,102,98.943224,33,25,2,0,14,0
+GLM-OCR,50,Engine alone,48,9652,5700,40.944882,2,0,0,0,0,0
+GLM-OCR,50,Engine with 2x enlargement only,48,9652,435,95.493162,18,33,6,1,17,0
+GLM-OCR,50,Engine then English text review only,48,9652,5700,40.944882,2,0,0,0,0,0
+GLM-OCR,50,Adaptive OCR b22 Python smart page,48,9652,176,98.176544,31,43,2,0,29,0
+GLM-OCR,50,Adaptive OCR b22 Skill smart page,48,9652,176,98.176544,31,43,2,0,29,0
+GLM-OCR,50,Engine with Adaptive OCR b22 and English review,48,9652,176,98.176544,31,43,2,0,29,0
+Qwen3-VL-2B,pooled,Engine alone,144,28956,6448,77.731731,10,0,0,0,0,0
+Qwen3-VL-2B,pooled,Engine with 2x enlargement only,144,28956,1116,96.145877,54,82,4,0,44,0
+Qwen3-VL-2B,pooled,Engine then English text review only,144,28956,6448,77.731731,10,0,0,0,0,0
+Qwen3-VL-2B,pooled,Adaptive OCR b22 Python smart page,144,28956,474,98.363034,93,127,6,0,83,0
+Qwen3-VL-2B,pooled,Adaptive OCR b22 Skill smart page,144,28956,474,98.363034,93,127,6,0,83,0
+Qwen3-VL-2B,pooled,Engine with Adaptive OCR b22 and English review,144,28956,474,98.363034,93,127,6,0,83,0
+Qwen3-VL-2B,100,Engine alone,48,9652,488,94.944053,9,0,0,0,0,0
+Qwen3-VL-2B,100,Engine with 2x enlargement only,48,9652,336,96.518856,22,15,2,0,13,0
+Qwen3-VL-2B,100,Engine then English text review only,48,9652,488,94.944053,9,0,0,0,0,0
+Qwen3-VL-2B,100,Adaptive OCR b22 Python smart page,48,9652,167,98.269789,34,36,2,0,25,0
+Qwen3-VL-2B,100,Adaptive OCR b22 Skill smart page,48,9652,167,98.269789,34,36,2,0,25,0
+Qwen3-VL-2B,100,Engine with Adaptive OCR b22 and English review,48,9652,167,98.269789,34,36,2,0,25,0
+Qwen3-VL-2B,75,Engine alone,48,9652,951,90.14712,1,0,0,0,0,0
+Qwen3-VL-2B,75,Engine with 2x enlargement only,48,9652,307,96.819312,22,28,0,0,21,0
+Qwen3-VL-2B,75,Engine then English text review only,48,9652,951,90.14712,1,0,0,0,0,0
+Qwen3-VL-2B,75,Adaptive OCR b22 Python smart page,48,9652,112,98.839619,31,45,2,0,30,0
+Qwen3-VL-2B,75,Adaptive OCR b22 Skill smart page,48,9652,112,98.839619,31,45,2,0,30,0
+Qwen3-VL-2B,75,Engine with Adaptive OCR b22 and English review,48,9652,112,98.839619,31,45,2,0,30,0
+Qwen3-VL-2B,50,Engine alone,48,9652,5009,48.10402,0,0,0,0,0,0
+Qwen3-VL-2B,50,Engine with 2x enlargement only,48,9652,473,95.099461,10,39,2,0,10,0
+Qwen3-VL-2B,50,Engine then English text review only,48,9652,5009,48.10402,0,0,0,0,0,0
+Qwen3-VL-2B,50,Adaptive OCR b22 Python smart page,48,9652,195,97.979693,28,46,2,0,28,0
+Qwen3-VL-2B,50,Adaptive OCR b22 Skill smart page,48,9652,195,97.979693,28,46,2,0,28,0
+Qwen3-VL-2B,50,Engine with Adaptive OCR b22 and English review,48,9652,195,97.979693,28,46,2,0,28,0
+PaddleOCR-VL-1.8,pooled,Engine alone,144,28956,1422,95.089101,71,0,0,0,0,0
+PaddleOCR-VL-1.8,pooled,Engine with 2x enlargement only,144,28956,1443,95.016577,61,13,24,12,2,0
+PaddleOCR-VL-1.8,pooled,Engine then English text review only,144,28956,1422,95.089101,71,0,0,0,0,0
+PaddleOCR-VL-1.8,pooled,Adaptive OCR b22 Python smart page,144,28956,392,98.646222,113,62,7,2,44,0
+PaddleOCR-VL-1.8,pooled,Adaptive OCR b22 Skill smart page,144,28956,392,98.646222,113,62,7,2,44,0
+PaddleOCR-VL-1.8,pooled,Engine with Adaptive OCR b22 and English review,144,28956,392,98.646222,113,62,7,2,44,0
+PaddleOCR-VL-1.8,100,Engine alone,48,9652,350,96.373809,28,0,0,0,0,0
+PaddleOCR-VL-1.8,100,Engine with 2x enlargement only,48,9652,334,96.539577,23,4,11,6,1,0
+PaddleOCR-VL-1.8,100,Engine then English text review only,48,9652,350,96.373809,28,0,0,0,0,0
+PaddleOCR-VL-1.8,100,Adaptive OCR b22 Python smart page,48,9652,135,98.601326,43,18,2,0,15,0
+PaddleOCR-VL-1.8,100,Adaptive OCR b22 Skill smart page,48,9652,135,98.601326,43,18,2,0,15,0
+PaddleOCR-VL-1.8,100,Engine with Adaptive OCR b22 and English review,48,9652,135,98.601326,43,18,2,0,15,0
+PaddleOCR-VL-1.8,75,Engine alone,48,9652,460,95.234148,25,0,0,0,0,0
+PaddleOCR-VL-1.8,75,Engine with 2x enlargement only,48,9652,419,95.658931,21,4,9,5,1,0
+PaddleOCR-VL-1.8,75,Engine then English text review only,48,9652,460,95.234148,25,0,0,0,0,0
+PaddleOCR-VL-1.8,75,Adaptive OCR b22 Python smart page,48,9652,81,99.160796,38,21,1,1,14,0
+PaddleOCR-VL-1.8,75,Adaptive OCR b22 Skill smart page,48,9652,81,99.160796,38,21,1,1,14,0
+PaddleOCR-VL-1.8,75,Engine with Adaptive OCR b22 and English review,48,9652,81,99.160796,38,21,1,1,14,0
+PaddleOCR-VL-1.8,50,Engine alone,48,9652,612,93.659345,18,0,0,0,0,0
+PaddleOCR-VL-1.8,50,Engine with 2x enlargement only,48,9652,690,92.851223,17,5,4,1,0,0
+PaddleOCR-VL-1.8,50,Engine then English text review only,48,9652,612,93.659345,18,0,0,0,0,0
+PaddleOCR-VL-1.8,50,Adaptive OCR b22 Python smart page,48,9652,176,98.176544,32,23,4,1,15,0
+PaddleOCR-VL-1.8,50,Adaptive OCR b22 Skill smart page,48,9652,176,98.176544,32,23,4,1,15,0
+PaddleOCR-VL-1.8,50,Engine with Adaptive OCR b22 and English review,48,9652,176,98.176544,32,23,4,1,15,0

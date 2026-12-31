@@ -1,0 +1,49 @@
+{
+  "feedback": [
+    {
+      "id": "line1",
+      "raw": "modd",
+      "actual": "model",
+      "source": "user",
+      "cues": [
+        "sign"
+      ]
+    },
+    {
+      "id": "line2",
+      "raw": "travd",
+      "actual": "travel",
+      "source": "user",
+      "cues": [
+        "sign"
+      ]
+    },
+    {
+      "id": "line3",
+      "raw": "levd",
+      "actual": "level",
+      "source": "user",
+      "cues": [
+        "sign"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "new",
+      "raw": "tunnd",
+      "context": "mountain route"
+    },
+    {
+      "id": "insufficient",
+      "raw": "tunnd",
+      "context": "mountain"
+    },
+    {
+      "id": "verbatim",
+      "raw": "tunnd",
+      "context": "mountain route",
+      "protected": true
+    }
+  ]
+}

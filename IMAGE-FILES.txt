@@ -1,0 +1,19 @@
+Image components for Adaptive OCR 1.1.0 on Windows x64
+Download only from these pinned PyPI URLs or use identical original wheels.
+Keep all three wheel filenames intact in one folder. Do not unzip the wheels.
+In Setup, choose local import. To add them later, close the app and run Add-Image-Tools.cmd.
+
+numpy-2.2.6-cp313-cp313-win_amd64.whl
+https://files.pythonhosted.org/packages/cb/3b/d58c12eafcb298d4e6d0d40216866ab15f59e55d148a5658bb3132311fcf/numpy-2.2.6-cp313-cp313-win_amd64.whl
+12610885 bytes
+SHA-256  b0544343a702fa80c95ad5d3d608ea3599dd54d4632df855e4c8d24eb6ecfa1c
+
+pillow-13.0.0-cp313-cp313-win_amd64.whl
+https://files.pythonhosted.org/packages/d7/ed/1b16fb66a37e1b9e41370b93b2c614c7da761a5b2a41dc333f7af4639962/pillow-13.0.0-cp313-cp313-win_amd64.whl
+7284777 bytes
+SHA-256  9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42
+
+opencv_contrib_python-4.10.0.84-cp37-abi3-win_amd64.whl
+https://files.pythonhosted.org/packages/a7/9e/7110d2c5d543ab03b9581dbb1f8e2429863e44e0c9b4960b766f230c1279/opencv_contrib_python-4.10.0.84-cp37-abi3-win_amd64.whl
+45541421 bytes
+SHA-256  47ec3160dae75f70e099b286d1a2e086d20dac8b06e759f60eaf867e6bdecba7

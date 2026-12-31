@@ -1,0 +1,913 @@
+{
+  "date": "2026-12-14",
+  "preview": "0.20.0a1",
+  "groups": {
+    "local50": {
+      "100": {
+        "images": 50,
+        "letters_digits": 14027,
+        "nonspace": 14783,
+        "runs": {
+          "paddle_raw": {
+            "edits": 2295,
+            "edits_strict": 2502,
+            "exact": 21,
+            "exact_strict": 9,
+            "capped": 0
+          },
+          "paddle_zoom": {
+            "edits": 17,
+            "edits_strict": 109,
+            "exact": 41,
+            "exact_strict": 20,
+            "capped": 0
+          },
+          "paddle_hybrid": {
+            "edits": 19,
+            "edits_strict": 122,
+            "exact": 41,
+            "exact_strict": 18,
+            "capped": 0
+          },
+          "windows_raw": {
+            "edits": 233,
+            "edits_strict": 497,
+            "exact": 15,
+            "exact_strict": 4,
+            "capped": 0
+          },
+          "windows_zoom": {
+            "edits": 199,
+            "edits_strict": 441,
+            "exact": 22,
+            "exact_strict": 6,
+            "capped": 0
+          },
+          "windows_hybrid": {
+            "edits": 145,
+            "edits_strict": 383,
+            "exact": 17,
+            "exact_strict": 5,
+            "capped": 0
+          },
+          "tess_raw": {
+            "edits": 39,
+            "edits_strict": 124,
+            "exact": 27,
+            "exact_strict": 15,
+            "capped": 0
+          },
+          "tess_zoom": {
+            "edits": 22,
+            "edits_strict": 96,
+            "exact": 36,
+            "exact_strict": 13,
+            "capped": 0
+          },
+          "tess_hybrid": {
+            "edits": 39,
+            "edits_strict": 124,
+            "exact": 27,
+            "exact_strict": 15,
+            "capped": 0
+          },
+          "vl_raw": {
+            "edits": 137,
+            "edits_strict": 319,
+            "exact": 43,
+            "exact_strict": 29,
+            "capped": 0
+          },
+          "vl_zoom": {
+            "edits": 305,
+            "edits_strict": 591,
+            "exact": 36,
+            "exact_strict": 31,
+            "capped": 0
+          },
+          "vl_text": {
+            "edits": 164,
+            "edits_strict": 357,
+            "exact": 41,
+            "exact_strict": 29,
+            "capped": 0
+          },
+          "glm_raw": {
+            "edits": 1,
+            "edits_strict": 85,
+            "exact": 49,
+            "exact_strict": 26,
+            "capped": 0
+          },
+          "glm_zoom": {
+            "edits": 3,
+            "edits_strict": 91,
+            "exact": 49,
+            "exact_strict": 26,
+            "capped": 0
+          },
+          "glm_text": {
+            "edits": 0,
+            "edits_strict": 83,
+            "exact": 50,
+            "exact_strict": 27,
+            "capped": 0
+          },
+          "qwen_raw": {
+            "edits": 4480,
+            "edits_strict": 4781,
+            "exact": 14,
+            "exact_strict": 5,
+            "capped": 3
+          },
+          "qwen_zoom": {
+            "edits": 12,
+            "edits_strict": 52,
+            "exact": 48,
+            "exact_strict": 30,
+            "capped": 0
+          },
+          "qwen_text": {
+            "edits": 2776,
+            "edits_strict": 3013,
+            "exact": 27,
+            "exact_strict": 13,
+            "capped": 2
+          },
+          "paddle_hybrid_joint": {
+            "edits": 19,
+            "edits_strict": 122,
+            "exact": 41,
+            "exact_strict": 18,
+            "capped": 0
+          },
+          "glm_auto_joint": {
+            "edits": 0,
+            "edits_strict": 83,
+            "exact": 50,
+            "exact_strict": 27,
+            "capped": 0
+          }
+        }
+      },
+      "75": {
+        "images": 50,
+        "letters_digits": 14027,
+        "nonspace": 14783,
+        "runs": {
+          "paddle_raw": {
+            "edits": 2835,
+            "edits_strict": 3049,
+            "exact": 16,
+            "exact_strict": 5,
+            "capped": 0
+          },
+          "paddle_zoom": {
+            "edits": 27,
+            "edits_strict": 125,
+            "exact": 37,
+            "exact_strict": 20,
+            "capped": 0
+          },
+          "paddle_hybrid": {
+            "edits": 35,
+            "edits_strict": 144,
+            "exact": 29,
+            "exact_strict": 14,
+            "capped": 0
+          },
+          "windows_raw": {
+            "edits": 544,
+            "edits_strict": 868,
+            "exact": 4,
+            "exact_strict": 2,
+            "capped": 0
+          },
+          "windows_zoom": {
+            "edits": 245,
+            "edits_strict": 430,
+            "exact": 11,
+            "exact_strict": 3,
+            "capped": 0
+          },
+          "windows_hybrid": {
+            "edits": 415,
+            "edits_strict": 699,
+            "exact": 4,
+            "exact_strict": 2,
+            "capped": 0
+          },
+          "tess_raw": {
+            "edits": 440,
+            "edits_strict": 597,
+            "exact": 5,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "tess_zoom": {
+            "edits": 21,
+            "edits_strict": 65,
+            "exact": 37,
+            "exact_strict": 21,
+            "capped": 0
+          },
+          "tess_hybrid": {
+            "edits": 440,
+            "edits_strict": 597,
+            "exact": 5,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "vl_raw": {
+            "edits": 58,
+            "edits_strict": 200,
+            "exact": 45,
+            "exact_strict": 26,
+            "capped": 0
+          },
+          "vl_zoom": {
+            "edits": 188,
+            "edits_strict": 392,
+            "exact": 41,
+            "exact_strict": 32,
+            "capped": 0
+          },
+          "vl_text": {
+            "edits": 122,
+            "edits_strict": 302,
+            "exact": 41,
+            "exact_strict": 29,
+            "capped": 0
+          },
+          "glm_raw": {
+            "edits": 142,
+            "edits_strict": 324,
+            "exact": 28,
+            "exact_strict": 7,
+            "capped": 0
+          },
+          "glm_zoom": {
+            "edits": 3,
+            "edits_strict": 91,
+            "exact": 49,
+            "exact_strict": 25,
+            "capped": 0
+          },
+          "glm_text": {
+            "edits": 32,
+            "edits_strict": 177,
+            "exact": 41,
+            "exact_strict": 18,
+            "capped": 0
+          },
+          "qwen_raw": {
+            "edits": 6444,
+            "edits_strict": 6906,
+            "exact": 1,
+            "exact_strict": 0,
+            "capped": 4
+          },
+          "qwen_zoom": {
+            "edits": 18,
+            "edits_strict": 61,
+            "exact": 46,
+            "exact_strict": 30,
+            "capped": 0
+          },
+          "qwen_text": {
+            "edits": 3992,
+            "edits_strict": 4339,
+            "exact": 15,
+            "exact_strict": 4,
+            "capped": 3
+          },
+          "paddle_hybrid_joint": {
+            "edits": 29,
+            "edits_strict": 139,
+            "exact": 34,
+            "exact_strict": 15,
+            "capped": 0
+          },
+          "glm_auto_joint": {
+            "edits": 33,
+            "edits_strict": 179,
+            "exact": 41,
+            "exact_strict": 18,
+            "capped": 0
+          }
+        }
+      },
+      "50": {
+        "images": 50,
+        "letters_digits": 14027,
+        "nonspace": 14783,
+        "runs": {
+          "paddle_raw": {
+            "edits": 4207,
+            "edits_strict": 4554,
+            "exact": 8,
+            "exact_strict": 3,
+            "capped": 0
+          },
+          "paddle_zoom": {
+            "edits": 60,
+            "edits_strict": 189,
+            "exact": 25,
+            "exact_strict": 10,
+            "capped": 0
+          },
+          "paddle_hybrid": {
+            "edits": 58,
+            "edits_strict": 187,
+            "exact": 26,
+            "exact_strict": 10,
+            "capped": 0
+          },
+          "windows_raw": {
+            "edits": 13823,
+            "edits_strict": 14575,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_zoom": {
+            "edits": 5672,
+            "edits_strict": 6384,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_hybrid": {
+            "edits": 834,
+            "edits_strict": 1037,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "tess_raw": {
+            "edits": 8316,
+            "edits_strict": 8998,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_zoom": {
+            "edits": 735,
+            "edits_strict": 942,
+            "exact": 1,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_hybrid": {
+            "edits": 694,
+            "edits_strict": 900,
+            "exact": 1,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "vl_raw": {
+            "edits": 141,
+            "edits_strict": 330,
+            "exact": 41,
+            "exact_strict": 21,
+            "capped": 0
+          },
+          "vl_zoom": {
+            "edits": 258,
+            "edits_strict": 559,
+            "exact": 33,
+            "exact_strict": 18,
+            "capped": 0
+          },
+          "vl_text": {
+            "edits": 258,
+            "edits_strict": 559,
+            "exact": 33,
+            "exact_strict": 18,
+            "capped": 0
+          },
+          "glm_raw": {
+            "edits": 15072,
+            "edits_strict": 16551,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 14
+          },
+          "glm_zoom": {
+            "edits": 9,
+            "edits_strict": 108,
+            "exact": 44,
+            "exact_strict": 21,
+            "capped": 0
+          },
+          "glm_text": {
+            "edits": 9,
+            "edits_strict": 108,
+            "exact": 44,
+            "exact_strict": 21,
+            "capped": 0
+          },
+          "qwen_raw": {
+            "edits": 17040,
+            "edits_strict": 18240,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 15
+          },
+          "qwen_zoom": {
+            "edits": 39,
+            "edits_strict": 120,
+            "exact": 34,
+            "exact_strict": 17,
+            "capped": 0
+          },
+          "qwen_text": {
+            "edits": 39,
+            "edits_strict": 120,
+            "exact": 34,
+            "exact_strict": 17,
+            "capped": 0
+          },
+          "paddle_hybrid_joint": {
+            "edits": 49,
+            "edits_strict": 179,
+            "exact": 29,
+            "exact_strict": 11,
+            "capped": 0
+          },
+          "glm_auto_joint": {
+            "edits": 9,
+            "edits_strict": 108,
+            "exact": 44,
+            "exact_strict": 21,
+            "capped": 0
+          }
+        }
+      }
+    },
+    "shared4": {
+      "100": {
+        "images": 4,
+        "letters_digits": 1173,
+        "nonspace": 1237,
+        "runs": {
+          "paddle_raw": {
+            "edits": 201,
+            "edits_strict": 221,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "paddle_zoom": {
+            "edits": 7,
+            "edits_strict": 18,
+            "exact": 2,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "paddle_hybrid": {
+            "edits": 7,
+            "edits_strict": 18,
+            "exact": 2,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "windows_raw": {
+            "edits": 22,
+            "edits_strict": 47,
+            "exact": 2,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_zoom": {
+            "edits": 12,
+            "edits_strict": 35,
+            "exact": 2,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_hybrid": {
+            "edits": 12,
+            "edits_strict": 33,
+            "exact": 2,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_raw": {
+            "edits": 1,
+            "edits_strict": 11,
+            "exact": 3,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "tess_zoom": {
+            "edits": 4,
+            "edits_strict": 16,
+            "exact": 2,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_hybrid": {
+            "edits": 1,
+            "edits_strict": 11,
+            "exact": 3,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "vl_raw": {
+            "edits": 0,
+            "edits_strict": 11,
+            "exact": 4,
+            "exact_strict": 2,
+            "capped": 0
+          },
+          "vl_zoom": {
+            "edits": 13,
+            "edits_strict": 27,
+            "exact": 3,
+            "exact_strict": 2,
+            "capped": 0
+          },
+          "vl_text": {
+            "edits": 0,
+            "edits_strict": 11,
+            "exact": 4,
+            "exact_strict": 2,
+            "capped": 0
+          },
+          "glm_raw": {
+            "edits": 0,
+            "edits_strict": 12,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "glm_zoom": {
+            "edits": 0,
+            "edits_strict": 10,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "glm_text": {
+            "edits": 0,
+            "edits_strict": 12,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "qwen_raw": {
+            "edits": 65,
+            "edits_strict": 80,
+            "exact": 1,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "qwen_zoom": {
+            "edits": 0,
+            "edits_strict": 4,
+            "exact": 4,
+            "exact_strict": 2,
+            "capped": 0
+          },
+          "qwen_text": {
+            "edits": 18,
+            "edits_strict": 29,
+            "exact": 2,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "paddle_hybrid_joint": {
+            "edits": 7,
+            "edits_strict": 18,
+            "exact": 2,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "glm_auto_joint": {
+            "edits": 0,
+            "edits_strict": 12,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "gemini": {
+            "edits": 0,
+            "edits_strict": 0,
+            "exact": 4,
+            "exact_strict": 4,
+            "capped": 0
+          }
+        }
+      },
+      "75": {
+        "images": 4,
+        "letters_digits": 1173,
+        "nonspace": 1237,
+        "runs": {
+          "paddle_raw": {
+            "edits": 306,
+            "edits_strict": 330,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "paddle_zoom": {
+            "edits": 10,
+            "edits_strict": 24,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "paddle_hybrid": {
+            "edits": 9,
+            "edits_strict": 19,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_raw": {
+            "edits": 41,
+            "edits_strict": 67,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_zoom": {
+            "edits": 16,
+            "edits_strict": 32,
+            "exact": 1,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_hybrid": {
+            "edits": 45,
+            "edits_strict": 70,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_raw": {
+            "edits": 58,
+            "edits_strict": 74,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_zoom": {
+            "edits": 4,
+            "edits_strict": 13,
+            "exact": 3,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_hybrid": {
+            "edits": 58,
+            "edits_strict": 74,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "vl_raw": {
+            "edits": 0,
+            "edits_strict": 9,
+            "exact": 4,
+            "exact_strict": 2,
+            "capped": 0
+          },
+          "vl_zoom": {
+            "edits": 13,
+            "edits_strict": 27,
+            "exact": 3,
+            "exact_strict": 2,
+            "capped": 0
+          },
+          "vl_text": {
+            "edits": 13,
+            "edits_strict": 26,
+            "exact": 3,
+            "exact_strict": 3,
+            "capped": 0
+          },
+          "glm_raw": {
+            "edits": 0,
+            "edits_strict": 14,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "glm_zoom": {
+            "edits": 0,
+            "edits_strict": 10,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "glm_text": {
+            "edits": 0,
+            "edits_strict": 12,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "qwen_raw": {
+            "edits": 220,
+            "edits_strict": 245,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "qwen_zoom": {
+            "edits": 1,
+            "edits_strict": 5,
+            "exact": 3,
+            "exact_strict": 2,
+            "capped": 0
+          },
+          "qwen_text": {
+            "edits": 49,
+            "edits_strict": 62,
+            "exact": 2,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "paddle_hybrid_joint": {
+            "edits": 8,
+            "edits_strict": 18,
+            "exact": 1,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "glm_auto_joint": {
+            "edits": 0,
+            "edits_strict": 12,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "gemini": {
+            "edits": 0,
+            "edits_strict": 0,
+            "exact": 4,
+            "exact_strict": 4,
+            "capped": 0
+          }
+        }
+      },
+      "50": {
+        "images": 4,
+        "letters_digits": 1173,
+        "nonspace": 1237,
+        "runs": {
+          "paddle_raw": {
+            "edits": 276,
+            "edits_strict": 302,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "paddle_zoom": {
+            "edits": 8,
+            "edits_strict": 20,
+            "exact": 2,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "paddle_hybrid": {
+            "edits": 8,
+            "edits_strict": 20,
+            "exact": 2,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_raw": {
+            "edits": 1136,
+            "edits_strict": 1198,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_zoom": {
+            "edits": 487,
+            "edits_strict": 535,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "windows_hybrid": {
+            "edits": 168,
+            "edits_strict": 199,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_raw": {
+            "edits": 677,
+            "edits_strict": 726,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_zoom": {
+            "edits": 59,
+            "edits_strict": 78,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "tess_hybrid": {
+            "edits": 59,
+            "edits_strict": 78,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "vl_raw": {
+            "edits": 13,
+            "edits_strict": 34,
+            "exact": 3,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "vl_zoom": {
+            "edits": 26,
+            "edits_strict": 56,
+            "exact": 2,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "vl_text": {
+            "edits": 26,
+            "edits_strict": 56,
+            "exact": 2,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "glm_raw": {
+            "edits": 1111,
+            "edits_strict": 1207,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 1
+          },
+          "glm_zoom": {
+            "edits": 0,
+            "edits_strict": 11,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "glm_text": {
+            "edits": 0,
+            "edits_strict": 11,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "qwen_raw": {
+            "edits": 1786,
+            "edits_strict": 1922,
+            "exact": 0,
+            "exact_strict": 0,
+            "capped": 2
+          },
+          "qwen_zoom": {
+            "edits": 5,
+            "edits_strict": 13,
+            "exact": 3,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "qwen_text": {
+            "edits": 5,
+            "edits_strict": 13,
+            "exact": 3,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "paddle_hybrid_joint": {
+            "edits": 8,
+            "edits_strict": 20,
+            "exact": 2,
+            "exact_strict": 0,
+            "capped": 0
+          },
+          "glm_auto_joint": {
+            "edits": 0,
+            "edits_strict": 11,
+            "exact": 4,
+            "exact_strict": 1,
+            "capped": 0
+          },
+          "gemini": {
+            "edits": 0,
+            "edits_strict": 0,
+            "exact": 4,
+            "exact_strict": 4,
+            "capped": 0
+          }
+        }
+      }
+    }
+  }
+}

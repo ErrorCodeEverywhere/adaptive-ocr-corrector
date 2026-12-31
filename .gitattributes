@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.npz binary
+/windows-notices/* -text
+/WINDOWS-NOTICES.txt -text
+/IMAGE-FILES.txt -text

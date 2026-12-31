@@ -1,0 +1,8 @@
+{
+  "paddle": {
+    "text": "The sampxe was clear and easy to read.",
+    "confidence": 0.86
+  },
+  "windows": "The sample was clear and easy to read.",
+  "tesseract": "The sample was clear and easy to read."
+}

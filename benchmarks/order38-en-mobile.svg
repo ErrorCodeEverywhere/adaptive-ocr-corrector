@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 738" font-family="Arial, Microsoft YaHei, sans-serif">
+<rect width="100%" height="100%" rx="16" fill="#102237"/>
+<text x="16" y="34" font-size="21" fill="white" font-weight="700" text-anchor="start">0.38 · English page accuracy</text>
+<text x="16" y="60" font-size="15" fill="#CBDEEF" font-weight="400" text-anchor="start">32 new pages · 96 images across three sizes</text>
+<text x="16" y="83" font-size="14" fill="#CBDEEF" font-weight="400" text-anchor="start">Case and symbols count. Whitespace is ignored.</text>
+<path d="M16 99 H404" stroke="#405976"/>
+<text x="60.0" y="124" font-size="14" fill="#D1E3FA" font-weight="700" text-anchor="middle">100%</text>
+<text x="160.0" y="124" font-size="14" fill="#D1E3FA" font-weight="700" text-anchor="middle">75%</text>
+<text x="260.0" y="124" font-size="14" fill="#D1E3FA" font-weight="700" text-anchor="middle">50%</text>
+<text x="360.0" y="124" font-size="14" fill="#D1E3FA" font-weight="700" text-anchor="middle">All</text>
+<text x="16" y="154" font-size="15" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR direct</text>
+<text x="60.0" y="180" font-size="15" fill="white" font-weight="700" text-anchor="middle">94.99%</text>
+<rect x="17.0" y="188" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="17.0" y="188" width="81.6892" height="6" rx="3" fill="#A9ED76"/>
+<text x="160.0" y="180" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.98%</text>
+<rect x="117.0" y="188" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="117.0" y="188" width="80.8271" height="6" rx="3" fill="#A9ED76"/>
+<text x="260.0" y="180" font-size="15" fill="white" font-weight="700" text-anchor="middle">92.42%</text>
+<rect x="217.0" y="188" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="217.0" y="188" width="79.4799" height="6" rx="3" fill="#A9ED76"/>
+<text x="360.0" y="180" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.80%</text>
+<rect x="317.0" y="188" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="317.0" y="188" width="80.6654" height="6" rx="3" fill="#A9ED76"/>
+<text x="16" y="229" font-size="15" fill="#FF93C5" font-weight="700" text-anchor="start">Qwen3-VL direct</text>
+<text x="60.0" y="255" font-size="15" fill="white" font-weight="700" text-anchor="middle">89.05%</text>
+<rect x="17.0" y="263" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="17.0" y="263" width="76.5836" height="6" rx="3" fill="#FF93C5"/>
+<text x="160.0" y="255" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.73%</text>
+<rect x="117.0" y="263" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="117.0" y="263" width="80.6115" height="6" rx="3" fill="#FF93C5"/>
+<text x="260.0" y="255" font-size="15" fill="white" font-weight="700" text-anchor="middle">72.70%</text>
+<rect x="217.0" y="263" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="217.0" y="263" width="62.5197" height="6" rx="3" fill="#FF93C5"/>
+<text x="360.0" y="255" font-size="15" fill="white" font-weight="700" text-anchor="middle">85.16%</text>
+<rect x="317.0" y="263" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="317.0" y="263" width="73.2383" height="6" rx="3" fill="#FF93C5"/>
+<text x="16" y="304" font-size="15" fill="#91CCFA" font-weight="700" text-anchor="start">0.35 whole</text>
+<text x="60.0" y="330" font-size="15" fill="white" font-weight="700" text-anchor="middle">91.40%</text>
+<rect x="17.0" y="338" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="17.0" y="338" width="78.6043" height="6" rx="3" fill="#91CCFA"/>
+<text x="160.0" y="330" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.77%</text>
+<rect x="117.0" y="338" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="117.0" y="338" width="80.6385" height="6" rx="3" fill="#91CCFA"/>
+<text x="260.0" y="330" font-size="15" fill="white" font-weight="700" text-anchor="middle">95.57%</text>
+<rect x="217.0" y="338" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="217.0" y="338" width="82.1877" height="6" rx="3" fill="#91CCFA"/>
+<text x="360.0" y="330" font-size="15" fill="white" font-weight="700" text-anchor="middle">93.58%</text>
+<rect x="317.0" y="338" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="317.0" y="338" width="80.4768" height="6" rx="3" fill="#91CCFA"/>
+<text x="16" y="379" font-size="15" fill="#FFBD75" font-weight="700" text-anchor="start">0.37 smart</text>
+<text x="60.0" y="405" font-size="15" fill="white" font-weight="700" text-anchor="middle">92.61%</text>
+<rect x="17.0" y="413" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="17.0" y="413" width="79.6416" height="6" rx="3" fill="#FFBD75"/>
+<text x="160.0" y="405" font-size="15" fill="white" font-weight="700" text-anchor="middle">95.50%</text>
+<rect x="117.0" y="413" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="117.0" y="413" width="82.1338" height="6" rx="3" fill="#FFBD75"/>
+<text x="260.0" y="405" font-size="15" fill="white" font-weight="700" text-anchor="middle">96.38%</text>
+<rect x="217.0" y="413" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="217.0" y="413" width="82.8882" height="6" rx="3" fill="#FFBD75"/>
+<text x="360.0" y="405" font-size="15" fill="white" font-weight="700" text-anchor="middle">94.83%</text>
+<rect x="317.0" y="413" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="317.0" y="413" width="81.5545" height="6" rx="3" fill="#FFBD75"/>
+<text x="16" y="454" font-size="15" fill="#61E5C3" font-weight="700" text-anchor="start">0.38 smart</text>
+<text x="60.0" y="480" font-size="15" fill="white" font-weight="700" text-anchor="middle">99.19%</text>
+<rect x="17.0" y="488" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="17.0" y="488" width="85.2995" height="6" rx="3" fill="#61E5C3"/>
+<text x="160.0" y="480" font-size="15" fill="white" font-weight="700" text-anchor="middle">99.51%</text>
+<rect x="117.0" y="488" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="117.0" y="488" width="85.5824" height="6" rx="3" fill="#61E5C3"/>
+<text x="260.0" y="480" font-size="15" fill="white" font-weight="700" text-anchor="middle">99.37%</text>
+<rect x="217.0" y="488" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="217.0" y="488" width="85.4612" height="6" rx="3" fill="#61E5C3"/>
+<text x="360.0" y="480" font-size="15" fill="white" font-weight="700" text-anchor="middle">99.36%</text>
+<rect x="317.0" y="488" width="86.0000" height="6" rx="3" fill="#39516B"/>
+<rect x="317.0" y="488" width="85.4477" height="6" rx="3" fill="#61E5C3"/>
+<path d="M16 541 H404" stroke="#405976"/>
+<text x="16" y="570" font-size="16" fill="white" font-weight="700" text-anchor="start">Smart mode · same images</text>
+<text x="16" y="599" font-size="14" fill="#CBDEEF" font-weight="400" text-anchor="start">Character edits</text>
+<text x="404" y="599" font-size="15" fill="#7DEED1" font-weight="700" text-anchor="end">990 → 123</text>
+<text x="16" y="625" font-size="14" fill="#CBDEEF" font-weight="400" text-anchor="start">Left tail before right</text>
+<text x="404" y="625" font-size="15" fill="#7DEED1" font-weight="700" text-anchor="end">15/36 → 36/36</text>
+<text x="16" y="651" font-size="14" fill="#CBDEEF" font-weight="400" text-anchor="start">Paired time</text>
+<text x="404" y="651" font-size="15" fill="#7DEED1" font-weight="700" text-anchor="end">31.98 s → 34.34 s</text>
+<path d="M16 668 H404" stroke="#405976"/>
+<text x="16" y="694" font-size="13" fill="#CBDEEF" font-weight="400" text-anchor="start">Full bar = 100%. Each page appears at three sizes.</text>
+<text x="16" y="719" font-size="13" fill="#CBDEEF" font-weight="400" text-anchor="start">All policies use local GLM-OCR and Qwen3-VL-2B.</text>
+</svg>

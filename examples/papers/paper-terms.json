@@ -1,0 +1,56 @@
+{
+  "terms": {
+    "cell": {
+      "cues": [
+        "size",
+        "elasticity"
+      ],
+      "variants": [
+        "cen"
+      ]
+    },
+    "valuable": {
+      "cues": [
+        "tree species"
+      ],
+      "variants": [
+        "valuaNe"
+      ]
+    },
+    "increased": {
+      "cues": [
+        "cell elasticity"
+      ],
+      "variants": [
+        "incresed"
+      ]
+    }
+  },
+  "fields": [
+    {
+      "id": "birds-1",
+      "raw": "forest",
+      "context": "Hawaiian birds"
+    },
+    {
+      "id": "forest-1",
+      "raw": "valuaNe",
+      "context": "tree species"
+    },
+    {
+      "id": "water-1",
+      "raw": "incresed",
+      "context": "cell elasticity."
+    },
+    {
+      "id": "water-2",
+      "raw": "cen",
+      "context": "size."
+    },
+    {
+      "id": "control",
+      "raw": "cen",
+      "context": ""
+    }
+  ]
+}

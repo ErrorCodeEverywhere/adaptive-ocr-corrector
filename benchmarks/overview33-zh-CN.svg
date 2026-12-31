@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 782" font-family="Arial, Microsoft YaHei, sans-serif">
+<rect width="100%" height="100%" rx="16" fill="#0B192B"/>
+<text x="16" y="29" font-size="21" font-weight="700" fill="#F6FAFF" text-anchor="start">OCR 正确率对照</text>
+<text x="16" y="53" font-size="13" font-weight="400" fill="#C7DAED" text-anchor="start">合计 100%、75%、50% 三档 · 满条为 100%</text>
+<rect x="8" y="69" width="944" height="316" rx="11" fill="#142940"/>
+<text x="21" y="94" font-size="18" font-weight="700" fill="#77E7CA" text-anchor="start">英文正文 · 英数逐字符正确率</text>
+<text x="938" y="94" font-size="13" font-weight="400" fill="#C1D3E6" text-anchor="end">0.24 · 400 段 · 1,200 张</text>
+<text x="337.5" y="121" font-size="13" font-weight="700" fill="#D3E3F0" text-anchor="middle">原图</text>
+<text x="576.5" y="121" font-size="13" font-weight="700" fill="#D3E3F0" text-anchor="middle">放大加边</text>
+<text x="815.5" y="121" font-size="13" font-weight="700" fill="#D3E3F0" text-anchor="middle">自动处理</text>
+<text x="21" y="152" font-size="14" font-weight="700" fill="#A9ED76" text-anchor="start">GLM-OCR</text>
+<text x="337.5" y="146" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">96.910%</text>
+<rect x="237.12" y="153" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="153" width="194.55680" height="5" rx="2" fill="#A9ED76"/>
+<text x="576.5" y="146" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">99.962%</text>
+<rect x="476.12" y="153" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="153" width="200.68380" height="5" rx="2" fill="#A9ED76"/>
+<text x="815.5" y="146" font-size="15" font-weight="700" fill="#77E7CA" text-anchor="middle">99.962%</text>
+<rect x="715.12" y="153" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="153" width="200.68380" height="5" rx="2" fill="#A9ED76"/>
+<text x="21" y="193" font-size="14" font-weight="700" fill="#C5A4FF" text-anchor="start">Tesseract.js</text>
+<text x="337.5" y="187" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">93.638%</text>
+<rect x="237.12" y="194" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="194" width="187.98743" height="5" rx="2" fill="#C5A4FF"/>
+<text x="576.5" y="187" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">99.589%</text>
+<rect x="476.12" y="194" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="194" width="199.93451" height="5" rx="2" fill="#C5A4FF"/>
+<text x="815.5" y="187" font-size="15" font-weight="700" fill="#77E7CA" text-anchor="middle">99.785%</text>
+<rect x="715.12" y="194" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="194" width="200.32820" height="5" rx="2" fill="#C5A4FF"/>
+<text x="21" y="234" font-size="14" font-weight="700" fill="#FFE571" text-anchor="start">PaddleOCR-VL-1.8</text>
+<text x="337.5" y="228" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">99.937%</text>
+<rect x="237.12" y="235" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="235" width="200.63441" height="5" rx="2" fill="#FFE571"/>
+<text x="576.5" y="228" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">99.797%</text>
+<rect x="476.12" y="235" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="235" width="200.35290" height="5" rx="2" fill="#FFE571"/>
+<text x="815.5" y="228" font-size="15" font-weight="700" fill="#77E7CA" text-anchor="middle">99.956%</text>
+<rect x="715.12" y="235" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="235" width="200.67110" height="5" rx="2" fill="#FFE571"/>
+<text x="21" y="275" font-size="14" font-weight="700" fill="#66CDFF" text-anchor="start">PP-OCRv5</text>
+<text x="337.5" y="269" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">95.286%</text>
+<rect x="237.12" y="276" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="276" width="191.29575" height="5" rx="2" fill="#66CDFF"/>
+<text x="576.5" y="269" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">99.901%</text>
+<rect x="476.12" y="276" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="276" width="200.56103" height="5" rx="2" fill="#66CDFF"/>
+<text x="815.5" y="269" font-size="15" font-weight="700" fill="#77E7CA" text-anchor="middle">99.899%</text>
+<rect x="715.12" y="276" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="276" width="200.55821" height="5" rx="2" fill="#66CDFF"/>
+<text x="21" y="316" font-size="14" font-weight="700" fill="#FFAA70" text-anchor="start">Windows OCR</text>
+<text x="337.5" y="310" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">73.416%</text>
+<rect x="237.12" y="317" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="317" width="147.38938" height="5" rx="2" fill="#FFAA70"/>
+<text x="576.5" y="310" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">98.016%</text>
+<rect x="476.12" y="317" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="317" width="196.77717" height="5" rx="2" fill="#FFAA70"/>
+<text x="815.5" y="310" font-size="15" font-weight="700" fill="#77E7CA" text-anchor="middle">93.380%</text>
+<rect x="715.12" y="317" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="317" width="187.46956" height="5" rx="2" fill="#FFAA70"/>
+<text x="21" y="357" font-size="14" font-weight="700" fill="#FF93C5" text-anchor="start">Qwen3-VL-2B</text>
+<text x="337.5" y="351" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">78.194%</text>
+<rect x="237.12" y="358" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="358" width="156.98274" height="5" rx="2" fill="#FF93C5"/>
+<text x="576.5" y="351" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">99.952%</text>
+<rect x="476.12" y="358" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="358" width="200.66405" height="5" rx="2" fill="#FF93C5"/>
+<text x="815.5" y="351" font-size="15" font-weight="700" fill="#77E7CA" text-anchor="middle">99.952%</text>
+<rect x="715.12" y="358" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="358" width="200.66405" height="5" rx="2" fill="#FF93C5"/>
+<rect x="8" y="394" width="944" height="152" rx="11" fill="#142940"/>
+<text x="21" y="419" font-size="18" font-weight="700" fill="#84CFFF" text-anchor="start">英文表格 · 英数逐字符正确率</text>
+<text x="938" y="419" font-size="13" font-weight="400" fill="#C1D3E6" text-anchor="end">0.31 · 119 行 · 357 张</text>
+<text x="337.5" y="446" font-size="13" font-weight="700" fill="#D3E3F0" text-anchor="middle">原图</text>
+<text x="576.5" y="446" font-size="13" font-weight="700" fill="#D3E3F0" text-anchor="middle">放大加边</text>
+<text x="815.5" y="446" font-size="13" font-weight="700" fill="#D3E3F0" text-anchor="middle">按需重读</text>
+<text x="21" y="477" font-size="14" font-weight="700" fill="#A9ED76" text-anchor="start">GLM-OCR</text>
+<text x="337.5" y="471" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">96.854%</text>
+<rect x="237.12" y="478" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="478" width="194.44468" height="5" rx="2" fill="#A9ED76"/>
+<text x="576.5" y="471" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">99.401%</text>
+<rect x="476.12" y="478" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="478" width="199.55784" height="5" rx="2" fill="#A9ED76"/>
+<text x="815.5" y="471" font-size="15" font-weight="700" fill="#84CFFF" text-anchor="middle">99.693%</text>
+<rect x="715.12" y="478" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="478" width="200.14289" height="5" rx="2" fill="#A9ED76"/>
+<text x="21" y="518" font-size="14" font-weight="700" fill="#C5A4FF" text-anchor="start">Tesseract.js</text>
+<text x="337.5" y="512" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">85.669%</text>
+<rect x="237.12" y="519" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="519" width="171.98841" height="5" rx="2" fill="#C5A4FF"/>
+<text x="576.5" y="512" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">93.353%</text>
+<rect x="476.12" y="519" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="519" width="187.41607" height="5" rx="2" fill="#C5A4FF"/>
+<text x="815.5" y="512" font-size="15" font-weight="700" fill="#84CFFF" text-anchor="middle">94.379%</text>
+<rect x="715.12" y="519" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="519" width="189.47577" height="5" rx="2" fill="#C5A4FF"/>
+<rect x="8" y="555" width="944" height="152" rx="11" fill="#142940"/>
+<text x="21" y="580" font-size="18" font-weight="700" fill="#FFD38C" text-anchor="start">数值与符号 · 整个字段完全匹配率</text>
+<text x="938" y="580" font-size="13" font-weight="400" fill="#C1D3E6" text-anchor="end">0.32 · 273 个字段 · 819 张</text>
+<text x="337.5" y="607" font-size="13" font-weight="700" fill="#D3E3F0" text-anchor="middle">原图</text>
+<text x="576.5" y="607" font-size="13" font-weight="700" fill="#D3E3F0" text-anchor="middle">放大加边</text>
+<text x="815.5" y="607" font-size="13" font-weight="700" fill="#D3E3F0" text-anchor="middle">符号预览</text>
+<text x="21" y="638" font-size="14" font-weight="700" fill="#A9ED76" text-anchor="start">GLM-OCR</text>
+<text x="337.5" y="632" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">67.28%</text>
+<rect x="237.12" y="639" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="639" width="135.06564" height="5" rx="2" fill="#A9ED76"/>
+<text x="576.5" y="632" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">62.15%</text>
+<rect x="476.12" y="639" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="639" width="124.77026" height="5" rx="2" fill="#A9ED76"/>
+<text x="815.5" y="632" font-size="15" font-weight="700" fill="#FFD38C" text-anchor="middle">77.29%</text>
+<rect x="715.12" y="639" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="639" width="155.16615" height="5" rx="2" fill="#A9ED76"/>
+<text x="21" y="679" font-size="14" font-weight="700" fill="#C5A4FF" text-anchor="start">Tesseract.js</text>
+<text x="337.5" y="673" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">33.33%</text>
+<rect x="237.12" y="680" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="237.12" y="680" width="66.92000" height="5" rx="2" fill="#C5A4FF"/>
+<text x="576.5" y="673" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">57.14%</text>
+<rect x="476.12" y="680" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="476.12" y="680" width="114.72000" height="5" rx="2" fill="#C5A4FF"/>
+<text x="815.5" y="673" font-size="15" font-weight="700" fill="#FFD38C" text-anchor="middle">57.14%</text>
+<rect x="715.12" y="680" width="200.76000" height="5" rx="2" fill="#405976"/>
+<rect x="715.12" y="680" width="114.72000" height="5" rx="2" fill="#C5A4FF"/>
+<text x="16" y="729" font-size="13" font-weight="400" fill="#FFD38C" text-anchor="start">数值组每档含 240 个人工难例、33 个真实单元格。</text>
+<text x="16" y="750" font-size="13" font-weight="400" fill="#C7DAED" text-anchor="start">数值组保留符号、大小写和内部空格，不能跨组比较。</text>
+</svg>

@@ -1,0 +1,118 @@
+ADAPTIVE OCR CORRECTOR 1.1.0   /   WINDOWS x64
+Software terms and distribution notices
+
+Please review these terms before installing or redistributing. The first
+section concerns Microsoft components of the bundled Python runtime.
+The original application uses the MIT + NO CLAUDE License (MITNC-1.0).
+Its exclusion applies to original project material, not to third-party
+software. Those components retain their respective terms.
+
+MICROSOFT DISTRIBUTABLE CODE
+
+By proceeding with installation you agree to the following conditions for
+the Microsoft Distributable Code in the Python Windows build, and to require
+the same protection from downstream distributors and external end users
+if you redistribute that code. The following section is reproduced from
+the unmodified runtime/LICENSE.txt.
+
+Additional Conditions for this Windows binary build
+---------------------------------------------------
+
+This program is linked with and uses Microsoft Distributable Code,
+copyrighted by Microsoft Corporation. The Microsoft Distributable Code
+is embedded in each .exe, .dll and .pyd file as a result of running
+the code through a linker.
+
+If you further distribute programs that include the Microsoft
+Distributable Code, you must comply with the restrictions on
+distribution specified by Microsoft. In particular, you must require
+distributors and external end users to agree to terms that protect the
+Microsoft Distributable Code at least as much as Microsoft's own
+requirements for the Distributable Code. See Microsoft's documentation
+(included in its developer tools and on its website at microsoft.com)
+for specific details.
+
+Redistribution of the Windows binary build of the Python interpreter
+complies with this agreement, provided that you do not:
+
+- alter any copyright, trademark or patent notice in Microsoft's
+Distributable Code;
+
+- use Microsoft's trademarks in your programs' names or in a way that
+suggests your programs come from or are endorsed by Microsoft;
+
+- distribute Microsoft's Distributable Code to run on a platform other
+than Microsoft operating systems, run-time technologies or application
+platforms; or
+
+- include Microsoft Distributable Code in malicious, deceptive or
+unlawful programs.
+
+These restrictions apply only to the Microsoft Distributable Code as
+defined above, not to Python itself or any programs running on the
+Python interpreter. The redistribution of the Python interpreter and
+libraries is governed by the Python Software License included with this
+file, or by other licenses as marked.
+
+PYTHON AND WINDOWS
+
+The application includes the unmodified files from the Python Software
+Foundation's CPython 3.13.17 Windows embeddable package for x86-64.
+Only the enclosing archive and folder layout changed. The complete PSF
+license, its Windows conditions and bundled notices accompany these files
+in runtime/LICENSE.txt. Additional notices and the PSF component list are
+in windows-notices/. The embedded distribution includes OpenSSL, libffi,
+SQLite, bzip2 and other libraries. It does not include a system installer.
+Python source and release information
+https://www.python.org/ftp/python/3.13.17/
+Upstream archive SHA-256
+9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38
+
+The launcher uses the Windows .NET Framework already on the computer.
+No copy of the .NET Framework or separate Visual C++ installer is bundled.
+The Windows OCR component belongs to the operating system. Its availability
+depends on the Windows features and application context on that machine.
+Microsoft documents package identity as a support requirement for desktop
+apps using Windows.Media.Ocr. This portable build does not register an MSIX
+identity. Verify the reader locally before using it. Other configured
+readers and text review are separate options.
+https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr
+
+ORIGINAL APPLICATION AND DATA
+
+LICENSE contains the MITNC-1.0 terms. Retain the copyright notice,
+permission notice and Section 2 when redistributing the original work.
+THIRD-PARTY.md explains the original image filters, the vocabulary data,
+the rebuilt DejaVu references and CC0 examples. The relevant license texts
+are in skills/ocr-context-corrector/scripts/adaptive_ocr/. Legacy copies
+provided under MIT keep their original terms. This Windows packaging adds
+a portable installer, optional component helper, notices and Windows usage
+instructions. It does not change the recognition library.
+
+OPTIONAL SOFTWARE ACQUIRED SEPARATELY
+
+The setup executable does not contain NumPy, Pillow, OpenCV, FFmpeg, Node,
+Paddle, external OCR runtimes or third-party OCR models. The image option
+downloads three wheels from the Python Package Index file host or imports
+files you supply. IMAGE-FILES.txt lists exact names, URLs and SHA-256 pins.
+A user who selects an OCR engine in the app may choose additional downloads.
+See installer/downloads.json for the pinned sources and installer/README.md
+for the available integrations. Verify the terms for each optional provider.
+
+* NumPy 2.2.6 includes OpenBLAS and compiler runtime notices. See the BSD
+  terms and other notices in numpy-2.2.6.dist-info/LICENSE.txt, including
+  the GCC runtime exception for the specified components.
+* Pillow 13.0.0 includes its own and third-party library notices under
+  pillow-13.0.0.dist-info/licenses/LICENSE.
+* opencv-contrib-python 4.10.0.84 includes wrapper and third-party notices
+  in cv2/LICENSE.txt and cv2/LICENSE-3RD-PARTY.txt. Its Windows wheel
+  includes an FFmpeg DLL under LGPL 2.1. Retain the applicable notices.
+  https://github.com/opencv/opencv-python
+  https://ffmpeg.org/legal.html
+
+Downloaded and imported packages remain subject to their own licenses.
+The app makes no claim to relicense them. If you redistribute a populated
+installation, the applicable obligations can include corresponding source,
+build information or other materials. Share only the clean setup artifact
+with these terms intact. Keep component caches, OCR history and documents
+private. No external vendor sponsors or endorses this application.

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/learning.css"><link rel="stylesheet" href="/batch.css"><title>Adaptive OCR Corrector</title>
+<header><div class="bar"><div class="logo"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4H7Q4 4 4 7V12M24 4H29Q32 4 32 7V12M12 32H7Q4 32 4 29V24M24 32H29Q32 32 32 29V24M11 23L17 11H19L25 23M14 19H22"/></svg>Adaptive OCR Corrector<span id="version"></span></div><div class="actions"><button id="language">English</button><button id="quit" data-i="exit">退出</button></div></div></header>
+<main>
+<div id="error" role="alert" hidden></div>
+<button id="batchRecoveryLink" class="ghost" data-i="recoveryLink" hidden></button>
+<section class="intro"><div><h1 data-i="title">配置识别引擎</h1><p data-i="subtitle">先选引擎，再按需下载。已有的文字校对功能可以直接使用。</p></div><div class="status" id="status" role="status"></div></section>
+<nav><button id="setup" data-i="setup">设置</button><button id="prepare" data-i="prepare">图像预处理</button><button id="text" data-i="text">文字校对</button><button id="image" data-i="image">图片识别</button><button id="batch" data-i="batch">批处理</button><button id="learn" data-i="learn">项目学习</button></nav>
+<div id="projectBar" hidden><label for="project" data-i="project">当前项目</label><select id="project"></select><button id="newProject" data-i="newProject">新建项目</button><span id="count"></span>
+<label id="catalogLine" hidden><input type="checkbox" id="closedCatalog" autocomplete="off"><span data-i="catalogMode">完整名单模式</span><small data-i="catalogHint"></small></label></div>
+<div id="projectForm" hidden><input id="newName" maxlength="45" placeholder="Project name / 项目名" aria-label="Project name / 项目名"><button id="createProject" data-i="create">创建</button><button id="cancelProject" data-i="cancel">取消</button></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<section id="manage">
+<div id="firstUse" hidden>
+ <div id="fastStart" hidden>
+  <div><h2 data-i="fastHeading"></h2><p data-i="fastHint"></p></div>
+  <button class="primary" id="instant" data-i="instant"></button>
+  <input type="file" id="firstImage" accept=".png,.jpg,.jpeg,.bmp,.webp,.tif,.tiff" hidden>
+ </div>
+ <div class="quickStart">
+  <button id="skip"><b data-i="quickText"></b><span data-i="quickTextHint"></span></button>
+  <button id="quickPrepare"><b data-i="prepare"></b><span data-i="quickPrepareHint"></span></button>
+  <button id="quickAuto"><b data-i="quickAuto"></b><span data-i="quickAutoHint"></span></button>
+ </div>
+</div>
+<div class="panel discovery">
+  <div class="line"><h2 id="foundTitle"></h2><button class="ghost" id="rescan" data-i="rescan"></button></div>
+  <p id="foundHint"></p>
+  <button id="reuse" class="primary" hidden></button>
+  <div id="foundList"></div>
+  <p id="incompleteReaders" class="note" hidden></p>
+  <details id="localReaders">
+   <summary data-i="localReaders"></summary>
+   <p data-i="localNotice"></p>
+   <div class="line"><label for="umiPort" data-i="umiPort"></label><input id="umiPort" type="number" min="1" max="65535" step="1" required value="1224">
+    <button id="connectUmi" data-i="connectUmi"></button></div>
+   <p data-i="pythonHint"></p>
+  </details>
+</div>
+<details id="moreSetup"><summary data-i="moreSetup"></summary>
+<div class="panel">
+<div class="line"><h2 data-i="mode">读图方式</h2></div>
+<div class="modes">
+<label class="card"><div class="line"><b data-i="fixed">固定引擎</b><input id="fixed" type="radio" name="mode"></div><span data-i="fixedHelp"></span></label>
+<label class="card"><div class="line"><b data-i="auto">智能自动</b><input id="auto" type="radio" name="mode"></div><span data-i="autoHelp"></span></label>
+</div>
+<label class="autoRead"><input type="checkbox" id="autoRead"><span data-i="autoRead"></span></label>
+</div>
+<div class="panel">
+<div class="line"><h2 id="choice"></h2><button class="ghost" id="clear" data-i="clear">清空选择</button></div>
+<div id="presets" class="presets"></div>
+<details id="advanced"><summary id="custom"></summary><div id="cards"></div></details>
+<p class="note" data-i="requirements"></p></div>
+<div class="panel"><div class="line"><h2 data-i="plan">安装清单</h2><b id="free"></b></div>
+<p id="path"></p><p id="scope" class="note"></p>
+<div class="line"><div><b id="amount"></b><p id="selected"></p></div><button class="primary" id="install" disabled data-i="install">安装并验证</button></div>
+</div></details>
+<div id="job" hidden><progress></progress><div class="line"><span id="message"></span><button id="cancel" data-i="cancel">取消</button></div></div>
+<div id="outcome" aria-live="polite"></div>
+<details><summary data-i="help">安装、隐私与移除</summary><p data-i="helptext"></p></details>
+</section>
+<section id="prose" hidden><div class="panel"><h2 data-i="sample">检查英文文本</h2><p data-i="textnote"></p>
+<details id="importOutput">
+ <summary data-i="loadOutput">导入已有 OCR 结果</summary>
+ <p data-i="exportHint"></p>
+ <input type="file" id="ocrExport" aria-label="OCR export / 识别结果" accept=".txt,.json,.tsv">
+ <div id="jsonOptions" hidden>
+  <label for="fieldPath" data-i="fieldPath"></label>
+  <input type="text" maxlength="512" id="fieldPath" spellcheck="false" placeholder="data.0.text">
+ </div>
+ <button id="loadText" data-i="loadText" disabled>载入文字</button>
+</details>
+<div id="loaded" role="status" aria-live="polite"></div>
+<label for="input" data-i="input">输入文字</label><textarea id="input" maxlength="12000" rows="6" spellcheck="false">The optional arqument is missing.</textarea><div class="line"><button id="learningExample" data-i="learnExample">学习示例</button><button id="example" data-i="reset">恢复示例</button><button class="primary" id="review" data-i="review">校对文字</button></div><div id="textReview" class="workspace" hidden></div><div id="corrected" hidden><h3 data-i="suggested">建议文本</h3><pre id="suggestion"></pre><small id="flags"></small></div></div></section>
+<section id="preparation" hidden>
+ <div class="panel">
+  <div class="line"><h2 data-i="prepareTitle"></h2><small data-i="prepareLimit"></small></div>
+  <label for="prepareFile" id="prepareDrop" data-i="drop"></label>
+  <input id="prepareFile" type="file" accept=".png,.jpg,.jpeg,.bmp,.webp,.tif,.tiff">
+  <label for="prepareMode" data-i="prepareMode"></label>
+  <select id="prepareMode"><option value="auto" data-i="prepareAuto"></option><option value="small-text" data-i="prepareSmall"></option><option value="windows" data-i="prepareWindows"></option><option value="enlarge" data-i="prepareEnlarge"></option><option value="pad" data-i="preparePad"></option><option value="direct" data-i="prepareDirect"></option></select>
+  <div class="line"><button id="applyPrepare" class="primary" disabled data-i="applyPrepare"></button><span role="status" id="prepareStatus"></span></div>
+ </div>
+ <div class="panel" id="compareImages" hidden>
+  <div class="imagePair">
+   <div><h3 data-i="sourceImage"></h3><img id="sourceView" alt=""></div>
+   <div><h3 data-i="preparedImage"></h3><img id="outputView" alt=""></div>
+  </div>
+  <a id="savePrepared" download="prepared.png" data-i="savePrepared"></a>
+ </div>
+</section>
+<section id="pictures" hidden><div class="panel"><h2 data-i="localpng">读取本机图片</h2><p data-i="pngnote"></p>
+<p id="missing" data-i="missing"></p><button id="goto" data-i="setup">设置</button>
+<div id="reader"><div class="line"><b id="profile"></b><button id="change" class="ghost" data-i="change">更改设置</button></div>
+<label id="smallTextOption" hidden><input type="checkbox" id="smallText" autocomplete="off"> <span data-i="smallText"></span></label>
+<label id="verifyIdsOption" hidden><input type="checkbox" id="verifyIds" autocomplete="off"> <span data-i="verifyIds"></span></label>
+<label id="compareOption" hidden><input type="checkbox" id="compareDirect" autocomplete="off"> <span data-i="compareDirect"></span></label>
+<button id="drop" data-i="drop"></button><input type="file" hidden id="file" accept=".png,.jpg,.jpeg,.bmp,.webp,.tif,.tiff">
+<div class="note" id="fileLabel"></div><img id="preview" alt="" hidden><button class="primary" id="read" data-i="read">读取图片</button>
+<p id="working" role="status"></p>
+<div id="result" hidden>
+ <p id="notes" role="status"></p>
+ <div id="idCheck" hidden><p id="idStatus" role="status"></p><div id="idDiff" hidden>
+  <strong data-i="priorText"></strong><pre id="idBefore"></pre>
+  <strong data-i="newText"></strong><pre id="idAfter"></pre>
+ </div></div>
+ <div id="imageReview" class="workspace" hidden></div>
+ <details id="evidence"><summary data-i="evidence"></summary>
+  <h3 data-i="output"></h3><pre id="reading"></pre>
+  <h3 data-i="raw"></h3><pre id="original"></pre><div id="readViews"></div>
+ </details>
+</div>
+</div></div></section>
+<section id="batches" hidden>
+ <div class="panel batchImport">
+  <div class="line" id="jobFiles">
+   <div class="batchButtons">
+    <button id="batchOpenJob" data-i="openJob"></button>
+    <button id="batchSaveJob" data-i="saveJob" hidden></button>
+    <input type="file" id="batchJobFile" accept=".ocrjob" hidden>
+   </div>
+   <small data-i="jobPrivacy"></small>
+  </div>
+  <div id="batchRecovery" class="line" hidden>
+   <div>
+    <strong data-i="recoveryTitle"></strong>
+    <small id="batchRecoveryNote" role="status"></small>
+   </div>
+   <div class="batchButtons">
+    <button class="ghost" id="batchAutosave" data-i="autosave" hidden></button>
+    <button class="primary" id="batchRecover" data-i="recover" hidden></button>
+    <button class="ghost" id="batchForget" data-i="forget" hidden></button>
+   </div>
+  </div>
+  <div class="line">
+   <select id="batchKind" aria-label="批处理类型 / Input type"><option value="images" data-i="batchImages"></option><option value="text" data-i="batchText"></option></select>
+   <span id="batchReader"></span>
+  </div>
+  <div id="batchDrop">
+   <div><strong data-i="batchDrop"></strong><p id="batchTypes"></p></div>
+   <div class="batchButtons"><button id="chooseFiles" data-i="batchFiles"></button><button id="chooseFolder" data-i="batchFolder"></button></div>
+  </div>
+  <input id="batchFiles" type="file" multiple hidden>
+  <input id="batchFolder" type="file" webkitdirectory multiple hidden>
+  <input id="batchRefs" type="file" webkitdirectory multiple hidden>
+  <div class="line batchMeta">
+   <button id="chooseRefs" class="ghost" data-i="batchRefs"></button>
+   <small data-i="pairing"></small>
+  </div>
+  <div class="line"><span id="batchInfo"></span><button class="ghost" id="clearBatch" data-i="clearBatch" hidden></button></div>
+  <div class="line batchActions">
+   <div class="batchButtons"><button class="primary" id="batchStart" disabled data-i="batchGo"></button>
+    <button id="batchPause" hidden data-i="batchPause"></button><button id="batchRetry" hidden data-i="batchRetry"></button>
+   </div>
+   <div class="batchButtons"><select id="batchFormat" aria-label="导出格式 / Export format">
+    <option value="zip" data-i="batchZip"></option><option value="csv" data-i="batchCSV"></option>
+    <option value="json" data-i="batchJSON"></option><option value="txt" data-i="batchTXT"></option>
+   </select><button id="batchExport" disabled data-i="batchExport"></button></div>
+  </div>
+  <div id="batchFeedback" role="status" hidden></div>
+ </div>
+ <div id="batchWork" hidden>
+  <div class="line"><h2 id="batchProgress"></h2><small id="batchCurrent" role="status"></small></div>
+  <progress id="batchBar" value="0" max="1" aria-label="批处理进度 / Progress"></progress>
+  <div id="batchCounts"></div><p class="note" data-i="batchCaution"></p>
+  <p id="batchChanges" hidden></p>
+  <details id="batchReplace" class="panel" hidden>
+   <summary data-i="batchReplace"></summary>
+   <p data-i="replaceHint"></p>
+   <div class="batchButtons">
+    <label><span data-i="findLiteral"></span><input id="batchFind" maxlength="256" autocomplete="off"></label>
+    <label><span data-i="newLiteral"></span><input id="batchWith" maxlength="256" autocomplete="off"></label>
+    <button id="batchApply" data-i="batchApply" disabled></button>
+    <button id="batchUndo" data-i="batchUndo" hidden></button>
+   </div>
+   <div id="batchMatches" role="status"></div>
+  </details>
+  <div class="batchGrid">
+   <div class="panel batchQueue">
+    <div class="line"><h2 data-i="batchQueue"></h2>
+     <select id="batchFilter" aria-label="筛选 / Filter"><option value="all" data-i="batchAll"></option><option value="review" data-i="batchCheck"></option>
+      <option value="priority" data-i="batchPriority"></option>
+      <option value="error" data-i="batchError"></option><option value="unscored" data-i="batchUnscored"></option></select>
+    </div>
+    <div id="batchList"></div>
+    <div class="line" id="batchPages"><button id="batchPrev">‹</button><small id="batchPage"></small><button id="batchNext">›</button></div>
+   </div>
+   <div class="panel batchReview">
+    <h2 id="batchName"></h2>
+    <p id="batchState"></p>
+    <img id="batchImage" alt="" hidden>
+    <div id="batchFields"></div>
+    <div id="batchEditor" hidden>
+     <details id="batchEvidence"><summary data-i="batchEvidence"></summary>
+      <h3 data-i="raw"></h3><pre id="batchRaw"></pre>
+      <h3 data-i="batchReading"></h3><pre id="batchReading"></pre>
+      <h3 data-i="batchPreview"></h3><pre id="batchPreview"></pre><div id="batchViews"></div>
+     </details>
+     <label for="batchFinal" data-i="batchFinal"></label>
+     <textarea id="batchFinal" rows="5" maxlength="12000" spellcheck="false"></textarea>
+     <div class="line"><button id="batchRestore" class="ghost" data-i="batchRestore"></button>
+      <button class="primary" id="batchAccept" data-i="batchAccept"></button></div>
+     <small data-i="batchPrivacy"></small>
+     <h3 data-i="batchMetrics"></h3><div id="batchScores" class="evaluation"></div>
+     <details id="batchReference"><summary data-i="batchReference"></summary>
+      <textarea id="batchAnswer" rows="4" aria-label="标准答案 / Reference" maxlength="12000" autocomplete="off" spellcheck="false"></textarea>
+      <button id="batchRescore" data-i="batchRescore"></button>
+     </details>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="library" hidden>
+ <div class="panel" id="projectBackup">
+  <div class="line"><h2 data-i="archiveTitle"></h2>
+   <div class="rowactions">
+    <button id="saveProject" data-i="saveProject"></button>
+    <button id="openProject" data-i="openProject"></button>
+   </div>
+  </div>
+  <p class="note" data-i="archiveHint"></p>
+  <input id="projectFile" type="file" accept=".json,application/json" hidden>
+  <div id="restorePanel" hidden>
+   <p id="backupSummary"></p>
+   <label for="restoreName" data-i="restoreName"></label><input id="restoreName" maxlength="45">
+   <button id="restoreProject" class="primary" data-i="restoreProject"></button>
+   <button id="closeRestore" data-i="cancel"></button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="line"><h2 data-i="dictionary">项目词库</h2><button id="addTerm" class="primary" data-i="addTerm">添加词条</button></div>
+  <p class="note" data-i="dictionaryInfo"></p>
+  <div id="editor" hidden>
+   <div class="fields">
+    <label><span data-i="word"></span><input id="word" maxlength="64" placeholder="MISO"></label>
+    <label><span data-i="variants"></span><input id="variants" placeholder="MISQ"></label>
+    <label><span data-i="cues"></span><input id="cues" placeholder="soybean, soup"></label>
+    <label><span data-i="exclude"></span><input id="exclude" placeholder="code"></label>
+    <label><span data-i="aliases"></span><input id="aliases" placeholder="broth"></label>
+   </div>
+   <small data-i="separator"></small>
+   <div class="actions"><button id="saveTerm" class="primary" data-i="save"></button><button id="cancelTerm" data-i="cancel"></button></div>
+  </div>
+  <div class="tools"><input id="findTerm" type="search" placeholder="搜索词条 / Search terms" aria-label="Search terms"><button id="export" data-i="export">导出词库</button><button id="import" data-i="import">导入词库</button><input type="file" id="jsonFile" accept="application/json,.json" hidden></div>
+  <div id="terms"></div>
+  <p class="note" data-i="transferNote"></p>
+ </div>
+ <div class="panel"><div class="line"><h2 data-i="history">学习记录</h2><button class="ghost" id="reload" data-i="reload">刷新</button></div>
+  <p class="note" data-i="historyNote"></p>
+  <div class="tools">
+   <input id="findLabel" type="search" placeholder="搜索原词、改词或线索 / Search feedback" aria-label="Search feedback">
+   <select id="labelFilter" aria-label="记录类型 / Feedback type">
+    <option value="all" data-i="allFeedback"></option>
+    <option value="edit" data-i="onlyCorrections"></option>
+    <option value="keep" data-i="onlyKeeps"></option>
+   </select>
+  </div>
+  <div id="records"></div><button id="more" data-i="more" hidden></button>
+ </div>
+ <div class="panel" id="processingHistory"></div>
+ <div class="panel privacy"><h2 data-i="privacy"></h2><p data-i="privacyNote"></p><code id="dbPath"></code></div>
+</section>
+
+<footer>Adaptive OCR Corrector <span>·</span> <span data-i="foot">本地运行</span></footer>
+</main><script src="/app.js"></script><script src="/jobs.js"></script><script src="/batch.js"></script><script src="/learning.js"></script></html>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 372" width="1040" height="372" role="img" aria-labelledby="heading description">
+<title id="heading">Private memory during Windows OCR runs</title>
+<desc id="description">Five-minute median private memory. Left, sum of the three processes at each sample. Right, PowerShell alone. Time in minutes.</desc>
+<rect width="1040" height="372" rx="14" fill="#f5f8fb"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#172e46">
+<text x="28" y="36" fill="#132f46" text-anchor="start" font-size="24" font-weight="650">Windows OCR     /     Private memory</text>
+<text x="28" y="61" fill="#364e64" text-anchor="start" font-size="16" font-weight="400">5-minute medians in MiB   ·   Separate scales</text>
+<line x1="752" y1="34" x2="788" y2="34" stroke="#a4480d" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="798" y="40" fill="#a4480d" text-anchor="start" font-size="17" font-weight="650">1.1.0b1</text>
+<line x1="890" y1="34" x2="926" y2="34" stroke="#026c80" stroke-width="3" stroke-dasharray="none"/>
+<text x="936" y="40" fill="#026c80" text-anchor="start" font-size="17" font-weight="650">1.1.0b2</text>
+<text x="75" y="103" fill="#152f47" text-anchor="start" font-size="18" font-weight="650">Controller + worker + PowerShell</text>
+<text x="61" y="133" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">330</text>
+<line x1="75" y1="128" x2="480" y2="128" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="61" y="176" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">310</text>
+<line x1="75" y1="171" x2="480" y2="171" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="61" y="219" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">290</text>
+<line x1="75" y1="214" x2="480" y2="214" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="61" y="262" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">270</text>
+<line x1="75" y1="257" x2="480" y2="257" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="61" y="305" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">250</text>
+<line x1="75" y1="300" x2="480" y2="300" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="75.0" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<text x="132.86" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">20</text>
+<text x="190.71" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">40</text>
+<text x="248.57" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">60</text>
+<text x="306.43" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">80</text>
+<text x="364.29" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">100</text>
+<text x="422.14" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">120</text>
+<text x="480.0" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">140</text>
+<text x="277.5" y="353" fill="#364e64" text-anchor="middle" font-size="15" font-weight="400">Elapsed time (min)</text>
+<polyline fill="none" stroke="#a4480d" stroke-linejoin="round" stroke-width="2.7" stroke-dasharray="6 4" points="82.23,255.78 96.7,238.41 111.16,227.25 125.62,219.28 140.09,214.91 154.55,214.03 169.02,211.15 183.48,202.94 197.95,210.08 212.41,207.79 226.88,199.6 241.34,202.55 255.8,192.55 270.27,191.73 284.73,198.37 299.2,205.22 313.66,199.75 328.12,203.12 342.59,201.37 357.05,200.61 371.52,195.94 385.98,197.46 400.45,195.93 414.91,194.43 429.38,198.19 443.84,201.1"/>
+<circle fill="#a4480d" cx="443.84" cy="201.1" r="3.3"/>
+<polyline fill="none" stroke="#026c80" stroke-linejoin="round" stroke-width="2.7"  points="82.23,246.43 96.7,230.8 111.16,219.62 125.62,213.98 140.09,209.33 154.55,206.19 169.02,203.28 183.48,209.46 197.95,192.77 212.41,203.62 226.88,197.15 241.34,203.2 255.8,200.94 270.27,193.62 284.73,201.14 299.2,201.04 313.66,202.97 328.12,202.65 342.59,202.94 357.05,196.2 371.52,191.12 385.98,200.62 400.45,197.9 414.91,186.24 429.38,197.71"/>
+<circle fill="#026c80" cx="429.38" cy="197.71" r="3.3"/>
+<text x="587" y="103" fill="#152f47" text-anchor="start" font-size="18" font-weight="650">PowerShell</text>
+<text x="573" y="133" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">150</text>
+<line x1="587" y1="128" x2="992" y2="128" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="573" y="176" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">135</text>
+<line x1="587" y1="171" x2="992" y2="171" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="573" y="219" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">120</text>
+<line x1="587" y1="214" x2="992" y2="214" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="573" y="262" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">105</text>
+<line x1="587" y1="257" x2="992" y2="257" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="573" y="305" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">90</text>
+<line x1="587" y1="300" x2="992" y2="300" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="587.0" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<text x="644.86" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">20</text>
+<text x="702.71" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">40</text>
+<text x="760.57" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">60</text>
+<text x="818.43" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">80</text>
+<text x="876.29" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">100</text>
+<text x="934.14" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">120</text>
+<text x="992.0" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">140</text>
+<text x="789.5" y="353" fill="#364e64" text-anchor="middle" font-size="15" font-weight="400">Elapsed time (min)</text>
+<polyline fill="none" stroke="#a4480d" stroke-linejoin="round" stroke-width="2.7" stroke-dasharray="6 4" points="594.23,258.62 608.7,238.79 623.16,225.94 637.62,218.63 652.09,214.13 666.55,211.75 681.02,207.71 695.48,205.55 709.95,204.48 724.41,203.52 738.88,201.16 753.34,203.07 767.8,199.75 782.27,196.44 796.73,193.27 811.2,197.46 825.66,196.97 840.12,195.41 854.59,194.96 869.05,194.1 883.52,194.78 897.98,194.64 912.45,194.83 926.91,192.85 941.38,192.99 955.84,192.95"/>
+<circle fill="#a4480d" cx="955.84" cy="192.95" r="3.3"/>
+<polyline fill="none" stroke="#026c80" stroke-linejoin="round" stroke-width="2.7"  points="594.23,251.0 608.7,234.49 623.16,222.07 637.62,215.4 652.09,208.22 666.55,206.08 681.02,204.43 695.48,205.1 709.95,204.39 724.41,204.9 738.88,204.66 753.34,204.45 767.8,202.0 782.27,201.65 796.73,198.23 811.2,196.89 825.66,198.79 840.12,200.31 854.59,197.62 869.05,197.25 883.52,198.07 897.98,195.97 912.45,194.33 926.91,192.76 941.38,193.45"/>
+<circle fill="#026c80" cx="941.38" cy="193.45" r="3.3"/>
+</g></svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "OCR Context Corrector"
+  short_description: "Review OCR text with local catalogs and confirmed feedback"
+  default_prompt: "Use $ocr-context-corrector to review my OCR with project vocabulary and flag uncertain readings."

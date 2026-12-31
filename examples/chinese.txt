@@ -1,0 +1,2 @@
+本次使用机嚣学习和LargeLanguageModel进行文字识别。
+使用Retrieval-AugmentedGeneration测试模型。

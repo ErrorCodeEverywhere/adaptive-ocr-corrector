@@ -1,0 +1,21 @@
+{
+  "anchors": ["Orchard Stage", "果园舞台"],
+  "locales": {
+    "target": {"berry": "BERRY", "leaf": "MINT", "tree": "PINE", "fruit": "LIME"},
+    "translation": {"berry": "浆果", "leaf": "薄荷", "tree": "松树", "fruit": "青柠"}
+  },
+  "terms": {
+    "ENCORE": {"cues": ["返场", "再唱一首"], "variants": ["ENGORE"]}
+  },
+  "fields": [
+    {"id": "menu-01", "raw": "HOM", "context": "切两片火腿做三明治"},
+    {"id": "stage-01", "raw": "FUN", "context": "我是这位歌手的粉丝"},
+    {"id": "stage-02", "raw": "FUN", "context": "这里充满乐趣"},
+    {"id": "stage-03", "raw": "FUN", "context": "粉丝们玩得开心"},
+    {"id": "code-01", "raw": "HOM", "context": "火腿", "protected": true},
+    {"id": "stage-04", "raw": "ENGORE", "context": "返场"},
+    {"id": "plant-01", "raw": "M!NT", "context": "薄荷"},
+    {"id": "plant-02", "raw": "P!NE", "context": "松树"},
+    {"id": "plant-03", "raw": "L!ME", "context": "青柠"}
+  ]
+}

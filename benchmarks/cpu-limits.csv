@@ -1,0 +1,7 @@
+version,allowed_cpus,pages,worker_peak_working_set_MiB,differences_vs_same_version_two_cpus
+1.1.0b3,1,509,298.26,0
+1.1.0b3,2,509,298.42,0
+1.1.0b3,4,509,300.64,0
+1.1.0b4,1,509,292.79,0
+1.1.0b4,2,509,292.13,0
+1.1.0b4,4,509,292.43,0

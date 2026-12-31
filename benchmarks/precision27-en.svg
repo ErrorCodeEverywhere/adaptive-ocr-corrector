@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 598" font-family="Arial, Microsoft YaHei, sans-serif">
+<rect width="100%" height="100%" rx="16" fill="#102237"/>
+<text x="18" y="32" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start">0.27 · English name collisions</text>
+<text x="18" y="56" font-size="14" font-weight="400" fill="#D2E2F4" text-anchor="start">120 synthetic panels × 3 sizes · higher is better</text>
+<text x="18" y="79" font-size="14" font-weight="400" fill="#D2E2F4" text-anchor="start">Native vs padded 2× · 22,812 characters per size</text>
+<text x="18" y="101" font-size="14" font-weight="400" fill="#FFD485" text-anchor="start">Both versions use 2× OCR and 500 corrections</text>
+<text x="289.0" y="136" font-size="14" font-weight="700" fill="#F6FAFF" text-anchor="middle">Native</text>
+<text x="475.0" y="136" font-size="14" font-weight="700" fill="#F6FAFF" text-anchor="middle">2× OCR</text>
+<text x="661.0" y="136" font-size="14" font-weight="700" fill="#F6FAFF" text-anchor="middle">0.26</text>
+<text x="847.0" y="136" font-size="14" font-weight="700" fill="#FFD485" text-anchor="middle">0.27 strict</text>
+<path d="M16 151 H944" stroke="#3C5269"/>
+<text x="18" y="180" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">100%</text>
+<text x="71" y="180" font-size="14" font-weight="700" fill="#A9ED76" text-anchor="start">GLM-OCR</text>
+<text x="289.0" y="173" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">99.838%</text>
+<rect x="212.74" y="182" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="212.74" y="182" width="152.27262" height="5" rx="2" fill="#A9ED76"/>
+<text x="475.0" y="173" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.987%</text>
+<rect x="398.74" y="182" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="398.74" y="182" width="152.49994" height="5" rx="2" fill="#A9ED76"/>
+<text x="661.0" y="173" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">99.895%</text>
+<rect x="584.74" y="182" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="584.74" y="182" width="152.35954" height="5" rx="2" fill="#A9ED76"/>
+<text x="847.0" y="173" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.987%</text>
+<rect x="770.74" y="182" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="770.74" y="182" width="152.49994" height="5" rx="2" fill="#A9ED76"/>
+<text x="18" y="230" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">100%</text>
+<text x="71" y="230" font-size="14" font-weight="700" fill="#C5A4FF" text-anchor="start">Tesseract.js</text>
+<text x="289.0" y="223" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">99.877%</text>
+<rect x="212.74" y="232" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="212.74" y="232" width="152.33279" height="5" rx="2" fill="#C5A4FF"/>
+<text x="475.0" y="223" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.956%</text>
+<rect x="398.74" y="232" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="398.74" y="232" width="152.45314" height="5" rx="2" fill="#C5A4FF"/>
+<text x="661.0" y="223" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">99.873%</text>
+<rect x="584.74" y="232" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="584.74" y="232" width="152.32611" height="5" rx="2" fill="#C5A4FF"/>
+<text x="847.0" y="223" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.956%</text>
+<rect x="770.74" y="232" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="770.74" y="232" width="152.45314" height="5" rx="2" fill="#C5A4FF"/>
+<path d="M16 251 H944" stroke="#3C5269"/>
+<text x="18" y="280" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">75%</text>
+<text x="71" y="280" font-size="14" font-weight="700" fill="#A9ED76" text-anchor="start">GLM-OCR</text>
+<text x="289.0" y="273" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">98.887%</text>
+<rect x="212.74" y="282" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="212.74" y="282" width="150.82177" height="5" rx="2" fill="#A9ED76"/>
+<text x="475.0" y="273" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.987%</text>
+<rect x="398.74" y="282" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="398.74" y="282" width="152.49994" height="5" rx="2" fill="#A9ED76"/>
+<text x="661.0" y="273" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">99.895%</text>
+<rect x="584.74" y="282" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="584.74" y="282" width="152.35954" height="5" rx="2" fill="#A9ED76"/>
+<text x="847.0" y="273" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.987%</text>
+<rect x="770.74" y="282" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="770.74" y="282" width="152.49994" height="5" rx="2" fill="#A9ED76"/>
+<text x="18" y="330" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">75%</text>
+<text x="71" y="330" font-size="14" font-weight="700" fill="#C5A4FF" text-anchor="start">Tesseract.js</text>
+<text x="289.0" y="323" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">98.369%</text>
+<rect x="212.74" y="332" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="212.74" y="332" width="150.03282" height="5" rx="2" fill="#C5A4FF"/>
+<text x="475.0" y="323" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.790%</text>
+<rect x="398.74" y="332" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="398.74" y="332" width="152.19907" height="5" rx="2" fill="#C5A4FF"/>
+<text x="661.0" y="323" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">99.706%</text>
+<rect x="584.74" y="332" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="584.74" y="332" width="152.07204" height="5" rx="2" fill="#C5A4FF"/>
+<text x="847.0" y="323" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.790%</text>
+<rect x="770.74" y="332" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="770.74" y="332" width="152.19907" height="5" rx="2" fill="#C5A4FF"/>
+<path d="M16 351 H944" stroke="#3C5269"/>
+<text x="18" y="380" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">50%</text>
+<text x="71" y="380" font-size="14" font-weight="700" fill="#A9ED76" text-anchor="start">GLM-OCR</text>
+<text x="289.0" y="373" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">68.170%</text>
+<rect x="212.74" y="382" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="212.74" y="382" width="103.97328" height="5" rx="2" fill="#A9ED76"/>
+<text x="475.0" y="373" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.597%</text>
+<rect x="398.74" y="382" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="398.74" y="382" width="151.90489" height="5" rx="2" fill="#A9ED76"/>
+<text x="661.0" y="373" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">99.540%</text>
+<rect x="584.74" y="382" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="584.74" y="382" width="151.81797" height="5" rx="2" fill="#A9ED76"/>
+<text x="847.0" y="373" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.597%</text>
+<rect x="770.74" y="382" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="770.74" y="382" width="151.90489" height="5" rx="2" fill="#A9ED76"/>
+<text x="18" y="430" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">50%</text>
+<text x="71" y="430" font-size="14" font-weight="700" fill="#C5A4FF" text-anchor="start">Tesseract.js</text>
+<text x="289.0" y="423" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">21.099%</text>
+<rect x="212.74" y="432" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="212.74" y="432" width="32.17950" height="5" rx="2" fill="#C5A4FF"/>
+<text x="475.0" y="423" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">95.301%</text>
+<rect x="398.74" y="432" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="398.74" y="432" width="145.35266" height="5" rx="2" fill="#C5A4FF"/>
+<text x="661.0" y="423" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">95.393%</text>
+<rect x="584.74" y="432" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="584.74" y="432" width="145.49306" height="5" rx="2" fill="#C5A4FF"/>
+<text x="847.0" y="423" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">95.410%</text>
+<rect x="770.74" y="432" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="770.74" y="432" width="145.51981" height="5" rx="2" fill="#C5A4FF"/>
+<path d="M16 451 H944" stroke="#3C5269"/>
+<text x="18" y="480" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">All</text>
+<text x="71" y="480" font-size="14" font-weight="700" fill="#A9ED76" text-anchor="start">GLM-OCR</text>
+<text x="289.0" y="473" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">88.965%</text>
+<rect x="212.74" y="482" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="212.74" y="482" width="135.68922" height="5" rx="2" fill="#A9ED76"/>
+<text x="475.0" y="473" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.857%</text>
+<rect x="398.74" y="482" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="398.74" y="482" width="152.30159" height="5" rx="2" fill="#A9ED76"/>
+<text x="661.0" y="473" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">99.776%</text>
+<rect x="584.74" y="482" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="584.74" y="482" width="152.17902" height="5" rx="2" fill="#A9ED76"/>
+<text x="847.0" y="473" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">99.857%</text>
+<rect x="770.74" y="482" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="770.74" y="482" width="152.30159" height="5" rx="2" fill="#A9ED76"/>
+<text x="18" y="530" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">All</text>
+<text x="71" y="530" font-size="14" font-weight="700" fill="#C5A4FF" text-anchor="start">Tesseract.js</text>
+<text x="289.0" y="523" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">73.115%</text>
+<rect x="212.74" y="532" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="212.74" y="532" width="111.51504" height="5" rx="2" fill="#C5A4FF"/>
+<text x="475.0" y="523" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">98.349%</text>
+<rect x="398.74" y="532" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="398.74" y="532" width="150.00162" height="5" rx="2" fill="#C5A4FF"/>
+<text x="661.0" y="523" font-size="15" font-weight="700" fill="#ECF2FA" text-anchor="middle">98.324%</text>
+<rect x="584.74" y="532" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="584.74" y="532" width="149.96374" height="5" rx="2" fill="#C5A4FF"/>
+<text x="847.0" y="523" font-size="15" font-weight="700" fill="#72F5CE" text-anchor="middle">98.385%</text>
+<rect x="770.74" y="532" width="152.52000" height="5" rx="2" fill="#40536C"/>
+<rect x="770.74" y="532" width="150.05734" height="5" rx="2" fill="#C5A4FF"/>
+<text x="18" y="582" font-size="13" font-weight="400" fill="#D2E2F4" text-anchor="start">Full bar = 100% · green marks the best in each row</text>
+</svg>

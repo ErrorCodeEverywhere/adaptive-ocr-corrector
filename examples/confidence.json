@@ -1,0 +1,8 @@
+{
+  "terms": {"cell": {"cues": ["size"], "variants": ["cen"]}},
+  "fields": [
+    {"id": "first", "raw": "cen", "context": "size", "ocr_confidence": 0.96},
+    {"id": "second", "raw": "cen", "context": "size", "ocr_confidence": 0.26,
+     "char_confidences": [0.99, 0.99, 0.14]}
+  ]
+}

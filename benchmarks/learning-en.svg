@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="752" viewBox="0 0 1000 752" role="img" aria-labelledby="title desc">
+<title id="title">OCR feedback · English</title><desc id="desc">Alphanumeric accuracy for the input, legacy learning and guarded learning. natural GLM-OCR 99.997% / 99.969% / 99.997% natural Tesseract.js 99.473% / 99.458% / 99.475% cards GLM-OCR 99.941% / 99.694% / 99.957% cards Tesseract.js 90.243% / 90.757% / 90.502% check GLM-OCR 99.862% / 96.872% / 99.822% check Tesseract.js 89.207% / 87.334% / 89.353%</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142d46"/><stop offset="1" stop-color="#0d182b"/></linearGradient></defs>
+<rect width="1000" height="752" rx="18" fill="url(#bg)"/>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="30" y="36" font-size="27" fill="#f8fafc" font-weight="700" text-anchor="start">OCR feedback · English</text>
+<text x="970" y="35" font-size="16" fill="#ffce89" font-weight="600" text-anchor="end">0.25.0a1 preview</text>
+<text x="30" y="64" font-size="18" fill="#ffce89" font-weight="600" text-anchor="start">Alphanumeric accuracy · higher is better</text>
+<text x="378.3333333333333" y="101" font-size="18" fill="#c4d6ee" font-weight="700" text-anchor="middle">Input</text>
+<text x="615.0" y="101" font-size="18" fill="#c5b0ff" font-weight="700" text-anchor="middle">Legacy</text>
+<text x="851.6666666666666" y="101" font-size="18" fill="#62edce" font-weight="700" text-anchor="middle">Guarded</text>
+<path d="M30 116H970" stroke="#37516b"/>
+<text x="30" y="141" font-size="19" fill="#f8fafc" font-weight="600" text-anchor="start">Held-out prose · 180 passages</text>
+<text x="30" y="174" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR</text>
+<text x="378.3333333333333" y="170" font-size="18" fill="#c4d6ee" font-weight="700" text-anchor="middle">99.997%</text>
+<rect x="265.0" y="176" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="natural-glm-B" x="265.0" y="176" width="226.660226" height="6" rx="2" fill="#c4d6ee"/>
+<text x="615.0" y="170" font-size="18" fill="#c5b0ff" font-weight="700" text-anchor="middle">99.969%</text>
+<rect x="501.66666666666663" y="176" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="natural-glm-E" x="501.66666666666663" y="176" width="226.595815" height="6" rx="2" fill="#c5b0ff"/>
+<text x="851.6666666666666" y="170" font-size="18" fill="#62edce" font-weight="700" text-anchor="middle">99.997%</text>
+<rect x="738.3333333333333" y="176" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="natural-glm-G" x="738.3333333333333" y="176" width="226.660226" height="6" rx="2" fill="#62edce"/>
+<text x="30" y="212" font-size="17" fill="#C5A4FF" font-weight="700" text-anchor="start">Tesseract.js</text>
+<text x="378.3333333333333" y="208" font-size="18" fill="#c4d6ee" font-weight="700" text-anchor="middle">99.473%</text>
+<rect x="265.0" y="214" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="natural-tess-B" x="265.0" y="214" width="225.472927" height="6" rx="2" fill="#c4d6ee"/>
+<text x="615.0" y="208" font-size="18" fill="#c5b0ff" font-weight="700" text-anchor="middle">99.458%</text>
+<rect x="501.66666666666663" y="214" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="natural-tess-E" x="501.66666666666663" y="214" width="225.438575" height="6" rx="2" fill="#c5b0ff"/>
+<text x="851.6666666666666" y="208" font-size="18" fill="#62edce" font-weight="700" text-anchor="middle">99.475%</text>
+<rect x="738.3333333333333" y="214" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="natural-tess-G" x="738.3333333333333" y="214" width="225.477221" height="6" rx="2" fill="#62edce"/>
+<path d="M30 240H970" stroke="#37516b"/>
+<text x="30" y="265" font-size="19" fill="#f8fafc" font-weight="600" text-anchor="start">Project names · 96 synthetic panels</text>
+<text x="30" y="298" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR</text>
+<text x="378.3333333333333" y="294" font-size="18" fill="#c4d6ee" font-weight="700" text-anchor="middle">99.941%</text>
+<rect x="265.0" y="300" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="cards-glm-B" x="265.0" y="300" width="226.531850" height="6" rx="2" fill="#c4d6ee"/>
+<text x="615.0" y="294" font-size="18" fill="#c5b0ff" font-weight="700" text-anchor="middle">99.694%</text>
+<rect x="501.66666666666663" y="300" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="cards-glm-E" x="501.66666666666663" y="300" width="225.974199" height="6" rx="2" fill="#c5b0ff"/>
+<text x="851.6666666666666" y="294" font-size="18" fill="#62edce" font-weight="700" text-anchor="middle">99.957%</text>
+<rect x="738.3333333333333" y="300" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="cards-glm-G" x="738.3333333333333" y="300" width="226.568618" height="6" rx="2" fill="#62edce"/>
+<text x="30" y="336" font-size="17" fill="#C5A4FF" font-weight="700" text-anchor="start">Tesseract.js</text>
+<text x="378.3333333333333" y="332" font-size="18" fill="#c4d6ee" font-weight="700" text-anchor="middle">90.243%</text>
+<rect x="265.0" y="338" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="cards-tess-B" x="265.0" y="338" width="204.550604" height="6" rx="2" fill="#c4d6ee"/>
+<text x="615.0" y="332" font-size="18" fill="#c5b0ff" font-weight="700" text-anchor="middle">90.757%</text>
+<rect x="501.66666666666663" y="338" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="cards-tess-E" x="501.66666666666663" y="338" width="205.714929" height="6" rx="2" fill="#c5b0ff"/>
+<text x="851.6666666666666" y="332" font-size="18" fill="#62edce" font-weight="700" text-anchor="middle">90.502%</text>
+<rect x="738.3333333333333" y="338" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="cards-tess-G" x="738.3333333333333" y="338" width="205.138895" height="6" rx="2" fill="#62edce"/>
+<path d="M30 364H970" stroke="#37516b"/>
+<text x="30" y="389" font-size="19" fill="#f8fafc" font-weight="600" text-anchor="start">Similar names · 32 new synthetic panels</text>
+<text x="30" y="422" font-size="17" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR</text>
+<text x="378.3333333333333" y="418" font-size="18" fill="#c4d6ee" font-weight="700" text-anchor="middle">99.862%</text>
+<rect x="265.0" y="424" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="check-glm-B" x="265.0" y="424" width="226.354795" height="6" rx="2" fill="#c4d6ee"/>
+<text x="615.0" y="418" font-size="18" fill="#c5b0ff" font-weight="700" text-anchor="middle">96.872%</text>
+<rect x="501.66666666666663" y="424" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="check-glm-E" x="501.66666666666663" y="424" width="219.576167" height="6" rx="2" fill="#c5b0ff"/>
+<text x="851.6666666666666" y="418" font-size="18" fill="#62edce" font-weight="700" text-anchor="middle">99.822%</text>
+<rect x="738.3333333333333" y="424" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="check-glm-G" x="738.3333333333333" y="424" width="226.263068" height="6" rx="2" fill="#62edce"/>
+<text x="30" y="460" font-size="17" fill="#C5A4FF" font-weight="700" text-anchor="start">Tesseract.js</text>
+<text x="378.3333333333333" y="456" font-size="18" fill="#c4d6ee" font-weight="700" text-anchor="middle">89.207%</text>
+<rect x="265.0" y="462" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="check-tess-B" x="265.0" y="462" width="202.203067" height="6" rx="2" fill="#c4d6ee"/>
+<text x="615.0" y="456" font-size="18" fill="#c5b0ff" font-weight="700" text-anchor="middle">87.334%</text>
+<rect x="501.66666666666663" y="462" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="check-tess-E" x="501.66666666666663" y="462" width="197.956106" height="6" rx="2" fill="#c5b0ff"/>
+<text x="851.6666666666666" y="456" font-size="18" fill="#62edce" font-weight="700" text-anchor="middle">89.353%</text>
+<rect x="738.3333333333333" y="462" width="226.66666666666666" height="6" rx="2" fill="#374d66"/>
+<rect id="check-tess-G" x="738.3333333333333" y="462" width="202.533285" height="6" rx="2" fill="#62edce"/>
+<path d="M30 488H970" stroke="#37516b"/>
+<text x="30" y="515" font-size="19" fill="#f8fafc" font-weight="700" text-anchor="start">Project names · guarded accuracy by feedback count</text>
+<text x="284.2" y="548" font-size="16" fill="#ffce89" font-weight="700" text-anchor="middle">0</text>
+<text x="436.6" y="548" font-size="16" fill="#ffce89" font-weight="700" text-anchor="middle">10</text>
+<text x="589.0" y="548" font-size="16" fill="#ffce89" font-weight="700" text-anchor="middle">50</text>
+<text x="741.4" y="548" font-size="16" fill="#ffce89" font-weight="700" text-anchor="middle">100</text>
+<text x="893.8000000000001" y="548" font-size="16" fill="#ffce89" font-weight="700" text-anchor="middle">500</text>
+<text x="30" y="579" font-size="16" fill="#A9ED76" font-weight="700" text-anchor="start">GLM-OCR</text>
+<text x="284.2" y="579" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">99.94%</text>
+<text x="436.6" y="579" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">99.95%</text>
+<text x="589.0" y="579" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">99.95%</text>
+<text x="741.4" y="579" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">99.96%</text>
+<text x="893.8000000000001" y="579" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">99.96%</text>
+<text x="30" y="608" font-size="16" fill="#C5A4FF" font-weight="700" text-anchor="start">Tesseract.js</text>
+<text x="284.2" y="608" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">90.24%</text>
+<text x="436.6" y="608" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">90.27%</text>
+<text x="589.0" y="608" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">90.29%</text>
+<text x="741.4" y="608" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">90.33%</text>
+<text x="893.8000000000001" y="608" font-size="18" fill="#f8fafc" font-weight="600" text-anchor="middle">90.50%</text>
+<path d="M30 629H970" stroke="#37516b"/>
+<text x="30" y="656" font-size="16" fill="#c4d6ee" font-weight="400" text-anchor="start">The same content was rendered at 100%, 75% and 50%. Full bar = 100%. Input = 2× with 32 px white margins.</text>
+<text x="30" y="682" font-size="16" fill="#c4d6ee" font-weight="400" text-anchor="start">Both policies use a glossary and 500 simulated corrections per engine, except GLM prose (61 corrections).</text>
+<text x="30" y="708" font-size="16" fill="#c4d6ee" font-weight="400" text-anchor="start">Scores isolate project edits before document review. Case, punctuation and whitespace are ignored.</text>
+<text x="30" y="734" font-size="16" fill="#c4d6ee" font-weight="400" text-anchor="start">The final panel uses new combinations of similar names. These results do not measure months of human use.</text>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "titles": ["Cedar Studio 丝巾", "Cedar Studio 帽子", "Alder Studio 丝巾", "Alder Studio 帽子"],
+  "feedback": [
+    {"id": "shop-01", "raw": "Cedar Studio 丝中", "actual": "Cedar Studio 丝巾", "source": "user", "cues": ["服饰标签"]}
+  ],
+  "fields": [
+    {"id": "shop-03", "raw": "Alder Studio 丝中", "context": "服饰标签"},
+    {"id": "shop-04", "raw": "Alder Studio 丝", "context": "服饰标签"}
+  ]
+}

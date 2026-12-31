@@ -1,0 +1,8 @@
+version,run,autosave,elapsed_s,chrome_peak_rss_MiB,chrome_peak_private_MiB,server_peak_rss_MiB,combined_peak_rss_MiB,combined_peak_private_MiB
+1.1.0b2,1,False,201,1073.6,865.0,57.7,1126.9,905.2
+1.1.0b2,2,False,206,1022.6,796.9,58.7,1075.7,836.4
+1.1.0b2,3,False,206,1061.8,880.5,60.3,1115.1,920.4
+1.1.0b3,1,False,110,819.8,598.3,58.3,877.7,644.4
+1.1.0b3,2,False,112,818.3,602.2,57.2,873.9,645.2
+1.1.0b3,3,False,109,823.1,603.9,62.6,879.3,646.7
+1.1.0b3,1,True,232,884.6,701.8,61.3,938.5,741.9

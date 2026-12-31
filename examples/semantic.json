@@ -1,0 +1,43 @@
+{
+  "terms": {
+    "boat": {
+      "cues": [
+        "ship"
+      ],
+      "variants": [
+        "boet"
+      ]
+    },
+    "boot": {
+      "cues": [
+        "shoe"
+      ],
+      "variants": [
+        "boet"
+      ]
+    }
+  },
+  "fields": [
+    {
+      "id": "lake",
+      "raw": "boet",
+      "context": "sailing across a lake"
+    },
+    {
+      "id": "snow",
+      "raw": "boet",
+      "context": "winter footwear"
+    },
+    {
+      "id": "unknown",
+      "raw": "boet",
+      "context": ""
+    },
+    {
+      "id": "code",
+      "raw": "boet",
+      "context": "winter footwear",
+      "protected": true
+    }
+  ]
+}

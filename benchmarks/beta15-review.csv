@@ -1,0 +1,1887 @@
+﻿group,id,targets,direct,b14,b15,priority
+probe,00e71f1b417441,"[""XH-8756"", ""70.74"", ""ms""]","Probe ID: XH-8756
+Level: 70.74 ms
+Rack: 74","Probe ID: XH-8756
+Level: 70.74 ms
+Rack: 74","Probe ID: XH-8756
+Level: 70.74 ms
+Rack: 74",
+probe,0676538a717f88,"[""QO-3055"", ""+58.78"", ""ms""]","ProbeID: QO-3055
+Level: +58.78 ms
+Rack: 50","Probe ID: QO-3055
+Level: +58.78 ms
+Rack: 50","Probe ID: QO-3055
+Level: +58.78 ms
+Rack: 50",priority-code
+panel,11169bba42d47f,"[""GI-9108"", ""-37.61"", ""mW""]","Operator log
+Asset code: GI-9188
+Offset: -37.61 rW
+Station: Bay 48","Operator log
+Asset code: GI-9188
+Offset: -37.61 mW
+Station: Bay 48","Operator log
+Asset code: GI-9188
+Offset: -37.61 mW
+Station: Bay 48",priority-code
+probe,17c5e0ae837e23,"[""BG-7662"", ""+92.47"", ""mA""]","Bench check
+Probe ID: BG-7662
+Level: +92.47 mA
+Racc 70","Bench check
+Probe ID: BG-7662
+Level: +92.47 mA
+Racc 70","Bench check
+Probe ID: BG-7662
+Level: +92.47 mA
+Racc 70",
+probe,1a2c5b01f59fe1,"[""SB-9879"", ""-93.91"", ""MHz""]","Probe ID: SB-9879
+Level: -93.91 MHz
+Rack 62","Probe ID: SB-9879
+Level: -93.91 MHz
+Rack 62","Probe ID: SB-9879
+Level: -93.91 MHz
+Rack 62",
+probe,1d128d18139963,"[""GG-6017"", ""-62.64"", ""mW""]","Probc ID: GG-6017
+Level: -62.64 mW
+Rack: 21","Probe ID: GG-6017
+Level: -62.64 mW
+Rack: 21","Probe ID: GG-6017
+Level: -62.64 mW
+Rack: 21",priority-code
+probe,22ccf1278eed02,"[""QL-1589"", ""+7.03"", ""mW""]","Bench check
+Probe ID: QL-1589
+Level: +7.03 mW
+Rack: 52","Bench check
+Probe ID: QL-1589
+Level: +7.03 mW
+Rack: 52","Bench check
+Probe ID: QL-1589
+Level: +7.03 mW
+Rack: 52",
+panel,281843bf7fdc2a,"[""UB-6732"", ""-13.82"", ""mW""]","Asset code: UB-6732
+Offset: -13.82 mW
+Station: Terminal 86","Asset code: UB-6732
+Offset: -13.82 mW
+Station: Terminal 86","Asset code: UB-6732
+Offset: -13.82 mW
+Station: Terminal 86",
+panel,294a63f007a2b2,"[""OA-2954"", ""+71.03"", ""ms""]","Asset code: 0A-2954
+Offset: +71.03 ms
+Station: Gate 70","Asset code: 0A-2954
+Offset: +71.03 ms
+Station: Gate 70","Asset code: 0A-2954
+Offset: +71.03 ms
+Station: Gate 70",priority-code
+panel,3780ef880c22e5,"[""MM-4106"", ""7.37"", ""ms""]","Asset code: MM-4106
+Offset 7.37 ms
+Station: Depot 94","Asset code: MM-4106
+Offset: 7.37 ms
+Station: Depot 94","Asset code: MM-4106
+Offset: 7.37 ms
+Station: Depot 94",priority-code
+panel,3bb04e818ee12a,"[""SZ-1577"", ""+14.04"", ""kPa""]","Asset code: SZ-1577
+Offset: • 14.04 kPa
+Station: Inlet 61","Asset code: SZ-1577
+Offset: • 14.04 kPa
+Station: Inlet 61","Asset code: SZ-1577
+Offset: • 14.04 kPa
+Station: Inlet 61",priority-value
+probe,3eea58948b9404,"[""ME-9732"", ""12.48"", ""Hz""]","Probe ID: ME-9732
+Level: 12.48 Hz
+Rack: 60","Probe ID: ME-9732
+Level: 12.48 Hz
+Rack: 60","Probe ID: ME-9732
+Level: 12.48 Hz
+Rack: 60",
+panel,4519686d7d9b05,"[""JF-6155"", ""-15.09"", ""kg""]","Operator log
+Asset code: JF-6155
+Offset: -15.09 kg
+Station: Field 93","Operator log
+Asset code: JF-6155
+Offset: -15.09 kg
+Station: Field 93","Operator log
+Asset code: JF-6155
+Offset: -15.09 kg
+Station: Field 93",
+probe,46e4fcaf4c5f3c,"[""AZ-2551"", ""+59.95"", ""nm""]","Probe ID: AZ-2551
+Level: +59.95 nm
+Rack: 68","Probe ID: AZ-2551
+Level: +59.95 nm
+Rack: 68","Probe ID: AZ-2551
+Level: +59.95 nm
+Rack: 68",
+panel,4e7ef919bb0308,"[""WR-3875"", ""+22.46"", ""kPa""]","Operator log
+Asset codec WR-3875
+Offset: +22.46 kPa
+Station: Depot 54","Operator log
+Asset code: WR-3875
+Offset: +22.46 kPa
+Station: Depot 54","Operator log
+Asset code: WR-3875
+Offset: +22.46 kPa
+Station: Depot 54",priority-change
+panel,5726d43527abd4,"[""CL-2155"", ""-60.51"", ""mV""]","Asset code: CL-2155
+Offset: -60.51 #
+Station: Inlet 91
+Pending review","Asset code: CL-2155
+Offset: -60.51 #
+Station: Inlet 91
+Pending review","Asset code: CL-2155
+Offset: -60.51 mV
+Station: Inlet 91
+Pending review",priority-change
+panel,58b7f7cdbafbbc,"[""NX-3867"", ""96.24"", ""MHz""]","Asset code: NX-3967
+Offset: 96.24 Mitz
+Stafior: Depot 44","Asset code: NX-3967
+Offset: 96.24 Mitz
+Stafior: Depot 44","Asset code: NX-3967
+Offset: 96.24 Mitz
+Stafior: Depot 44",priority-value
+panel,5c0aeeab8ed3c0,"[""GZ-1563"", ""-7.52"", ""mm""]","Asset code: GZ-1563
+Offset: -7.52 mm
+Station: Depot 64","Asset code: GZ-1563
+Offset: -7.52 mm
+Station: Depot 64","Asset code: GZ-1563
+Offset: -7.52 mm
+Station: Depot 64",
+panel,60791e7c7682fb,"[""XE-4338"", ""-61.93"", ""ms""]","Asset code: XE-4338
+Offset: -61.93 ms
+Station: Terminal 46","Asset code: XE-4338
+Offset: -61.93 ms
+Station: Terminal 46","Asset code: XE-4338
+Offset: -61.93 ms
+Station: Terminal 46",
+panel,67ae6ac8e166b3,"[""WK-4702"", ""-73.25"", ""kPa""]","Asset code: WK-4702
+Offset: -73.25 kPa
+Station: Deck 37","Asset code: WK-4702
+Offset: -73.25 kPa
+Station: Deck 37","Asset code: WK-4702
+Offset: -73.25 kPa
+Station: Deck 37",
+panel,6b78c269c25fde,"[""EF-5759"", ""-84.79"", ""kPa""]","Asset code: EF-5759
+Offset: -84.79 kPa
+Station: Bay 68","Asset code: EF-5759
+Offset: -84.79 kPa
+Station: Bay 68","Asset code: EF-5759
+Offset: -84.79 kPa
+Station: Bay 68",
+panel,6f0642dc970652,"[""EI-3662"", ""+18.39"", ""kg""]","Operator log
+Asset code: EI-3662
+Offset: +18.39 kg
+Station: Ballast 45","Operator log
+Asset code: EI-3662
+Offset: +18.39 kg
+Station: Ballast 45","Operator log
+Asset code: EI-3662
+Offset: +18.39 kg
+Station: Ballast 45",priority-code
+probe,7055a7dbdbc92b,"[""BT-3265"", ""-14.21"", ""mV""]","Bench check
+Probe ID:BT-3265
+Level: -14.21 
+Rack: 64","Bench check
+Probe ID:BT-3265
+Level: -14.21 
+Rack: 64","Bench check
+Probe ID:BT-3265
+Level: -14.21 
+Rack: 64",priority-value
+panel,734aecb41251d5,"[""EQ-5689"", ""-63.48"", ""mA""]","Asset code: EQ-5689
+Offset: -63.48 mA
+Station: Garage 59
+Pending review","Asset code: EQ-5689
+Offset: -63.48 mA
+Station: Garage 59
+Pending review","Asset code: EQ-5689
+Offset: -63.48 mA
+Station: Garage 59
+Pending review",
+panel,754054e4a4de3b,"[""MW-7206"", ""-56.16"", ""Hz""]","Asset code: MW-7206
+Offset: -56.16 Hz
+Station: Field 73","Asset code: MW-7206
+Offset: -56.16 Hz
+Station: Field 73","Asset code: MW-7206
+Offset: -56.16 Hz
+Station: Field 73",
+panel,7bfbf821731e0e,"[""TD-3470"", ""36.93"", ""kg""]","Asset code: TD-3470
+offset: 36.93 kg
+Station: Dock 62","Asset code: TD-3470
+offset: 36.93 kg
+Station: Dock 62","Asset code: TD-3470
+offset: 36.93 kg
+Station: Dock 62",
+probe,7cf9fc7d9295f3,"[""NB-2525"", ""-42.02"", ""kPa""]","Probe ID: NB-2525
+Level: -42.02 kPa
+Rackc 48","Probe ID: NB-2525
+Level: -42.02 kPa
+Rackc 48","Probe ID: NB-2525
+Level: -42.02 kPa
+Rackc 48",
+panel,7f3d0616cc5455,"[""VY-8308"", ""25.65"", ""kg""]","Asset code: W-8388
+offset: 25.65 kg
+Station: Terminal 76","Asset code: W-8388
+offset: 25.65 kg
+Station: Terminal 76","Asset code: W-8388
+offset: 25.65 kg
+Station: Terminal 76",priority-code
+panel,849a0747af25ef,"[""QR-9837"", ""-30.93"", ""nm""]","Operator log
+Asset code: QR-9837
+Offset: -30.93 nm
+Station: Deck 57","Operator log
+Asset code: QR-9837
+Offset: -30.93 nm
+Station: Deck 57","Operator log
+Asset code: QR-9837
+Offset: -30.93 nm
+Station: Deck 57",
+probe,899dac8b1a3697,"[""ZX-7710"", ""-97.23"", ""mA""]","Probe ID: ZX-7710
+Level: -97.23 mA
+Rack 39
+Pending review","Probe ID: ZX-7710
+Level: -97.23 mA
+Rack 39
+Pending review","Probe ID: ZX-7710
+Level: -97.23 mA
+Rack 39
+Pending review",
+panel,8d2296e8c6f008,"[""QW-6928"", ""+23.67"", ""mA""]","Asset code: QW·6928
+Offset: +23.67 mA
+Station: Field 83
+Pending review","Asset code: QW-6928
+Offset: +23.67 mA
+Station: Field 83
+Pending review","Asset code: QW-6928
+Offset: +23.67 mA
+Station: Field 83
+Pending review",priority-change
+panel,91f9e03aa90ff0,"[""HU-8279"", ""35.40"", ""Hz""]","Operator log
+Asset code: HU-8279
+Offset: 35.40 Hz
+Station: Dock 42","Operator log
+Asset code: HU-8279
+Offset: 35.40 Hz
+Station: Dock 42","Operator log
+Asset code: HU-8279
+Offset: 35.40 Hz
+Station: Dock 42",
+probe,92d26defebf831,"[""QL-7408"", ""+29.44"", ""kg""]","Bench check
+Probe ID: QL-7408
+Level: +29.44 kg
+Rack: 25","Bench check
+Probe ID: QL-7408
+Level: +29.44 kg
+Rack: 25","Bench check
+Probe ID: QL-7408
+Level: +29.44 kg
+Rack: 25",
+probe,984b99435610c8,"[""NB-5032"", ""-29.49"", ""mW""]","Probe ID: NB-5032
+Level: -29.49 mW
+Rack: 66","Probe ID: NB-5032
+Level: -29.49 mW
+Rack: 66","Probe ID: NB-5032
+Level: -29.49 mW
+Rack: 66",
+probe,990ec97f0858b4,"[""AZ-3136"", ""76.29"", ""mV""]","Probe ID: AZ-3136
+Level: 76.29 mV
+Rack: 47
+Pending review","Probe ID: AZ-3136
+Level: 76.29 mV
+Rack: 47
+Pending review","Probe ID: AZ-3136
+Level: 76.29 mV
+Rack: 47
+Pending review",
+panel,9ed93102ed3a09,"[""BO-7730"", ""25.22"", ""mV""]","Asset code: BO-7730
+Offset: 25.22 mV
+Station: Field 53","Asset code: BO-7730
+Offset: 25.22 mV
+Station: Field 53","Asset code: BO-7730
+Offset: 25.22 mV
+Station: Field 53",priority-code
+probe,a0bd51ab3be2ca,"[""RD-7330"", ""-33.32"", ""ms""]","Probe ID: RD-7330
+Level: -3332 ms
+Rackc 26","Probe ID: RD-7330
+Level: -3332 ms
+Rackc 26","Probe ID: RD-7330
+Level: -3332 ms
+Rackc 26",priority-value
+probe,a84850b5d26b58,"[""YR-9867"", ""34.39"", ""kg""]","Probe ID: YR-9867
+Level: 34,39 kg
+Rack: 56","Probe ID: YR-9867
+Level: 34,39 kg
+Rack: 56","Probe ID: YR-9867
+Level: 34,39 kg
+Rack: 56",
+panel,b0bd50041b3cb7,"[""FW-7972"", ""+82.97"", ""mW""]","Asset code: FW-7972
+Offset: +82.97 mW
+Station: Garage 79
+Pending review","Asset code: FW-7972
+Offset: +82.97 mW
+Station: Garage 79
+Pending review","Asset code: FW-7972
+Offset: +82.97 mW
+Station: Garage 79
+Pending review",
+probe,b5b7466ef47803,"[""FM-9584"", ""+8.81"", ""kPa""]","Bench check
+Probe ID: FM-9584
+Level: +8.81 kPa
+Radc 34","Bench check
+Probe ID: FM-9584
+Level: +8.81 kPa
+Radc 34","Bench check
+Probe ID: FM-9584
+Level: +8.81 kPa
+Radc 34",
+probe,b6c105b969bed4,"[""LJ-1070"", ""60.49"", ""mA""]","Probe ID: LI-1070
+Level: 60.49 mA
+Race 15
+Pending review","Probe ID: LI-1070
+Level: 60.49 mA
+Race 15
+Pending review","Probe ID: LI-1070
+Level: 60.49 mA
+Race 15
+Pending review",priority-code
+panel,b906a25959907b,"[""UN-5928"", ""26.60"", ""Hz""]","Operator log
+Asset code: UN-5928
+Offset: 26.60 Hz
+Station: Deck 87
+Pending review","Operator log
+Asset code: UN-5928
+Offset: 26.60 Hz
+Station: Deck 87
+Pending review","Operator log
+Asset code: UN-5928
+Offset: 26.60 Hz
+Station: Deck 87
+Pending review",
+panel,b963e895c74619,"[""JB-7014"", ""67.54"", ""mV""]","Asset code: JB-7014
+Offset: 67.54 mV
+Station: Deck 67
+Pending review","Asset code: JB-7014
+Offset: 67.54 mV
+Station: Deck 67
+Pending review","Asset code: JB-7014
+Offset: 67.54 mV
+Station: Deck 67
+Pending review",
+probe,ba0ed9e798a3ac,"[""YN-4075"", ""+53.61"", ""mm""]","Probe ID: YN-4075
+Level: +53.61 mm
+Rackc 27
+Pending review","Probe ID: YN-4075
+Level: +53.61 mm
+Rackc 27
+Pending review","Probe ID: YN-4075
+Level: +53.61 mm
+Rackc 27
+Pending review",
+probe,c4acd0a21485c5,"[""MG-6253"", ""-21.86"", ""kPa""]","Bench check
+Probe ID: MG-6253
+Level: -21.86 kPa
+Racc 55
+Pending review","Bench check
+Probe ID: MG-6253
+Level: -21.86 kPa
+Racc 55
+Pending review","Bench check
+Probe ID: MG-6253
+Level: -21.86 kPa
+Racc 55
+Pending review",
+panel,c717bd7aef277d,"[""HQ-8223"", ""32.33"", ""mA""]","Asset code: HQ-8223
+Offset: 32.33 mA
+Station: Ballest 35
+Pending review","Asset code: HQ-8223
+Offset: 32.33 mA
+Station: Ballest 35
+Pending review","Asset code: HQ-8223
+Offset: 32.33 mA
+Station: Ballest 35
+Pending review",
+probe,ca7ec5aad0c4a5,"[""UG-9444"", ""-37.53"", ""ms""]","Bench check
+Probe ID: UG-9444
+Level: -37.53 ms
+Rack: 19
+Pending revlew","Bench check
+Probe ID: UG-9444
+Level: -37.53 ms
+Rack: 19
+Pending revlew","Bench check
+Probe ID: UG-9444
+Level: -37.53 ms
+Rack: 19
+Pending revlew",
+probe,cebc3dd1d83315,"[""OR-2347"", ""56.23"", ""kg""]","Probe ID: OR-2347
+Level: 56.23 kg
+Rack: 42","Probe ID: OR-2347
+Level: 56.23 kg
+Rack: 42","Probe ID: OR-2347
+Level: 56.23 kg
+Rack: 42",priority-code
+panel,d303cd428bb2e0,"[""RA-9762"", ""-89.85"", ""mW""]","Asset code: RA-9762
+Offset: -89.85 nW
+Station: Inlet 41","Asset code: RA-9762
+Offset: -89.85 mW
+Station: Inlet 41","Asset code: RA-9762
+Offset: -89.85 mW
+Station: Inlet 41",priority-change
+panel,dd9c75c8f6d904,"[""AS-1193"", ""+13.61"", ""kg""]","Asset code: AS-1193
+Offset: +13.61 kg
+Station: Bay 38","Asset code: AS-1193
+Offset: +13.61 kg
+Station: Bay 38","Asset code: AS-1193
+Offset: +13.61 kg
+Station: Bay 38",
+probe,e0ae5a6845e8b2,"[""GE-9896"", ""+70.02"", ""kPa""]","Probe ID: GE-9896
+Level: + 70.02 kPa
+Rack 41","Probe ID: GE-9896
+Level: +70.02 kPa
+Rack 41","Probe ID: GE-9896
+Level: +70.02 kPa
+Rack 41",priority-change
+panel,e3ef38be917696,"[""HS-2238"", ""+96.08"", ""mm""]","Asset code: HS-2238
+Offset: +96.08 mm
+Station: Deck 47
+Pending review","Asset code: HS-2238
+Offset: +96.08 mm
+Station: Deck 47
+Pending review","Asset code: HS-2238
+Offset: +96.08 mm
+Station: Deck 47
+Pending review",
+probe,ea4b7a08f370d3,"[""XO-9320"", ""-58.18"", ""mW""]","Bench check
+Probe ID: XO-9320
+Level: -58.18 mW
+Rack: 28","Bench check
+Probe ID: XO-9320
+Level: -58.18 mW
+Rack: 28","Bench check
+Probe ID: XO-9320
+Level: -58.18 mW
+Rack: 28",priority-code
+probe,ed8a38893721c1,"[""WR-6113"", ""+11.56"", ""mA""]","Probe ID: WR6113
+Level: + 11.56 mA
+Rack: 63
+Pending review","Probe ID: WR-6113
+Level: + 11.56 mA
+Rack: 63
+Pending review","Probe ID: WR-6113
+Level: + 11.56 mA
+Rack: 63
+Pending review",priority-value
+panel,ef3a855b2587cc,"[""MB-1607"", ""+40.30"", ""Hz""]","Asset code: MB-1607
+Offset: +40.30 Hz
+Station: Terminal 56","Asset code: MB-1607
+Offset: +40.30 Hz
+Station: Terminal 56","Asset code: MB-1607
+Offset: +40.30 Hz
+Station: Terminal 56",
+probe,f0c951e33c2382,"[""VH-7395"", ""+43.64"", ""nm""]","Probe ID: VH-7395
+Level: +43.64 nm
+Rack: 54","Probe ID: VH-7395
+Level: +43.64 nm
+Rack: 54","Probe ID: VH-7395
+Level: +43.64 nm
+Rack: 54",
+probe,f1ffe848476af0,"[""TC-1282"", ""35.51"", ""mV""]","Probe ID: TC-1282
+Level: 35.51 mV
+Rack: 33","Probe ID: TC-1282
+Level: 35.51 mV
+Rack: 33","Probe ID: TC-1282
+Level: 35.51 mV
+Rack: 33",
+probe,f2605f8639c1ab,"[""MO-6785"", ""52.79"", ""Hz""]","Probe ID: MO-6785
+Level: 52.79 Hz
+Rack: 29","Probe ID: MO-6785
+Level: 52.79 Hz
+Rack: 29","Probe ID: MO-6785
+Level: 52.79 Hz
+Rack: 29",priority-code
+probe,f4ae21ce291561,"[""EW-2517"", ""+57.61"", ""mA""]","ProeD: EW-2517
+Level: +57.61 mA
+Rack: 32","Probe ID: EW-2517
+Level: +57.61 mA
+Rack: 32","Probe ID: EW-2517
+Level: +57.61 mA
+Rack: 32",priority-change
+probe,f60db9ea6c246f,"[""RO-1684"", ""-92.82"", ""kPa""]","Probe ID: RO-1684
+Level: -92.82 kPa
+Rack: 17","Probe ID: RO-1684
+Level: -92.82 kPa
+Rack: 17","Probe ID: RO-1684
+Level: -92.82 kPa
+Rack: 17",priority-code
+panel,0364667335b049,"[""KT-5744"", ""+91.12"", ""nm""]","Operator log
+Asset code: KT-5744
+Offset: +91.12 nm
+Station: Inlet 81","Operator log
+Asset code: KT-5744
+Offset: +91.12 nm
+Station: Inlet 81","Operator log
+Asset code: KT-5744
+Offset: +91.12 nm
+Station: Inlet 81",
+panel,0a7dcc48d0f123,"[""HK-9489"", ""-91.69"", ""mV""]","Operator log
+Asset code: HK-9489
+Offset: -91.69 mV
+Station: Depot 84","Operator log
+Asset code: HK-9489
+Offset: -91.69 mV
+Station: Depot 84","Operator log
+Asset code: HK-9489
+Offset: -91.69 mV
+Station: Depot 84",
+probe,1507e16c06a830,"[""BO-2704"", ""29.18"", ""mV""]","Bench check
+ProbeD: BO-2704
+Level: 29.18 mV
+Rack: 40","Bench check
+ProbeD: BO-2704
+Level: 29.18 mV
+Rack: 40","Bench check
+Probe ID: BO-2704
+Level: 29.18 mV
+Rack: 40",priority-code
+probe,1915b13d4e5a8e,"[""ZD-3058"", ""+74.23"", ""nm""]","Probe ID: ZD-3058
+Level: +74.23 nm
+Rack: 23
+Pending review","Probe ID: ZD-3058
+Level: +74.23 nm
+Rack: 23
+Pending review","Probe ID: ZD-3058
+Level: +74.23 nm
+Rack: 23
+Pending review",
+probe,1bc7078ea3bd1c,"[""NK-6917"", ""+74.26"", ""kPa""]","ProbeID: NK-6917
+Level: +74.26kPa
+Rack: 72","Probe ID: NK-6917
+Level: +74.26 kPa
+Rack: 72","Probe ID: NK-6917
+Level: +74.26 kPa
+Rack: 72",priority-change
+panel,200eff1ab9d2b8,"[""QU-3570"", ""85.15"", ""kg""]","Operator log
+Asset code: Qu-357e
+offset: 85.15 kg","Operator log
+Asset code: QU-3570
+offset: 85.15 kg","Operator log
+Asset code: QU-3570
+offset: 85.15 kg",priority-change
+probe,25333d3630d815,"[""HS-4504"", ""-54.76"", ""nm""]","Probe ID: HS-4504
+Level: -54.76 nm
+Rack: 30","Probe ID: HS-4504
+Level: -54.76 nm
+Rack: 30","Probe ID: HS-4504
+Level: -54.76 nm
+Rack: 30",
+panel,284b5f6614757b,"[""TI-6237"", ""+26.02"", ""nm""]","Asset code: TI-6237
+Offset: +26.02 nm
+Station: Field 43
+Pending review","Asset code: TI-6237
+Offset: +26.02 nm
+Station: Field 43
+Pending review","Asset code: TI-6237
+Offset: +26.02 nm
+Station: Field 43
+Pending review",priority-code
+panel,373fe485fe755c,"[""ZB-3141"", ""+44.79"", ""ms""]","Operator log
+Asset code: ZB-3141
+Offset: +44.79 ms
+Station: Field 63
+Pending review","Operator log
+Asset code: ZB-3141
+Offset: +44.79 ms
+Station: Field 63
+Pending review","Operator log
+Asset code: ZB-3141
+Offset: +44.79 ms
+Station: Field 63
+Pending review",
+panel,39b0ebb33f4882,"[""AT-8200"", ""-43.38"", ""mA""]","Operator log
+Asset code: AT-8200
+Offset: -43.38 mA
+Station: Terminal 66","Operator log
+Asset code: AT-8200
+Offset: -43.38 mA
+Station: Terminal 66","Operator log
+Asset code: AT-8200
+Offset: -43.38 mA
+Station: Terminal 66",
+probe,3da132bb24676d,"[""VN-1319"", ""-87.04"", ""mW""]","Probc ID: W-1319
+Level: -87.04 rW
+Rack: 35
+Pending review","Probc ID: W-1319
+Level: -87.04 rW
+Rack: 35
+Pending review","Probc ID: W-1319
+Level: -87.04 rW
+Rack: 35
+Pending review",priority-code
+panel,418cf12cc1d65c,"[""KQ-5622"", ""+44.99"", ""MHz""]","Asset code: KQ-5622
+Offset: +44.99 MHz
+Station: Ballast 65","Asset code: KQ-5622
+Offset: +44.99 MHz
+Station: Ballast 65","Asset code: KQ-5622
+Offset: +44.99 MHz
+Station: Ballast 65",
+probe,462a1973ead9bb,"[""WP-7121"", ""+92.49"", ""ms""]","Bench check
+Probe ID: WP-7121
+Level: +92.49 ms
+Rack: 43
+Pending review","Bench check
+Probe ID: WP-7121
+Level: +92.49 ms
+Rack: 43
+Pending review","Bench check
+Probe ID: WP-7121
+Level: +92.49 ms
+Rack: 43
+Pending review",
+panel,47d68b4ffce59a,"[""IR-2741"", ""-9.23"", ""kPa""]","Operator log
+Asset code: IR-2741
+Offset: -9.23 kPa
+Station: Ballast 75
+Pending review","Operator log
+Asset code: IR-2741
+Offset: -9.23 kPa
+Station: Ballast 75
+Pending review","Operator log
+Asset code: IR-2741
+Offset: -9.23 kPa
+Station: Ballast 75
+Pending review",priority-code
+probe,51c341105144ec,"[""BQ-3804"", ""23.46"", ""Hz""]","Bench check
+Probe ID: BQ-3804
+Level: 23.46 Hz
+Rack: 67
+Pending review","Bench check
+Probe ID: BQ-3804
+Level: 23.46 Hz
+Rack: 67
+Pending review","Bench check
+Probe ID: BQ-3804
+Level: 23.46 Hz
+Rack: 67
+Pending review",
+probe,580a494788a139,"[""WN-8977"", ""-50.51"", ""nm""]","Bench check
+ProeD:WN-8977
+Level: -50.51 nm
+Rack: 37","Bench check
+Probe ID: WN-8977
+Level: -50.51 nm
+Rack: 37","Bench check
+Probe ID: WN-8977
+Level: -50.51 nm
+Rack: 37",priority-change
+panel,5a73bb684b2014,"[""PG-2232"", ""+54.46"", ""mV""]","Operator log
+Asset code: PG-2232
+Offset: +54.46 mV
+Station: Terminal 36","Operator log
+Asset code: PG-2232
+Offset: +54.46 mV
+Station: Terminal 36","Operator log
+Asset code: PG-2232
+Offset: +54.46 mV
+Station: Terminal 36",
+probe,5d990e348fd316,"[""PW-1819"", ""58.67"", ""MHz""]","Probe ID: PW-1819
+Level: 58.67 MHz
+Rack: 69","Probe ID: PW-1819
+Level: 58.67 MHz
+Rack: 69","Probe ID: PW-1819
+Level: 58.67 MHz
+Rack: 69",
+panel,66feee6b8790d8,"[""CN-8704"", ""70.70"", ""mm""]","Asset code: CN-8704
+Offset: 70.70 mm
+Station: Ballast 85","Asset code: CN-8704
+Offset: 70.70 mm
+Station: Ballast 85","Asset code: CN-8704
+Offset: 70.70 mm
+Station: Ballast 85",
+panel,699d6684fdc2ff,"[""XK-2962"", ""73.90"", ""mV""]","Operator log
+Asset code: XK-2962
+Offset: 73.90 mV
+Station: Gate 60","Operator log
+Asset code: XK-2962
+Offset: 73.90 mV
+Station: Gate 60","Operator log
+Asset code: XK-2962
+Offset: 73.90 mV
+Station: Gate 60",
+panel,6ef2adbfff179c,"[""KT-3303"", ""+13.13"", ""nm""]","Asset code: KT-3303
+Offset: +13.13 nm
+Station: Depot 74","Asset code: KT-3303
+Offset: +13.13 nm
+Station: Depot 74","Asset code: KT-3303
+Offset: +13.13 nm
+Station: Depot 74",
+panel,6fc36af31cafc1,"[""LB-8343"", ""+11.79"", ""mA""]","Operator log
+Asset code: LB-8343
+Offset: +11.79 mA
+Station: Gate 90","Operator log
+Asset code: LB-8343
+Offset: +11.79 mA
+Station: Gate 90","Operator log
+Asset code: LB-8343
+Offset: +11.79 mA
+Station: Gate 90",
+probe,7207c4ff048731,"[""TR-2159"", ""+30.55"", ""nm""]","Bench check
+Probe ID: TR-2159
+Level: +30.55 nm
+Rack: 61","Bench check
+Probe ID: TR-2159
+Level: +30.55 nm
+Rack: 61","Bench check
+Probe ID: TR-2159
+Level: +30.55 nm
+Rack: 61",
+panel,747ecc0aecd085,"[""AA-7624"", ""+50.72"", ""kPa""]","Asset code: M-7624
+Offset: +50.72kPa
+Station: Dock 92","Asset code: M-7624
+Offset: +50.72kPa
+Station: Dock 92","Asset code: M-7624
+Offset: +50.72kPa
+Station: Dock 92",priority-code
+probe,76151491233950,"[""RN-1017"", ""13.59"", ""mm""]","Probc ID: RN-1017
+Level: 13.59 mm
+Rack: 20","Probe ID: RN-1017
+Level: 13.59 mm
+Rack: 20","Probe ID: RN-1017
+Level: 13.59 mm
+Rack: 20",priority-change
+probe,7ca28a47575e4c,"[""EN-5366"", ""+3.88"", ""Hz""]","Probe ID: EN-5366
+Level: +3.88 Hz
+Rack: 36","Probe ID: EN-5366
+Level: +3.88 Hz
+Rack: 36","Probe ID: EN-5366
+Level: +3.88 Hz
+Rack: 36",
+probe,7eafd32853d463,"[""JC-4460"", ""60.46"", ""MHz""]","Probe ID: JC-4460
+Level: 60.46 MHz
+Rack: 38","Probe ID: JC-4460
+Level: 60.46 MHz
+Rack: 38","Probe ID: JC-4460
+Level: 60.46 MHz
+Rack: 38",
+probe,828953e6905ec9,"[""HC-1958"", ""31.80"", ""MHz""]","Probe ID: HC-1958
+Level: 31.80 MHz
+Rack 24","Probe ID: HC-1958
+Level: 31.80 MHz
+Rack 24","Probe ID: HC-1958
+Level: 31.80 MHz
+Rack 24",
+panel,86bbf23059c026,"[""PQ-5976"", ""-2.69"", ""ms""]","Operator log
+Asset codec PQ-5976
+Offset: -2.69 ms
+Station; Garage 39
+Pending review","Operator log
+Asset code: PQ-5976
+Offset: -2.69 ms
+Station; Garage 39
+Pending review","Operator log
+Asset code: PQ-5976
+Offset: -2.69 ms
+Station; Garage 39
+Pending review",priority-change
+panel,8bc1f7fa162116,"[""BQ-6665"", ""+59.62"", ""nm""]","Asset code: BQ-6665
+Offset: +59.62 nm
+Station: Bay 88","Asset code: BQ-6665
+Offset: +59.62 nm
+Station: Bay 88","Asset code: BQ-6665
+Offset: +59.62 nm
+Station: Bay 88",
+panel,8ff6694cf74eb1,"[""MU-1310"", ""67.00"", ""MHz""]","Asset code: MU-1310
+Offset: 67.00 MHz
+Station: Garage 89","Asset code: MU-1310
+Offset: 67.00 MHz
+Station: Garage 89","Asset code: MU-1310
+Offset: 67.00 MHz
+Station: Garage 89",
+probe,92734a0e8b3be5,"[""ZE-9643"", ""6.74"", ""kg""]","Bench check
+Probe D: ZE-9643
+Level: 6.74 kg
+Rack: 49","Bench check
+Probe ID: ZE-9643
+Level: 6.74 kg
+Rack: 49","Bench check
+Probe ID: ZE-9643
+Level: 6.74 kg
+Rack: 49",priority-change
+probe,92fc18e9c28ab8,"[""GH-5802"", ""-84.93"", ""mA""]","Bench check
+Prabe ID: GH-5802
+Level: -84.93 mA
+Rack: 46","Bench check
+Probe ID: GH-5802
+Level: -84.93 mA
+Rack: 46","Bench check
+Probe ID: GH-5802
+Level: -84.93 mA
+Rack: 46",priority-change
+panel,990514e1341a70,"[""RP-5338"", ""95.91"", ""mm""]","Asset code: RP-5338
+Offset: 95.91 m
+Station: Gate 48","Asset code: RP-5338
+Offset: 95.91 mm
+Station: Gate 48","Asset code: RP-5338
+Offset: 95.91 mm
+Station: Gate 48",priority-change
+probe,9a6ba6335194cb,"[""LL-3884"", ""37.90"", ""Hz""]","Bench check
+Probe ID: LL-3884
+Level: 37.90 Hz
+Rack: 22","Bench check
+Probe ID: LL-3884
+Level: 37.90 Hz
+Rack: 22","Bench check
+Probe ID: LL-3884
+Level: 37.90 Hz
+Rack: 22",priority-code
+panel,9f62a7c9830852,"[""IB-7544"", ""+18.39"", ""mW""]","Operator log
+Asset code: IB-7544
+Offset: +18.39 mW
+Station: Dock 72","Operator log
+Asset code: IB-7544
+Offset: +18.39 mW
+Station: Dock 72","Operator log
+Asset code: IB-7544
+Offset: +18.39 mW
+Station: Dock 72",priority-code
+probe,a6d18ccb1aec3d,"[""NH-7892"", ""-60.64"", ""Hz""]","Probe ID: NH-7892
+Level: -60.64 Hz
+Rack 53","Probe ID: NH-7892
+Level: -60.64 Hz
+Rack 53","Probe ID: NH-7892
+Level: -60.64 Hz
+Rack 53",
+panel,ab6d97fa0f4095,"[""XK-4904"", ""-93.66"", ""nm""]","Asset code: XK-4904
+Offset: -93.66 nm
+Station: Gate 50","Asset code: XK-4904
+Offset: -93.66 nm
+Station: Gate 50","Asset code: XK-4904
+Offset: -93.66 nm
+Station: Gate 50",
+panel,b23f818b36e9be,"[""BN-6057"", ""4.66"", ""Hz""]","Asset code: BN-6057
+Offset: 4.66 Hz
+Station: Garage 49","Asset code: BN-6057
+Offset: 4.66 Hz
+Station: Garage 49","Asset code: BN-6057
+Offset: 4.66 Hz
+Station: Garage 49",
+probe,b649ebf0aa0c34,"[""VC-8532"", ""+37.34"", ""mV""]","Bench check
+Probe ID VC-8532
+Level: +37.34 mV
+Rack: 16","Bench check
+Probe ID VC-8532
+Level: +37.34 mV
+Rack: 16","Bench check
+Probe ID: VC-8532
+Level: +37.34 mV
+Rack: 16",priority-change
+probe,b90385f9d46c44,"[""RD-1380"", ""-78.54"", ""mV""]","Probe ID: RD-1380
+Level: -78.54 mV
+Rack: 71
+Pending review","Probe ID: RD-1380
+Level: -78.54 mV
+Rack: 71
+Pending review","Probe ID: RD-1380
+Level: -78.54 mV
+Rack: 71
+Pending review",
+probe,b9119d714ef957,"[""FF-3217"", ""31.09"", ""mm""]","Bench check
+Probe ID: FF-3217
+Level: 31.09 mm
+Rack: 58","Bench check
+Probe ID: FF-3217
+Level: 31.09 mm
+Rack: 58","Bench check
+Probe ID: FF-3217
+Level: 31.09 mm
+Rack: 58",priority-code
+panel,b9f353273d8a8a,"[""XT-7754"", ""+64.26"", ""mA""]","Asset code: XT-7754
+Offset: +64.26 mA
+Station: Dock 52","Asset code: XT-7754
+Offset: +64.26 mA
+Station: Dock 52","Asset code: XT-7754
+Offset: +64.26 mA
+Station: Dock 52",
+panel,bf1af1d4b210da,"[""QC-1584"", ""74.27"", ""Hz""]","Asset code: QC-1584
+Offset: 74.27 Hz
+Station: Gate 80","Asset code: QC-1584
+Offset: 74.27 Hz
+Station: Gate 80","Asset code: QC-1584
+Offset: 74.27 Hz
+Station: Gate 80",
+probe,c5862f7d3c495a,"[""WP-7433"", ""-38.08"", ""ms""]","Probc ID: WP-7433
+Leve1: -38.08 rs
+Rack: 57","Probe ID: WP-7433
+Level: -38.08 ms
+Rack: 57","Probe ID: WP-7433
+Level: -38.08 ms
+Rack: 57",priority-change
+panel,ca1e833e4c0f69,"[""CG-2471"", ""77.63"", ""MHz""]","Asset code: CG-2471
+Offset: 77.63 MHz
+Station: Bay 58","Asset code: CG-2471
+Offset: 77.63 MHz
+Station: Bay 58","Asset code: CG-2471
+Offset: 77.63 MHz
+Station: Bay 58",
+panel,cde7128066bdad,"[""JE-9301"", ""-57.98"", ""ms""]","Asset code: JE-9301
+offset: -57.98 ms
+Station: Deck 77","Asset code: JE-9301
+offset: -57.98 ms
+Station: Deck 77","Asset code: JE-9301
+offset: -57.98 ms
+Station: Deck 77",
+probe,d09269d0a8f661,"[""QW-8254"", ""-56.78"", ""mm""]","Probe ID: QW-8254
+Level: -56.78 mm
+Rack: 44","Probe ID: QW-8254
+Level: -56.78 mm
+Rack: 44","Probe ID: QW-8254
+Level: -56.78 mm
+Rack: 44",
+probe,d6155d58605340,"[""XC-7659"", ""-69.47"", ""kg""]","Bench check
+Probe ID: XC-7659
+Level: -69.47 kg
+Rack: 73","Bench check
+Probe ID: XC-7659
+Level: -69.47 kg
+Rack: 73","Bench check
+Probe ID: XC-7659
+Level: -69.47 kg
+Rack: 73",
+probe,de9a5a557b1748,"[""UL-5511"", ""+89.03"", ""kg""]","Probe ID: UL-5511
+Level: +89.03 kg
+Rack: 18","Probe ID: UL-5511
+Level: +89.03 kg
+Rack: 18","Probe ID: UL-5511
+Level: +89.03 kg
+Rack: 18",
+panel,e27be4485af1a8,"[""ZS-6281"", ""43.69"", ""MHz""]","Operator log
+Asset code: ZS-6281
+Offset: 43.69 MHtz
+Statior: Inlet 51
+Pending review","Operator log
+Asset code: ZS-6281
+Offset: 43.69 MHtz
+Statior: Inlet 51
+Pending review","Operator log
+Asset code: ZS-6281
+Offset: 43.69 MHz
+Statior: Inlet 51
+Pending review",priority-change
+probe,e71dac7600fe97,"[""PC-1254"", ""1.19"", ""MHz""]","Bench check
+Probe ID: PC-1254
+Level: 1.19 MHz
+Rack 31
+Pending review","Bench check
+Probe ID: PC-1254
+Level: 1.19 MHz
+Rack 31
+Pending review","Bench check
+Probe ID: PC-1254
+Level: 1.19 MHz
+Rack 31
+Pending review",
+probe,ec92a98c2a4b94,"[""IK-2827"", ""+90.62"", ""mW""]","ProbeD:IK-2827
+Level: +90.62 mW
+Rack: 59
+Pending review","ProbeD:IK-2827
+Level: +90.62 mW
+Rack: 59
+Pending review","Probe ID: IK-2827
+Level: +90.62 mW
+Rack: 59
+Pending review",priority-code
+panel,ee1da4c3737136,"[""NH-3553"", ""-43.25"", ""MHz""]","Asset code: NH-3553
+Offset: -43.25 MHz
+Station: Dock 82","Asset code: NH-3553
+Offset: -43.25 MHz
+Station: Dock 82","Asset code: NH-3553
+Offset: -43.25 MHz
+Station: Dock 82",
+probe,f08f1e518c4e13,"[""PN-9918"", ""50.82"", ""mm""]","Probe ID: PN-9918
+Level: 50.82 mm
+Rack: 65","Probe ID: PN-9918
+Level: 50.82 mm
+Rack: 65","Probe ID: PN-9918
+Level: 50.82 mm
+Rack: 65",
+probe,f11700b41c1e19,"[""VY-8198"", ""+67.37"", ""MHz""]","Probe ID: VY-8198
+Level: +67.37 MHz
+Rack: 45","Probe ID: VY-8198
+Level: +67.37 MHz
+Rack: 45","Probe ID: VY-8198
+Level: +67.37 MHz
+Rack: 45",
+panel,f23aa3bcd06e63,"[""AE-9358"", ""-61.17"", ""mW""]","Asset code: AE-9358
+Offset: -61.17 rW
+Station: Ballast 55
+Pending review","Asset code: AE-9358
+Offset: -61.17 mW
+Station: Ballast 55
+Pending review","Asset code: AE-9358
+Offset: -61.17 mW
+Station: Ballast 55
+Pending review",priority-change
+panel,f3d76b9e6dce87,"[""XQ-2110"", ""57.83"", ""mm""]","Operator log
+Asset code: XQ-2110
+Offset: 57.83 mm
+Station: Bay 78","Operator log
+Asset code: XQ-2110
+Offset: 57.83 mm
+Station: Bay 78","Operator log
+Asset code: XQ-2110
+Offset: 57.83 mm
+Station: Bay 78",
+panel,f5bba169b86b56,"[""NH-3211"", ""28.92"", ""mm""]","Asset code: NH-3211
+Offset: 28.92 mm
+Station: Inlet 71
+Pending review","Asset code: NH-3211
+Offset: 28.92 mm
+Station: Inlet 71
+Pending review","Asset code: NH-3211
+Offset: 28.92 mm
+Station: Inlet 71
+Pending review",
+probe,f9157d4d6ec848,"[""NT-2360"", ""90.50"", ""mm""]","Probe ID: NT-2360
+Level: 90.50 mm
+Rack: 51
+Pending review","Probe ID: NT-2360
+Level: 90.50 mm
+Rack: 51
+Pending review","Probe ID: NT-2360
+Level: 90.50 mm
+Rack: 51
+Pending review",
+challenge-probe,078907691ac009,"[""YY-7848"", ""24.42"", ""mm""]","Part ID: YY-7848
+Level: 24.42 mm
+Rack: 51
+Pending review","Part ID: YY-7848
+Level: 24.42 mm
+Rack: 51
+Pending review","Part ID: YY-7848
+Level: 24.42 mm
+Rack: 51
+Pending review",priority-code
+challenge-probe,0d561aeca6df1c,"[""OO-7719"", ""+74.46"", ""mW""]","Part ID: 00-7719
+Level: +74.46 mW
+Rack: 59
+Pending review","Part ID: 00-7719
+Level: +74.46 mW
+Rack: 59
+Pending review","Part ID: 00-7719
+Level: +74.46 mW
+Rack: 59
+Pending review",priority-code
+challenge-panel,113752b5f10704,"[""P-8703"", ""12.39"", ""m""]","Iten code: P-8703
+Offset: 12.39 *
+Station: Terminal 76","Iten code: P-8783
+Offset: 12.39 *
+Station: Terminal 76","Iten code: P-8783
+Offset: 12.39 *
+Station: Terminal 76",priority-code
+challenge-probe,1dace18ffbb64f,"[""P-2438"", ""+10.36"", ""kPa""]","Part ID: P·2438
+Level: • 10.36 kPa
+Rack 41","Part ID: P-2438
+Level: • 10.36 kPa
+Rack 41","Part ID: P-2438
+Level: • 10.36 kPa
+Rack 41",priority-code
+challenge-panel,2051c0d124455b,"[""VV-1285"", ""-41.52"", ""Hz""]","Item code: W-1285
+Offset: -41.52 Hz
+Station: Field 73","Item code: W-1285
+Offset: -41.52 Hz
+Station: Field 73","Item code: W-1285
+Offset: -41.52 Hz
+Station: Field 73",priority-code
+challenge-panel,29300875e92d27,"[""YY-6693"", ""-6.37"", ""mW""]","Item code: YY-6693
+Offset: -6.37 mW
+Station: Inlet 41","Item code: YY-6693
+Offset: -6.37 mW
+Station: Inlet 41","Item code: YY-6693
+Offset: -6.37 mW
+Station: Inlet 41",priority-code
+challenge-probe,33e0333702256d,"[""VV-1549"", ""+86.59"", ""nm""]","Part ID: W-1549
+Level: +86.59 nm
+Rack: 23
+Pending review","Part ID: W-1549
+Level: +86.59 nm
+Rack: 23
+Pending review","Part ID: W-1549
+Level: +86.59 nm
+Rack: 23
+Pending review",priority-code
+challenge-panel,36c5cf7dd97204,"[""W-2666"", ""-12.74"", ""mA""]","Item code: W-2666
+Offset: -12.74 mA
+Station: Garage 59
+Pending review","Item code: W-2666
+Offset: -12.74 mA
+Station: Garage 59
+Pending review","Item code: W-2666
+Offset: -12.74 mA
+Station: Garage 59
+Pending review",priority-code
+challenge-panel,3c1280e2d33e08,"[""A0-1078"", ""-22.93"", ""m""]","Operator log
+Item code: AD-1078
+Offset: -22.93 m
+Station: Terrinal 66","Operator log
+Item code: AD-1078
+Offset: -22.93 m
+Station: Terrinal 66","Operator log
+Item code: AD-1078
+Offset: -22.93 m
+Station: Terrinal 66",
+challenge-probe,4118bb6a8f0be8,"[""SO-1619"", ""13.40"", ""m""]","Part ID: SO-1619
+Level: 13.48 m
+Rack: 20","Part ID: SO-1619
+Level: 13.40 m
+Rack: 20","Part ID: SO-1619
+Level: 13.40 m
+Rack: 20",priority-code
+challenge-probe,42d42c2f272798,"[""B8-2023"", ""+4.05"", ""m""]","Part ID: B8-2023
+Level: +4.05m
+Rack: 18","Part ID: B8-2023
+Level: +4.05 m
+Rack: 18","Part ID: B8-2023
+Level: +4.05 m
+Rack: 18",priority-code
+challenge-probe,4c5972fa427fa6,"[""S0-9023"", ""+39.19"", ""m""]","Bench check
+Part ID: SD-9023
+Racc 34","Bench check
+Part ID: SO-9023
+Level: +39.19 m
+Rack: 34","Bench check
+Part ID: SO-9023
+Level: +39.19 m
+Rack: 34",priority-code
+challenge-probe,54fc1cb36e6237,"[""B8-2258"", ""-47.11"", ""m""]","Part ID: B8-2258
+Level: -47.11 m
+Rackc 48","Part ID: B8-2258
+Level: -47.11 m
+Rackc 48","Part ID: B8-2258
+Level: -47.11 m
+Rackc 48",priority-code
+challenge-probe,5816c33a39cf20,"[""IO-6799"", ""-83.62"", ""m""]","Part ID: I0-6799
+Level: -83.62 m
+Rack: 28","Part ID: I0-6799
+Level: -83.62 m
+Rack: 28","Part ID: I0-6799
+Level: -83.62 m
+Rack: 28",priority-code
+challenge-panel,5e527df7f6206a,"[""T0-1008"", ""+79.17"", ""m""]","Operator log
+Item code: TO-1008
+Offset: +79.17 m
+Station: Terminal 36","Operator log
+Item code: TO-1008
+Offset: +79.17 m
+Station: Terminal 36","Operator log
+Item code: TO-1008
+Offset: +79.17 m
+Station: Terminal 36",priority-code
+challenge-probe,60ffc5534dd042,"[""SO-2920"", ""-73.79"", ""mW""]","Part ID: SO-2920
+Level:
+-73.79 rW
+Rack: 35
+Pending review","Part ID: SO-2920
+Level:
+-73.79 rW
+Rack: 35
+Pending review","Part ID: SO-2920
+Level:
+-73.79 rW
+Rack: 35
+Pending review",priority-code
+challenge-probe,6e59015aa03f2e,"[""P-6023"", ""21.76"", ""m""]","Part ID: P-6023
+Level: 21.76 #
+Rack: 56","Part ID: P-6023
+Level: 21.76 m
+Rack: 56","Part ID: P-6023
+Level: 21.76 m
+Rack: 56",priority-code
+challenge-panel,780de3d4a491fe,"[""PP-7129"", ""+70.14"", ""kg""]","Operator log
+Item code: PP-7129
+Offet: +70.14 kg
+Station: Ballast 45","Operator log
+Item code: PP-7129
+Offset: +70.14 kg
+Station: Ballast 45","Operator log
+Item code: PP-7129
+Offset: +70.14 kg
+Station: Ballast 45",priority-code
+challenge-panel,78acc1bd945872,"[""YY-2976"", ""4.13"", ""mm""]","Item code: YY-2976
+Offset: 4.13 mm
+Station: Inlet 71
+Pendingreview","Item code: YY-2976
+Offset: 4.13 mm
+Station: Inlet 71
+Pendingreview","Item code: YY-2976
+Offset: 4.13 mm
+Station: Inlet 71
+Pendingreview",priority-code
+challenge-panel,7aed153fb97eed,"[""IO-3486"", ""+27.68"", ""ms""]","Operator log
+Item code: IO-3486
+Offset: +27.68 ms
+Station: Field 63
+Pending review","Operator log
+Item code: IO-3486
+Offset: +27.68 ms
+Station: Field 63
+Pending review","Operator log
+Item code: IO-3486
+Offset: +27.68 ms
+Station: Field 63
+Pending review",priority-code
+challenge-probe,7f96323c6872ef,"[""I0-9738"", ""-33.11"", ""kPa""]","Part ID: I0-9738
+Level: -33.11 kPa
+Rack: 17","Part ID: I0-9738
+Level: -33.11 kPa
+Rack: 17","Part ID: I0-9738
+Level: -33.11 kPa
+Rack: 17",priority-code
+challenge-probe,83a65c0883bc35,"[""W-7724"", ""+40.43"", ""m""]","Part ID: W-7724
+Level: +40.43 m
+Rack: 54","Part ID: W-7724
+Level: +40.43 m
+Rack: 54","Part ID: W-7724
+Level: +40.43 m
+Rack: 54",priority-code
+challenge-probe,87d18a0cc9b60b,"[""I0-7638"", ""+30.44"", ""m""]","Part ID: I0-7638
+Level: +30.44 m
+Rack: 32","Part ID: I0-7638
+Level: +30.44 m
+Rack: 32","Part ID: I0-7638
+Level: +30.44 m
+Rack: 32",priority-code
+challenge-panel,8a8f659e801d0d,"[""S0-6797"", ""+36.18"", ""m""]","Operator log
+Item code: SD-6797
+Offset: +36.18 m
+Station: Depot 54","Operator log
+Item code: SD-6797
+Offset: +36.18 m
+Station: Depot 54","Operator log
+Item code: SD-6797
+Offset: +36.18 m
+Station: Depot 54",
+challenge-panel,9518519441e7c6,"[""PP-8871"", ""25.18"", ""m""]","Operator log
+Item code: pp-8871
+Offset: 25.18 m
+Station: Gate 60","Operator log
+Item code: pp-8871
+Offset: 25.18 m
+Station: Gate 60","Operator log
+Item code: pp-8871
+Offset: 25.18 m
+Station: Gate 60",priority-code
+challenge-panel,979fbce5598169,"[""SO-5913"", ""-76.09"", ""mW""]","Iten code: 50-5913
+Offset: -76.09 mW
+Station: Ballast 55
+Pending review","Iten code: 50-5913
+Offset: -76.09 mW
+Station: Ballast 55
+Pending review","Iten code: 50-5913
+Offset: -76.09 mW
+Station: Ballast 55
+Pending review",priority-code
+challenge-probe,991b56f44bf25a,"[""A0-2442"", ""+39.46"", ""nm""]","Bench check
+Part ID: AD-2442
+Level: +39.46 nm
+Rack: 61","Bench check
+Part ID: AD-2442
+Level: +39.46 nm
+Rack: 61","Bench check
+Part ID: AD-2442
+Level: +39.46 nm
+Rack: 61",
+challenge-probe,9b89d31eba1112,"[""O-3633"", ""-48.50"", ""m""]","Part ID: O-3633
+Level: -48.50 m
+Rack: 30","Part ID: O-3633
+Level: -48.50 m
+Rack: 30","Part ID: O-3633
+Level: -48.50 m
+Rack: 30",priority-code
+challenge-panel,9d66a229af1d08,"[""IO-9829"", ""-22.37"", ""m""]","Operator log
+Item code: 10-9829
+offset:
+-22.37m
+Station: Bay 48","Operator log
+Item code: 10-9829
+offset:
+-22.37m
+Station: Bay 48","Operator log
+Item code: 10-9829
+offset:
+-22.37m
+Station: Bay 48",priority-code
+challenge-panel,a2d1ef1c0ffba8,"[""O-5091"", ""45.42"", ""m""]","Item code: O-5091
+Offset: 45.42m
+Station: Gate 80","Item code: O-5091
+Offset: 45.42 m
+Station: Gate 80","Item code: O-5091
+Offset: 45.42 m
+Station: Gate 80",priority-code
+challenge-panel,a7fbac7d951bc9,"[""VV-3171"", ""+31.10"", ""nm""]","Item code: W-3171
+Offset: +31.10 nm
+Station: Field 43
+Pending review","Item code: W-3171
+Offset: +31.10 nm
+Station: Field 43
+Pending review","Item code: W-3171
+Offset: +31.10 nm
+Station: Field 43
+Pending review",priority-code
+challenge-panel,ad5327947d625b,"[""II-6098"", ""41.84"", ""m""]","Iten code: II-6098
+Offset: 41.84m
+Station: Dock 62","Iten code: II-6098
+Offset: 41.84 m
+Station: Dock 62","Iten code: II-6098
+Offset: 41.84 m
+Station: Dock 62",priority-code
+challenge-panel,af86a70f5b1040,"[""VV-6312"", ""69.98"", ""m""]","Item code: W-6312
+Offset: 69.98m
+Station: Bay 58","Item code: W-6312
+Offset: 69.98 m
+Station: Bay 58","Item code: W-6312
+Offset: 69.98 m
+Station: Bay 58",priority-code
+challenge-probe,b6cddd45b3d787,"[""VV-2039"", ""-57.69"", ""Hz""]","Part ID: W2039
+Level: -57.69 Hz
+Rack: 53","Part ID: W-2039
+Level: -57.69 Hz
+Rack: 53","Part ID: W-2039
+Level: -57.69 Hz
+Rack: 53",priority-code
+challenge-panel,b85981e8fb8288,"[""OO-2386"", ""+58.51"", ""mW""]","Item code: 00-2386
+Offset: +58.51 mW
+Station: Garage 79
+Pending review","Item code: 00-2386
+Offset: +58.51 mW
+Station: Garage 79
+Pending review","Item code: 00-2386
+Offset: +58.51 mW
+Station: Garage 79
+Pending review",priority-code
+challenge-probe,baef2067b5cae9,"[""SO-2538"", ""+17.95"", ""m""]","Part ID: SO-2538
+Level: +17.95 m
+Rack: 50","Part ID: SO-2538
+Level: +17.95 m
+Rack: 50","Part ID: SO-2538
+Level: +17.95 m
+Rack: 50",priority-code
+challenge-probe,c4a5ac786d716c,"[""Y-2017"", ""83.97"", ""m""]","Bench check
+Part ID: Y-2017
+Level: 83.97 m
+Rack: 22","Bench check
+Part ID: Y-2017
+Level: 83.97 m
+Rack: 22","Bench check
+Part ID: Y-2017
+Level: 83.97 m
+Rack: 22",priority-code
+challenge-probe,c7301a4ee59b10,"[""W-5779"", ""43.13"", ""m""]","Part ID: W-5779
+Level: 43.13 m
+Rack 24","Part ID: W-5779
+Level: 43.13 m
+Rack 24","Part ID: W-5779
+Level: 43.13 m
+Rack 24",priority-code
+challenge-panel,d270f1ea5a97fb,"[""II-6191"", ""-61.92"", ""ms""]","Iten code: II-6191
+Offset: -61.92 ms
+Station: Deck 77","Iten code: II-6191
+Offset: -61.92 ms
+Station: Deck 77","Iten code: II-6191
+Offset: -61.92 ms
+Station: Deck 77",priority-code
+challenge-probe,dab87039c84c09,"[""I0-7276"", ""26.49"", ""mV""]","Part ID: I0-7276
+Level: 26.49 mV
+Rack: 47
+Pending review","Part ID: I0-7276
+Level: 26.49 mV
+Rack: 47
+Pending review","Part ID: I0-7276
+Level: 26.49 mV
+Rack: 47
+Pending review",priority-code
+challenge-probe,dcdeae195a7896,"[""S0-6160"", ""95.14"", ""kg""]","Part ID: S0-6160
+Level: 95.14 kg
+Rack: 49","Part ID: S0-6160
+Level: 95.14 kg
+Rack: 49","Part ID: S0-6160
+Level: 95.14 kg
+Rack: 49",priority-code
+challenge-panel,df45a9cf439dd4,"[""PP-9309"", ""-60.33"", ""kPa""]","Operator log
+Item code: PP-9309
+Offset: -60.33 kPa
+Station: Ballast 75
+Pending review","Operator log
+Item code: PP-9309
+Offset: -60.33 kPa
+Station: Ballast 75
+Pending review","Operator log
+Item code: PP-9309
+Offset: -60.33 kPa
+Station: Ballast 75
+Pending review",priority-code
+challenge-panel,e88a9719d09fac,"[""I0-9407"", ""-54.37"", ""kPa""]","Item code: I0-9407
+Offset: -54.37 kPa
+Station: Deck 37","Item code: I0-9407
+Offset: -54.37 kPa
+Station: Deck 37","Item code: I0-9407
+Offset: -54.37 kPa
+Station: Deck 37",priority-code
+challenge-probe,eecf4e0b19cdaf,"[""P-7605"", ""-61.77"", ""m""]","Part ID: P-7605
+Level: -61.77 m
+Rack 26","Part ID: P-7605
+Level: -61.77 m
+Rack 26","Part ID: P-7605
+Level: -61.77 m
+Rack 26",priority-code
+challenge-panel,f322498b0077d2,"[""P-1119"", ""+55.24"", ""kPa""]","Item code: P:1119
+Offset: • 55.24 kPa
+Station: Inlet 61","Item code: P-1119
+Offset: • 55.24 kPa
+Station: Inlet 61","Item code: P-1119
+Offset: +55.24 kPa
+Station: Inlet 61",priority-code
+challenge-panel,f5fe7f00ebd13e,"[""W-7369"", ""64.02"", ""m""]","Item code: W-7369
+Offset: 64.02 m
+Statior: Depot 44","Item code: W-7369
+Offset: 64.02 m
+Statior: Depot 44","Item code: W-7369
+Offset: 64.02 m
+Statior: Depot 44",priority-code
+challenge-panel,f76c7bdae22a8d,"[""IO-4898"", ""71.84"", ""m""]","Operator log
+Item code: I0-4898
+Offset: 71.84 m
+Station: Bay 78","Operator log
+Item code: I0-4898
+Offset: 71.84 m
+Station: Bay 78","Operator log
+Item code: I0-4898
+Offset: 71.84 m
+Station: Bay 78",priority-code
+challenge-probe,fc7ec804de46f2,"[""PP-3902"", ""40.37"", ""m""]","Bench check
+Part ID: PP-3902
+Level: 40.37 m
+Rack: 40","Bench check
+Part ID: PP-3902
+Level: 40.37 m
+Rack: 40","Bench check
+Part ID: PP-3902
+Level: 40.37 m
+Rack: 40",priority-code
+challenge-panel,083359931d572f,"[""S0-8511"", ""26.36"", ""kg""]","Operator log
+Item code: 50-8511
+Offset: 26.36 kg
+Station: Garage 69","Operator log
+Item code: 50-8511
+Offset: 26.36 kg
+Station: Garage 69","Operator log
+Item code: 50-8511
+Offset: 26.36 kg
+Station: Garage 69",priority-code
+challenge-panel,10a16002de8563,"[""I0-3965"", ""62.39"", ""mV""]","Item code: 10-3965
+Offset: 62.39 mV
+Station: Deck 67
+Pending review","Item code: 10-3965
+Offset: 62.39 mV
+Station: Deck 67
+Pending review","Item code: 10-3965
+Offset: 62.39 mV
+Station: Deck 67
+Pending review",priority-code
+challenge-probe,151c2b327519b1,"[""A0-3977"", ""-68.04"", ""m""]","Bench check
+Part ID: AO-3977
+Level: -68.04 m
+Rack: 46","Bench check
+Part ID: AO-3977
+Level: -68.04 m
+Rack: 46","Bench check
+Part ID: AO-3977
+Level: -68.04 m
+Rack: 46",priority-code
+challenge-probe,1fcd388717fcc7,"[""PP-7140"", ""-27.54"", ""kPa""]","Bench check
+Part ID: Pp-7140
+Level: -27.54 kPa
+Racc 55
+Pending review","Bench check
+Part ID: Pp-7140
+Level: -27.54 kPa
+Racc 55
+Pending review","Bench check
+Part ID: Pp-7140
+Level: -27.54 kPa
+Racc 55
+Pending review",priority-code
+challenge-panel,2359506e200ef3,"[""A0-9206"", ""42.13"", ""mA""]","Item code: A0-9206
+Offset: 42.13mA
+Station: Ballet 35
+Pending review","Item code: A0-9206
+Offset: 42.13 mA
+Station: Ballet 35
+Pending review","Item code: A0-9206
+Offset: 42.13 mA
+Station: Ballet 35
+Pending review",priority-code
+challenge-panel,2ae021af0861b4,"[""P-3145"", ""-75.33"", ""m""]","Item code: P-3145
+Offset: -75.33 m
+Station: Terminal 46","Item code: P-3145
+Offset: -75.33 m
+Station: Terminal 46","Item code: P-3145
+Offset: -75.33 m
+Station: Terminal 46",priority-code
+challenge-panel,355ba02f508aa5,"[""OO-3618"", ""35.56"", ""Hz""]","Item code: 00-3618
+Offset: 35.56 Hz
+Station: Garage 49","Item code: 00-3618
+Offset: 35.56 Hz
+Station: Garage 49","Item code: 00-3618
+Offset: 35.56 Hz
+Station: Garage 49",priority-code
+challenge-panel,38579f279d79b6,"[""SO-5313"", ""+80.36"", ""m""]","Item code: SO-5313
+Offset: +80.36 m
+Station: Gate 70","Item code: SO-5313
+Offset: +80.36 m
+Station: Gate 70","Item code: SO-5313
+Offset: +80.36 m
+Station: Gate 70",priority-code
+challenge-probe,3c5479cf8ee65b,"[""T0-1582"", ""40.13"", ""MHz""]","Bench check
+Part ID: T0-1582
+Level; 40.13MHtz
+Rack: 31
+Pending review","Bench check
+Part ID: T0-1582
+Level: 40.13 MHz
+Rack: 31
+Pending review","Bench check
+Part ID: T0-1582
+Level: 40.13 MHz
+Rack: 31
+Pending review",priority-code
+challenge-probe,4259a9a8c6587b,"[""Y-6776"", ""-25.62"", ""nm""]","Bench check
+Part ID: Y-6776
+Level: -25.62 nm
+Rack: 37","Bench check
+Part ID: Y-6776
+Level: -25.62 nm
+Rack: 37","Bench check
+Part ID: Y-6776
+Level: -25.62 nm
+Rack: 37",priority-code
+challenge-probe,44fa8c7f682e9f,"[""II-9670"", ""-21.12"", ""ms""]","Part ID: II-9670
+Level: -21.12 r5
+Rack: 57","Part ID: II-9670
+Level: -21.12 r5
+Rack: 57","Part ID: II-9670
+Level: -21.12 r5
+Rack: 57",priority-code
+challenge-panel,4fcf0bbee6bed9,"[""II-6070"", ""+73.93"", ""mm""]","Itemn code: II-6070
+Offset: +73.93 mm
+Station: Deck 47
+Pending review","Item code: II-6070
+Offset: +73.93 mm
+Station: Deck 47
+Pending review","Item code: II-6070
+Offset: +73.93 mm
+Station: Deck 47
+Pending review",priority-code
+challenge-probe,58029dd7386023,"[""YY-6432"", ""-92.20"", ""mW""]","Part ID: YY-6432
+Level: -92.20 mW
+Rack: 21","Part ID: YY-6432
+Level: -92.20 mW
+Rack: 21","Part ID: YY-6432
+Level: -92.20 mW
+Rack: 21",priority-code
+challenge-panel,5a6e10debb4b0e,"[""O-3947"", ""-38.90"", ""m""]","Item code: O-3947
+Offset: -38.90 m
+Station: Gate 50","Item code: O-3947
+Offset: -38.90 m
+Station: Gate 50","Item code: O-3947
+Offset: -38.90 m
+Station: Gate 50",priority-code
+challenge-probe,5eff719ba9d8fe,"[""A0-8480"", ""70.31"", ""mA""]","Part ID: A0-8480
+Level: 70.31 mA
+Race 15
+Pending review","Part ID: A0-8480
+Level: 70.31 mA
+Race 15
+Pending review","Part ID: A0-8480
+Level: 70.31 mA
+Race 15
+Pending review",priority-code
+challenge-panel,69f4e0375780c1,"[""B8-5400"", ""11.09"", ""mV""]","Item code: B8-5400
+Offset: 11.09 mV
+Station: Field 53","Item code: B8-5400
+Offset: 11.09 mV
+Station: Field 53","Item code: B8-5400
+Offset: 11.09 mV
+Station: Field 53",priority-code
+challenge-probe,6e65bbc862e785,"[""O-8319"", ""+51.78"", ""MHz""]","Part ID: O-8319
+Level: +51.78 MHz
+Rack: 45","Part ID: O-8319
+Level: +51.78 MHz
+Rack: 45","Part ID: O-8319
+Level: +51.78 MHz
+Rack: 45",priority-code
+challenge-panel,782fcaadc0fa06,"[""Y-5402"", ""-17.75"", ""nm""]","Operator log
+Item code: Y-5402
+Offset: -17.75 nm
+Station: Deck 57","Operator log
+Item code: Y-5402
+Offset: -17.75 nm
+Station: Deck 57","Operator log
+Item code: Y-5402
+Offset: -17.75 nm
+Station: Deck 57",priority-code
+challenge-panel,7a141260904953,"[""Y-1937"", ""+20.08"", ""m""]","Operator log
+Item code: Y-1937
+Offset: +20.08 m
+Station: Dock 72","Operator log
+Item code: Y-1937
+Offset: +20.08 m
+Station: Dock 72","Operator log
+Item code: Y-1937
+Offset: +20.08 m
+Station: Dock 72",priority-code
+challenge-probe,7d87064d6e06cf,"[""OO-2166"", ""-47.48"", ""m""]","Part ID: 00-2166
+Level: -47.48 m
+Rack: 44","Part ID: 00-2166
+Level: -47.48 m
+Rack: 44","Part ID: 00-2166
+Level: -47.48 m
+Rack: 44",priority-code
+challenge-probe,809f6a687034f7,"[""O-2724"", ""52.88"", ""m""]","Part ID: O-2724
+Level: 52.88 m
+Rack: 60","Part ID: O-2724
+Level: 52.88 m
+Rack: 60","Part ID: O-2724
+Level: 52.88 m
+Rack: 60",priority-code
+challenge-probe,8454ca162c82b3,"[""II-3394"", ""+71.32"", ""mm""]","Part ID: II-3394
+Level: +71.32 mm
+Rack 27
+Pending review","Part ID: II-3394
+Level: +71.32 mm
+Rack 27
+Pending review","Part ID: II-3394
+Level: +71.32 mm
+Rack 27
+Pending review",priority-code
+challenge-panel,887f85236f1c55,"[""T0-2444"", ""-25.32"", ""m""]","Item code: T0-2444
+Offset: -25.32 m
+Station: Dock 82","Item code: T0-2444
+Offset: -25.32 m
+Station: Dock 82","Item code: T0-2444
+Offset: -25.32 m
+Station: Dock 82",priority-code
+challenge-panel,8f54c7953a2e89,"[""Y-6894"", ""63.07"", ""m""]","Operator log
+Item code: Y-6894
+Offset: 63.07 m
+Station: Dock 42","Operator log
+Item code: Y-6894
+Offset: 63.07 m
+Station: Dock 42","Operator log
+Item code: Y-6894
+Offset: 63.07 m
+Station: Dock 42",priority-code
+challenge-panel,9639974fa4ad59,"[""O-7157"", ""+35.35"", ""MHz""]","Item code: O-7157
+Offset: +35.35 MHz
+Station: Ballast 65","Item code: O-7157
+Offset: +35.35 MHz
+Station: Ballast 65","Item code: O-7157
+Offset: +35.35 MHz
+Station: Ballast 65",priority-code
+challenge-panel,98d7fd5162b698,"[""YY-8270"", ""+3.41"", ""m""]","Item code: YY-8270
+Offset: +3.41 m
+Station: Terminal 56","Item code: YY-8270
+Offset: +3.41 m
+Station: Terminal 56","Item code: YY-8270
+Offset: +3.41 m
+Station: Terminal 56",priority-code
+challenge-probe,9b68774f4decc9,"[""YY-2948"", ""+30.83"", ""m""]","Part ID: YY-2948
+Level: +30.83 m
+Rack: 36","Part ID: YY-2948
+Level: +30.83 m
+Rack: 36","Part ID: YY-2948
+Level: +30.83 m
+Rack: 36",priority-code
+challenge-probe,9d024d7ba49fac,"[""T0-7143"", ""-54.69"", ""m""]","Part ID: T0-7143
+Level: -54.69 m
+Rack 62","Part ID: T0-7143
+Level: -54.69 m
+Rack 62","Part ID: T0-7143
+Level: -54.69 m
+Rack 62",priority-code
+challenge-probe,9ecf548aa58b2d,"[""II-7379"", ""20.46"", ""m""]","Part ID: II-7379
+Level: 28.46 m
+Rack: 42","Part ID: II-7379
+Level: 20.46 m
+Rack: 42","Part ID: II-7379
+Level: 20.46 m
+Rack: 42",priority-code
+challenge-probe,a6cccb29599dc4,"[""Y-5941"", ""+19.98"", ""m""]","Bench check
+Part ID: Y-5941
+Level: +19.98 m
+Rack: 52","Bench check
+Part ID: Y-5941
+Level: +19.98 m
+Rack: 52","Bench check
+Part ID: Y-5941
+Level: +19.98 m
+Rack: 52",priority-code
+challenge-panel,aba6e2c3f15bac,"[""B8-8787"", ""-54.17"", ""m""]","Item code: B8-8787
+Offset: -54.17 m
+Station: Bay 68","Item code: B8-8787
+Offset: -54.17 m
+Station: Bay 68","Item code: B8-8787
+Offset: -54.17 m
+Station: Bay 68",priority-code
+challenge-probe,aedadc4c6aacb7,"[""IO-1308"", ""82.72"", ""m""]","Bench check
+Part ID: IO-1308
+Level: 82.72 m
+Rack: 58","Bench check
+Part ID: IO-1308
+Level: 82.72 m
+Rack: 58","Bench check
+Part ID: IO-1308
+Level: 82.72 m
+Rack: 58",priority-code
+challenge-probe,b586dd1a71fc8a,"[""OO-3180"", ""65.05"", ""Hz""]","Part ID: 00-3180
+Level: 65.05 Hz
+Rack: 29","Part ID: 00-3180
+Level: 65.05 Hz
+Rack: 29","Part ID: 00-3180
+Level: 65.05 Hz
+Rack: 29",priority-code
+challenge-panel,b72d792127021e,"[""SO-1986"", ""78.75"", ""m""]","Iten code: 50-1986
+Offset: 78.75m
+Station: Gate 48","Iten code: 50-1986
+Offset: 78.75m
+Station: Gate 48","Iten code: 50-1986
+Offset: 78.75m
+Station: Gate 48",priority-code
+challenge-probe,bae1e59cd539a7,"[""VV-1585"", ""42.83"", ""m""]","Part ID: W-1585
+Level: 42.83 m
+Rack: 38","Part ID: W-1585
+Level: 42.83 m
+Rack: 38","Part ID: W-1585
+Level: 42.83 m
+Rack: 38",priority-code
+challenge-panel,bb88e58528b54c,"[""W-2421"", ""+1.76"", ""m""]","Item code: W-2421
+Offset: +1.76 m
+Station: Depot 74","Item code: W-2421
+Offset: +1.76 m
+Station: Depot 74","Item code: W-2421
+Offset: +1.76 m
+Station: Depot 74",priority-code
+challenge-panel,c52b35a34bd573,"[""B8-2413"", ""+5.04"", ""m""]","Item code: B8-2413
+Offset: +5.04 m
+Station: Bay 38","Item code: B8-2413
+Offset: +5.04 m
+Station: Bay 38","Item code: B8-2413
+Offset: +5.04 m
+Station: Bay 38",priority-code
+challenge-probe,d10e1cef86f5bf,"[""W-8549"", ""-5.32"", ""mA""]","Part ID: W-8549
+Level: -5.32 mA
+Radc 39
+Pending review","Part ID: W-8549
+Level: -5.32 mA
+Radc 39
+Pending review","Part ID: W-8549
+Level: -5.32 mA
+Radc 39
+Pending review",priority-code
+challenge-panel,d6dcdf5dc8ce42,"[""T0-7406"", ""74.95"", ""MHz""]","Operator log
+Item code: TO-7406
+Offset: 74.95 MHz
+Station: Inlet 51
+Pending review","Operator log
+Item code: TO-7406
+Offset: 74.95 MHz
+Station: Inlet 51
+Pending review","Operator log
+Item code: TO-7406
+Offset: 74.95 MHz
+Station: Inlet 51
+Pending review",priority-code
+challenge-probe,dbd5bb846a25a9,"[""IO-1173"", ""+47.22"", ""ms""]","Bench check
+Part ID: IO-1173
+Level: +47,22 ms
+Rack: 43
+Pending review","Bench check
+Part ID: IO-1173
+Level: +47,22 ms
+Rack: 43
+Pending review","Bench check
+Part ID: IO-1173
+Level: +47,22 ms
+Rack: 43
+Pending review",priority-code
+challenge-probe,df02f7ac678a00,"[""S0-9506"", ""-2.19"", ""ms""]","Bench check
+Part ID: SO-9506
+Levet: -2.19 ms
+Rack: 19
+Pending review","Bench check
+Part ID: SO-9506
+Level: -2.19 ms
+Rack: 19
+Pending review","Bench check
+Part ID: SO-9506
+Level: -2.19 ms
+Rack: 19
+Pending review",priority-code
+challenge-probe,e6046e35949918,"[""T0-3041"", ""+64.17"", ""m""]","Bench check
+Part ID: TO-3041
+Level: +64.17 m
+Rack: 16","Bench check
+Part ID: TO-3041
+Level: +64.17 m
+Rack: 16","Bench check
+Part ID: TO-3041
+Level: +64.17 m
+Rack: 16",priority-code
+challenge-panel,eafdf6ee879d0e,"[""S0-8717"", ""-38.23"", ""ms""]","Operator log
+Item code: SD-8717
+Offset:-38.23 ms
+Stationg Garage 39
+Pending revlew","Operator log
+Item code: SD-8717
+Offset:-38.23 ms
+Stationg Garage 39
+Pending revlew","Operator log
+Item code: SD-8717
+Offset:-38.23 ms
+Stationg Garage 39
+Pending revlew",
+challenge-panel,efd3909c466139,"[""I0-1017"", ""+50.78"", ""m""]","Item code: 10-1017
+Offset: +50.78 m
+Station: Dock 52","Item code: 10-1017
+Offset: +50.78 m
+Station: Dock 52","Item code: 10-1017
+Offset: +50.78 m
+Station: Dock 52",priority-code
+challenge-panel,f474c585c1ecc5,"[""A0-5644"", ""+20.77"", ""nm""]","Operator log
+Item code: A0-5644
+Offset: +20.77 nm
+Station: Inlet 81","Operator log
+Item code: A0-5644
+Offset: +20.77 nm
+Station: Inlet 81","Operator log
+Item code: A0-5644
+Offset: +20.77 nm
+Station: Inlet 81",priority-code
+challenge-panel,f6983775c8776c,"[""OO-7319"", ""-83.89"", ""m""]","Item code: 00-7319
+Offset: -83.89 m
+Station: Depot 64","Item code: 00-7319
+Offset: -83.89 m
+Station: Depot 64","Item code: 00-7319
+Offset: -83.89 m
+Station: Depot 64",priority-code
+challenge-probe,f9ed8ba44d32e1,"[""PP-2762"", ""+93.56"", ""kg""]","Bench check
+Part ID: PP-2762
+Level: +93.56 kg
+Rack: 25","Bench check
+Part ID: PP-2762
+Level: +93.56 kg
+Rack: 25","Bench check
+Part ID: PP-2762
+Level: +93.56 kg
+Rack: 25",priority-code
+challenge-probe,fe23ce6f3e1707,"[""B8-7895"", ""20.01"", ""mV""]","Part ID: B8-7895
+Level: 20.01 mV
+Rack: 33","Part ID: B8-7895
+Level: 20.01 mV
+Rack: 33","Part ID: B8-7895
+Level: 20.01 mV
+Rack: 33",priority-code

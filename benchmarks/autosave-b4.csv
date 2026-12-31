@@ -1,0 +1,11 @@
+version,trial,status,elapsed_s,chrome_peak_rss_MiB,chrome_peak_private_MiB,server_peak_rss_MiB,combined_peak_rss_MiB,combined_peak_private_MiB
+1.1.0b3,1,pass,193,985.1,817.7,58.0,1038.9,857.9
+1.1.0b3,2,startup-error,,,,,,
+1.1.0b3,3,resource-error,,,,,,
+1.1.0b3,4,resource-error,,,,,,
+1.1.0b3,5,resource-error,,,,,,
+1.1.0b3,6,pass,190,803.3,574.3,60.8,856.8,619.8
+1.1.0b3,7,pass,192,916.0,742.1,59.5,969.5,781.9
+1.1.0b4,1,pass,94,805.1,626.4,58.6,861.8,670.2
+1.1.0b4,2,pass,89,808.1,621.5,58.4,864.8,664.7
+1.1.0b4,3,pass,90,741.9,543.8,60.0,798.3,587.5

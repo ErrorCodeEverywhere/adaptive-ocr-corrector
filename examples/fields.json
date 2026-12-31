@@ -1,0 +1,13 @@
+{
+  "catalog": ["A10", "A1O", "系统设置", "机体编号", "modem", "PI", "Pl"],
+  "join_han": true,
+  "fields": [
+    {"id": "label", "raw": "A10"},
+    {"id": "menu", "raw": "系纟充设置"},
+    {"id": "column", "raw": "机 体 编 号"},
+    {"id": "product", "raw": "rnodem"},
+    {"id": "suffix", "raw": "P1"},
+    {"id": "serial", "raw": "A10", "reads": ["A1O"]},
+    {"id": "new-entry", "raw": "X99"}
+  ]
+}

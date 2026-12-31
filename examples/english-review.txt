@@ -1,0 +1,4 @@
+The optional arqument is passed to the function.
+A boolean flag can be true or fake.
+I am a big FUN of the singer.
+The function raises ValucError when input is invalid.

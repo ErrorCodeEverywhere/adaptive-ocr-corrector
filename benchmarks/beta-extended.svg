@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 372" width="1040" height="372" role="img" aria-labelledby="heading description">
+<title id="heading">Private memory during Windows OCR runs</title>
+<desc id="description">Five-minute median private memory. Left, sum of the three processes at each sample. Right, PowerShell alone. Time in minutes.</desc>
+<rect width="1040" height="372" rx="14" fill="#f5f8fb"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#172e46">
+<text x="28" y="36" fill="#132f46" text-anchor="start" font-size="24" font-weight="650">Windows OCR     /     Private memory</text>
+<text x="28" y="61" fill="#364e64" text-anchor="start" font-size="16" font-weight="400">5-minute medians in MiB   ·   Separate scales</text>
+<line x1="752" y1="34" x2="788" y2="34" stroke="#a4480d" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="798" y="40" fill="#a4480d" text-anchor="start" font-size="17" font-weight="650">1.1.0b2</text>
+<line x1="890" y1="34" x2="926" y2="34" stroke="#026c80" stroke-width="3" stroke-dasharray="none"/>
+<text x="936" y="40" fill="#026c80" text-anchor="start" font-size="17" font-weight="650">1.1.0b3</text>
+<text x="75" y="103" fill="#152f47" text-anchor="start" font-size="18" font-weight="650">Controller + worker + PowerShell</text>
+<text x="61" y="133" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">370</text>
+<line x1="75" y1="128" x2="480" y2="128" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="61" y="176" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">340</text>
+<line x1="75" y1="171" x2="480" y2="171" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="61" y="219" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">310</text>
+<line x1="75" y1="214" x2="480" y2="214" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="61" y="262" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">280</text>
+<line x1="75" y1="257" x2="480" y2="257" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="61" y="305" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">250</text>
+<line x1="75" y1="300" x2="480" y2="300" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="75.0" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<text x="137.31" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">60</text>
+<text x="199.62" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">120</text>
+<text x="261.92" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">180</text>
+<text x="324.23" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">240</text>
+<text x="386.54" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">300</text>
+<text x="448.85" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">360</text>
+<text x="277.5" y="353" fill="#364e64" text-anchor="middle" font-size="15" font-weight="400">Elapsed time (min)</text>
+<polyline fill="none" stroke="#a4480d" stroke-linejoin="round" stroke-width="2.7" stroke-dasharray="6 4" points="77.6,270.8 82.79,257.65 87.98,254.41 93.17,247.54 98.37,250.25 103.56,241.78 108.75,237.23 113.94,237.48 119.13,233.74 124.33,234.48 129.52,232.74 134.71,235.56 139.9,232.51 145.1,233.71 150.29,230.85 155.48,228.67 160.67,222.76 165.87,223.5 171.06,224.4 176.25,221.99 181.44,224.02 186.63,220.77 191.83,220.22 197.02,225.21 202.21,224.57 207.4,223.59 212.6,220.23 217.79,217.0 222.98,217.91 228.17,224.18 233.37,222.55 238.56,226.06 243.75,221.5 248.94,220.53 254.13,225.33 259.33,224.42 264.52,220.85 269.71,221.68 274.9,222.29 280.1,223.73 285.29,219.31 290.48,224.84 295.67,221.16 300.87,220.78 306.06,215.76 311.25,223.56 316.44,223.51 321.63,224.97 326.83,220.74 332.02,223.35 337.21,221.02 342.4,223.2 347.6,219.73 352.79,216.53 357.98,221.65 363.17,218.37 368.37,215.05 373.56,220.24 378.75,220.49 383.94,220.24 389.13,218.49 394.33,220.41 399.52,222.27 404.71,222.26 409.9,220.09 415.1,220.03 420.29,215.0 425.48,220.63 430.67,215.36 435.87,218.85 441.06,220.37 446.25,221.68 451.44,216.17 456.63,216.3 461.83,218.52"/>
+<circle fill="#a4480d" cx="461.83" cy="218.52" r="3.3"/>
+<polyline fill="none" stroke="#026c80" stroke-linejoin="round" stroke-width="2.7"  points="77.6,270.04 82.79,255.14 87.98,250.89 93.17,245.93 98.37,238.51 103.56,239.65 108.75,237.09 113.94,232.42 119.13,238.99 124.33,235.23 129.52,233.03 134.71,226.74 139.9,234.53 145.1,238.2 150.29,235.27 155.48,235.65 160.67,231.61 165.87,231.31 171.06,230.4 176.25,231.74 181.44,231.09 186.63,233.07 191.83,233.05 197.02,226.19 202.21,225.53 207.4,230.91 212.6,230.46 217.79,229.43 222.98,229.29 228.17,231.81 233.37,229.85 238.56,229.44 243.75,230.79 248.94,228.12 254.13,230.91 259.33,231.21 264.52,229.39 269.71,225.39 274.9,223.93 280.1,222.65 285.29,227.04 290.48,221.87 295.67,228.76 300.87,220.17 306.06,227.31 311.25,223.43 316.44,224.46 321.63,222.75 326.83,228.1 332.02,225.6 337.21,223.52 342.4,224.42 347.6,223.93 352.79,223.1 357.98,222.56 363.17,222.4 368.37,225.94 373.56,222.13 378.75,226.28 383.94,223.43 389.13,225.94 394.33,220.25 399.52,221.65 404.71,225.16 409.9,224.1 415.1,223.48 420.29,219.36 425.48,219.8 430.67,224.53 435.87,220.01 441.06,223.48 446.25,220.36"/>
+<circle fill="#026c80" cx="446.25" cy="220.36" r="3.3"/>
+<text x="587" y="103" fill="#152f47" text-anchor="start" font-size="18" font-weight="650">PowerShell</text>
+<text x="573" y="133" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">170</text>
+<line x1="587" y1="128" x2="992" y2="128" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="573" y="176" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">150</text>
+<line x1="587" y1="171" x2="992" y2="171" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="573" y="219" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">130</text>
+<line x1="587" y1="214" x2="992" y2="214" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="573" y="262" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">110</text>
+<line x1="587" y1="257" x2="992" y2="257" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="573" y="305" fill="#364e64" text-anchor="end" font-size="14" font-weight="400">90</text>
+<line x1="587" y1="300" x2="992" y2="300" stroke="#cbdae5" stroke-width="1" stroke-dasharray="none"/>
+<text x="587.0" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<text x="649.31" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">60</text>
+<text x="711.62" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">120</text>
+<text x="773.92" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">180</text>
+<text x="836.23" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">240</text>
+<text x="898.54" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">300</text>
+<text x="960.85" y="325" fill="#364e64" text-anchor="middle" font-size="14" font-weight="400">360</text>
+<text x="789.5" y="353" fill="#364e64" text-anchor="middle" font-size="15" font-weight="400">Elapsed time (min)</text>
+<polyline fill="none" stroke="#a4480d" stroke-linejoin="round" stroke-width="2.7" stroke-dasharray="6 4" points="589.6,269.31 594.79,259.07 599.98,251.96 605.17,248.11 610.37,243.72 615.56,238.8 620.75,231.38 625.94,230.09 631.13,228.26 636.33,227.42 641.52,223.48 646.71,224.62 651.9,223.28 657.1,222.5 662.29,220.31 667.48,216.72 672.67,217.35 677.87,213.71 683.06,211.85 688.25,212.03 693.44,207.99 698.63,208.44 703.83,208.81 709.02,208.44 714.21,208.79 719.4,207.78 724.6,207.96 729.79,208.42 734.98,207.86 740.17,209.03 745.37,208.07 750.56,208.18 755.75,206.04 760.94,208.76 766.13,207.81 771.33,206.74 776.52,208.24 781.71,207.35 786.9,206.86 792.1,207.82 797.29,207.32 802.48,207.68 807.67,204.45 812.87,206.03 818.06,207.32 823.25,206.72 828.44,206.0 833.63,206.82 838.83,204.01 844.02,205.41 849.21,205.4 854.4,207.82 859.6,208.06 864.79,207.27 869.98,206.01 875.17,204.71 880.37,202.06 885.56,203.2 890.75,204.48 895.94,204.99 901.13,203.9 906.33,204.77 911.52,204.03 916.71,204.75 921.9,203.83 927.1,202.28 932.29,203.08 937.48,204.56 942.67,203.06 947.87,201.91 953.06,204.12 958.25,203.03 963.44,203.66 968.63,202.41 973.83,204.77"/>
+<circle fill="#a4480d" cx="973.83" cy="204.77" r="3.3"/>
+<polyline fill="none" stroke="#026c80" stroke-linejoin="round" stroke-width="2.7"  points="589.6,267.13 594.79,246.14 599.98,238.91 605.17,236.63 610.37,232.57 615.56,227.91 620.75,226.73 625.94,223.3 631.13,222.96 636.33,222.34 641.52,222.09 646.71,222.19 651.9,224.03 657.1,221.17 662.29,219.87 667.48,219.14 672.67,218.27 677.87,218.29 683.06,219.16 688.25,219.86 693.44,219.29 698.63,219.3 703.83,219.7 709.02,214.75 714.21,215.47 719.4,215.85 724.6,215.57 729.79,213.28 734.98,214.71 740.17,214.04 745.37,212.3 750.56,213.51 755.75,213.3 760.94,213.2 766.13,212.58 771.33,214.73 776.52,213.89 781.71,215.56 786.9,213.2 792.1,213.61 797.29,213.07 802.48,214.0 807.67,213.29 812.87,212.27 818.06,211.62 823.25,210.26 828.44,210.88 833.63,209.2 838.83,211.19 844.02,208.76 849.21,209.33 854.4,210.39 859.6,209.19 864.79,210.95 869.98,211.84 875.17,210.18 880.37,211.8 885.56,209.43 890.75,210.69 895.94,208.38 901.13,207.65 906.33,206.16 911.52,208.65 916.71,208.62 921.9,209.8 927.1,207.55 932.29,208.82 937.48,208.75 942.67,208.37 947.87,208.51 953.06,210.31 958.25,206.95"/>
+<circle fill="#026c80" cx="958.25" cy="206.95" r="3.3"/>
+</g></svg>

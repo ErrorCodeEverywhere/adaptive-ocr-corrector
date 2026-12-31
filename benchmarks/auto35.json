@@ -1,0 +1,950 @@
+{
+  "version": "0.35.0a1",
+  "scores": {
+    "auto": {
+      "prose": {
+        "100": {
+          "images": 400,
+          "n": 94848,
+          "errors": 38,
+          "calls": 400,
+          "review": 0,
+          "glm": 400,
+          "qwen": 0
+        },
+        "75": {
+          "images": 400,
+          "n": 94848,
+          "errors": 37,
+          "calls": 400,
+          "review": 0,
+          "glm": 400,
+          "qwen": 0
+        },
+        "50": {
+          "images": 400,
+          "n": 94848,
+          "errors": 33,
+          "calls": 400,
+          "review": 0,
+          "glm": 400,
+          "qwen": 0
+        },
+        "all": {
+          "images": 1200,
+          "n": 284544,
+          "errors": 108,
+          "calls": 1200,
+          "review": 0,
+          "glm": 1200,
+          "qwen": 0
+        }
+      },
+      "table": {
+        "100": {
+          "images": 119,
+          "n": 8350,
+          "errors": 32,
+          "calls": 144,
+          "review": 6,
+          "glm": 115,
+          "qwen": 4
+        },
+        "75": {
+          "images": 119,
+          "n": 8350,
+          "errors": 14,
+          "calls": 146,
+          "review": 8,
+          "glm": 116,
+          "qwen": 3
+        },
+        "50": {
+          "images": 119,
+          "n": 8350,
+          "errors": 31,
+          "calls": 134,
+          "review": 7,
+          "glm": 114,
+          "qwen": 5
+        },
+        "all": {
+          "images": 357,
+          "n": 25050,
+          "errors": 77,
+          "calls": 424,
+          "review": 21,
+          "glm": 345,
+          "qwen": 12
+        }
+      },
+      "value": {
+        "100": {
+          "images": 273,
+          "n": 273,
+          "errors": 3,
+          "calls": 819,
+          "review": 52,
+          "glm": 0,
+          "qwen": 273
+        },
+        "75": {
+          "images": 273,
+          "n": 273,
+          "errors": 3,
+          "calls": 819,
+          "review": 18,
+          "glm": 0,
+          "qwen": 273
+        },
+        "50": {
+          "images": 273,
+          "n": 273,
+          "errors": 18,
+          "calls": 819,
+          "review": 60,
+          "glm": 0,
+          "qwen": 273
+        },
+        "all": {
+          "images": 819,
+          "n": 819,
+          "errors": 24,
+          "calls": 2457,
+          "review": 130,
+          "glm": 0,
+          "qwen": 819
+        }
+      }
+    },
+    "dual": {
+      "prose": {
+        "100": {
+          "images": 400,
+          "n": 94848,
+          "errors": 38,
+          "calls": 400,
+          "review": 0,
+          "glm": 400,
+          "qwen": 0
+        },
+        "75": {
+          "images": 400,
+          "n": 94848,
+          "errors": 37,
+          "calls": 400,
+          "review": 0,
+          "glm": 400,
+          "qwen": 0
+        },
+        "50": {
+          "images": 400,
+          "n": 94848,
+          "errors": 33,
+          "calls": 400,
+          "review": 0,
+          "glm": 400,
+          "qwen": 0
+        },
+        "all": {
+          "images": 1200,
+          "n": 284544,
+          "errors": 108,
+          "calls": 1200,
+          "review": 0,
+          "glm": 1200,
+          "qwen": 0
+        }
+      },
+      "table": {
+        "100": {
+          "images": 119,
+          "n": 8350,
+          "errors": 32,
+          "calls": 144,
+          "review": 6,
+          "glm": 115,
+          "qwen": 4
+        },
+        "75": {
+          "images": 119,
+          "n": 8350,
+          "errors": 14,
+          "calls": 146,
+          "review": 8,
+          "glm": 116,
+          "qwen": 3
+        },
+        "50": {
+          "images": 119,
+          "n": 8350,
+          "errors": 31,
+          "calls": 134,
+          "review": 7,
+          "glm": 114,
+          "qwen": 5
+        },
+        "all": {
+          "images": 357,
+          "n": 25050,
+          "errors": 77,
+          "calls": 424,
+          "review": 21,
+          "glm": 345,
+          "qwen": 12
+        }
+      },
+      "value": {
+        "100": {
+          "images": 273,
+          "n": 273,
+          "errors": 3,
+          "calls": 819,
+          "review": 52,
+          "glm": 0,
+          "qwen": 273
+        },
+        "75": {
+          "images": 273,
+          "n": 273,
+          "errors": 3,
+          "calls": 819,
+          "review": 18,
+          "glm": 0,
+          "qwen": 273
+        },
+        "50": {
+          "images": 273,
+          "n": 273,
+          "errors": 18,
+          "calls": 819,
+          "review": 60,
+          "glm": 0,
+          "qwen": 273
+        },
+        "all": {
+          "images": 819,
+          "n": 819,
+          "errors": 24,
+          "calls": 2457,
+          "review": 130,
+          "glm": 0,
+          "qwen": 819
+        }
+      }
+    },
+    "glm-ocr": {
+      "prose": {
+        "100": {
+          "images": 400,
+          "n": 94848,
+          "errors": 38,
+          "calls": 400,
+          "review": 0,
+          "glm": 400,
+          "qwen": 0
+        },
+        "75": {
+          "images": 400,
+          "n": 94848,
+          "errors": 37,
+          "calls": 400,
+          "review": 0,
+          "glm": 400,
+          "qwen": 0
+        },
+        "50": {
+          "images": 400,
+          "n": 94848,
+          "errors": 33,
+          "calls": 400,
+          "review": 0,
+          "glm": 400,
+          "qwen": 0
+        },
+        "all": {
+          "images": 1200,
+          "n": 284544,
+          "errors": 108,
+          "calls": 1200,
+          "review": 0,
+          "glm": 1200,
+          "qwen": 0
+        }
+      },
+      "table": {
+        "100": {
+          "images": 119,
+          "n": 8350,
+          "errors": 32,
+          "calls": 144,
+          "review": 6,
+          "glm": 119,
+          "qwen": 0
+        },
+        "75": {
+          "images": 119,
+          "n": 8350,
+          "errors": 14,
+          "calls": 146,
+          "review": 8,
+          "glm": 119,
+          "qwen": 0
+        },
+        "50": {
+          "images": 119,
+          "n": 8350,
+          "errors": 31,
+          "calls": 134,
+          "review": 7,
+          "glm": 119,
+          "qwen": 0
+        },
+        "all": {
+          "images": 357,
+          "n": 25050,
+          "errors": 77,
+          "calls": 424,
+          "review": 21,
+          "glm": 357,
+          "qwen": 0
+        }
+      },
+      "value": {
+        "100": {
+          "images": 273,
+          "n": 273,
+          "errors": 71,
+          "calls": 819,
+          "review": 95,
+          "glm": 273,
+          "qwen": 0
+        },
+        "75": {
+          "images": 273,
+          "n": 273,
+          "errors": 60,
+          "calls": 819,
+          "review": 103,
+          "glm": 273,
+          "qwen": 0
+        },
+        "50": {
+          "images": 273,
+          "n": 273,
+          "errors": 55,
+          "calls": 819,
+          "review": 124,
+          "glm": 273,
+          "qwen": 0
+        },
+        "all": {
+          "images": 819,
+          "n": 819,
+          "errors": 186,
+          "calls": 2457,
+          "review": 322,
+          "glm": 819,
+          "qwen": 0
+        }
+      }
+    },
+    "qwen3-vl": {
+      "prose": {
+        "100": {
+          "images": 400,
+          "n": 94848,
+          "errors": 25,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 400
+        },
+        "75": {
+          "images": 400,
+          "n": 94848,
+          "errors": 32,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 400
+        },
+        "50": {
+          "images": 400,
+          "n": 94848,
+          "errors": 79,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 400
+        },
+        "all": {
+          "images": 1200,
+          "n": 284544,
+          "errors": 136,
+          "calls": 1200,
+          "review": 0,
+          "glm": 0,
+          "qwen": 1200
+        }
+      },
+      "table": {
+        "100": {
+          "images": 119,
+          "n": 8350,
+          "errors": 9,
+          "calls": 149,
+          "review": 5,
+          "glm": 0,
+          "qwen": 119
+        },
+        "75": {
+          "images": 119,
+          "n": 8350,
+          "errors": 13,
+          "calls": 154,
+          "review": 8,
+          "glm": 0,
+          "qwen": 119
+        },
+        "50": {
+          "images": 119,
+          "n": 8350,
+          "errors": 62,
+          "calls": 135,
+          "review": 7,
+          "glm": 0,
+          "qwen": 119
+        },
+        "all": {
+          "images": 357,
+          "n": 25050,
+          "errors": 84,
+          "calls": 438,
+          "review": 20,
+          "glm": 0,
+          "qwen": 357
+        }
+      },
+      "value": {
+        "100": {
+          "images": 273,
+          "n": 273,
+          "errors": 3,
+          "calls": 819,
+          "review": 52,
+          "glm": 0,
+          "qwen": 273
+        },
+        "75": {
+          "images": 273,
+          "n": 273,
+          "errors": 3,
+          "calls": 819,
+          "review": 18,
+          "glm": 0,
+          "qwen": 273
+        },
+        "50": {
+          "images": 273,
+          "n": 273,
+          "errors": 18,
+          "calls": 819,
+          "review": 60,
+          "glm": 0,
+          "qwen": 273
+        },
+        "all": {
+          "images": 819,
+          "n": 819,
+          "errors": 24,
+          "calls": 2457,
+          "review": 130,
+          "glm": 0,
+          "qwen": 819
+        }
+      }
+    },
+    "paddleocr-vl": {
+      "prose": {
+        "100": {
+          "images": 400,
+          "n": 94848,
+          "errors": 420,
+          "calls": 400,
+          "review": 1,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 400,
+          "n": 94848,
+          "errors": 64,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 400,
+          "n": 94848,
+          "errors": 93,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 1200,
+          "n": 284544,
+          "errors": 577,
+          "calls": 1200,
+          "review": 1,
+          "glm": 0,
+          "qwen": 0
+        }
+      },
+      "table": {
+        "100": {
+          "images": 119,
+          "n": 8350,
+          "errors": 149,
+          "calls": 148,
+          "review": 6,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 119,
+          "n": 8350,
+          "errors": 128,
+          "calls": 156,
+          "review": 10,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 119,
+          "n": 8350,
+          "errors": 192,
+          "calls": 138,
+          "review": 7,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 357,
+          "n": 25050,
+          "errors": 469,
+          "calls": 442,
+          "review": 23,
+          "glm": 0,
+          "qwen": 0
+        }
+      },
+      "value": {
+        "100": {
+          "images": 273,
+          "n": 273,
+          "errors": 63,
+          "calls": 735,
+          "review": 33,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 273,
+          "n": 273,
+          "errors": 66,
+          "calls": 729,
+          "review": 28,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 273,
+          "n": 273,
+          "errors": 68,
+          "calls": 723,
+          "review": 30,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 819,
+          "n": 819,
+          "errors": 197,
+          "calls": 2187,
+          "review": 91,
+          "glm": 0,
+          "qwen": 0
+        }
+      }
+    },
+    "paddle": {
+      "prose": {
+        "100": {
+          "images": 400,
+          "n": 94848,
+          "errors": 65,
+          "calls": 400,
+          "review": 2,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 400,
+          "n": 94848,
+          "errors": 83,
+          "calls": 400,
+          "review": 4,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 400,
+          "n": 94848,
+          "errors": 134,
+          "calls": 400,
+          "review": 3,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 1200,
+          "n": 284544,
+          "errors": 282,
+          "calls": 1200,
+          "review": 9,
+          "glm": 0,
+          "qwen": 0
+        }
+      },
+      "table": {
+        "100": {
+          "images": 119,
+          "n": 8350,
+          "errors": 176,
+          "calls": 159,
+          "review": 12,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 119,
+          "n": 8350,
+          "errors": 166,
+          "calls": 161,
+          "review": 12,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 119,
+          "n": 8350,
+          "errors": 309,
+          "calls": 140,
+          "review": 9,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 357,
+          "n": 25050,
+          "errors": 651,
+          "calls": 460,
+          "review": 33,
+          "glm": 0,
+          "qwen": 0
+        }
+      },
+      "value": {
+        "100": {
+          "images": 273,
+          "n": 273,
+          "errors": 31,
+          "calls": 819,
+          "review": 30,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 273,
+          "n": 273,
+          "errors": 37,
+          "calls": 819,
+          "review": 51,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 273,
+          "n": 273,
+          "errors": 61,
+          "calls": 819,
+          "review": 129,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 819,
+          "n": 819,
+          "errors": 129,
+          "calls": 2457,
+          "review": 210,
+          "glm": 0,
+          "qwen": 0
+        }
+      }
+    },
+    "windows": {
+      "prose": {
+        "100": {
+          "images": 400,
+          "n": 94848,
+          "errors": 236,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 400,
+          "n": 94848,
+          "errors": 585,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 400,
+          "n": 94848,
+          "errors": 4824,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 1200,
+          "n": 284544,
+          "errors": 5645,
+          "calls": 1200,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        }
+      },
+      "table": {
+        "100": {
+          "images": 119,
+          "n": 8350,
+          "errors": 245,
+          "calls": 190,
+          "review": 17,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 119,
+          "n": 8350,
+          "errors": 462,
+          "calls": 184,
+          "review": 19,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 119,
+          "n": 8350,
+          "errors": 2174,
+          "calls": 149,
+          "review": 34,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 357,
+          "n": 25050,
+          "errors": 2881,
+          "calls": 523,
+          "review": 70,
+          "glm": 0,
+          "qwen": 0
+        }
+      },
+      "value": {
+        "100": {
+          "images": 273,
+          "n": 273,
+          "errors": 139,
+          "calls": 807,
+          "review": 98,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 273,
+          "n": 273,
+          "errors": 147,
+          "calls": 809,
+          "review": 104,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 273,
+          "n": 273,
+          "errors": 199,
+          "calls": 781,
+          "review": 200,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 819,
+          "n": 819,
+          "errors": 485,
+          "calls": 2397,
+          "review": 402,
+          "glm": 0,
+          "qwen": 0
+        }
+      }
+    },
+    "tesseract-js": {
+      "prose": {
+        "100": {
+          "images": 400,
+          "n": 94848,
+          "errors": 23,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 400,
+          "n": 94848,
+          "errors": 45,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 400,
+          "n": 94848,
+          "errors": 1102,
+          "calls": 400,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 1200,
+          "n": 284544,
+          "errors": 1170,
+          "calls": 1200,
+          "review": 0,
+          "glm": 0,
+          "qwen": 0
+        }
+      },
+      "table": {
+        "100": {
+          "images": 119,
+          "n": 8350,
+          "errors": 332,
+          "calls": 178,
+          "review": 15,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 119,
+          "n": 8350,
+          "errors": 396,
+          "calls": 172,
+          "review": 14,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 119,
+          "n": 8350,
+          "errors": 680,
+          "calls": 156,
+          "review": 14,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 357,
+          "n": 25050,
+          "errors": 1408,
+          "calls": 506,
+          "review": 43,
+          "glm": 0,
+          "qwen": 0
+        }
+      },
+      "value": {
+        "100": {
+          "images": 273,
+          "n": 273,
+          "errors": 95,
+          "calls": 819,
+          "review": 74,
+          "glm": 0,
+          "qwen": 0
+        },
+        "75": {
+          "images": 273,
+          "n": 273,
+          "errors": 100,
+          "calls": 819,
+          "review": 78,
+          "glm": 0,
+          "qwen": 0
+        },
+        "50": {
+          "images": 273,
+          "n": 273,
+          "errors": 156,
+          "calls": 799,
+          "review": 142,
+          "glm": 0,
+          "qwen": 0
+        },
+        "all": {
+          "images": 819,
+          "n": 819,
+          "errors": 351,
+          "calls": 2437,
+          "review": 294,
+          "glm": 0,
+          "qwen": 0
+        }
+      }
+    }
+  },
+  "seconds": {
+    "glm-ocr": [
+      5.28757,
+      5.51503,
+      5.41923
+    ],
+    "qwen3-vl": [
+      8.37874,
+      8.62652,
+      8.5304
+    ],
+    "dual": [
+      5.99917,
+      6.23406,
+      6.0777
+    ]
+  }
+}
